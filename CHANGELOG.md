@@ -14,6 +14,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Mixing for somebody who never has.** Mix now opens on one button, "Start a
+  mix": Klangy puts two pieces that go together on the decks and plays the
+  first, and you slide from one to the other. A guide beside the decks walks
+  you through a first mix in six steps and shows where each thing is. Point at
+  any control, or tap it, and it says what it does. You can also ask the guide
+  anything, typed or spoken, in your language. The sound sliders and the drums
+  are folded away until you want them, and the desk starts with its main
+  controls only. {#first-mix}
 - **Klangy without a network.** Once opened, Klangy opens again with no
   network. "Keep on this device" in a playlist's menu puts its recordings on
   the phone or computer, and they play in a tunnel or on a plane. What is kept

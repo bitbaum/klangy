@@ -8,6 +8,8 @@ export const limits = {
   playlists: slidingWindow({ limit: 240, windowMs: 60 * 60_000 }),
   /** A sentence read by a model, for anybody: by address. */
   wish: slidingWindow({ limit: 40, windowMs: 60 * 60_000 }),
+  /** A question to the guide in Mix, for anybody: by address. */
+  guide: slidingWindow({ limit: 60, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
 };
 export function tooMany(result: LimitResult): Response {

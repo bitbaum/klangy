@@ -8,9 +8,9 @@ onPage((signal) => {
   if (!host || !window.KlangySound) return;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const able = !!window.AudioWorklet && !!window.WebAssembly;
-  const wide = matchMedia("(min-width: 60rem) and (pointer: fine)");
+  // everybody starts with the simple decks; the desk is for whoever chose it
   const kept = (() => { try { return localStorage.getItem("klangy:mix"); } catch { return null; } })();
-  let mode = able && (kept ? kept === "desk" : wide.matches) ? "desk" : "simple";
+  let mode = able && kept === "desk" ? "desk" : "simple";
   const modeBtns = $$("[data-mix-mode]");
   function setMode(m, keep) {
     mode = able ? m : "simple";
@@ -63,7 +63,7 @@ onPage((signal) => {
       <div class="dk-find"><label for="dk-q">${esc(t("Put a piece on a deck"))}</label><input type="search" id="dk-q" autocomplete="off" spellcheck="false" placeholder="${esc(t("Title, composer, instrument"))}"><ul class="dk-list" id="dk-list"></ul></div>
       <p class="dk-hint">${esc(t("The left hand plays deck A, the right hand deck B: the keys are written on the buttons. Shift and the key of a place puts that place here."))}</p>`;
     const say = (text) => { $("#dk-say").textContent = text; };
-    // a phone shows what a set needs first: play, cue, in step, the fader and the way over; the rest is one press away
+    // the desk shows what a set needs first: play, cue, in step, the fader and the way over; the rest is one press away
     on($("#dk-more"), "click", (e) => { const all = host.classList.toggle("dk-all"); e.currentTarget.setAttribute("aria-pressed", String(all)); });
     const deckEls = $$(".dk-deck", host), zooms = $$("[data-z]", host), overs = deckEls.map((el) => $(".dk-over", el));
     // letters as this keyboard prints them

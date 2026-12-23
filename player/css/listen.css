@@ -314,16 +314,73 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 /* a link that stands alone is big enough for a thumb; one inside a sentence stays as it is */
 .music-credits-link, #ma-more a, .ma-view[data-view="about"] p.small > a { display: inline-block; padding-block: 0.7rem; }
 /* the sentence boxes with a microphone (@bitbaum/chatkit's DictationField, web/say.tsx), in the player's colours */
-.say-box { flex: 1 1 20rem; min-width: 0; --ck-bg: var(--color-surface); --ck-page: var(--color-ground); --ck-raised: var(--surface-2); --ck-overlay: var(--surface-2); --ck-fg: var(--color-text); --ck-fg-2: var(--ink-2); --ck-fg-3: var(--ink-3); --ck-muted: var(--color-text-faint);
+.say-box { flex: 1 1 20rem; min-width: 0; }
+.say-box, .guide-chat { --ck-bg: var(--color-surface); --ck-page: var(--color-ground); --ck-raised: var(--surface-2); --ck-overlay: var(--surface-2); --ck-fg: var(--color-text); --ck-fg-2: var(--ink-2); --ck-fg-3: var(--ink-3); --ck-muted: var(--color-text-faint);
   --ck-line: var(--color-line-strong); --ck-line-2: var(--color-line-strong); --ck-focus: var(--accent); --ck-accent: var(--accent); --ck-on-accent: var(--select-ink); --ck-radius-sm: var(--radius-small); --ck-font: inherit; }
 .say-box .ck-field { min-height: 3.25rem; justify-content: center; }
 .say-box .ck-field-input { color: var(--color-text); background: none; border: 0; min-height: 0; padding-inline: 0.5rem; font: 400 var(--step-0)/1.3 var(--font-serif); }
 .say-box .ck-field-input::placeholder { font-style: italic; }
-/* the desk on a phone: both decks side by side with what a set needs first, the rest one press away */
-.dk-more { display: none; }
+/* ---- the way in for somebody who has never mixed: one press, then a guide beside the decks */
+.first { display: grid; gap: 0.6rem; justify-items: start; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid var(--color-accent); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); }
+.first[hidden] { display: none; }
+.first h3 { margin: 0; font: 400 var(--step-2)/1.15 var(--font-serif); font-style: italic; }
+.first p { margin: 0; max-width: 46ch; color: var(--color-text-muted); }
+.first .btn { font-size: var(--step-0); padding: 0.9rem 1.6rem; }
+.deck-more > summary, .beats-hand > summary { cursor: pointer; color: var(--color-text-muted); font-size: var(--step--1); padding: 0.5rem 0; min-height: 2.5rem; display: flex; align-items: center; gap: 0.4rem; list-style: none; }
+.deck-more > summary::before, .beats-hand > summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid var(--color-line-strong); border-radius: 50%; }
+.deck-more[open] > summary::before, .beats-hand[open] > summary::before { content: "−"; }
+.deck-more > summary::-webkit-details-marker, .beats-hand > summary::-webkit-details-marker { display: none; }
+.beats-hand[open] { display: grid; gap: 0.9rem; }
+#beats { margin-top: 1rem; }
+[data-view="decks"] { min-height: 100%; }
+.guide { position: sticky; bottom: 1rem; height: 0; z-index: 6; display: flex; justify-content: flex-end; align-items: flex-end; padding-inline: 1rem; pointer-events: none; }
+.guide-card { pointer-events: auto; width: min(22rem, 100%); max-height: min(34rem, 70vh); display: flex; flex-direction: column; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.5); overflow: hidden; }
+.guide:not(.open) .guide-card { width: auto; border-radius: 999px; }
+.guide-tab { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: 100%; min-height: 2.75rem; padding: 0.5rem 1rem; background: none; border: 0; color: var(--color-text); font: inherit; cursor: pointer; }
+.guide-tab::after { content: "?"; display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--color-accent); color: var(--color-ground); font-weight: 600; }
+.guide.open .guide-tab::after { content: "×"; background: none; color: var(--color-text-muted); font-size: 1.2rem; }
+.guide-tab .n { color: var(--color-text-muted); font-size: var(--step--1); margin-right: auto; }
+.guide-body { display: grid; gap: 0.75rem; padding: 0 1rem 1rem; overflow-y: auto; }
+.guide-body[hidden] { display: none; }
+.guide-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.guide-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: start; padding: 0.4rem 0; color: var(--color-text-muted); font-size: var(--step--1); }
+.guide-steps .tick { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid var(--color-line-strong); background: none; color: var(--color-ground); font: inherit; font-size: 0.8rem; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.guide-steps li.done .tick { background: var(--color-accent); border-color: var(--color-accent); }
+.guide-steps li.done { text-decoration: line-through; text-decoration-color: var(--color-line-strong); }
+.guide-steps li.now { color: var(--color-text); font-size: var(--step-0); }
+.guide-steps li.now .tick { border-color: var(--color-accent); }
+.guide-steps .show { margin-top: 0.4rem; }
+.guide-done { margin: 0; }
+.guide-tips { display: flex; gap: 0.5rem; align-items: center; color: var(--color-text-muted); font-size: var(--step--1); min-height: 2.5rem; }
+.guide-chat { border-top: 1px solid var(--color-line); padding-top: 0.75rem; display: grid; gap: 0.5rem; font-size: var(--step--1); }
+.guide-chat[hidden] { display: none; }
+.guide-ring { outline: 2px solid var(--color-accent) !important; outline-offset: 4px; border-radius: 0.6rem; animation: guide-ring 1.2s ease-in-out 3; }
+@keyframes guide-ring { 50% { outline-offset: 9px; outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .guide-ring { animation: none; } }
+.tip { position: fixed; z-index: 30; margin: 0; max-width: min(19rem, calc(100vw - 1.5rem)); padding: 0.6rem 0.8rem; border-radius: 0.6rem; background: var(--color-text); color: var(--color-ground); font-size: var(--step--1); line-height: 1.35; box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.5); pointer-events: none; }
+.tip[hidden] { display: none; }
+@media (min-width: 60rem) { [data-view="decks"]:has(.guide.open) > .ma-in { padding-right: 24.5rem; } }
 @media (max-width: 760px) {
-  .dk-more { display: inline-flex; flex: 1 1 100%; }
-  .desk:not(.dk-all) .dk-x, .desk:not(.dk-all) [data-x] { display: none; }
+  /* both decks and the slider on one phone screen */
+  #mix-decks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
+  #mix-decks .deck { padding: 0.7rem 0.6rem; gap: 0.4rem; }
+  #mix-decks .deck-head { gap: 0.5rem; align-items: start; }
+  #mix-decks .deck-n { font-size: var(--step-1); }
+  #mix-decks .deck-play { width: 2.75rem; height: 2.75rem; flex: none; }
+  #mix-decks .deck-by { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mix-decks .deck-title { font-size: var(--step-0); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #mix-decks .deck-wave { height: 2.5rem; }
+  #mix-decks .deck-facts { font-size: var(--step--2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+  #mix-decks .deck-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #mix-decks .deck-picks li:nth-child(n + 3) { display: none; }
+  #mix-decks .deck-picks .chip { max-width: 100%; }
+  .guide { bottom: 0.5rem; padding-inline: 0.5rem; }
+  .guide.open .guide-card { width: 100%; max-height: 60vh; }
+}
+/* the desk on a phone: both decks side by side with what a set needs first, the rest one press away */
+.dk-more { display: inline-flex; flex: 1 1 100%; }
+.desk:not(.dk-all) .dk-x, .desk:not(.dk-all) [data-x] { display: none; }
+@media (max-width: 760px) {
   .dk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
   .dk-grid .dk-mid { grid-column: 1 / -1; grid-row: 2; }
   .dk-deck { padding: 0.7rem 0.6rem; gap: 0.5rem; }
