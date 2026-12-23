@@ -444,9 +444,21 @@ onPage((signal) => {
       if (touch.tone) said.push(touch.tone < 0 ? t("duller") : t("thinner"));
       return [said.length ? t("Done: {what}.", { what: said.join(", ") }) : "", unknown.length ? t("Not understood: {what}.", { what: unknown.join(", ") }) : ""].filter(Boolean).join(" ");
     }
-    function alter(words) {
+    let altered = 0;
+    const helpedTouch = new Map(); // a sentence a model has read once is not sent again
+    function alter(words, help = helpedTouch.get(words.trim())) {
       open("decks");
-      const { touch, unknown } = sk.readTouch(words, touchWords);
+      const own = sk.readTouch(words, touchWords), mine = ++altered;
+      // what the player heard itself stays as it heard it; the model's reading fills in the rest
+      const touch = help ? { ...help, ...own.touch } : own.touch, unknown = help ? [] : own.unknown;
+      if (help?.effects || own.touch.effects) touch.effects = { ...help?.effects, ...own.touch.effects };
+      // What the player did not understand by itself, a model reads on the web (any language) into a change the
+      // player can make. What it did understand happens at once.
+      if (!help && OWN_PAGES && words.trim() && (unknown.length || sk.isEmptyTouch(touch)))
+        fetch("/api/touch", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.trim().slice(0, 300), grooves: Object.keys(sk.GROOVES) }), signal })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((a) => { if (!a?.touch || mine !== altered) return; helpedTouch.set(words.trim(), a.touch); alter(words); })
+          .catch(() => {});
       if (sk.isEmptyTouch(touch)) { touchSay.textContent = words.trim() ? t("Try: add house beats, slower, with echo.") : ""; return; }
       const i = onDeck();
       sk.applyTouch(touch, { mixer: D().M, deck: i, beat: D().B });
