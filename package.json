@@ -25,7 +25,7 @@
     "check:player": "python3 -I player/tools/i18n/build.py --check"
   },
   "dependencies": {
-    "@better-auth/passkey": "^1.7.7",
+    "@better-auth/passkey": "^1.7.31",
     "@bitbaum/accountkit": "^0.35.1",
     "@bitbaum/ai-kit": "^1.37.1",
     "@bitbaum/chatkit": "^0.50.0",
@@ -34,7 +34,7 @@
     "@bitbaum/mail-kit": "^0.4.1",
     "@bitbaum/sitekit": "^0.13.6",
     "@bitbaum/soundkit": "^0.7.0",
-    "better-auth": "^1.7.7",
+    "better-auth": "^1.7.31",
     "bip-kit": "^0.6.1",
     "drizzle-orm": "^0.45.4",
     "limitkit": "^0.2.1",

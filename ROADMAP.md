@@ -9,7 +9,7 @@ on purpose, and nothing is described as built unless it is.
 
 - [x] The player, the decks and the studio, in five languages {#player}
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
-- [ ] Playlists and taste carried over from tlonix.com
+- [ ] tlonix.com/music.html leads here and brings a listener's playlists along
 - [ ] Playlists on every device, for people who sign in
 - [ ] A page with its own address for every piece, composer and player
 
