@@ -177,8 +177,11 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ma #st-past .mf-label { padding: 0; }
 .make-note { max-width: 44rem; margin-top: 2rem; font-size: var(--step--1); color: var(--color-text-muted); }
 .mgoes { list-style: none; margin: 0; padding: 0; }
-.mgoes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; min-height: 2.75rem; border-top: 1px solid var(--color-line); }
-.mgoes span { flex: 1 1 14rem; font-size: var(--step--2); color: var(--color-text-muted); }
+.mgoes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.75rem; padding: 0.5rem 0; min-height: 2.75rem; border-top: 1px solid var(--color-line); }
+.mgoes a { justify-self: start; }
+.mgoes span { grid-row: 2; font-size: var(--step--2); color: var(--color-text-muted); }
+.mgoes .btn { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 40rem) { .mgoes li { grid-template-columns: minmax(0, 1fr); } .mgoes .btn { grid-column: 1; grid-row: 3; justify-self: start; margin-left: -1rem; } }
 .ma-text { max-width: 60rem; }
 .ma-text .mission-lines { margin: 1.5rem 0; }
 .ma-body .sky-label { z-index: 1; }

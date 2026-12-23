@@ -7,8 +7,9 @@ const pages = ["index.html", ...PLAYER_LANGUAGES.map((code) => `${code}/index.ht
 
 describe("the player's addresses", () => {
   it("are the root and one for each language, and nothing else", () => {
-    for (const path of ["/", "/de", "/de/", "/pt-BR"]) expect(isPlayer(path)).toBe(true);
-    for (const path of ["/en", "/de/account", "/sign-in", "/index.html"])
+    for (const path of ["/", "/de", "/de/", "/pt-BR", "/piece/x-1", "/es/by/satie"])
+      expect(isPlayer(path)).toBe(true);
+    for (const path of ["/en", "/de/account", "/sign-in", "/index.html", "/piece", "/en/piece/x"])
       expect(isPlayer(path)).toBe(false);
   });
 

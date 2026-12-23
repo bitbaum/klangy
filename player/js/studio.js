@@ -236,7 +236,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     $("#st-facts").textContent = [keyName(p.key), t("{n} beats a minute", { n: Math.round(p.bpm) }), clock(sk.projectSeconds(p))].filter(Boolean).join(" · ");
     $("#st-bpm").textContent = String(Math.round(p.bpm));
     const from = allIn(p).length ? allIn(p) : null;
-    $("#st-credits").innerHTML = from ? t("Made from {pieces}.", { pieces: from.map((x) => byId.has(x) ? `<a href="?piece=${esc(x)}" data-go>${esc(titleOf(x))}</a>` : esc(titleOf(x))).join(", ") }) + (p.credits.length ? ` <span>${esc(p.credits.join(" "))}</span>` : "") : esc(t("Written here: no recording in it. It is yours, for anything."));
+    $("#st-credits").innerHTML = from ? t("Made from {pieces}.", { pieces: from.map((x) => byId.has(x) ? `<a href="${pageOf("piece", esc(x))}" data-go>${esc(titleOf(x))}</a>` : esc(titleOf(x))).join(", ") }) + (p.credits.length ? ` <span>${esc(p.credits.join(" "))}</span>` : "") : esc(t("Written here: no recording in it. It is yours, for anything."));
     $$("[data-style]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.style === p.style)));
     $$("[data-macro]").forEach((r) => { const m = MACRO[r.dataset.macro][1]; r.disabled = !!m.off?.(p); if (document.activeElement !== r) r.value = String(m.get(p)); });
     $("#st-undo").disabled = !hist.past.length; $("#st-redo").disabled = !hist.next.length;

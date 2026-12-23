@@ -11,11 +11,11 @@ on purpose, and nothing is described as built unless it is.
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
 - [ ] tlonix.com/music.html leads here and brings a listener's playlists along
 - [ ] Playlists on every device, for people who sign in
-- [ ] A page with its own address for every piece, composer and player
+- [x] A page with its own address for every piece, composer and player {#addresses}
 
 ### It hears what music feels like {#ear}
 
-- [ ] A music model listens to every recording once, when it is added
+- [x] A music model has listened to every recording, and decides what sounds alike {#ear-likeness}
 - [ ] Genre and instruments proposed by it, checked by a person
 
 ## Next
