@@ -319,3 +319,24 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .say-box .ck-field { min-height: 3.25rem; justify-content: center; }
 .say-box .ck-field-input { color: var(--color-text); background: none; border: 0; min-height: 0; padding-inline: 0.5rem; font: 400 var(--step-0)/1.3 var(--font-serif); }
 .say-box .ck-field-input::placeholder { font-style: italic; }
+/* the desk on a phone: both decks side by side with what a set needs first, the rest one press away */
+.dk-more { display: none; }
+@media (max-width: 760px) {
+  .dk-more { display: inline-flex; flex: 1 1 100%; }
+  .desk:not(.dk-all) .dk-x, .desk:not(.dk-all) [data-x] { display: none; }
+  .dk-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
+  .dk-grid .dk-mid { grid-column: 1 / -1; grid-row: 2; }
+  .dk-deck { padding: 0.7rem 0.6rem; gap: 0.5rem; }
+  .dk-deck header { grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.5rem; }
+  .dk-deck .dk-nums { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; }
+  .dk-deck .dk-row:first-of-type .dk-b { flex: 1 1 100%; }
+  .dk-deck .dk-row:first-of-type .dk-b[data-c$=".play"] { min-height: 3.25rem; }
+  .desk.dk-all .dk-grid { grid-template-columns: minmax(0, 1fr); }
+  .desk.dk-all .dk-grid .dk-mid { grid-row: auto; }
+  .dk-zoom canvas { height: 2.5rem; }
+}
+@media (max-width: 760px) {
+  /* the account corner belongs to the first page and to About; over a tool it would cover the tool */
+  .ma:has(.ma-view:is([data-view="all"], [data-view="decks"], [data-view="make"]):not([hidden])) .ma-acct { display: none; }
+  .ma-acct .acct-signin, .ma-acct > * { background: var(--color-surface); border-radius: 999px; }
+}

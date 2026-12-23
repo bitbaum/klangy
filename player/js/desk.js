@@ -42,26 +42,29 @@ onPage((signal) => {
       <article class="dk-deck" data-d="${i}" aria-label="${esc(t("Deck {name}", { name: NAME[i] }))}">
         <header><span class="deck-n" aria-hidden="true">${NAME[i]}</span><p class="deck-now"><b class="dk-title">${esc(t("Empty"))}</b><span class="dk-by">${esc(t("Choose a piece below"))}</span></p><p class="dk-nums"><output class="dk-bpm"></output><output class="dk-key"></output><output class="dk-left"></output></p></header>
         <canvas class="dk-over" height="44" role="slider" tabindex="0" aria-label="${esc(t("Position on deck {name}", { name: NAME[i] }))}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>
-        <div class="dk-row">${btn(`${d}.play`, esc(t("Play")))}${btn(`${d}.cue`, esc(t("Cue")))}${btn(`${d}.sync`, esc(t("In step")))}${btn(`${d}.keylock`, esc(t("Same pitch")))}</div>
-        <div class="dk-row">${btn(`${d}.back`, "◀ 4", `aria-label="${esc(t("Four beats back"))}"`)}${btn(`${d}.on`, "4 ▶", `aria-label="${esc(t("Four beats on"))}"`)}${btn(`${d}.loop`, esc(t("Loop")))}${btn(`${d}.loopHalf`, "½", `aria-label="${esc(t("Half the loop"))}"`)}${btn(`${d}.loopDouble`, "×2", `aria-label="${esc(t("Double the loop"))}"`)}</div>
-        <div class="dk-row dk-hots" role="group" aria-label="${esc(t("Places to come back to"))}">${[1, 2, 3, 4].map((n) => btn(`${d}.hot${n}`, String(n))).join("")}</div>
-        <div class="dk-row dk-speed">${btn(`${d}.slower`, "−", `aria-label="${esc(t("Hold it back"))}"`)}<label>${esc(t("Speed"))} <output class="dk-pct"></output><input type="range" data-c="${d}.speed" min="-1" max="1" step="0.01" value="0"></label>${btn(`${d}.faster`, "+", `aria-label="${esc(t("Push it on"))}"`)}</div>
+        <div class="dk-row">${btn(`${d}.play`, esc(t("Play")))}${btn(`${d}.cue`, esc(t("Cue")))}${btn(`${d}.sync`, esc(t("In step")))}${btn(`${d}.keylock`, esc(t("Same pitch")), 'data-x')}</div>
+        <div class="dk-row dk-x">${btn(`${d}.back`, "◀ 4", `aria-label="${esc(t("Four beats back"))}"`)}${btn(`${d}.on`, "4 ▶", `aria-label="${esc(t("Four beats on"))}"`)}${btn(`${d}.loop`, esc(t("Loop")))}${btn(`${d}.loopHalf`, "½", `aria-label="${esc(t("Half the loop"))}"`)}${btn(`${d}.loopDouble`, "×2", `aria-label="${esc(t("Double the loop"))}"`)}</div>
+        <div class="dk-row dk-hots dk-x" role="group" aria-label="${esc(t("Places to come back to"))}">${[1, 2, 3, 4].map((n) => btn(`${d}.hot${n}`, String(n))).join("")}</div>
+        <div class="dk-row dk-speed dk-x">${btn(`${d}.slower`, "−", `aria-label="${esc(t("Hold it back"))}"`)}<label>${esc(t("Speed"))} <output class="dk-pct"></output><input type="range" data-c="${d}.speed" min="-1" max="1" step="0.01" value="0"></label>${btn(`${d}.faster`, "+", `aria-label="${esc(t("Push it on"))}"`)}</div>
       </article>`; };
     host.innerHTML = `
       <div class="dk-zoom" aria-hidden="true"><canvas data-z="0" height="56"></canvas><canvas data-z="1" height="56"></canvas></div>
       <div class="dk-grid">${deckHtml(0)}
         <div class="dk-mid">
-          <div class="dk-strips"><span></span><b>A</b><b>B</b>${ROWS.map(([name, label]) => `<span>${esc(label)}</span>${AB.map((d, i) => `<input type="range" data-c="${d}.${name}" min="${name === "echo" || name === "level" ? 0 : -1}" max="1" step="0.01" value="${name === "level" ? 1 : 0}" aria-label="${esc(`${label}, ${NAME[i]}`)}">`).join("")}`).join("")}</div>
+          <div class="dk-strips dk-x"><span></span><b>A</b><b>B</b>${ROWS.map(([name, label]) => `<span>${esc(label)}</span>${AB.map((d, i) => `<input type="range" data-c="${d}.${name}" min="${name === "echo" || name === "level" ? 0 : -1}" max="1" step="0.01" value="${name === "level" ? 1 : 0}" aria-label="${esc(`${label}, ${NAME[i]}`)}">`).join("")}`).join("")}</div>
           <label class="dk-fader"><span>A</span><input type="range" data-c="fader" min="0" max="1" step="0.005" value="0" aria-label="${esc(t("Slide from deck A to deck B"))}"><span>B</span></label>
           <div class="dk-row dk-go">${btn("toA", esc(t("To A")))}${btn("toB", esc(t("To B")))}</div>
           <div class="dk-row dk-go"><select id="dk-way" aria-label="${esc(t("How to go over"))}">${Object.entries(WAYS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select><select id="dk-bars" aria-label="${esc(t("Over how many bars"))}">${[2, 4, 8, 16, 32].map((n) => `<option value="${n}"${n === 8 ? " selected" : ""}>${esc(t("{n} bars", { n }))}</option>`).join("")}</select></div>
-          <div class="dk-row">${btn("record", esc(t("Record the set")))}<button type="button" class="dk-b" id="dk-midi"><span>${esc(t("Connect a controller"))}</span></button><button type="button" class="dk-b" id="dk-learn" aria-pressed="false" hidden><span>${esc(t("Teach it"))}</span></button></div>
+          <div class="dk-row dk-x">${btn("record", esc(t("Record the set")))}<button type="button" class="dk-b" id="dk-midi"><span>${esc(t("Connect a controller"))}</span></button><button type="button" class="dk-b" id="dk-learn" aria-pressed="false" hidden><span>${esc(t("Teach it"))}</span></button></div>
+          <button type="button" class="dk-b dk-more" id="dk-more" aria-pressed="false"><span>${esc(t("All the controls"))}</span></button>
           <p class="dk-say" id="dk-say" aria-live="polite"></p>
         </div>${deckHtml(1)}
       </div>
       <div class="dk-find"><label for="dk-q">${esc(t("Put a piece on a deck"))}</label><input type="search" id="dk-q" autocomplete="off" spellcheck="false" placeholder="${esc(t("Title, composer, instrument"))}"><ul class="dk-list" id="dk-list"></ul></div>
       <p class="dk-hint">${esc(t("The left hand plays deck A, the right hand deck B: the keys are written on the buttons. Shift and the key of a place puts that place here."))}</p>`;
     const say = (text) => { $("#dk-say").textContent = text; };
+    // a phone shows what a set needs first: play, cue, in step, the fader and the way over; the rest is one press away
+    on($("#dk-more"), "click", (e) => { const all = host.classList.toggle("dk-all"); e.currentTarget.setAttribute("aria-pressed", String(all)); });
     const deckEls = $$(".dk-deck", host), zooms = $$("[data-z]", host), overs = deckEls.map((el) => $(".dk-over", el));
     // letters as this keyboard prints them
     navigator.keyboard?.getLayoutMap?.().then((m) => { for (const [code, k] of Object.entries(sk.KEYS)) { const ch = m.get(code); if (ch && /^Key|^Digit|Comma|Period/.test(code)) $$(`[data-k="${k.plain}"]`, host).forEach((el) => { el.textContent = ch.toUpperCase(); }); } }).catch(() => {});

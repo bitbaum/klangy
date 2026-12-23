@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **The desk fits a phone.** Both decks side by side with play, cue and "in
+  step", the fader and the way over right under them; everything else is one
+  press away under "All the controls". "Sign in" no longer lies over the
+  tools. {#desk-phone}
 - **Say it instead of typing.** The boxes where you say what you feel, what a
   piece should become and what to change have a microphone. It shows that it is
   recording and for how long, and it can be cancelled. Where the browser cannot
