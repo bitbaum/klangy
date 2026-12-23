@@ -8,7 +8,7 @@ import {
   type DictationFieldHandle,
   type DictationFieldProps,
 } from "@bitbaum/chatkit/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 
 export type HandedSay = {
@@ -22,45 +22,73 @@ const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "valu
 const read = (input: HTMLInputElement): string => String(native?.get?.call(input) ?? "");
 const write = (input: HTMLInputElement, next: string) => native?.set?.call(input, next);
 
+/**
+ * One plain box, joined to the one a person sees. Made outside React, since it
+ * changes the element itself: whatever the player writes into the box shows in
+ * the field, and focus sent to the box lands in the field.
+ */
+function join(input: HTMLInputElement) {
+  const heard = new Set<() => void>();
+  let focus: (() => void) | null = null;
+  Object.defineProperty(input, "value", {
+    configurable: true,
+    get: () => read(input),
+    set: (next: string) => {
+      write(input, String(next));
+      heard.forEach((tell) => tell());
+    },
+  });
+  input.focus = () => focus?.();
+  return {
+    subscribe(tell: () => void) {
+      heard.add(tell);
+      return () => heard.delete(tell);
+    },
+    value: () => read(input),
+    /** What a person typed or said: the player hears it as typing. */
+    typed(next: string) {
+      write(input, next);
+      heard.forEach((tell) => tell());
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    },
+    submit: () => input.form?.requestSubmit(),
+    focusGoesTo(to: (() => void) | null) {
+      focus = to;
+    },
+  };
+}
+type Joined = ReturnType<typeof join>;
+
 function Box({
-  input,
+  box,
   label,
+  placeholder,
+  maxLength,
   labels,
   transcribeUrl,
-}: HandedSay["boxes"][number] & Omit<HandedSay, "boxes">) {
-  const [value, setValue] = useState(() => read(input));
+}: {
+  box: Joined;
+  label: string;
+  placeholder: string;
+  maxLength?: number;
+  labels: HandedSay["labels"];
+  transcribeUrl: string;
+}) {
+  const value = useSyncExternalStore(box.subscribe, box.value);
   const handle = useRef<DictationFieldHandle>(null);
   useEffect(() => {
-    // the player fills the box itself (an idea pressed, a wish repeated): show that too
-    Object.defineProperty(input, "value", {
-      configurable: true,
-      get: () => read(input),
-      set: (next: string) => {
-        write(input, String(next));
-        setValue(String(next));
-      },
-    });
-    // focus sent to the plain box lands in the one a person sees
-    const focus = input.focus.bind(input);
-    input.focus = () => handle.current?.focus();
-    return () => {
-      Reflect.deleteProperty(input, "value");
-      input.focus = focus;
-    };
-  }, [input]);
+    box.focusGoesTo(() => handle.current?.focus());
+    return () => box.focusGoesTo(null);
+  }, [box]);
   return (
     <DictationField
       value={value}
-      onValueChange={(next) => {
-        setValue(next);
-        write(input, next);
-        input.dispatchEvent(new Event("input", { bubbles: true }));
-      }}
-      onSubmit={() => input.form?.requestSubmit()}
+      onValueChange={box.typed}
+      onSubmit={box.submit}
       multiline={false}
       ariaLabel={label}
-      placeholder={input.placeholder}
-      maxLength={input.maxLength > 0 ? input.maxLength : undefined}
+      placeholder={placeholder}
+      maxLength={maxLength}
       voice={{ transcribeUrl, lang: document.documentElement.lang || "en" }}
       labels={labels}
       handleRef={handle}
@@ -69,11 +97,18 @@ function Box({
 }
 
 export function mountSay(handed: HandedSay) {
-  for (const box of handed.boxes) {
-    createRoot(box.slot).render(
-      <Box {...box} labels={handed.labels} transcribeUrl={handed.transcribeUrl} />,
+  for (const { input, slot, label } of handed.boxes) {
+    createRoot(slot).render(
+      <Box
+        box={join(input)}
+        label={label}
+        placeholder={input.placeholder}
+        maxLength={input.maxLength > 0 ? input.maxLength : undefined}
+        labels={handed.labels}
+        transcribeUrl={handed.transcribeUrl}
+      />,
     );
-    box.input.hidden = true;
-    box.slot.hidden = false;
+    input.hidden = true;
+    slot.hidden = false;
   }
 }
