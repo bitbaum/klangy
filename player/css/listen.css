@@ -240,3 +240,9 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   .ma [data-view="make"] .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .st-map { height: 6rem; }
 }
+/* a phone: once there is a track, the ideas become one row to swipe, so the track is on the first screen */
+@media (max-width: 40rem) {
+  .ma-in:has(#st-card:not([hidden])) .st-try { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
+  .ma-in:has(#st-card:not([hidden])) .st-try > * { flex: none; }
+  .ma-in:has(#st-card:not([hidden])) .st-own { display: none; }
+}
