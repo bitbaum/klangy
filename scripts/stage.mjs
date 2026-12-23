@@ -41,7 +41,10 @@ await build({
   logLevel: "warning",
 });
 mkdirSync(join(to, "css/vendor"), { recursive: true });
-cpSync(join(root, "node_modules/@bitbaum/accountkit/styles.css"), join(to, "css/vendor/account.css"));
+cpSync(
+  join(root, "node_modules/@bitbaum/accountkit/styles.css"),
+  join(to, "css/vendor/account.css"),
+);
 const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
 if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
 cpSync(formatter, join(to, "js/vendor/langkit-format.js"));
