@@ -30,7 +30,7 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
-          for path in / /de /fr /es /pt-BR /data/music.json /js/vendor/soundkit.js /js/vendor/islands.js /css/vendor/chat.css /js/vendor/stretch.js /js/desk.js /css/vendor/account.css /api/account /audio/satie-gymnopedie-1.mp3 /en/sign-in /de/sign-up /fr/roadmap /en/changelog; do
+          for path in / /de /fr /es /pt-BR /data/music.json /js/vendor/soundkit.js /js/vendor/islands.js /css/vendor/chat.css /js/vendor/stretch.js /js/desk.js /js/sync.js /api/playlists /css/vendor/account.css /api/account /audio/satie-gymnopedie-1.mp3 /en/sign-in /de/sign-up /fr/roadmap /en/changelog; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE$path")
             echo "::notice::$path → $code"
             [ "$code" = "200" ] || fail=1

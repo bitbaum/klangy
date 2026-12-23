@@ -3,7 +3,9 @@
 // order is best is decided in @bitbaum/soundkit (taste, match); here it only gets a face.
 window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, word, open, minutes, understood, repaint, icon }) {
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
-  const store = (() => { try { return localStorage; } catch { return null; } })();
+  const local = (() => { try { return localStorage; } catch { return null; } })();
+  // every write is told to the page, so js/sync.js can take it to a person's other devices
+  const store = local && { getItem: (k) => local.getItem(k), setItem: (k, v) => { local.setItem(k, v); if (k === "klangy:sets") window.dispatchEvent(new Event("klangy:sets")); } };
   const kept = sk.playlistStore(store, "klangy:sets"), match = rec.matcher;
   const setEl = $("#mset"), listEl = $("#mset-list"), nameEl = $("#mset-name"), sayEl = $("#mset-say"), scroller = $("#main");
   const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);

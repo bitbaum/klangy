@@ -1,4 +1,5 @@
-import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import type { Playlist } from "@/lib/playlists";
 import { user } from "@bitbaum/accountkit/auth/schema";
 export * from "@bitbaum/accountkit/auth/schema";
 const timestamps = {
@@ -16,6 +17,15 @@ export const modelKey = pgTable("model_keys", {
   model: text("model").notNull(),
   sealedKey: text("sealed_key").notNull(),
   hint: text("hint").notNull(),
+  ...timestamps,
+});
+
+/** A person's playlists, as one document: what every one of their devices agrees on (lib/playlists.ts). */
+export const playlistShelf = pgTable("playlist_shelves", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  lists: jsonb("lists").$type<Playlist[]>().notNull(),
   ...timestamps,
 });
 

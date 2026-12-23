@@ -4,6 +4,8 @@ export const limits = {
   ai: slidingWindow({ limit: 20, windowMs: 60 * 60_000 }),
   /** Speech to words, for anybody: by address, since the visitor need not be signed in. */
   transcribe: slidingWindow({ limit: 30, windowMs: 60 * 60_000 }),
+  /** Every change to a playlist is one save; a person dragging pieces makes many. */
+  playlists: slidingWindow({ limit: 240, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
 };
 export function tooMany(result: LimitResult): Response {

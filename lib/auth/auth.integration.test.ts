@@ -25,6 +25,7 @@ const { SITE } = await import("@/lib/site");
 const route = await import("@/app/api/auth/[...all]/route");
 const health = await import("@/app/api/health/route");
 const modelSettings = await import("@/app/api/settings/model/route");
+const playlists = await import("@/app/api/playlists/route");
 const { saveOwnModel } = await import("@/lib/own-model");
 
 let ip = 0;
@@ -185,15 +186,59 @@ describe("email and password", () => {
     expect(text).toContain("9876");
   });
 
+  it("keeps a person's playlists for all their devices, and tells a visitor nothing", async () => {
+    const at = `${SITE.url}/api/playlists`;
+    const send = (body: unknown, as = cookie) =>
+      playlists.POST(
+        new Request(at, {
+          method: "POST",
+          headers: { "content-type": "application/json", origin: SITE.url, cookie: as },
+          body: JSON.stringify(body),
+        }),
+      );
+    const visitor = await playlists.GET(new Request(at));
+    expect(await visitor.json()).toEqual({ signedIn: false });
+    expect((await send({ mine: [], base: [] }, "")).status).toBe(401);
+
+    const night = { id: "night", name: "Night", ids: ["a", "b"] };
+    const rain = { id: "rain", name: "Rain", ids: ["c"] };
+    // the laptop saves two lists
+    const laptop = (await (await send({ mine: [night, rain], base: [] })).json()) as {
+      lists: unknown[];
+    };
+    expect(laptop.lists).toEqual([night, rain]);
+    // the phone, new, has one of its own and gets both
+    const walk = { id: "walk", name: "Walk", ids: ["d"] };
+    const phone = (await (await send({ mine: [walk], base: [] })).json()) as { lists: unknown[] };
+    expect(phone.lists).toEqual([walk, night, rain]);
+    // the phone removes Rain; the laptop, which still has it untouched, loses it too
+    await send({ mine: [walk, night], base: phone.lists });
+    const again = (await (await send({ mine: [night, rain], base: laptop.lists })).json()) as {
+      lists: unknown[];
+    };
+    expect(again.lists).toEqual([night, walk]);
+
+    const held = (await (await playlists.GET(new Request(at, { headers: { cookie } }))).json()) as {
+      signedIn: boolean;
+      who: string;
+      lists: unknown[];
+    };
+    expect(held.signedIn).toBe(true);
+    expect(held.who).toMatch(/^[0-9a-f]{12}$/);
+    expect(held.lists).toEqual([night, walk]);
+    expect((await send({ mine: [{ id: "x", name: "x", ids: [1] }], base: [] })).status).toBe(400);
+  });
+
   it("deletes the account and everything hanging off it", async () => {
     const response = await post("/delete-user", { password }, { cookie });
     expect(response.status).toBe(200);
     const { rows } = await db.query(
-      "select (select count(*) from users where email = $1) as users, (select count(*) from model_keys) as keys",
+      "select (select count(*) from users where email = $1) as users, (select count(*) from model_keys) as keys, (select count(*) from playlist_shelves) as shelves",
       [email],
     );
     expect(Number(rows[0]?.users)).toBe(0);
     expect(Number(rows[0]?.keys)).toBe(0);
+    expect(Number(rows[0]?.shelves)).toBe(0);
   });
 });
 
