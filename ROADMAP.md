@@ -15,7 +15,7 @@ on purpose, and nothing is described as built unless it is.
 
 ### It hears what music feels like {#ear}
 
-- [ ] A music model listens to every recording once, when it is added
+- [x] A music model has listened to every recording, and decides what sounds alike {#ear-likeness}
 - [ ] Genre and instruments proposed by it, checked by a person
 
 ## Next
