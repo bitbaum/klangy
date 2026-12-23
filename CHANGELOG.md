@@ -6,6 +6,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Search forgives typing.** "gymnopdie" finds the Gymnopédies and "noct" the
+  nocturnes while you are still typing; what was meant comes first. It is the
+  search every bitbaum product shares. {#search}
 - **A desk to mix on by hand.** "Mix" has a second way, "The desk": two decks
   that start on the beat, loop, remember places to come back to and run faster
   or slower at the same pitch. One arrow key goes over to the other deck in

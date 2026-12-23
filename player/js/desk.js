@@ -219,8 +219,9 @@ onPage((signal) => {
     function list() {
       const words = $("#dk-q").value.trim(), air = stateOf(0).playing ? tracks[0] : stateOf(1).playing ? tracks[1] : tracks[0] || tracks[1];
       const here = new Set(tracks.map((x) => x?.id));
-      let found = sk.selectTracks(cat, {}, words).filter((x) => !here.has(x.id));
-      if (air) found = found.map((x) => [rec.matcher.cost(air, x), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+      let found = sk.findTracks(cat, words).filter((x) => !here.has(x.id));
+      // what was typed is in the order of what was meant; else what goes with the deck that plays comes first
+      if (!words && air) found = found.map((x) => [rec.matcher.cost(air, x), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
       else if (!words) found = found.filter((x) => x.sound?.bpm && x.era === "Contemporary").concat(found.filter((x) => !(x.sound?.bpm && x.era === "Contemporary")));
       $("#dk-list").innerHTML = found.slice(0, 8).map((x) => `<li><span class="dk-what"><b>${esc(x.title)}</b> <span>${esc(x.composer)}${wheel(x) ? ` · ${esc(wheel(x))}` : ""}${x.sound?.bpm ? ` · ${Math.round(x.sound.bpm)}` : ""}</span></span>${[0, 1].map((i) => `<button type="button" class="dk-b dk-put" data-put="${esc(x.id)}" data-on="${i}" aria-label="${esc(t("Put {title} on deck {name}", { title: x.title, name: NAME[i] }))}">${NAME[i]}</button>`).join("")}</li>`).join("") || `<li>${esc(t("Nothing matches."))}</li>`;
     }
