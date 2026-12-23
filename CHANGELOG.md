@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Klangy without a network.** Once opened, Klangy opens again with no
+  network. "Keep on this device" in a playlist's menu puts its recordings on
+  the phone or computer, and they play in a tunnel or on a plane. What is kept
+  stays on that device until you take it off. {#offline}
 - **Change it in your own words, in any language.** "Mach es dreckiger, wie in
   einem Keller" now works in the box under the decks: what the player does not
   understand by itself, a model reads into a change the player can make (a

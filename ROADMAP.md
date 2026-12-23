@@ -36,4 +36,5 @@ on purpose, and nothing is described as built unless it is.
 
 - [ ] Many more recordings that may be shared
 - [ ] The Tlonix desktop takes its music app from here
+- [x] Opens without a network, and a playlist can be kept on the device {#offline}
 - [ ] Android and iOS

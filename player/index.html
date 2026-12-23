@@ -47,6 +47,7 @@
 <script src="js/sky.js" defer></script>
 <script src="js/studio.js" defer></script>
 <script src="js/playlists.js" defer></script>
+<script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
 <script src="js/say.js" defer></script>
 <script src="js/account.js" defer></script>
@@ -86,6 +87,7 @@
         <label class="sr" for="mset-name">Name of the playlist</label>
         <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
         <p class="mset-note" id="mset-note" aria-live="polite"></p>
+        <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
         <div class="mstage-actions">
           <button type="button" class="btn small primary" id="mset-play">Play</button>
           <button type="button" class="btn small" id="mset-mix">Mix it</button>
@@ -95,6 +97,7 @@
             <button type="button" id="mset-order">Best order</button>
             <button type="button" id="mset-copy">Make a copy</button>
             <button type="button" id="mset-link">Copy link</button>
+            <button type="button" id="mset-keep" hidden>Keep on this device</button>
             <button type="button" id="mset-delete">Delete</button>
           </div></details>
           <button type="button" class="btn small quiet" id="mset-close">Close</button>
