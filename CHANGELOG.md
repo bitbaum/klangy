@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say it instead of typing.** The boxes where you say what you feel, what a
+  piece should become and what to change have a microphone. It shows that it is
+  recording and for how long, and it can be cancelled. Where the browser cannot
+  listen by itself, the recording is written down for you and not kept. It is
+  the text box every bitbaum product shares. {#say}
 - **Search forgives typing.** "gymnopdie" finds the Gymnopédies and "noct" the
   nocturnes while you are still typing; what was meant comes first. It is the
   search every bitbaum product shares. {#search}

@@ -2,7 +2,9 @@
 //   public/                            player/ without its tools and message files
 //   public/js/vendor/soundkit.js       @bitbaum/soundkit, one ES module
 //   public/js/vendor/langkit-format.js @bitbaum/langkit's formatter, as published
-//   public/js/vendor/account.js        @bitbaum/accountkit's control (web/account.tsx)
+//   public/js/vendor/islands.js        the fleet's React pieces for the player (web/islands.tsx):
+//                                      accountkit's account corner, chatkit's box with a microphone
+//   public/css/vendor/chat.css         chatkit's look, as published
 //   public/css/vendor/account.css      its look, as published
 //   public/js/vendor/stretch.js        signalsmith-stretch, as published
 // Runs before `dev` and `build`. public/ is made here and never committed.
@@ -30,15 +32,15 @@ await build({
   outfile: join(to, "js/vendor/soundkit.js"),
   logLevel: "warning",
 });
-// the account corner: accountkit's control and its look, for the player's plain files
+// the fleet's React pieces for the player's plain files: the account corner, the microphone
 await build({
-  entryPoints: [join(root, "web/account.tsx")],
+  entryPoints: [join(root, "web/islands.tsx")],
   bundle: true,
   format: "iife",
   minify: true,
   jsx: "automatic",
   define: { "process.env.NODE_ENV": '"production"' },
-  outfile: join(to, "js/vendor/account.js"),
+  outfile: join(to, "js/vendor/islands.js"),
   logLevel: "warning",
 });
 // the stretcher the desk's decks play through (Signalsmith Stretch, MIT): one file that is
@@ -52,6 +54,7 @@ cpSync(
   join(root, "node_modules/@bitbaum/accountkit/styles.css"),
   join(to, "css/vendor/account.css"),
 );
+cpSync(join(root, "node_modules/@bitbaum/chatkit/styles.css"), join(to, "css/vendor/chat.css"));
 const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
 if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
 cpSync(formatter, join(to, "js/vendor/langkit-format.js"));

@@ -279,7 +279,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .dk-nums .dk-bpm { font-size: var(--step-0); color: var(--color-text); }
 .dk-over { display: block; width: 100%; height: 2.75rem; cursor: pointer; border-radius: var(--radius-small); touch-action: none; }
 .dk-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-.dk-b { position: relative; flex: 1 1 3.4rem; min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0 0.6rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-small); background: rgba(var(--fg-rgb), 0.03); color: var(--color-text); font: 500 var(--step--2)/1.1 var(--font-sans); cursor: pointer; touch-action: manipulation; user-select: none; }
+.dk-b { position: relative; flex: 1 1 auto; min-width: 2.75rem; min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0 0.5rem; white-space: nowrap; border: 1px solid var(--color-line-strong); border-radius: var(--radius-small); background: rgba(var(--fg-rgb), 0.03); color: var(--color-text); font: 500 var(--step--2)/1.1 var(--font-sans); cursor: pointer; touch-action: manipulation; user-select: none; }
 .dk-b:disabled { opacity: 0.4; cursor: default; }
 .dk-b:active:not(:disabled) { transform: translateY(1px); }
 .dk-b[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--select-ink); }
@@ -313,3 +313,9 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 @media (pointer: coarse) { .dk-hint { display: none; } }
 /* a link that stands alone is big enough for a thumb; one inside a sentence stays as it is */
 .music-credits-link, #ma-more a, .ma-view[data-view="about"] p.small > a { display: inline-block; padding-block: 0.7rem; }
+/* the sentence boxes with a microphone (@bitbaum/chatkit's DictationField, web/say.tsx), in the player's colours */
+.say-box { flex: 1 1 20rem; min-width: 0; --ck-bg: var(--color-surface); --ck-page: var(--color-ground); --ck-raised: var(--surface-2); --ck-overlay: var(--surface-2); --ck-fg: var(--color-text); --ck-fg-2: var(--ink-2); --ck-fg-3: var(--ink-3); --ck-muted: var(--color-text-faint);
+  --ck-line: var(--color-line-strong); --ck-line-2: var(--color-line-strong); --ck-focus: var(--accent); --ck-accent: var(--accent); --ck-on-accent: var(--select-ink); --ck-radius-sm: var(--radius-small); --ck-font: inherit; }
+.say-box .ck-field { min-height: 3.25rem; justify-content: center; }
+.say-box .ck-field-input { color: var(--color-text); background: none; border: 0; min-height: 0; padding-inline: 0.5rem; font: 400 var(--step-0)/1.3 var(--font-serif); }
+.say-box .ck-field-input::placeholder { font-style: italic; }

@@ -27,7 +27,9 @@ on purpose, and nothing is described as built unless it is.
 - [ ] The parts of a recording apart: drums, bass, voice
 - [ ] A recorded set that can be opened again and changed
 - [ ] Listening ahead in headphones
-- [ ] The shared packages inside the player: search that forgives typing, a microphone on "say what you feel", the fleet's colours
+- [x] Search that forgives typing, from the shared search {#search}
+- [x] A microphone on every box where you say something, from the shared chat {#say}
+- [ ] The player in the fleet's colours and sizes
 
 ## Next
 
