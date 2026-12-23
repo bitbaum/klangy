@@ -6,6 +6,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **You can sign in from the player.** "Sign in" is in the menu, and at the
+  top of a phone's screen; signed in, it shows who you are. "About" leads to
+  what is new and what comes next. {#account-door}
 - **Klangy has its own address.** The music app of tlonix.com, with everything
   it could do there: sets from words, playlists, two decks and the studio, in
   English, German, French, Spanish and Portuguese. {#home}

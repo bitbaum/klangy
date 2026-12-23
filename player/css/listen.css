@@ -246,3 +246,12 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   .ma-in:has(#st-card:not([hidden])) .st-try > * { flex: none; }
   .ma-in:has(#st-card:not([hidden])) .st-own { display: none; }
 }
+
+/* the account corner: @bitbaum/accountkit's control, in this page's colours */
+.ma { --acct-panel: var(--surface-2); --acct-hover: var(--surface-3); --acct-trigger-bg: transparent; --acct-fg: var(--ink-1); --acct-fg-2: var(--ink-2); --acct-fg-3: var(--ink-3);
+  --acct-line: var(--color-line); --acct-line-2: var(--color-line-strong); --acct-focus: var(--accent); --acct-action: var(--accent); --acct-font: inherit; }
+.ma-acct { margin-top: auto; padding-top: 0.75rem; }
+.ma-acct .acct-signin { font-size: var(--step--1); font-weight: 500; }
+@media (max-width: 47.99rem) {
+  .ma-acct { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 0.4rem); right: calc(env(safe-area-inset-right, 0px) + 0.6rem); margin: 0; padding: 0; }
+}
