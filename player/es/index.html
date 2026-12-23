@@ -56,6 +56,8 @@
 <script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/desk.js" defer></script>
+<script src="js/crate.js" defer></script>
+<script src="js/pad.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
@@ -163,7 +165,7 @@
     </section>
     <div class="decks" id="mix-decks">
       <article class="deck" data-deck="0" aria-label="Plato A">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Vacío</b><span class="deck-by">Elige una pieza abajo</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Reproducir o pausar el plato A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Vacío</b><span class="deck-by">Suelta una pieza aquí</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Reproducir o pausar el plato A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
         <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Posición en el plato A" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
         <p class="deck-facts"></p>
         <details class="deck-more"><summary>Cambiar el sonido</summary>
@@ -175,11 +177,9 @@
           <label>Espacio <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
         </div>
         </details>
-        <div class="deck-find"><label for="deck-q0">Poner en este plato</label><input type="search" id="deck-q0" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Título, compositor, instrumento"></div>
-        <ul class="deck-picks"></ul>
       </article>
       <article class="deck" data-deck="1" aria-label="Plato B">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Vacío</b><span class="deck-by">Elige una pieza abajo</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Reproducir o pausar el plato B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Vacío</b><span class="deck-by">Suelta una pieza aquí</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Reproducir o pausar el plato B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
         <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Posición en el plato B" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
         <p class="deck-facts"></p>
         <details class="deck-more"><summary>Cambiar el sonido</summary>
@@ -191,8 +191,6 @@
           <label>Espacio <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
         </div>
         </details>
-        <div class="deck-find"><label for="deck-q1">Poner en este plato</label><input type="search" id="deck-q1" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Título, compositor, instrumento"></div>
-        <ul class="deck-picks"></ul>
       </article>
     </div>
     <div class="mixbar">
@@ -205,6 +203,25 @@
       </div>
       <p class="mix-say" id="mix-say" aria-live="polite"></p>
     </div>
+    <section class="crate" id="crate" aria-labelledby="crate-title">
+      <div class="crate-head">
+        <h3 id="crate-title">Elige una pieza</h3>
+        <input type="search" id="crate-q" autocomplete="off" spellcheck="false" aria-labelledby="crate-title" placeholder="Título, compositor, instrumento">
+      </div>
+      <p class="crate-say" id="crate-say" aria-live="polite"></p>
+      <ol class="crate-list" id="crate-list"></ol>
+    </section>
+    <section class="fxpad" id="fxpad" aria-labelledby="fxpad-title">
+      <h3 id="fxpad-title">Juega con el sonido</h3>
+      <div class="chips" id="fxpad-which" role="group" aria-labelledby="fxpad-title">
+        <button type="button" class="chip" data-pad="echo" aria-pressed="true">Eco <kbd>1</kbd></button>
+        <button type="button" class="chip" data-pad="drive" aria-pressed="false">Distorsión <kbd>2</kbd></button>
+        <button type="button" class="chip" data-pad="space" aria-pressed="false">Espacio <kbd>3</kbd></button>
+      </div>
+      <div class="fxpad-area" id="fxpad-area" tabindex="0" role="group" aria-label="Pulsa y arrastra: arriba más, a la izquierda más oscuro, a la derecha más claro"><span class="fxpad-up" aria-hidden="true">más</span><span class="fxpad-left" aria-hidden="true">más oscuro</span><span class="fxpad-right" aria-hidden="true">más claro</span><span class="fxpad-dot" id="fxpad-dot" aria-hidden="true"></span></div>
+      <p class="fxpad-hint">Pulsa en el campo y arrastra. Suelta y el sonido vuelve a ser como antes. O mantén 1, 2 o 3 en el teclado y mueve el ratón.</p>
+      <label class="fxpad-keep"><input type="checkbox" id="fxpad-keep"> Mantenerlo cuando suelto</label>
+    </section>
     <section class="beats" id="beats" aria-labelledby="beats-title">
       <div class="beats-head">
         <h3 id="beats-title">Transformar</h3>

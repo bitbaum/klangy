@@ -261,7 +261,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 /* ---- the desk: two decks for mixing by hand */
 .mix-mode { display: flex; gap: 0.4rem; margin-bottom: 1rem; }
 .mix-mode .chip[aria-pressed="true"] { background: var(--ink-1); color: var(--ground); border-color: var(--ink-1); }
-.ma-in[data-mix="desk"] > #beats, .ma-in[data-mix="desk"] > #mix-decks, .ma-in[data-mix="desk"] > .mixbar, .ma-in:not([data-mix="desk"]) > #desk { display: none; }
+.ma-in[data-mix="desk"] > #fxpad, .ma-in[data-mix="desk"] > #beats, .ma-in[data-mix="desk"] > #mix-decks, .ma-in[data-mix="desk"] > .mixbar, .ma-in:not([data-mix="desk"]) > #desk { display: none; }
 .ma-in[data-mix="desk"] { max-width: 84rem; }
 .desk { display: grid; gap: 0.9rem; }
 .dk-zoom { display: grid; gap: 2px; border: 1px solid var(--color-line); border-radius: var(--radius-small); overflow: hidden; background: rgba(var(--ground-rgb), 0.35); }
@@ -333,6 +333,53 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .beats-hand[open] { display: grid; gap: 0.9rem; }
 #beats { margin-top: 1rem; }
 [data-view="decks"] { min-height: 100%; }
+/* the list of pieces: what fits comes first; a piece is dragged onto a deck, or put there with A or B */
+.crate, .fxpad { display: grid; gap: 0.75rem; margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); }
+.crate h3, .fxpad h3 { margin: 0; font: 400 var(--step-1)/1.2 var(--font-serif); font-style: italic; }
+.crate-head { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between; }
+.crate-head input { flex: 1 1 14rem; max-width: 24rem; min-height: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-small, 0.6rem); background: var(--color-ground); color: var(--color-text); font: inherit; }
+.crate-say, .fxpad-hint { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
+.crate-list { list-style: none; margin: 0; padding: 0; max-height: 22rem; overflow-y: auto; display: grid; }
+.crate-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 0.6rem; align-items: center; padding: 0.35rem 0.25rem; border-top: 1px solid var(--color-line); cursor: grab; user-select: none; }
+.crate-list li:first-child { border-top: 0; }
+.crate-list li.crate-none { display: block; cursor: default; color: var(--color-text-muted); padding: 0.75rem 0.25rem; }
+.crate-list li:hover { background: var(--surface-2, rgb(255 255 255 / 0.04)); }
+.crate-list li.dragged { opacity: 0.4; }
+.crate-grip { display: grid; place-items: center; width: 2.25rem; height: 2.75rem; color: var(--color-text-faint, var(--color-text-muted)); touch-action: none; }
+.crate-grip .ic { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.crate-what { display: grid; min-width: 0; }
+.crate-what b { font-weight: 400; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crate-what span { font-size: var(--step--2); color: var(--color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crate-fit { font-size: var(--step--2); padding: 0.2rem 0.6rem; border-radius: 999px; border: 1px solid var(--color-line-strong); color: var(--color-text-muted); white-space: nowrap; }
+.crate-fit[data-fit="0"] { border-color: var(--color-accent); color: var(--color-accent-text, var(--color-accent)); }
+.crate-fit[data-fit="2"] { border-style: dashed; }
+.crate-put { min-width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
+.crate-ghost { position: fixed; left: 0; top: 0; z-index: 40; max-width: 16rem; padding: 0.5rem 0.8rem; border-radius: 0.6rem; background: var(--color-accent); color: var(--color-ground); font-size: var(--step--1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; box-shadow: 0 0.4rem 1.2rem rgb(0 0 0 / 0.5); }
+.dragging { cursor: grabbing; }
+.dragging .deck[data-deck], .dragging .dk-deck { outline: 2px dashed var(--color-line-strong); outline-offset: 2px; }
+.dragging .drop-here { outline: 3px solid var(--color-accent) !important; background: var(--surface-2, rgb(255 255 255 / 0.06)); }
+/* the sound field */
+.fxpad .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fxpad .chip { min-height: 2.75rem; padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.fxpad .chip[aria-pressed="true"] { background: var(--color-text); color: var(--color-ground); border-color: var(--color-text); }
+.fxpad kbd { font: inherit; font-size: var(--step--2); opacity: 0.7; border: 1px solid currentColor; border-radius: 0.3rem; padding: 0 0.3rem; }
+@media (pointer: coarse) { .fxpad kbd { display: none; } }
+.fxpad-area { position: relative; height: 11rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card, 0.9rem); background: linear-gradient(to top, transparent, rgb(255 255 255 / 0.05)), var(--color-ground); touch-action: none; cursor: crosshair; overflow: hidden; }
+.fxpad.held .fxpad-area { border-color: var(--color-accent); }
+.fxpad-area span { position: absolute; font-size: var(--step--2); color: var(--color-text-faint, var(--color-text-muted)); pointer-events: none; }
+.fxpad-up { top: 0.5rem; left: 50%; transform: translateX(-50%); }
+.fxpad-left { left: 0.75rem; top: 50%; }
+.fxpad-right { right: 0.75rem; top: 50%; }
+.fxpad-area .fxpad-dot { left: 50%; top: 100%; width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; border-radius: 50%; background: var(--color-accent); opacity: 0.35; }
+.fxpad.held .fxpad-dot { opacity: 1; }
+.fxpad-keep { display: flex; gap: 0.5rem; align-items: center; min-height: 2.5rem; color: var(--color-text-muted); font-size: var(--step--1); }
+@media (max-width: 760px) {
+  .crate, .fxpad { padding: 0.9rem 0.75rem; }
+  .crate-list li { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.4rem; }
+  .crate-fit { grid-column: 2; grid-row: 2; justify-self: start; }
+  .crate-put { grid-row: 1 / span 2; }
+  .crate-grip { grid-row: 1 / span 2; }
+}
 .guide { position: sticky; bottom: 1rem; height: 0; z-index: 6; display: flex; justify-content: flex-end; align-items: flex-end; padding-inline: 1rem; pointer-events: none; }
 .guide-card { pointer-events: auto; width: min(22rem, 100%); max-height: min(34rem, 70vh); display: flex; flex-direction: column; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); box-shadow: 0 0.6rem 2rem rgb(0 0 0 / 0.5); overflow: hidden; }
 .guide:not(.open) .guide-card { width: auto; border-radius: 999px; }

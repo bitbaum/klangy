@@ -27,7 +27,8 @@ onPage((signal) => {
     ["distort", '[data-fx="drive"]', t("Makes it rough and dirty.")],
     ["echo", '[data-fx="echo"]', t("Repeats the sound, fading away.")],
     ["space", '[data-fx="space"]', t("Puts the sound into a big hall.")],
-    ["choose-a-piece", ".deck-find, .deck-picks", t("Choose what plays on this deck. The ones offered go well with the other deck.")],
+    ["pieces", "#crate", t("Every piece, with what fits the sounding one first. Drag one onto a deck, or press A or B beside it.")],
+    ["sound-field", "#fxpad", t("Press and drag here: up is more echo, distortion or space, left is darker, right is brighter. Let go and it is gone.")],
     ["slider", "#mix-x, .mix-fade", FADER],
     ["let-it-mix", "#mix-auto", t("Klangy mixes by itself, one piece after another, until you stop it.")],
     ["blend-now", "#mix-now", t("Goes over to the other deck now, in the way that suits these two pieces.")],
@@ -68,7 +69,6 @@ onPage((signal) => {
     ["desk-all-the-controls", "#dk-more", t("Shows every control. You can mix without them.")],
     ["desk-picture", ".dk-over, .dk-zoom", t("The piece as a picture: the lines are its beats. Click to jump.")],
     ["desk-numbers", ".dk-nums", t("Beats a minute, the key, and the time left.")],
-    ["desk-choose-a-piece", ".dk-find", t("Search a piece and put it on deck A or B.")],
   ];
   const helpFor = (node) => { for (const h of HELP) { const hit = node.closest?.(h[1]); if (hit && view.contains(hit)) return [h, hit]; } return null; };
 
@@ -117,14 +117,14 @@ onPage((signal) => {
       ["start", "#first-go", t("Press “Start a mix”. Klangy puts two pieces that go together on the decks and plays the first.")],
       ["slide", "#mix-x", t("Slide slowly from A to B. For a moment you hear both: you are mixing.")],
       ["blend", "#mix-now", t("Press “Blend now”. Klangy goes over for you, and says under the slider why it does it that way.")],
-      ["next", ".deck:not(.air) .deck-picks", t("Put another piece on the silent deck. The ones offered go well with what is playing.")],
+      ["next", "#crate", t("Drag another piece from the list onto the silent deck, or press A or B beside it. What fits best is on top.")],
       ["beat", "#grooves", t("Give it a beat: press “House”, or say what you want under “Change it”.")],
       ["record", "#mix-rec", t("Press “Record this mix”, mix a little, press it again: the file is yours.")],
     ],
     desk: [
-      ["dk-a", "#dk-list", t("Put a piece on deck A: press “A” beside one in the list.")],
+      ["dk-a", "#crate", t("Put a piece on deck A: drag one from the list, or press “A” beside it.")],
       ["dk-play", '[data-c="a.play"]', t("Press “Play” on A.")],
-      ["dk-b", "#dk-list", t("Put a piece on deck B: press “B” beside one.")],
+      ["dk-b", "#crate", t("Put a piece on deck B: what fits A is on top of the list.")],
       ["dk-sync", '[data-c="b.sync"]', t("Press “In step” on B: it takes A's tempo, so the two pulse together.")],
       ["dk-over", '[data-c="toB"]', t("Press “To B”. The desk goes over in eight bars. That was a mix by hand.")],
     ],
@@ -168,15 +168,13 @@ onPage((signal) => {
     const at = (sel) => e.target.closest(sel);
     if (at("#first-go")) mark("start");
     if (at("#mix-now")) mark("blend");
-    if (at(".deck-picks [data-put]")) mark("next");
     if (at("#grooves > button") || at("#beat-on")) mark("beat");
     if (at("#mix-rec")) mark("record");
-    const put = at(".dk-put");
-    if (put) mark(put.dataset.on === "1" ? "dk-b" : "dk-a");
     if (at('[data-c="a.play"]')) mark("dk-play");
     if (at('[data-c="b.sync"]')) mark("dk-sync");
     if (at('[data-c="toB"]')) mark("dk-over");
   });
+  on(document, "klangy:put", (e) => mark(e.detail.mode === "desk" ? (e.detail.on ? "dk-b" : "dk-a") : "next"));
   // a mix started some other way (a playlist sent to the decks) is a start too
   new MutationObserver(() => { if ($(".deck.playing", view)) mark("start"); paint(); }).observe(box, { attributes: true, attributeFilter: ["class", "data-mix"], subtree: true });
 

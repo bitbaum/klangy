@@ -300,14 +300,7 @@ onPage((signal) => {
     const state = (i) => D()?.M.deck(i) || { track: null, playing: false, position: 0, duration: 0, tone: 0, rate: 1, vinyl: false, effects: { drive: 0, echo: 0, space: 0 } };
     const waves = deckEls.map((el, i) => wave($(".deck-wave", el), { track: () => state(i).track, position: () => state(i).position, duration: () => state(i).duration, seek: (s) => decks().seek(i, s) }));
     const wheel = (x, end) => { const k = sk.parseKey(x?.key || x?.sound?.[end] || ""); return k ? sk.camelot(k) : ""; };
-    function picks(i) {
-      const el = $(".deck-picks", deckEls[i]), words = $(".deck-q", deckEls[i]).value.trim(), across = state(i ? 0 : 1).track;
-      const here = new Set([state(0).track?.id, state(1).track?.id]);
-      let list = sk.findTracks(cat, words).filter((x) => !here.has(x.id));
-      if (!words && across) list = list.map((x) => [match.cost(across, x), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      else if (!words) list = sk.orderSet(list.filter((x) => x.era === "Contemporary"), { seed: day + i, seconds: 1200 });
-      el.innerHTML = list.slice(0, 4).map((x) => `<li><button type="button" class="chip" data-put="${esc(x.id)}">${esc(x.title)} <span class="n">${esc(wheel(x, "keyIn"))}</span></button></li>`).join("") || `<li>${esc(t("Nothing matches."))}</li>`;
-    }
+    let lastDecks = "";
     function paintDecks() {
       if (signal.aborted) return;
       const M = D()?.M, s = [state(0), state(1)];
@@ -318,15 +311,15 @@ onPage((signal) => {
         el.classList.toggle("air", !!M && !!x && M.onAir() === i);
         $(".deck-play", el).setAttribute("aria-pressed", String(s[i].playing)); $(".deck-play", el).disabled = !x;
         $(".deck-title", el).textContent = x ? x.title : t("Empty");
-        $(".deck-by", el).textContent = x ? x.composer : t("Choose a piece below");
+        $(".deck-by", el).textContent = x ? x.composer : t("Drop a piece here");
         $(".deck-facts", el).textContent = x ? [keyName(x.key || x.sound?.keyIn), wheel(x, "keyIn"), x.sound?.bpm ? t("{n} beats a minute", { n: Math.round(x.sound.bpm) }) : "", ...(x.vibes || []).map(word)].filter(Boolean).join(" · ") : "";
         if (document.activeElement !== $(".deck-tone", el)) $(".deck-tone", el).value = String(s[i].tone);
         if (document.activeElement !== $(".deck-rate", el)) $(".deck-rate", el).value = String(s[i].rate);
         $$(".deck-fx", el).forEach((f) => { if (document.activeElement !== f) f.value = String(s[i].effects[f.dataset.fx]); });
         waves[i].paint();
-        const ids = `${s[0].track?.id}/${s[1].track?.id}`;
-        if (el.dataset.for !== ids) { el.dataset.for = ids; picks(i); }
       });
+      const now = `${s[0].track?.id}/${s[1].track?.id}/${M ? M.onAir() : 0}/${s[0].playing}/${s[1].playing}`;
+      if (now !== lastDecks) { lastDecks = now; document.dispatchEvent(new CustomEvent("klangy:decks")); }
       if (!M) return;
       if (!M.blending() ? document.activeElement !== fade : true) fade.value = String(M.fader());
       autoBtn.setAttribute("aria-pressed", String(M.auto()));
@@ -340,17 +333,18 @@ onPage((signal) => {
       } else mixSay.textContent = "";
     }
     /** The decks speak, so the page's player is quiet; and the other way round. */
-    const hush = () => { if (P.playing()) P.pause(); studio.pause(); };
+    const hush = () => { if (P.playing()) P.pause(); studio.pause(); window.KlangyDesk?.stop(); };
+    // what the list of pieces (js/crate.js) and the sound field (js/pad.js) need of these decks
+    window.KlangyMix = {
+      tracks: () => [state(0).track, state(1).track],
+      playing: () => [state(0).playing, state(1).playing],
+      air: () => D()?.M.onAir() ?? 0,
+      load(i, x) { const M = decks(); M.load(i, x); paintDecks(); },
+      stop() { if (D()) { D().M.stop(); D().B.stop(); } },
+      sound: (i) => { const s = state(i); return { tone: s.tone, ...s.effects }; },
+      setSound(i, name, v) { const M = decks(); if (name === "tone") M.setTone(i, v); else M.setEffect(i, name, v); },
+    };
     deckEls.forEach((el, i) => {
-      on($(".deck-picks", el), "click", (e) => {
-        const b = e.target.closest("[data-put]");
-        if (!b) return;
-        const M = decks();
-        M.load(i, byId.get(b.dataset.put));
-        $(".deck-q", el).value = "";
-        paintDecks();
-      });
-      on($(".deck-q", el), "input", () => picks(i));
       on($(".deck-play", el), "click", () => { const M = decks(); if (state(i).playing) M.pause(i); else { hush(); M.play(i); } });
       on($(".deck-tone", el), "input", (e) => decks().setTone(i, Number(e.target.value)));
       on($(".deck-rate", el), "input", (e) => { const M = decks(); M.setRate(i, Number(e.target.value)); if (M.onAir() === i) sk.tuneBeat(D().B, M.deck(i)); });

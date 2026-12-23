@@ -17,6 +17,8 @@ onPage((signal) => {
     box.dataset.mix = mode;
     modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mixMode === mode)));
     if (keep) try { localStorage.setItem("klangy:mix", mode); } catch {}
+    // the decks that are left fall silent: nothing plays where it cannot be seen
+    if (mode === "desk") window.KlangyMix?.stop(); else window.KlangyDesk?.stop();
     if (mode === "desk") build();
   }
   modeBtns.forEach((b) => { b.hidden = !able; on(b, "click", () => setMode(b.dataset.mixMode, true)); });
@@ -40,7 +42,7 @@ onPage((signal) => {
     const ROWS = [["high", t("High")], ["mid", t("Middle")], ["low", t("Low")], ["filter", t("Filter")], ["echo", t("Echo")], ["level", t("Loudness")]];
     const deckHtml = (i) => { const d = AB[i]; return `
       <article class="dk-deck" data-d="${i}" aria-label="${esc(t("Deck {name}", { name: NAME[i] }))}">
-        <header><span class="deck-n" aria-hidden="true">${NAME[i]}</span><p class="deck-now"><b class="dk-title">${esc(t("Empty"))}</b><span class="dk-by">${esc(t("Choose a piece below"))}</span></p><p class="dk-nums"><output class="dk-bpm"></output><output class="dk-key"></output><output class="dk-left"></output></p></header>
+        <header><span class="deck-n" aria-hidden="true">${NAME[i]}</span><p class="deck-now"><b class="dk-title">${esc(t("Empty"))}</b><span class="dk-by">${esc(t("Drop a piece here"))}</span></p><p class="dk-nums"><output class="dk-bpm"></output><output class="dk-key"></output><output class="dk-left"></output></p></header>
         <canvas class="dk-over" height="44" role="slider" tabindex="0" aria-label="${esc(t("Position on deck {name}", { name: NAME[i] }))}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></canvas>
         <div class="dk-row">${btn(`${d}.play`, esc(t("Play")))}${btn(`${d}.cue`, esc(t("Cue")))}${btn(`${d}.sync`, esc(t("In step")))}${btn(`${d}.keylock`, esc(t("Same pitch")), 'data-x')}</div>
         <div class="dk-row dk-x">${btn(`${d}.back`, "◀ 4", `aria-label="${esc(t("Four beats back"))}"`)}${btn(`${d}.on`, "4 ▶", `aria-label="${esc(t("Four beats on"))}"`)}${btn(`${d}.loop`, esc(t("Loop")))}${btn(`${d}.loopHalf`, "½", `aria-label="${esc(t("Half the loop"))}"`)}${btn(`${d}.loopDouble`, "×2", `aria-label="${esc(t("Double the loop"))}"`)}</div>
@@ -60,7 +62,6 @@ onPage((signal) => {
           <p class="dk-say" id="dk-say" aria-live="polite"></p>
         </div>${deckHtml(1)}
       </div>
-      <div class="dk-find"><label for="dk-q">${esc(t("Put a piece on a deck"))}</label><input type="search" id="dk-q" autocomplete="off" spellcheck="false" placeholder="${esc(t("Title, composer, instrument"))}"><ul class="dk-list" id="dk-list"></ul></div>
       <p class="dk-hint">${esc(t("The left hand plays deck A, the right hand deck B: the keys are written on the buttons. Shift and the key of a place puts that place here."))}</p>`;
     const say = (text) => { $("#dk-say").textContent = text; };
     // the desk shows what a set needs first: play, cue, in step, the fader and the way over; the rest is one press away
@@ -121,7 +122,7 @@ onPage((signal) => {
         e.decks[i].loaded(buf.duration, g);
         e.desk.loaded(i, x.id);
         say(g && h.steady < 0.5 ? t("{title} has no steady beat: it plays, but it will not fall into step.", { title: x.title }) : "");
-        list();
+        document.dispatchEvent(new CustomEvent("klangy:decks"));
         later();
       } catch { if (mine === loads[i]) say(t("That file would not play.")); }
     }
@@ -177,15 +178,20 @@ onPage((signal) => {
     const stateOf = (i) => E?.decks[i].state() ?? idle;
     const wheel = (x) => { const k = sk.parseKey(x?.key || x?.sound?.keyIn || ""); return k ? sk.camelot(k) : ""; };
     let asked2 = false;
+    let wasSounding = false;
     function later() { if (asked2) return; asked2 = true; requestAnimationFrame(() => { asked2 = false; paint(); }); }
     function paint() {
       if (signal.aborted) return;
+      const sounding = stateOf(0).playing || stateOf(1).playing;
+      if (sounding && !wasSounding) hush();
+      if (sounding !== wasSounding) document.dispatchEvent(new CustomEvent("klangy:decks"));
+      wasSounding = sounding;
       const v = E?.desk.state().values ?? {};
       deckEls.forEach((el, i) => {
         const s = stateOf(i), x = tracks[i], d = AB[i];
         el.classList.toggle("playing", s.playing);
         $(".dk-title", el).textContent = x ? x.title : t("Empty");
-        $(".dk-by", el).textContent = x ? x.composer : t("Choose a piece below");
+        $(".dk-by", el).textContent = x ? x.composer : t("Drop a piece here");
         $(".dk-key", el).textContent = x ? wheel(x) : "";
         const pressed = { play: s.playing, sync: s.synced, keylock: s.keylock, loop: !!s.loop };
         for (const [name, isOn] of Object.entries(pressed)) $(`[data-c="${d}.${name}"]`, el).setAttribute("aria-pressed", String(isOn));
@@ -219,21 +225,17 @@ onPage((signal) => {
     }
 
     // ---- the list of pieces: what goes with the deck that plays comes first
-    function list() {
-      const words = $("#dk-q").value.trim(), air = stateOf(0).playing ? tracks[0] : stateOf(1).playing ? tracks[1] : tracks[0] || tracks[1];
-      const here = new Set(tracks.map((x) => x?.id));
-      let found = sk.findTracks(cat, words).filter((x) => !here.has(x.id));
-      // what was typed is in the order of what was meant; else what goes with the deck that plays comes first
-      if (!words && air) found = found.map((x) => [rec.matcher.cost(air, x), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-      else if (!words) found = found.filter((x) => x.sound?.bpm && x.era === "Contemporary").concat(found.filter((x) => !(x.sound?.bpm && x.era === "Contemporary")));
-      $("#dk-list").innerHTML = found.slice(0, 8).map((x) => `<li><span class="dk-what"><b>${esc(x.title)}</b> <span>${esc(x.composer)}${wheel(x) ? ` · ${esc(wheel(x))}` : ""}${x.sound?.bpm ? ` · ${Math.round(x.sound.bpm)}` : ""}</span></span>${[0, 1].map((i) => `<button type="button" class="dk-b dk-put" data-put="${esc(x.id)}" data-on="${i}" aria-label="${esc(t("Put {title} on deck {name}", { title: x.title, name: NAME[i] }))}">${NAME[i]}</button>`).join("")}</li>`).join("") || `<li>${esc(t("Nothing matches."))}</li>`;
-    }
-    on($("#dk-q"), "input", list);
-    on($("#dk-list"), "click", (e) => { const b = e.target.closest("[data-put]"); if (b) load(Number(b.dataset.on), byId.get(b.dataset.put)); });
-    list();
-
     // ---- hands: pointer, keys, a controller
-    const hush = () => { if (P.playing()) P.pause(); window.__klangyDecks?.M.stop(); window.KlangyStudio?.pause?.(); };
+    const hush = () => { if (P.playing()) P.pause(); window.KlangyMix?.stop(); window.KlangyStudio?.pause?.(); };
+    // what the list of pieces (js/crate.js) needs of the desk, and the one rule of Mix: only one of the player,
+    // the simple decks and the desk sounds
+    window.KlangyDesk = {
+      tracks: () => tracks,
+      playing: () => [stateOf(0).playing, stateOf(1).playing],
+      air: () => (stateOf(1).playing && !stateOf(0).playing ? 1 : 0),
+      load,
+      stop() { if (E) E.decks.forEach((d) => d.pause()); },
+    };
     on(audio, "play", () => { if (E) E.decks.forEach((d) => d.pause()); });
     function move(m) {
       const d = m.control[1] === "." ? (m.control[0] === "b" ? 1 : 0) : -1, name = m.control.split(".")[1] || m.control;
