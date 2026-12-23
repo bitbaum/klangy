@@ -58,6 +58,7 @@
 <script src="js/desk.js" defer></script>
 <script src="js/crate.js" defer></script>
 <script src="js/pad.js" defer></script>
+<script src="js/you.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
@@ -68,6 +69,7 @@
     <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Musique</span></button>
     <button type="button" data-show="decks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg><span>Mixer</span></button>
     <button type="button" data-show="make"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.7 5.8 5.8 1.7-5.8 1.7L12 19.5l-1.7-5.8L4.5 12l5.8-1.7z"/></svg><span>Créer</span></button>
+    <button type="button" data-show="you"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5"/></svg><span>Vous</span></button>
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>À propos</span></button>
   </div>
   <div class="mkept"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
@@ -86,6 +88,7 @@
       <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select>
       <button type="submit" class="btn primary">Jouer</button>
     </form>
+    <div class="today" id="today"></div>
     <div class="ask-vibes" id="ask-vibes" role="group" aria-label="Choisir un sentiment" hidden></div>
     <section class="mset" id="mset" aria-label="Playlist" hidden>
       <div class="mset-head">
@@ -340,6 +343,15 @@
     </section>
     <div class="mkept" id="st-past" hidden><span class="mf-label">Déjà faits</span><div class="mf-chips" id="st-past-list"></div></div>
     <p class="make-note">La musique est faite sur cet ordinateur, par des règles et le hasard : aucun modèle d’IA ne la fait, et aucune musique n’est envoyée. Sur le web, une phrase que Klangy ne comprend pas seul, ou que vous dites, est lue par un modèle et n’est pas conservée. Un remix garde la licence de son enregistrement, et le fichier enregistré porte ses crédits.</p>
+  </div>
+</section>
+
+<section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
+  <div class="ma-in you">
+    <h2 class="mset-title" id="you-title">Vous et la musique</h2>
+    <div class="you-body" id="you-body"></div>
+    <p class="you-note">Tout cela est calculé dans ce navigateur à partir de ce que vous avez joué. Rien n’en est envoyé.</p>
+    <p><button type="button" class="btn small quiet" data-show="about">À propos de Klangy</button></p>
   </div>
 </section>
 

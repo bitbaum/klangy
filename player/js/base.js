@@ -18,6 +18,9 @@ const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Esp
 // serves these files from the computer itself, and so will the phone apps: where only files have addresses it is ?piece=<id>.
 const HOME = LANG === "en" ? "/" : `/${LANG}/`;
 const OWN_PAGES = /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+// On the web the address changes while the page stays (/ becomes /piece/<id>): without this, "audio/x.mp3" would
+// then be looked for under /piece/. The pages made for a piece or a language already carry it.
+if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: "/" }));
 const pageOf = (kind, id) => OWN_PAGES ? `${HOME}${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`;
 function pageAt(href) {
   const u = new URL(href, location.href), m = /\/(piece|by)\/([a-z0-9-]+)\/?$/.exec(u.pathname), at = (kind, name) => m?.[1] === kind ? m[2] : u.searchParams.get(name);
