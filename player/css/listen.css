@@ -339,4 +339,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   /* the account corner belongs to the first page and to About; over a tool it would cover the tool */
   .ma:has(.ma-view:is([data-view="all"], [data-view="decks"], [data-view="make"]):not([hidden])) .ma-acct { display: none; }
   .ma-acct .acct-signin, .ma-acct > * { background: var(--color-surface); border-radius: 999px; }
+  .ma-acct { transition: opacity 0.2s; }
+  .ma-acct.away { opacity: 0; pointer-events: none; }
 }

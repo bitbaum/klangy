@@ -4,6 +4,14 @@ What changed for the people who use Klangy, newest first.
 
 ## Unreleased
 
+### Fixed
+
+- **"Make" says what is sent.** The page said nothing is sent. That was true
+  until sentences could be read by a model; it now says so: the music is made
+  on your computer, and only a sentence Klangy does not understand, or one you
+  speak, goes to a model and is not kept. {#honest-make}
+- On a phone, "Sign in" steps aside when you scroll. {#corner-away}
+
 ### Added
 
 - **Klangy without a network.** Once opened, Klangy opens again with no
