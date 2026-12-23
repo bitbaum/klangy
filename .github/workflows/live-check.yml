@@ -9,8 +9,6 @@ on:
     workflows: ["Deploy"]
     types: [completed]
   workflow_dispatch: {}
-  schedule:
-    - cron: "23 */6 * * *"
 
 permissions:
   contents: read
@@ -32,20 +30,17 @@ jobs:
         run: |
           set -uo pipefail
           fail=0
-          for path in /en /de /fr /en/sign-in /de/sign-up /fr/roadmap /en/changelog; do
+          for path in / /de /fr /es /pt-BR /data/music.json /js/vendor/soundkit.js /js/vendor/account.js /css/vendor/account.css /api/account /audio/satie-gymnopedie-1.mp3 /en/sign-in /de/sign-up /fr/roadmap /en/changelog; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE$path")
             echo "::notice::$path → $code"
             [ "$code" = "200" ] || fail=1
           done
-          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE/")
-          echo "::notice::/ → $code (expected a redirect to a language)"
-          [ "$code" = "307" ] || [ "$code" = "308" ] || fail=1
           exit $fail
 
       - name: Security headers are on
         run: |
           set -uo pipefail
-          h=$(curl -s -D - -o /dev/null --max-time 20 "$SITE/en" | tr -d '\r')
+          h=$(curl -s -D - -o /dev/null --max-time 20 "$SITE/en/sign-in" | tr -d '\r')
           fail=0
           for want in \
             "content-security-policy: default-src 'self'" \

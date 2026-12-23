@@ -3,6 +3,7 @@
     "description": "{site} — Sag, was du fühlst, und hör es: freie Aufnahmen, Playlists, ein Mischpult und ein Studio."
   },
   "Nav": {
+    "music": "Zur Musik",
     "skip": "Zum Inhalt springen",
     "beta": "Beta",
     "label": "Hauptnavigation",
