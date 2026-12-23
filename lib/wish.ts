@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { objectIn } from "./model-answer";
 
 /**
  * What a listener says, read by a model into the catalogue's own words.
@@ -57,17 +58,8 @@ const within = (value: unknown, allowed: ReadonlySet<string>, most: number): str
 
 /** The model's answer, kept only where it names what the catalogue has. Null when it says nothing usable. */
 export function readModelWish(answer: string, vocabulary: Vocabulary): ReadWish | null {
-  const from = answer.indexOf("{");
-  const to = answer.lastIndexOf("}");
-  if (from < 0 || to <= from) return null;
-  let raw: unknown;
-  try {
-    raw = JSON.parse(answer.slice(from, to + 1));
-  } catch {
-    return null;
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const said = raw as Record<string, unknown>;
+  const said = objectIn(answer);
+  if (!said) return null;
 
   const wish: ReadWish = { feel: {}, must: {}, not: [] };
   const feels = new Set(vocabulary.feel);

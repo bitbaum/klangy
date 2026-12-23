@@ -163,7 +163,20 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     if (best) { suggest(idea.tracks.slice(1), style); return remix([best.id], style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); }
     if (style) return now() ? restyle(style) : remix([P.track().id], style, anySeed(), { fresh: true });
     say.textContent = t("Name a piece, a feeling or a manner: Moonlight as deep house, something dark, synthwave.");
+    // Nothing found in the sentence: on the web a model reads it (any language) and names a manner and a feeling
+    // among the ones the studio has. One question a sentence.
+    const words = text.trim();
+    if (!OWN_PAGES || asked.has(words)) return;
+    asked.add(words);
+    fetch("/api/idea", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), choices: { styles: sk.STYLE_NAMES, feelings: sk.FEELINGS } }), signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((a) => {
+        const idea = a?.idea; if (!idea || q.value.trim() !== words) return;
+        if (idea.feeling) invent(idea.feeling, idea.style || FEEL_STYLE[idea.feeling], anySeed(), { fresh: true });
+        else if (now()) restyle(idea.style); else remix([P.track().id], idea.style, anySeed(), { fresh: true });
+      }).catch(() => {});
   }
+  const asked = new Set();
   function suggest(list, style) {
     const el = $("#st-mean");
     el.hidden = !list.length;

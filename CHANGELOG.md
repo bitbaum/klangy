@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Change it in your own words, in any language.** "Mach es dreckiger, wie in
+  einem Keller" now works in the box under the decks: what the player does not
+  understand by itself, a model reads into a change the player can make (a
+  groove it has, distortion, echo, room, darker or brighter, slower or
+  faster). "Make" does the same: "wie ein langsamer Zug bei Nacht" becomes a
+  feeling and a manner the studio has. {#touch-words}
 - **Say it in your own words, in any language.** When the player does not
   understand a sentence by itself ("etwas für einen verregneten Sonntag"), a
   model reads it and the set is made again from what it heard. It can only
