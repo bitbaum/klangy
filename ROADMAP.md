@@ -11,7 +11,7 @@ on purpose, and nothing is described as built unless it is.
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
 - [ ] tlonix.com/music.html leads here and brings a listener's playlists along
 - [ ] Playlists on every device, for people who sign in
-- [ ] A page with its own address for every piece, composer and player
+- [x] A page with its own address for every piece, composer and player {#addresses}
 
 ### It hears what music feels like {#ear}
 

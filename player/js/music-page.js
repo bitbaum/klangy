@@ -37,8 +37,8 @@ onPage((signal) => {
     };
     const goes = (x, n) => match.after(x, n).map((f) => ({ ...f, why: why(x, f) }));
     const minutes = (list) => Math.round(list.reduce((s, x) => s + x.seconds, 0) / 60);
-    const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="?artist=${sk.slug(name)}" data-go>${esc(name)}</a>` : esc(name);
-    const pieceLink = (x) => `<a href="?piece=${esc(x.id)}" data-go>${esc(x.title)}</a>`;
+    const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name);
+    const pieceLink = (x) => `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(x.title)}</a>`;
     const keyName = (k) => { const m = /^(\S+) (major|minor)$/.exec(k || ""); return m ? (m[2] === "major" ? t("{note} major", { note: m[1] }) : t("{note} minor", { note: m[1] })) : ""; };
 
     // ---- a waveform one can point at: the outline of the whole piece, filled as far as it has played
@@ -165,7 +165,7 @@ onPage((signal) => {
     let sel = {}, q = "", visible = cat.tracks;
     filtersEl.innerHTML = FIELDS.map(([f, label, values], i) => values.length < 2 ? "" : `<details class="mf-group" data-field="${f}"${i || !wide.matches ? "" : " open"}><summary class="mf-label">${esc(label)}<span class="mf-n"></span></summary><div class="mf-chips">${values.map((v) => `<button type="button" class="chip" data-mf="${f}" data-mv="${esc(v)}" aria-pressed="false">${esc(say(f, v))} <span class="n"></span></button>`).join("")}</div></details>`).join("")
       + `<button type="button" class="chip" data-mf="instrumental" data-mv="1" aria-pressed="false">${esc(t("No singing"))}</button>`;
-    listEl.innerHTML = cat.tracks.map((x) => `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span><span class="mtrack-tags">${(x.vibes || []).map((v) => esc(word(v))).join(" · ")}</span><span class="mtrack-right">${clock(x.seconds)}</span></button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}">+</button><a class="mtrack-src" href="?piece=${esc(x.id)}" data-go aria-label="${esc(t("About {title}", x))}">${esc(t("About"))}</a></li>`).join("");
+    listEl.innerHTML = cat.tracks.map((x) => `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span><span class="mtrack-tags">${(x.vibes || []).map((v) => esc(word(v))).join(" · ")}</span><span class="mtrack-right">${clock(x.seconds)}</span></button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}">+</button><a class="mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}">${esc(t("About"))}</a></li>`).join("");
     const rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li]));
     function paintList() {
       const counts = sk.selectionCounts(cat, sel);
@@ -197,26 +197,26 @@ onPage((signal) => {
         const s = x.sound, key = keyName(x.key || (s?.keyIn === s?.keyOut ? s?.keyIn : ""));
         profile.innerHTML = `<p class="mstage-eyebrow">${esc(t("Piece"))}</p><h3 class="mset-title" tabindex="-1">${esc(x.title)}</h3><p class="mstage-sub">${artistLink(x.composer)}${x.performer && x.performer !== x.composer ? `, ${t("played by {name}", { name: artistLink(x.performer) })}` : ""}</p>
           <dl class="mfacts">${fact(t("Work"), x.work ? `<span lang="mul">${esc(x.work)}</span>` : "")}${fact(t("Feeling"), (x.vibes || []).map((v) => esc(word(v))).join(", "))}${fact(t("Instrument"), (x.instruments || []).map((v) => esc(word(v))).join(", "))}${fact(t("Era"), esc(word(x.era || "")))}${fact(t("Region"), esc(word(x.region || "")))}${fact(t("Key"), esc(key))}${fact(t("Beat"), s?.bpm ? esc(t("{n} a minute", { n: Math.round(s.bpm) })) : "")}${fact(t("Length"), clock(x.seconds))}${fact(t("Licence"), `${licence(x)} · <a href="${esc(x.source)}">${esc(t("Source record"))}</a>`)}</dl>
-          <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button><a class="btn small quiet" href="?" data-go>${esc(t("Close"))}</a></div>
-          <p class="mf-label">${esc(t("Goes with"))}</p><ul class="mgoes">${goes(x, 6).map(({ track: y, why: w }) => `<li><a href="?piece=${esc(y.id)}" data-go>${esc(y.title)}</a> <span>${esc(w)}</span> <button type="button" class="btn small quiet" data-both="${esc(x.id)} ${esc(y.id)}">${esc(t("Both in one track"))}</button></li>`).join("")}</ul>`;
+          <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
+          <p class="mf-label">${esc(t("Goes with"))}</p><ul class="mgoes">${goes(x, 6).map(({ track: y, why: w }) => `<li><a href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a> <span>${esc(w)}</span> <button type="button" class="btn small quiet" data-both="${esc(x.id)} ${esc(y.id)}">${esc(t("Both in one track"))}</button></li>`).join("")}</ul>`;
       } else if (a) {
         const all = [...a.wrote, ...a.plays], tally = (f) => { const n = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => n.set(v, (n.get(v) || 0) + 1))); return [...n].sort((m, k) => k[1] - m[1]).slice(0, 4).map(([v]) => esc(word(v))).join(", "); };
         const near = new Map();
         for (const y of all) for (const z of sk.similarTracks(cat.tracks, y, 6)) if (z.composer !== a.name && people.has(sk.slug(z.composer))) near.set(z.composer, (near.get(z.composer) || 0) + 1);
         profile.innerHTML = `<p class="mstage-eyebrow">${esc(a.wrote.length ? t("Composer") : t("Performer"))}</p><h3 class="mset-title" tabindex="-1">${esc(a.name)}</h3><p class="mstage-sub">${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))}</p>
           <dl class="mfacts">${fact(t("Feeling"), tally("vibes"))}${fact(t("Instrument"), tally("instruments"))}${fact(t("Era"), esc([...new Set(all.map((y) => word(y.era || "")))].join(", ")))}</dl>
-          <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button><a class="btn small quiet" href="?" data-go>${esc(t("Close"))}</a></div>
-          ${near.size ? `<p class="mf-label">${esc(t("Close to"))}</p><div class="mf-chips">${[...near].sort((m, k) => k[1] - m[1]).slice(0, 5).map(([n]) => `<a class="chip" href="?artist=${sk.slug(n)}" data-go>${esc(n)}</a>`).join("")}</div>` : ""}`;
+          <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
+          ${near.size ? `<p class="mf-label">${esc(t("Close to"))}</p><div class="mf-chips">${[...near].sort((m, k) => k[1] - m[1]).slice(0, 5).map(([n]) => `<a class="chip" href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join("")}</div>` : ""}`;
       } else profile.innerHTML = "";
     }
     function readAddress() {
       const p = new URLSearchParams(location.search), raw = {};
       for (const f of [...FIELDS.map((x) => x[0]), "instrumental"]) { const v = p.get(f); if (v) raw[f] = v.split(","); }
       sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q;
-      view = { piece: p.get("piece"), artist: p.get("artist") };
+      view = pageAt(location.href);
       const shared = sk.setFromParams(p, cat);
       if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
-      if (!shared && [...p.keys()].some((k) => k !== "view")) open("all");
+      if (!shared && (view.piece || view.artist || [...p.keys()].some((k) => k !== "view"))) open("all");
       paintProfile(); paintList(); paintStage();
       return shared;
     }
@@ -224,9 +224,9 @@ onPage((signal) => {
       const p = new URLSearchParams();
       for (const [f, v] of Object.entries(sel)) if (v?.length) p.set(f, v.join(","));
       if (q) p.set("q", q);
-      if (view.piece) p.set("piece", view.piece);
-      if (view.artist) p.set("artist", view.artist);
-      history[push ? "pushState" : "replaceState"](history.state, "", `${location.pathname}${p.size ? `?${p}` : ""}`);
+      const own = view.piece ? pageOf("piece", view.piece) : view.artist ? pageOf("by", view.artist) : "";
+      if (!OWN_PAGES) for (const [k, v] of Object.entries(view)) if (v) p.set(k, v);
+      history[push ? "pushState" : "replaceState"](history.state, "", `${OWN_PAGES ? own || HOME.replace(/(.)\/$/, "$1") : location.pathname}${p.size ? `?${p}` : ""}`);
     }
     function clear() { sel = {}; q = ""; qEl.value = ""; view = {}; writeAddress(true); paintProfile(); paintList(); }
     on(filtersEl, "click", (e) => { const b = e.target.closest("[data-mf]"); if (b) { sel = sk.toggle(sel, b.dataset.mf, b.dataset.mv); writeAddress(false); paintList(); } });
@@ -238,8 +238,7 @@ onPage((signal) => {
       const a = e.target.closest("a[data-go]");
       if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
         e.preventDefault();
-        const p = new URLSearchParams(a.getAttribute("href"));
-        view = { piece: p.get("piece"), artist: p.get("artist") };
+        view = pageAt(a.getAttribute("href"));
         if (view.artist) { sel = {}; q = ""; qEl.value = ""; }
         writeAddress(true); paintProfile(); paintList(); paintStage();
         open("all");

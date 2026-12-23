@@ -7,8 +7,14 @@ export const PLAYER_LANGUAGES = ["de", "fr", "es", "pt-BR"] as const;
 
 const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${code}`)]);
 
+/** /piece/<id> and /by/<name>, and the same under a language (lib/player-page.ts). */
+const OWN_PAGE = new RegExp(`^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:piece|by)/[a-z0-9-]+/?$`);
+
 export function isPlayer(pathname: string): boolean {
-  return ADDRESSES.has(pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);
+  return (
+    ADDRESSES.has(pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname) ||
+    OWN_PAGE.test(pathname)
+  );
 }
 
 /**

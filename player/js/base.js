@@ -14,6 +14,16 @@ const t = langkit.createFormatter({ locale: LANG, messages: self.MSG });
 // language is a folder one level down whose page carries <base href="/">, so shared files are found from either.
 const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt-BR","Português"]];
 
+// A piece and a person have an address of their own: /piece/<id>, /by/<name>, in another language /de/piece/<id>. The desktop
+// serves these files from the computer itself, on 127.0.0.1, where only files have addresses: there it is ?piece=<id>.
+const HOME = LANG === "en" ? "/" : `/${LANG}/`;
+const OWN_PAGES = location.hostname !== "127.0.0.1";
+const pageOf = (kind, id) => OWN_PAGES ? `${HOME}${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`;
+function pageAt(href) {
+  const u = new URL(href, location.href), m = /\/(piece|by)\/([a-z0-9-]+)\/?$/.exec(u.pathname), at = (kind, name) => m?.[1] === kind ? m[2] : u.searchParams.get(name);
+  return { piece: at("piece", "piece"), artist: at("by", "artist") };
+}
+
 // onPage(fn) runs fn with an AbortSignal that ends with the page: pass it to listeners on window and document.
 const page = { ctl: new AbortController() };
 function onPage(fn) {
