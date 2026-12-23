@@ -1,7 +1,7 @@
 // The account corner. On the web the player has a server behind it that knows who is signed in;
 // the control itself is @bitbaum/accountkit's (js/vendor/islands.js, from web/account.tsx).
 // From a computer's own disk, and in a phone app, there is no such server: the corner stays empty.
-onPage(() => {
+onPage((signal) => {
   const slot = $("#ma-acct");
   if (!slot || !OWN_PAGES) return;
   // the pages about the account speak three of the player's five languages
@@ -14,6 +14,9 @@ onPage(() => {
   slot.replaceChildren(a);
   slot.hidden = false;
   window.KlangyAccount = { slot, signIn, account: `/${speak}/account`, labels };
+  // on a phone the corner floats over the page: it steps aside once a person reads on
+  const main = $("#main");
+  main?.addEventListener("scroll", () => slot.classList.toggle("away", main.scrollTop > 24), { passive: true, signal });
   const more = $("#ma-more");
   if (more) { $$("[data-more]", more).forEach((x) => { x.href = `/${speak}/${x.dataset.more}`; }); more.hidden = false; }
   const s = document.createElement("script");
