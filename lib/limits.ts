@@ -6,6 +6,8 @@ export const limits = {
   transcribe: slidingWindow({ limit: 30, windowMs: 60 * 60_000 }),
   /** Every change to a playlist is one save; a person dragging pieces makes many. */
   playlists: slidingWindow({ limit: 240, windowMs: 60 * 60_000 }),
+  /** A sentence read by a model, for anybody: by address. */
+  wish: slidingWindow({ limit: 40, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
 };
 export function tooMany(result: LimitResult): Response {

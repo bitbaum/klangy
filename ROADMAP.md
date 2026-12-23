@@ -29,6 +29,7 @@ on purpose, and nothing is described as built unless it is.
 - [ ] Listening ahead in headphones
 - [x] Search that forgives typing, from the shared search {#search}
 - [x] A microphone on every box where you say something, from the shared chat {#say}
+- [x] A model reads what the player does not understand, in any language {#wish}
 - [ ] The player in the fleet's colours and sizes
 
 ## Next

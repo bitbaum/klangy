@@ -138,9 +138,27 @@ onPage((signal) => {
     const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, word, open, minutes, understood, icon, repaint: () => paintStage() });
     const { show } = lists;
     // words are never put into the address: what somebody feels is theirs
-    function make(words, take = 0) {
-      const made = sk.makeSet(cat, words, { minutes: Number($("#ask-min").value), day, take, lexicon, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
+    let asked = 0;
+    const helped = new Map(); // a sentence a model has read once is not sent again
+    function make(words, take = 0, wish = helped.get(words.trim())) {
+      const made = sk.makeSet(cat, words, { minutes: Number($("#ask-min").value), day, take, lexicon, wish, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
       show({ name: words.trim() || t("For this hour"), ids: made.tracks.map((x) => x.id), ask: words || " ", take, wish: made.wish, relaxed: made.relaxed }, true);
+      const mine = ++asked;
+      // What the player did not understand by itself, a model reads on the web (any language), choosing only among
+      // the catalogue's own words. The set is there at once; it is made again only if the answer adds something
+      // and nobody has asked for anything else meanwhile.
+      if (wish || !OWN_PAGES || !words.trim() || !(made.wish.unknown.length || sk.isEmptyWish(made.wish))) return;
+      const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
+      fetch("/api/wish", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.trim().slice(0, 300), vocabulary }), signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((a) => {
+          const read = a?.wish; if (!read || mine !== asked || askQ.value.trim() !== words.trim()) return;
+          // a limit the player heard itself stays as it heard it ("piano" is an instrument before it is a genre)
+          const own = made.wish, had = new Set(Object.values(own.must).flat()), must = { ...own.must };
+          for (const [k, v] of Object.entries(read.must || {})) { const more = v.filter((x) => !had.has(x) || k === "instrumental"); if (more.length) must[k] = [...new Set([...(must[k] || []), ...more])]; }
+          helped.set(words.trim(), { ...own, feel: { ...read.feel, ...own.feel }, must, not: [...new Set([...own.not, ...read.not])], energy: own.energy ?? read.energy, arc: own.arc ?? read.arc, unknown: [] });
+          make(words, take);
+        }).catch(() => {});
     }
     // the words of a menu are not in the page's messages
     $$("option", $("#ask-min")).forEach((o) => { const m = Number(o.value); o.textContent = m > 90 ? t("{n} hours", { n: m / 60 }) : t("{n} minutes", { n: m }); });
