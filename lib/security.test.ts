@@ -53,7 +53,9 @@ describe("PLAYER_POLICY", () => {
   const csp = directives(PLAYER_POLICY);
 
   it("runs only this origin's files and talks to nobody else", () => {
-    expect(csp.get("script-src")).toBe("'self'");
+    // the desk's stretcher is WebAssembly: it may start, and still no script comes from a string
+    expect(csp.get("script-src")).toBe("'self' 'wasm-unsafe-eval'");
+    expect(csp.get("script-src")).not.toMatch(/'unsafe-eval'|'unsafe-inline'/);
     expect(csp.get("connect-src")).toBe("'self' blob:");
     expect(PLAYER_POLICY).not.toMatch(/https?:/);
   });

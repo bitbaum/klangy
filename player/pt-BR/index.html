@@ -50,6 +50,7 @@
 <script src="js/playlists.js" defer></script>
 <script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
+<script src="js/desk.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
@@ -146,6 +147,8 @@
 <section class="ma-view" data-view="decks" aria-labelledby="decks-title" hidden>
   <div class="ma-in">
     <h2 class="sr" id="decks-title">Mixar</h2>
+    <div class="mix-mode" role="group" aria-label="Como mixar"><button type="button" class="chip" data-mix-mode="simple" aria-pressed="true" hidden>Simples</button><button type="button" class="chip" data-mix-mode="desk" aria-pressed="false" hidden>A mesa</button></div>
+    <section class="desk" id="desk" aria-label="A mesa"></section>
     <section class="beats" id="beats" aria-labelledby="beats-title">
       <div class="beats-head">
         <h3 id="beats-title">Transformar</h3>

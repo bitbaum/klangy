@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **A desk to mix on by hand.** "Mix" has a second way, "The desk": two decks
+  that start on the beat, loop, remember places to come back to and run faster
+  or slower at the same pitch. One arrow key goes over to the other deck in
+  time, as a fade, with the basses swapped, through a filter, in an echo or as
+  a cut. The left hand plays deck A and the right hand deck B, on the
+  computer's own keyboard; a MIDI controller is taught by touching it. A set
+  can be recorded to a file. {#desk}
 - **You can sign in from the player.** "Sign in" is in the menu, and at the
   top of a phone's screen; signed in, it shows who you are. "About" leads to
   what is new and what comes next. {#account-door}

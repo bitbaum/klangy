@@ -19,6 +19,16 @@ on purpose, and nothing is described as built unless it is.
 - [x] A music model has listened to every recording, and decides what sounds alike {#ear-likeness}
 - [ ] Genre and instruments proposed by it, checked by a person
 
+### A desk to play by hand {#desk}
+
+- [x] Two decks in time: loops, places to come back to, the same pitch at another speed {#desk-decks}
+- [x] The whole desk on the computer's keyboard, and any MIDI controller taught by touch {#desk-hands}
+- [x] Going over to the other deck with one key, in five ways {#desk-over}
+- [ ] The parts of a recording apart: drums, bass, voice
+- [ ] A recorded set that can be opened again and changed
+- [ ] Listening ahead in headphones
+- [ ] The shared packages inside the player: search that forgives typing, a microphone on "say what you feel", the fleet's colours
+
 ## Next
 
 - [ ] Many more recordings that may be shared

@@ -140,3 +140,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## This repository
+
+- **The player is plain files** in `player/` (no framework, no build of its own), staged
+  into `public/` by `scripts/stage.mjs`. The same files run from a computer's disk in
+  Tlonix and will run in the phone apps, so nothing in `player/` may need this server:
+  what needs it (`web/`, `app/api/`) is mounted in only where `OWN_PAGES` is true.
+- **Words in the player are translated five times.** After changing a sentence in
+  `player/index.html` or a `t("…")` in `player/js/`: `python3 -I player/tools/i18n/build.py`,
+  translate the new keys in `player/i18n/{de,fr,es,pt-BR}.json`, then `--build` and `--check`.
+- **Before a push**, since the full check runs only at GitHub: prettier on the files you
+  changed, and `vitest run lib/player.test.ts lib/security.test.ts`. They guard what
+  `player/index.html` loads and the player's content policy, and both have failed a
+  run that formatting or one test file here would have caught.
+- **The engine is `@bitbaum/soundkit`** (bitbaum/kits). What a press means, what follows
+  what and how two pieces are mixed is decided there and tested there; this repository
+  draws it. A change to behaviour goes into the package first.
