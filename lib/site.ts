@@ -17,8 +17,8 @@ export const brand = defineBrand({
   name: "Klangy",
   slug: "klangy",
   domain: "klangy.orangecat.ch",
-  /** The one sentence the product claims. Replace it before launch. */
-  promise: "Klangy is in beta.",
+  /** The one sentence the product claims. */
+  promise: "Say what you feel, and hear it.",
   /** The public origin. The box env may override it (NEXT_PUBLIC_APP_URL). */
   url: process.env.NEXT_PUBLIC_APP_URL || undefined,
   sourceUrl: "https://github.com/bitbaum/klangy",

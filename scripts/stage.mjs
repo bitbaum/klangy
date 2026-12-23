@@ -2,6 +2,8 @@
 //   public/                            player/ without its tools and message files
 //   public/js/vendor/soundkit.js       @bitbaum/soundkit, one ES module
 //   public/js/vendor/langkit-format.js @bitbaum/langkit's formatter, as published
+//   public/js/vendor/account.js        @bitbaum/accountkit's control (web/account.tsx)
+//   public/css/vendor/account.css      its look, as published
 // Runs before `dev` and `build`. public/ is made here and never committed.
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
@@ -27,6 +29,22 @@ await build({
   outfile: join(to, "js/vendor/soundkit.js"),
   logLevel: "warning",
 });
+// the account corner: accountkit's control and its look, for the player's plain files
+await build({
+  entryPoints: [join(root, "web/account.tsx")],
+  bundle: true,
+  format: "iife",
+  minify: true,
+  jsx: "automatic",
+  define: { "process.env.NODE_ENV": '"production"' },
+  outfile: join(to, "js/vendor/account.js"),
+  logLevel: "warning",
+});
+mkdirSync(join(to, "css/vendor"), { recursive: true });
+cpSync(
+  join(root, "node_modules/@bitbaum/accountkit/styles.css"),
+  join(to, "css/vendor/account.css"),
+);
 const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
 if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
 cpSync(formatter, join(to, "js/vendor/langkit-format.js"));

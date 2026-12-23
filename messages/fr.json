@@ -3,6 +3,7 @@
     "description": "{site} — Dites ce que vous ressentez et entendez-le : enregistrements libres, playlists, une table de mixage et un studio."
   },
   "Nav": {
+    "music": "La musique",
     "skip": "Aller au contenu",
     "beta": "Bêta",
     "label": "Navigation principale",

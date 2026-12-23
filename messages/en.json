@@ -3,6 +3,7 @@
     "description": "{site} — Say what you feel and hear it: free recordings, playlists, a mixing desk and a studio."
   },
   "Nav": {
+    "music": "The music",
     "skip": "Skip to content",
     "beta": "Beta",
     "label": "Main",

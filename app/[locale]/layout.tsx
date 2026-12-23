@@ -71,7 +71,7 @@ export default async function LocaleLayout({
           <SiteMasthead
             appearance="application"
             chrome={{ name: SITE.title, tagline: nav("beta"), footerNote: footer("note") }}
-            navItems={[]}
+            navItems={[{ path: ROUTES.home, label: nav("music") }]}
             currentPath=""
             mainId="main"
             skipLabel={nav("skip")}

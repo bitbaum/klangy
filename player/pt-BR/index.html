@@ -30,6 +30,7 @@
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sky.css">
+<link rel="stylesheet" href="css/vendor/account.css">
 <link rel="stylesheet" href="css/listen.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
@@ -47,6 +48,7 @@
 <script src="js/sky.js" defer></script>
 <script src="js/studio.js" defer></script>
 <script src="js/playlists.js" defer></script>
+<script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
 </head>
 <body class="ma-body">
@@ -61,6 +63,7 @@
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>Sobre</span></button>
   </div>
   <div class="mkept"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
+  <div class="ma-acct" id="ma-acct" hidden></div>
 </nav>
 
 <main id="main" class="ma-main">
@@ -300,6 +303,7 @@
       <article><span class="k">A seguir</span><p class="small">As suas playlists em todos os seus aparelhos; o telefone. Em desenvolvimento.</p></article>
     </div>
     <p class="small" id="ma-langs"></p>
+    <p class="small" id="ma-more" hidden><a data-more="changelog" href="/en/changelog">O que há de novo</a> · <a data-more="roadmap" href="/en/roadmap">O que vem a seguir</a></p>
     <p class="small"><a href="https://github.com/bitbaum/klangy">Código-fonte</a> · <a href="audio/CREDITS.txt">Todos os créditos</a> · Teclas: <kbd>M</kbd> tocar ou pausar, <kbd>N</kbd> próxima, <kbd>←</kbd> <kbd>→</kbd> dez segundos.</p>
   </div>
 </section>

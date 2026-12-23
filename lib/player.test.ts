@@ -23,7 +23,7 @@ describe.each(pages)("%s", (page) => {
   const html = read(page);
 
   it("names only files that are there", () => {
-    const built = ["js/vendor/langkit-format.js", "manifest.webmanifest"];
+    const built = ["js/vendor/langkit-format.js", "css/vendor/account.css", "manifest.webmanifest"];
     const files = [...html.matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"#?:]+)"/g)]
       .map((m) => (m[1] ?? "").replace(/^\//, ""))
       .filter((file) => file && !built.includes(file));
