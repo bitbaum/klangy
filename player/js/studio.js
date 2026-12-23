@@ -462,7 +462,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   // a second recording, fitted by its harmony, from the bar where it stands
   $("#pr-pieces").innerHTML = cat.tracks.map((x) => `<option value="${esc(`${x.title} · ${x.composer}`)}"></option>`).join("");
   on($("#pr-piece"), "change", async (e) => {
-    const v = e.target.value, x = cat.tracks.find((y) => `${y.title} · ${y.composer}` === v) || sk.selectTracks(cat, {}, v)[0], p = now(); if (!x) return;
+    const v = e.target.value, x = cat.tracks.find((y) => `${y.title} · ${y.composer}` === v) || sk.findTracks(cat, v)[0], p = now(); if (!x) return;
     e.target.value = ""; say.textContent = t("Fitting {title}…", { title: x.title });
     try {
       const b = await heard(x.id), first = Object.values(p.sounds).find((r) => r.make === "loop"), a = first && p.from ? await heard(p.from) : null;

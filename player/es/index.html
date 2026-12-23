@@ -50,6 +50,7 @@
 <script src="js/playlists.js" defer></script>
 <script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
+<script src="js/desk.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
@@ -57,7 +58,7 @@
   <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy</span></a>
   <div class="ma-tabs">
     <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>Escuchar</span></button>
-    <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Toda la música</span></button>
+    <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Música</span></button>
     <button type="button" data-show="decks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg><span>Mezclar</span></button>
     <button type="button" data-show="make"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.7 5.8 5.8 1.7-5.8 1.7L12 19.5l-1.7-5.8L4.5 12l5.8-1.7z"/></svg><span>Crear</span></button>
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>Acerca de</span></button>
@@ -146,6 +147,8 @@
 <section class="ma-view" data-view="decks" aria-labelledby="decks-title" hidden>
   <div class="ma-in">
     <h2 class="sr" id="decks-title">Mezclar</h2>
+    <div class="mix-mode" role="group" aria-label="Cómo mezclar"><button type="button" class="chip" data-mix-mode="simple" aria-pressed="true" hidden>Sencillo</button><button type="button" class="chip" data-mix-mode="desk" aria-pressed="false" hidden>La mesa</button></div>
+    <section class="desk" id="desk" aria-label="La mesa"></section>
     <section class="beats" id="beats" aria-labelledby="beats-title">
       <div class="beats-head">
         <h3 id="beats-title">Transformar</h3>

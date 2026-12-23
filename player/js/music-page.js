@@ -176,7 +176,7 @@ onPage((signal) => {
       });
       $$("details", filtersEl).forEach((d) => { const n = sel[d.dataset.field]?.length || 0; $(".mf-n", d).textContent = n ? String(n) : ""; if (n && wide.matches) d.open = true; });
       const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
-      visible = sk.selectTracks(cat, sel, q).filter((x) => !mine || mine.has(x.id));
+      visible = sk.findTracks(cat, q, sel).filter((x) => !mine || mine.has(x.id));
       const now = new Set(visible.map((x) => x.id));
       rows.forEach((li, id) => { li.hidden = !now.has(id); });
       $("#ms-clear").hidden = !sk.isNarrowed(sel) && !q && !who;
@@ -285,8 +285,8 @@ onPage((signal) => {
     function picks(i) {
       const el = $(".deck-picks", deckEls[i]), words = $(".deck-q", deckEls[i]).value.trim(), across = state(i ? 0 : 1).track;
       const here = new Set([state(0).track?.id, state(1).track?.id]);
-      let list = sk.selectTracks(cat, {}, words).filter((x) => !here.has(x.id));
-      if (across) list = list.map((x) => [match.cost(across, x), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      let list = sk.findTracks(cat, words).filter((x) => !here.has(x.id));
+      if (!words && across) list = list.map((x) => [match.cost(across, x), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
       else if (!words) list = sk.orderSet(list.filter((x) => x.era === "Contemporary"), { seed: day + i, seconds: 1200 });
       el.innerHTML = list.slice(0, 4).map((x) => `<li><button type="button" class="chip" data-put="${esc(x.id)}">${esc(x.title)} <span class="n">${esc(wheel(x, "keyIn"))}</span></button></li>`).join("") || `<li>${esc(t("Nothing matches."))}</li>`;
     }

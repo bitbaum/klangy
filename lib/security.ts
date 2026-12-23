@@ -57,7 +57,9 @@ export function contentSecurityPolicy(
  */
 export const PLAYER_POLICY = [
   "default-src 'self'",
-  "script-src 'self'",
+  // 'wasm-unsafe-eval' lets the desk's stretcher (WebAssembly, from this origin) start;
+  // it allows no script from a string.
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self'",

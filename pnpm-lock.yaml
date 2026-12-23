@@ -43,8 +43,8 @@ importers:
         specifier: ^0.13.6
         version: 0.13.6(react@19.3.0)
       '@bitbaum/soundkit':
-        specifier: ^0.8.0
-        version: 0.8.0
+        specifier: ^0.9.0
+        version: 0.9.0(react@19.3.0)
       better-auth:
         specifier: ^1.7.16
         version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)))
@@ -72,6 +72,9 @@ importers:
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
+      signalsmith-stretch:
+        specifier: 1.3.2
+        version: 1.3.2
       zod:
         specifier: ^4.6.6
         version: 4.6.6
@@ -343,14 +346,22 @@ packages:
       nodemailer:
         optional: true
 
+  '@bitbaum/searchkit@0.2.4':
+    resolution: {integrity: sha512-swZA3604+48e97ARPnp4RACUS4/b1ckQXAxG0pkrnKoJFqTVuYPLIVIRBUjdth/dWNoDi6qp649WmXMeISkBHg==}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
   '@bitbaum/sitekit@0.13.6':
     resolution: {integrity: sha512-hBli8MV7wRUI48VoTE4nnhFhLEvP23ibIdyY1t/IVwYnKUUMJf8CCasy4THDt1D8HJvZzpZZHT634vpTy22xug==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/soundkit@0.8.0':
-    resolution: {integrity: sha512-tKxgIkuQlRVa4XqfSN+xk37Jn8Br3xmB7vE+xqYeZ6kgv0PIyVCNCUEn/eQWmYoDhHHTYhD5YSB4pY/OZRaNjg==}
+  '@bitbaum/soundkit@0.9.0':
+    resolution: {integrity: sha512-cZzNvScHYcK+TvN+3tKgf84AufBKoyVWDdBeUlsM5SI9PnMT2HPRvwQZBitQgHVQxFeRzMskND8mDyWQUBl76g==}
     engines: {node: '>=20'}
 
   '@bitbaum/threadkit@0.1.3':
@@ -3465,6 +3476,9 @@ packages:
   siginfo@2.0.0:
     resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
 
+  signalsmith-stretch@1.3.2:
+    resolution: {integrity: sha512-tJqRbwPCoWLSHXwO29UQ75u72IwPsHns3RG+TKzuOAp7OduJiJMzEtz32JEFbPFQcTR7aiKCIVc+/Kzw8bMZUw==}
+
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
@@ -4017,14 +4031,21 @@ snapshots:
 
   '@bitbaum/mail-kit@0.4.1': {}
 
+  '@bitbaum/searchkit@0.2.4(react@19.3.0)':
+    optionalDependencies:
+      react: 19.3.0
+
   '@bitbaum/sitekit@0.13.6(react@19.3.0)':
     dependencies:
       react: 19.3.0
       zod: 4.6.7
 
-  '@bitbaum/soundkit@0.8.0':
+  '@bitbaum/soundkit@0.9.0(react@19.3.0)':
     dependencies:
       '@bitbaum/listkit': 0.2.3
+      '@bitbaum/searchkit': 0.2.4(react@19.3.0)
+    transitivePeerDependencies:
+      - react
 
   '@bitbaum/threadkit@0.1.3': {}
 
@@ -6892,6 +6913,8 @@ snapshots:
       side-channel-weakmap: 1.0.2
 
   siginfo@2.0.0: {}
+
+  signalsmith-stretch@1.3.2: {}
 
   source-map-js@1.2.2: {}
 
