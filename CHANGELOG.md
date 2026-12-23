@@ -6,6 +6,8 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- After opening a piece's page, the decks could not find the recordings and
+  stayed silent. {#decks-after-piece}
 - **Only one thing sounds.** The player, the simple decks and the desk could
   play at the same time, up to three pieces at once. Starting one now silences
   the others, and decks you cannot see no longer play. {#one-sounds}
@@ -17,6 +19,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Today's piece.** One piece a day, the same for everybody, on the first
+  page. Tomorrow there is another. {#todays-piece}
+- **You.** A page of your own: the days you listened and how many in a row,
+  how much of the music you have heard and a button for the rest, the feelings
+  and composers your listening says you like, and what you loved and have not
+  heard for a while. It is worked out in your browser; nothing is sent. {#you}
+- A piece's page says how often you have heard it and has "Mix it", which
+  puts it on the decks with a piece that fits. {#mix-it}
 - **Mix: pick a piece and drag it onto a deck.** Under the decks is the whole
   list of pieces, with what fits the sounding one on top and a word on how
   well it fits. Drag a piece onto deck A or B with the mouse, drag it by its

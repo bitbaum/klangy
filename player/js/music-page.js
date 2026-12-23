@@ -208,20 +208,21 @@ onPage((signal) => {
     let view = {};
     const profile = $("#mprofile");
     const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : "";
+    const heardOf = (x) => { const h = taste.all()[x.id]; return h?.n ? (h.n === 1 ? t("Heard once") : t("Heard {n} times", { n: h.n })) : t("Not heard yet"); };
     function paintProfile() {
       const x = byId.get(view.piece), a = people.get(view.artist);
       profile.hidden = !x && !a;
       if (x) {
         const s = x.sound, key = keyName(x.key || (s?.keyIn === s?.keyOut ? s?.keyIn : ""));
         profile.innerHTML = `<p class="mstage-eyebrow">${esc(t("Piece"))}</p><h3 class="mset-title" tabindex="-1">${esc(x.title)}</h3><p class="mstage-sub">${artistLink(x.composer)}${x.performer && x.performer !== x.composer ? `, ${t("played by {name}", { name: artistLink(x.performer) })}` : ""}</p>
-          <dl class="mfacts">${fact(t("Work"), x.work ? `<span lang="mul">${esc(x.work)}</span>` : "")}${fact(t("Feeling"), (x.vibes || []).map((v) => esc(word(v))).join(", "))}${fact(t("Instrument"), (x.instruments || []).map((v) => esc(word(v))).join(", "))}${fact(t("Era"), esc(word(x.era || "")))}${fact(t("Region"), esc(word(x.region || "")))}${fact(t("Key"), esc(key))}${fact(t("Beat"), s?.bpm ? esc(t("{n} a minute", { n: Math.round(s.bpm) })) : "")}${fact(t("Length"), clock(x.seconds))}${fact(t("Licence"), `${licence(x)} · <a href="${esc(x.source)}">${esc(t("Source record"))}</a>`)}</dl>
-          <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
+          <dl class="mfacts">${fact(t("Work"), x.work ? `<span lang="mul">${esc(x.work)}</span>` : "")}${fact(t("Feeling"), (x.vibes || []).map((v) => esc(word(v))).join(", "))}${fact(t("Instrument"), (x.instruments || []).map((v) => esc(word(v))).join(", "))}${fact(t("Era"), esc(word(x.era || "")))}${fact(t("Region"), esc(word(x.region || "")))}${fact(t("Key"), esc(key))}${fact(t("Beat"), s?.bpm ? esc(t("{n} a minute", { n: Math.round(s.bpm) })) : "")}${fact(t("Length"), clock(x.seconds))}${fact(t("You"), esc(heardOf(x)))}${fact(t("Licence"), `${licence(x)} · <a href="${esc(x.source)}">${esc(t("Source record"))}</a>`)}</dl>
+          <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
           <p class="mf-label">${esc(t("Goes with"))}</p><ul class="mgoes">${goes(x, 6).map(({ track: y, why: w }) => `<li><a href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a> <span>${esc(w)}</span> <button type="button" class="btn small quiet" data-both="${esc(x.id)} ${esc(y.id)}">${esc(t("Both in one track"))}</button></li>`).join("")}</ul>`;
       } else if (a) {
         const all = [...a.wrote, ...a.plays], tally = (f) => { const n = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => n.set(v, (n.get(v) || 0) + 1))); return [...n].sort((m, k) => k[1] - m[1]).slice(0, 4).map(([v]) => esc(word(v))).join(", "); };
         const near = new Map();
         for (const y of all) for (const z of sk.similarTracks(cat.tracks, y, 6)) if (z.composer !== a.name && people.has(sk.slug(z.composer))) near.set(z.composer, (near.get(z.composer) || 0) + 1);
-        profile.innerHTML = `<p class="mstage-eyebrow">${esc(a.wrote.length ? t("Composer") : t("Performer"))}</p><h3 class="mset-title" tabindex="-1">${esc(a.name)}</h3><p class="mstage-sub">${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))}</p>
+        profile.innerHTML = `<p class="mstage-eyebrow">${esc(a.wrote.length ? t("Composer") : t("Performer"))}</p><h3 class="mset-title" tabindex="-1">${esc(a.name)}</h3><p class="mstage-sub">${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))} · ${esc(t("you have heard {n} of them", { n: all.filter((y) => taste.all()[y.id]?.n > 0).length }))}</p>
           <dl class="mfacts">${fact(t("Feeling"), tally("vibes"))}${fact(t("Instrument"), tally("instruments"))}${fact(t("Era"), esc([...new Set(all.map((y) => word(y.era || "")))].join(", ")))}</dl>
           <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
           ${near.size ? `<p class="mf-label">${esc(t("Close to"))}</p><div class="mf-chips">${[...near].sort((m, k) => k[1] - m[1]).slice(0, 5).map(([n]) => `<a class="chip" href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join("")}</div>` : ""}`;
@@ -267,6 +268,7 @@ onPage((signal) => {
       if (!b || b.closest("#mset-list")) return; // js/playlists.js
       if (b.dataset.mpick) pick(b.dataset.mpick);
       else if (b.dataset.add) lists.ask(b.dataset.add, b);
+      else if (b.dataset.mixit) { startMix(byId.get(b.dataset.mixit)); open("decks"); }
       else if (b.dataset.remix) studio.remixOf([b.dataset.remix]);
       else if (b.dataset.both) studio.remixOf(b.dataset.both.split(" "), "deep house");
       else if (b.dataset.all != null) P.setList(visible.map((x) => x.id));
@@ -358,14 +360,14 @@ onPage((signal) => {
       if (to >= 0 && state(to ? 0 : 1).playing) M.play(to);
     });
     // the first mix: one press puts two pieces that go together on the decks and starts the first
-    on($("#first-go"), "click", () => {
+    on($("#first-go"), "click", () => startMix(P.track() || visible[0] || cat.tracks[0]));
+    function startMix(a) {
       const M = decks();
       hush();
-      const a = P.track() || visible[0] || cat.tracks[0];
       const near = cat.tracks.filter((x) => x.id !== a.id).map((x) => [match.cost(a, x), x]).sort((p, q) => p[0] - q[0]).slice(0, 3);
       M.stop(); M.setFader(0); M.load(0, a); M.load(1, near[Math.floor(Math.random() * near.length)][1]); M.play(0);
       paintDecks();
-    });
+    }
     on($("#mix-now"), "click", () => { const M = decks(); hush(); if (!M.upcoming().length && !(state(0).track && state(1).track)) M.setPool(visible); M.blend(); });
     on($("#mix-stop"), "click", () => { if (D()) { D().M.stop(); D().B.stop(); } });
     on(autoBtn, "click", () => { const M = decks(); if (M.auto()) return M.setAuto(false); hush(); const set = lists.now(); if (set?.ids.length) M.setList(tracksOf(set.ids)); else M.setPool(visible.length ? visible : cat.tracks); M.setAuto(true); });
