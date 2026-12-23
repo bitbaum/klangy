@@ -54,6 +54,8 @@
 <script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/desk.js" defer></script>
+<script src="js/crate.js" defer></script>
+<script src="js/pad.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
@@ -161,7 +163,7 @@
     </section>
     <div class="decks" id="mix-decks">
       <article class="deck" data-deck="0" aria-label="Deck A">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Drop a piece here</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
         <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck A" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
         <p class="deck-facts"></p>
         <details class="deck-more"><summary>Change the sound</summary>
@@ -173,11 +175,9 @@
           <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
         </div>
         </details>
-        <div class="deck-find"><label for="deck-q0">Put on this deck</label><input type="search" id="deck-q0" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
-        <ul class="deck-picks"></ul>
       </article>
       <article class="deck" data-deck="1" aria-label="Deck B">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Drop a piece here</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
         <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck B" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
         <p class="deck-facts"></p>
         <details class="deck-more"><summary>Change the sound</summary>
@@ -189,8 +189,6 @@
           <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
         </div>
         </details>
-        <div class="deck-find"><label for="deck-q1">Put on this deck</label><input type="search" id="deck-q1" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
-        <ul class="deck-picks"></ul>
       </article>
     </div>
     <div class="mixbar">
@@ -203,6 +201,25 @@
       </div>
       <p class="mix-say" id="mix-say" aria-live="polite"></p>
     </div>
+    <section class="crate" id="crate" aria-labelledby="crate-title">
+      <div class="crate-head">
+        <h3 id="crate-title">Pick a piece</h3>
+        <input type="search" id="crate-q" autocomplete="off" spellcheck="false" aria-labelledby="crate-title" placeholder="Title, composer, instrument">
+      </div>
+      <p class="crate-say" id="crate-say" aria-live="polite"></p>
+      <ol class="crate-list" id="crate-list"></ol>
+    </section>
+    <section class="fxpad" id="fxpad" aria-labelledby="fxpad-title">
+      <h3 id="fxpad-title">Play with the sound</h3>
+      <div class="chips" id="fxpad-which" role="group" aria-labelledby="fxpad-title">
+        <button type="button" class="chip" data-pad="echo" aria-pressed="true">Echo <kbd>1</kbd></button>
+        <button type="button" class="chip" data-pad="drive" aria-pressed="false">Distort <kbd>2</kbd></button>
+        <button type="button" class="chip" data-pad="space" aria-pressed="false">Space <kbd>3</kbd></button>
+      </div>
+      <div class="fxpad-area" id="fxpad-area" tabindex="0" role="group" aria-label="Press and drag: up is more, left is darker, right is brighter"><span class="fxpad-up" aria-hidden="true">more</span><span class="fxpad-left" aria-hidden="true">darker</span><span class="fxpad-right" aria-hidden="true">brighter</span><span class="fxpad-dot" id="fxpad-dot" aria-hidden="true"></span></div>
+      <p class="fxpad-hint">Press and drag in the field. Let go and the sound is as before. Or hold 1, 2 or 3 on the keyboard and move the mouse.</p>
+      <label class="fxpad-keep"><input type="checkbox" id="fxpad-keep"> Keep it when I let go</label>
+    </section>
     <section class="beats" id="beats" aria-labelledby="beats-title">
       <div class="beats-head">
         <h3 id="beats-title">Change it</h3>

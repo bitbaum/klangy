@@ -6,6 +6,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **Only one thing sounds.** The player, the simple decks and the desk could
+  play at the same time, up to three pieces at once. Starting one now silences
+  the others, and decks you cannot see no longer play. {#one-sounds}
 - **"Make" says what is sent.** The page said nothing is sent. That was true
   until sentences could be read by a model; it now says so: the music is made
   on your computer, and only a sentence Klangy does not understand, or one you
@@ -14,6 +17,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Mix: pick a piece and drag it onto a deck.** Under the decks is the whole
+  list of pieces, with what fits the sounding one on top and a word on how
+  well it fits. Drag a piece onto deck A or B with the mouse, drag it by its
+  grip with a finger, or press A or B beside it. {#drag-to-deck}
+- **Mix: a field to play with the sound.** Press and drag: up is more echo,
+  distortion or space, left is darker, right is brighter. Let go and the sound
+  is as before. With keyboard and mouse together: hold 1, 2 or 3 and move the
+  mouse. {#sound-field}
 - **Mixing for somebody who never has.** Mix now opens on one button, "Start a
   mix": Klangy puts two pieces that go together on the decks and plays the
   first, and you slide from one to the other. A guide beside the decks walks
