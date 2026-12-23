@@ -147,6 +147,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
   into `public/` by `scripts/stage.mjs`. The same files run from a computer's disk in
   Tlonix and will run in the phone apps, so nothing in `player/` may need this server:
   what needs it (`web/`, `app/api/`) is mounted in only where `OWN_PAGES` is true.
+- **A shared React piece in the player is an island**: a component of a `@bitbaum` package
+  in `web/`, bundled into `js/vendor/islands.js`, handed its place and its words by a small
+  script in `player/js/` (`account.js`, `say.js`). The plain page works without it.
 - **Words in the player are translated five times.** After changing a sentence in
   `player/index.html` or a `t("…")` in `player/js/`: `python3 -I player/tools/i18n/build.py`,
   translate the new keys in `player/i18n/{de,fr,es,pt-BR}.json`, then `--build` and `--check`.

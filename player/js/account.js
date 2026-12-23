@@ -1,5 +1,5 @@
 // The account corner. On the web the player has a server behind it that knows who is signed in;
-// the control itself is @bitbaum/accountkit's (js/vendor/account.js, from web/account.tsx).
+// the control itself is @bitbaum/accountkit's (js/vendor/islands.js, from web/account.tsx).
 // From a computer's own disk, and in a phone app, there is no such server: the corner stays empty.
 onPage(() => {
   const slot = $("#ma-acct");
@@ -17,6 +17,6 @@ onPage(() => {
   const more = $("#ma-more");
   if (more) { $$("[data-more]", more).forEach((x) => { x.href = `/${speak}/${x.dataset.more}`; }); more.hidden = false; }
   const s = document.createElement("script");
-  s.src = new URL("js/vendor/account.js", document.baseURI).href; s.defer = true;
+  s.src = new URL("js/vendor/islands.js", document.baseURI).href; s.defer = true;
   document.head.append(s);
 });
