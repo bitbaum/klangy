@@ -1,0 +1,32 @@
+// Puts the player into public/, where Next serves it as files:
+//   public/                            player/ without its tools and message files
+//   public/js/vendor/soundkit.js       @bitbaum/soundkit, one ES module
+//   public/js/vendor/langkit-format.js @bitbaum/langkit's formatter, as published
+// Runs before `dev` and `build`. public/ is made here and never committed.
+import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const from = join(root, "player");
+const to = join(root, "public");
+const LEFT_OUT = new Set(["tools", "i18n"]);
+
+rmSync(to, { recursive: true, force: true });
+cpSync(from, to, {
+  recursive: true,
+  filter: (file) => !LEFT_OUT.has(relative(from, file).split(sep)[0]),
+});
+mkdirSync(join(to, "js/vendor"), { recursive: true });
+await build({
+  stdin: { contents: 'export * from "@bitbaum/soundkit";', resolveDir: root },
+  bundle: true,
+  format: "esm",
+  minify: true,
+  outfile: join(to, "js/vendor/soundkit.js"),
+  logLevel: "warning",
+});
+const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
+if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
+cpSync(formatter, join(to, "js/vendor/langkit-format.js"));

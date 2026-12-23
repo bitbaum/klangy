@@ -1,0 +1,25 @@
+# Roadmap
+
+Where Klangy is going, in the order it is going there. Nothing below is dated
+on purpose, and nothing is described as built unless it is.
+
+## Now
+
+### A home of its own {#home}
+
+- [x] The player, the decks and the studio, in five languages {#player}
+- [x] Playlists by hand, and offers that learn on your device {#playlists}
+- [ ] Playlists and taste carried over from tlonix.com
+- [ ] Playlists on every device, for people who sign in
+- [ ] A page with its own address for every piece, composer and player
+
+### It hears what music feels like {#ear}
+
+- [ ] A music model listens to every recording once, when it is added
+- [ ] Genre and instruments proposed by it, checked by a person
+
+## Next
+
+- [ ] Many more recordings that may be shared
+- [ ] The Tlonix desktop takes its music app from here
+- [ ] Android and iOS
