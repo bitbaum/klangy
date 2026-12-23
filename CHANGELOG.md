@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say it in your own words, in any language.** When the player does not
+  understand a sentence by itself ("etwas für einen verregneten Sonntag"), a
+  model reads it and the set is made again from what it heard. It can only
+  choose among the feelings, genres and instruments the catalogue has, and the
+  sentence is not kept. {#wish}
 - **Your playlists on every device.** Signed in, a playlist made on the laptop
   is on the phone, and one removed on the phone is gone from the laptop.
   Without an account everything stays in the browser, as before. {#playlists-everywhere}
