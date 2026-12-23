@@ -6,6 +6,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Your playlists on every device.** Signed in, a playlist made on the laptop
+  is on the phone, and one removed on the phone is gone from the laptop.
+  Without an account everything stays in the browser, as before. {#playlists-everywhere}
 - **The desk fits a phone.** Both decks side by side with play, cue and "in
   step", the fader and the way over right under them; everything else is one
   press away under "All the controls". "Sign in" no longer lies over the
