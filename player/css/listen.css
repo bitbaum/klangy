@@ -311,3 +311,5 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .dk-put { flex: none; width: 2.75rem; }
 .dk-hint { margin: 0; font-size: var(--step--2); color: var(--color-text-muted); }
 @media (pointer: coarse) { .dk-hint { display: none; } }
+/* a link that stands alone is big enough for a thumb; one inside a sentence stays as it is */
+.music-credits-link, #ma-more a, .ma-view[data-view="about"] p.small > a { display: inline-block; padding-block: 0.7rem; }
