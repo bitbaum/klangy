@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { objectIn } from "./model-answer";
 
 /**
  * "Change it by saying so", read by a model.
@@ -44,17 +45,8 @@ const number = (value: unknown, least: number, most: number): number | undefined
 
 /** The model's answer, kept only where it is a change the player can make. Null when it is none. */
 export function readModelTouch(answer: string, grooves: readonly string[]): ReadTouch | null {
-  const from = answer.indexOf("{");
-  const to = answer.lastIndexOf("}");
-  if (from < 0 || to <= from) return null;
-  let raw: unknown;
-  try {
-    raw = JSON.parse(answer.slice(from, to + 1));
-  } catch {
-    return null;
-  }
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const said = raw as Record<string, unknown>;
+  const said = objectIn(answer);
+  if (!said) return null;
 
   const touch: ReadTouch = {};
   if (said.reset === true) return { reset: true };
