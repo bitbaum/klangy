@@ -1,0 +1,1029 @@
+Music on this site
+==================
+
+138 recordings, each one hosted here under a licence that lets a site with paid
+services share it: public domain, CC0, CC BY or CC BY-SA, never NonCommercial or
+NoDerivatives. Each licence was read on the page named under Source on the date the
+catalogue records (data/music.json, field "checked"). The site plays them only when
+a visitor presses play; the next piece is drawn by weighted chance from the hour,
+the weather, the season and the World on screen, and a visitor can narrow it by
+mood, region and genre, or choose a piece by hand.
+
+Every file here was changed in the same way: re-encoded to MP3 (LAME VBR, 44.1 kHz
+stereo; measured averages between 41 and 119 kb/s, most between 75 and 100),
+metadata removed, leading and trailing silence trimmed (and applause after the
+music, where a credit says so), loudness evened out (EBU R128, -20 LUFS, true peak
+at most -1.4 dBTP), a 1.5 s fade-in and a 3.5 s fade-out added.
+
+The 35 CC BY-SA recordings are distributed here under their own licences;
+re-encoding does not change that.
+
+bach-goldberg-aria.mp3
+  J. S. Bach, Goldberg Variations BWV 988: Aria
+  Performed by Kimiko Ishizaka ("The Open Goldberg Variations", 2012)
+  Licence: CC0 1.0 (public domain dedication)
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/OpenGoldbergVariations
+
+satie-gymnopedie-1.mp3
+  Erik Satie, Gymnopédie No. 1 ("Lent et douloureux")
+  Performed by Robin Alciatore, via Musopen
+  Licence: public domain (PD-author, Musopen)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg
+
+chopin-nocturne-op9-2.mp3
+  Frédéric Chopin, Nocturne in E-flat major, Op. 9 No. 2
+  Performed by Frank Lévy, for Musopen's "Set Chopin Free" (c. 2014)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac
+
+debussy-clair-de-lune.mp3
+  Claude Debussy, Suite bergamasque: Clair de lune
+  Performed by Laurens Goedhart, 2011
+  Licence: CC BY 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg
+
+bach-wtc-prelude-1.mp3
+  J. S. Bach, The Well-Tempered Clavier, Book 1: Prelude No. 1 in C major, BWV 846
+  Performed by Kimiko Ishizaka ("The Open Well-Tempered Clavier", 2015)
+  Licence: released into the public domain by the artist; CC0 1.0 on
+  https://archive.org/details/OpenWell-TemperedClavier_Book_I and marked
+  Public Domain Mark 1.0 on the audio item below.
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/bach-well-tempered-clavier-book-1
+
+satie-gnossienne-1.mp3
+  Erik Satie, Gnossienne No. 1
+  Performed by La Pianista, 2010
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Satie_-_Gnossienne_1.ogg
+
+chopin-nocturne-op37-1.mp3
+  Frédéric Chopin, Nocturne in G minor, Op. 37 No. 1
+  Performed by Constantin Stephan, via Musopen
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg
+
+debussy-arabesque-1.mp3
+  Claude Debussy, Arabesque No. 1
+  Performed live by Patrizia Prati, Museo del Romanticismo, Madrid, 2016-05-17
+  Licence: CC BY-SA 4.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg
+
+bach-goldberg-variation-13.mp3
+  J. S. Bach, Goldberg Variations BWV 988: Variation 13
+  Performed by Kimiko Ishizaka ("The Open Goldberg Variations", 2012)
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/OpenGoldbergVariations
+
+bach-goldberg-variation-15.mp3
+  J. S. Bach, Goldberg Variations BWV 988: Variation 15 (Canone alla Quinta)
+  Performed by Kimiko Ishizaka ("The Open Goldberg Variations", 2012)
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/OpenGoldbergVariations
+
+bach-goldberg-variation-21.mp3
+  J. S. Bach, Goldberg Variations BWV 988: Variation 21 (Canone alla Settima)
+  Performed by Kimiko Ishizaka ("The Open Goldberg Variations", 2012)
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/OpenGoldbergVariations
+
+bach-wtc-prelude-8.mp3
+  J. S. Bach, The Well-Tempered Clavier, Book 1: Prelude No. 8 in E-flat minor, BWV 853
+  Performed by Kimiko Ishizaka ("The Open Well-Tempered Clavier", 2015)
+  Licence: released into the public domain by the artist; CC0 1.0 on
+  https://archive.org/details/OpenWell-TemperedClavier_Book_I and marked
+  Public Domain Mark 1.0 on the audio item below.
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/bach-well-tempered-clavier-book-1
+
+chopin-nocturne-op72-1.mp3
+  Frédéric Chopin, Nocturne in E minor, Op. 72 No. 1
+  Performed by Luke Faulkner, for Musopen's "Set Chopin Free" (c. 2014)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac
+
+chopin-nocturne-op27-1.mp3
+  Frédéric Chopin, Nocturne in C-sharp minor, Op. 27 No. 1
+  Performed by Luke Faulkner, for Musopen's "Set Chopin Free" (c. 2014)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._7_in_C-sharp_minor,_Op._27_No._1_(Luke_Faulkner).flac
+
+chopin-nocturne-c-sharp-minor.mp3
+  Frédéric Chopin, Nocturne in C-sharp minor, B. 49 ("Lento con gran espressione")
+  Performed by Frank Lévy, for Musopen's "Set Chopin Free" (c. 2014)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._20_in_C-sharp_minor,_B._49_(Frank_Levy).flac
+
+chopin-prelude-op28-15.mp3
+  Frédéric Chopin, Prelude in D-flat major, Op. 28 No. 15 ("Raindrop")
+  Performed by Ivan Ilić, Paris, October 2005
+  Licence: CC BY 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._15_in_D_flat_major.ogg
+
+debussy-cathedrale-engloutie.mp3
+  Claude Debussy, Préludes, Book 1: La Cathédrale engloutie
+  Performed by Ivan Ilić, Paris, April 2006
+  Licence: CC BY 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:La_Cath%C3%A9drale_engloutie_-_Claude_Debussy_-_performed_by_Ivan_Ilic.ogg
+
+debussy-danse-sacree.mp3
+  Claude Debussy, Danse sacrée (Danses pour harpe et orchestre, L 103)
+  Performed by the United States Marine Chamber Orchestra, Jason K. Fettig,
+  conductor, Karen Grimsey, harp, 2010-08-14
+  Licence: public domain (performance and recording: work of the U.S. Marine Band,
+  PD-USGov-Military-Marines; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Danse_Sacr%C3%A9e.ogg
+
+grieg-morning-mood.mp3
+  Edvard Grieg, Peer Gynt Suite No. 1, Op. 46: Morning Mood
+  Performed by the Musopen Symphony (2012)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac
+
+grieg-holberg-air.mp3
+  Edvard Grieg, Holberg Suite ("From Holberg's Time"), Op. 40: Air
+  Performed by the United States Marine Chamber Orchestra, Jason K. Fettig,
+  conductor, 2013-08-17
+  Licence: public domain (performance and recording: work of the U.S. Marine Band,
+  PD-USGov-Military-Marines; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Grieg's_Suite_for_Strings,_Op._40,_%22From_Holberg%E2%80%99s_Time%22_-_IV._Air_-_Chamber_Orchestra_-_United_States_Marine_Band.mp3
+
+schubert-sonata-d664-andante.mp3
+  Franz Schubert, Piano Sonata in A major, D. 664: Andante
+  Performed by Paul Pitman, via Musopen (2012)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_II._Andante_(Paul_Pitman).flac
+
+suk-meditation.mp3
+  Josef Suk, Meditation on the Old Czech Chorale "St Wenceslas", Op. 35a
+  Performed by the Musopen String Quartet (2012)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old,
+  Suk died 1935)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Suk_-_Meditation_on_the_Old_Czech_Chorale_Saint_Wenceslas,_Op._35a_(Musopen_String_Quartet).flac
+
+scott-buckley-sleep.mp3
+  Scott Buckley, Sleep (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/sleep/
+
+scott-buckley-she-moved-mountains.mp3
+  Scott Buckley, She Moved Mountains (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/she-moved-mountains/
+
+scott-buckley-the-long-dark.mp3
+  Scott Buckley, The Long Dark (2023)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/the-long-dark/
+
+scott-buckley-petrichor.mp3
+  Scott Buckley, Petrichor (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/petrichor/
+
+scott-buckley-tears-in-rain.mp3
+  Scott Buckley, Tears in Rain (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/tears-in-rain/
+
+scott-buckley-borealis.mp3
+  Scott Buckley, Borealis (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/borealis/
+
+scott-buckley-hymn-to-the-dawn.mp3
+  Scott Buckley, Hymn to the Dawn (2022)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/hymn-to-the-dawn/
+
+chris-zabriskie-candlepower.mp3
+  Chris Zabriskie, Candlepower (from the album "Divider", 2011)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/divider/
+
+chris-zabriskie-cylinder-five.mp3
+  Chris Zabriskie, Cylinder Five (from the album "Cylinders", 2014)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/cylinders/
+
+chris-zabriskie-cylinder-four.mp3
+  Chris Zabriskie, Cylinder Four (from the album "Cylinders", 2014)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/cylinders/
+
+lee-rosevere-cloudloop.mp3
+  Lee Rosevere, Cloudloop (from "Music For Podcasts 6", 2019)
+  Performed by Lee Rosevere
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://archive.org/details/leerosevere_musicforpodcasts_6
+
+lee-rosevere-decompress.mp3
+  Lee Rosevere, Decompress (from "Music For Podcasts 5", 2018)
+  Performed by Lee Rosevere
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://archive.org/details/leerosevere_musicforpodcasts_5
+
+gesualdo-tenebrae-omnes-amici-mei.mp3
+  Carlo Gesualdo, Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 1: Omnes amici mei (respond and verse, published as two tracks, joined into one file)
+  Performed by Collegium Cantorum (album "Sjöberg | Gesualdo | Rheinberger", Jamendo,
+  2013)
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://archive.org/details/jamendo-118892
+
+gesualdo-tenebrae-velum-templi.mp3
+  Carlo Gesualdo, Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 2: Velum templi (respond and verse, published as two tracks, joined into one file)
+  Performed by Collegium Cantorum (album "Sjöberg | Gesualdo | Rheinberger", Jamendo,
+  2013)
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://archive.org/details/jamendo-118892
+
+gesualdo-tenebrae-tamquam-ad-latronem.mp3
+  Carlo Gesualdo, Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 4: Tamquam ad latronem
+  Performed by Collegium Cantorum (album "Sjöberg | Gesualdo | Rheinberger", Jamendo,
+  2013)
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://archive.org/details/jamendo-118892
+
+gesualdo-tenebrae-tenebrae-factae-sunt.mp3
+  Carlo Gesualdo, Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 5: Tenebrae factae sunt
+  Performed by Collegium Cantorum (album "Sjöberg | Gesualdo | Rheinberger", Jamendo,
+  2013)
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://archive.org/details/jamendo-118892
+
+tallis-lamentations-1.mp3
+  Thomas Tallis, Lamentations of Jeremiah I ("Incipit lamentatio")
+  Performed by The Tudor Consort, Wellington (album "Live in Concert", Free Music
+  Archive, 2010)
+  Licence: CC BY 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://freemusicarchive.org/music/The_Tudor_Consort/Live_in_Concert/07_Lamentations_I/
+
+lobo-versa-est-in-luctum.mp3
+  Alonso Lobo, "Versa est in luctum" (1602)
+  Performed by The Tudor Consort, Wellington (album "Live in Concert", Free Music
+  Archive, 2010)
+  Licence: CC BY 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://freemusicarchive.org/music/The_Tudor_Consort/Live_in_Concert/06_Versa_est_in_Luctum/
+
+satie-gnossienne-3.mp3
+  Erik Satie, Gnossienne No. 3
+  Performed by La Pianista, 2010
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gnossienne_3_(Satie).ogg
+
+satie-gnossienne-5.mp3
+  Erik Satie, Gnossienne No. 5
+  Performed by La Pianista, 2010
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gnossienne_5_(Satie).ogg
+
+satie-gnossienne-4.mp3
+  Erik Satie, Gnossienne No. 4
+  Performed by La Pianista, 2010
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gnossienne_4_(Satie).ogg
+
+satie-gymnopedie-3.mp3
+  Erik Satie, Gymnopédie No. 3
+  Performed by Teknopazzo (Wikimedia Commons user)
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_no.3.ogg
+
+debussy-reflets-dans-l-eau.mp3
+  Claude Debussy, Images, Book 1: Reflets dans l'eau
+  Performed by Giorgi Latso, recorded 2017-05-13
+  Licence: CC BY-SA 4.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Debussy_,_Reflets_dans_l%27eau.ogg
+  Note: the applause at the end of the recording was cut.
+
+ravel-oiseaux-tristes.mp3
+  Maurice Ravel, Miroirs: II. Oiseaux tristes
+  Performed by Olena Havyuk-Sheremet, Lviv Conservatory, recorded 2014-04-01
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Miroirs_-_2._Oiseaux_tristes.flac
+
+ravel-la-vallee-des-cloches.mp3
+  Maurice Ravel, Miroirs: V. La vallée des cloches
+  Performed by Olena Havyuk-Sheremet, Lviv Conservatory, recorded 2014-04-01
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Miroirs_-_5._La_vall%C3%A9e_des_cloches.flac
+
+ravel-valses-nobles-assez-lent.mp3
+  Maurice Ravel, Valses nobles et sentimentales: II. Assez lent
+  Performed by Judit Casals, Escola Superior de Música de Catalunya (ESMUC), 2023
+  Licence: CC BY-SA 4.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Ravel_ValsesNoblesEtSentimentales_AssezLent_Esmuc.flac
+
+ravel-le-gibet.mp3
+  Maurice Ravel, Gaspard de la nuit: II. Le Gibet
+  Performed by OE1FEU (Wikimedia Commons user), recorded 2020-04-03
+  Licence: CC BY-SA 4.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Maurice_Ravel-_Gaspard_de_la_Nuit-_II_Le_Gibet.flac
+
+bach-cello-suite-1-prelude.mp3
+  J. S. Bach, Cello Suite No. 1 in G major, BWV 1007: Prelude
+  Performed by John Michel, cello
+  Licence: CC BY-SA 3.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-J_S_BACH_CELLO_SUITE_1_in_G_Prelude.ogg
+
+haydn-lark-adagio.mp3
+  Joseph Haydn, String Quartet in D major, Op. 64 No. 5 "The Lark": II. Adagio cantabile
+  Performed by the Musopen String Quartet (2012)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Haydn_-_String_Quartet,_Op._64_No._5_in_D_major_%27The_Lark%27_-_II._Adagio._Cantabile_(Musopen_String_Quartet).flac
+
+borodin-notturno.mp3
+  Alexander Borodin, String Quartet No. 2 in D major: III. Notturno (Andante)
+  Performed by the Musopen String Quartet (2012)
+  Licence: public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._2_in_D_major_-_III._Notturno._Andante_(Musopen_String_Quartet).flac
+
+abing-erquan-yingyue.mp3
+  Abing (Hua Yanjun), Erquan Yingyue ("The Moon Reflected in the Second Spring"), for erhu
+  Performed by Zhang Peijian; recorded by David290
+  Licence: CC BY-SA 4.0 (performance); composition public domain
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg
+
+sergo-tel-duduk-improvisation.mp3
+  SERGO.TEL, "duduk-improvisation2" (album "April", Jamendo, 2010)
+  Performed by SERGO.TEL, duduk
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:SERGO.TEL_-_April_-_duduk-improvisation2.ogg
+
+scott-buckley-cirrus.mp3
+  Scott Buckley, Cirrus (2023)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/cirrus/
+
+scott-buckley-decoherence.mp3
+  Scott Buckley, Decoherence (2022)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/decoherence/
+
+scott-buckley-meanwhile.mp3
+  Scott Buckley, Meanwhile (2025)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/meanwhile/
+
+scott-buckley-there-is-a-place.mp3
+  Scott Buckley, There Is a Place (2019)
+  Performed by Scott Buckley
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://www.scottbuckley.com.au/library/there-is-a-place/
+
+chris-zabriskie-readers-do-you-read.mp3
+  Chris Zabriskie, Readers! Do You Read? (from the album "Reappear", 2012)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/reappear/
+
+chris-zabriskie-is-that-you-or-are-you-you.mp3
+  Chris Zabriskie, Is That You or Are You You? (from the album "Reappear", 2012)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/reappear/
+
+chris-zabriskie-cylinder-two.mp3
+  Chris Zabriskie, Cylinder Two (from the album "Cylinders", 2014)
+  Performed by Chris Zabriskie
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://chriszabriskie.com/cylinders/
+
+lee-rosevere-featherlight.mp3
+  Lee Rosevere, Featherlight (from "Music For Podcasts", 2015)
+  Performed by Lee Rosevere
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://archive.org/details/MusicForPodcasts01
+
+lee-rosevere-thoughtful.mp3
+  Lee Rosevere, Thoughtful (from "Music For Podcasts 2", 2016)
+  Performed by Lee Rosevere
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://archive.org/details/MusicForPodcasts02
+
+lee-rosevere-how-i-used-to-see-the-stars.mp3
+  Lee Rosevere, How I Used To See The Stars (from "Music For Podcasts 4", 2017)
+  Performed by Lee Rosevere
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://archive.org/details/MusicForPodcasts04
+
+dvorak-song-to-the-moon.mp3
+  Antonín Dvořák, Rusalka, Op. 114: "Song to the Moon" (Měsíčku na nebi hlubokém)
+  Performed by United States Navy Band; Susan Kavinski, soprano
+  Licence: Public domain (performance and recording: work of the United States Navy Band, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:%22Song_to_the_Moon%22_from_Dvo%C5%99%C3%A1k%27s_Rusalka_-_United_States_Navy_Band.ogg
+
+handel-ombra-mai-fu.mp3
+  George Frideric Handel, Serse, HWV 40: "Ombra mai fu"
+  Performed by Les Arts Florissants; Lea Desandre, mezzo-soprano
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Les_Arts_Florissants_-_Handel%27s_Serse,_HWV_40_-_Ombra_mai_fu.ogg
+
+mendelssohn-scottish-adagio.mp3
+  Felix Mendelssohn, Symphony No. 3 in A minor, Op. 56 "Scottish": III. Adagio
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._3_in_A_minor,_Op._56_%27Scottish%27_-_III._Adagio_(Musopen_Symphony).flac
+
+dvorak-american-lento.mp3
+  Antonín Dvořák, String Quartet No. 12 in F major, Op. 96 "American": II. Lento
+  Performed by Musopen String Quartet
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Dvo%C5%99%C3%A1k_-_String_Quartet_No._12_in_F_major,_Op._96_%27American%27_-_II._Lento_(Musopen_String_Quartet).flac
+
+mahler-ich-bin-der-welt.mp3
+  Gustav Mahler, Rückert-Lieder: "Ich bin der Welt abhanden gekommen"
+  Performed by United States Navy Band; Susan Kavinski, soprano
+  Licence: Public domain (performance and recording: work of the United States Navy Band, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:%22Ich_bin_der_Welt_abhanden_gekommen%22_from_R%C3%BCckert-Lieder_-_United_States_Navy_Band.ogg
+
+purcell-o-let-me-weep.mp3
+  Henry Purcell, The Fairy Queen, Z. 629, Act V: "O let me weep" (The Plaint)
+  Performed by ESMUC early music choir and orchestra
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_OLetMeWeep_Z629_Esmuc.flac
+  Recorded live
+
+bach-air-usaf.mp3
+  J. S. Bach, Orchestral Suite No. 3 in D major, BWV 1068: II. Air
+  Performed by United States Air Force Strings
+  Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3
+
+haydn-87-adagio.mp3
+  Joseph Haydn, Symphony No. 87 in A major, Hob. I:87: II. Adagio
+  Performed by Les Arts Florissants
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Les_Arts_Florissants_-_Haydn%27s_Symphony_No._87_in_A_major,_Hob.I-87_-_II._Adagio.ogg
+
+brahms-3-poco-allegretto.mp3
+  Johannes Brahms, Symphony No. 3 in F major, Op. 90: III. Poco allegretto
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Brahms_-_Symphony_No._3_in_F_major,_Op._90_-_III._Poco_allegretto_(Musopen_Symphony).flac
+
+beethoven-pathetique-adagio.mp3
+  Ludwig van Beethoven, Piano Sonata No. 8 in C minor, Op. 13 "Pathétique": II. Adagio cantabile
+  Performed by Paul Pitman
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Beethoven,_Sonata_No._8_in_C_Minor_Pathetique,_Op._13_-_II._Adagio_cantabile.ogg
+
+saint-saens-swan.mp3
+  Camille Saint-Saëns, The Carnival of the Animals: XIII. The Swan
+  Performed by Alisa Weilerstein, cello; Jason Yoder, piano
+  Licence: Public domain (performance and recording: work of the United States White House, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg
+  Recorded live at the White House, 4 November 2009
+  Applause after the music cut
+
+tchaikovsky-andante-cantabile.mp3
+  Pyotr Ilyich Tchaikovsky, String Quartet No. 1, Op. 11: Andante cantabile, for cello and strings
+  Performed by New York Classical Players; Madeline Fayette, cello
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:NYCP_Tchaikovsky_Andante_cantabile.webm
+  Recorded live
+
+rachmaninoff-vespers-fragments.mp3
+  Sergei Rachmaninoff, All-Night Vigil, Op. 37: two fragments
+  Performed by Romanian Radio Academic Choir; Dan Mihai Goia, conductor
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_b9476dbf_32e1_4cbd_844f_54a270421e93
+  Recording © Radio România (SRR), via Culturalia and Europeana
+  Applause after the music cut
+
+tchaikovsky-cherubic-hymn.mp3
+  Pyotr Ilyich Tchaikovsky, Liturgy of St John Chrysostom, Op. 41: Cherubic Hymn
+  Performed by Romanian Radio Academic Choir
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_6e86714c_761e_47d4_ab7c_3e1408104881
+  Recording © Radio România (SRR), via Culturalia and Europeana
+  Applause after the music cut
+
+bortniansky-cherubic-hymn.mp3
+  Dmitry Bortniansky, Cherubic Hymn
+  Performed by Romanian Radio Academic Choir
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_4708fc3d_a0e3_440d_98ac_4fe560d04b77
+  Recording © Radio România (SRR), via Culturalia and Europeana
+  Applause after the music cut
+
+lysenko-sadness.mp3
+  Mykola Lysenko, Elegy "Sadness"
+  Performed by Julija Zavins'ka
+  Licence: CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Lysenko-Sadness_elegy_(piano).ogg
+
+lysenko-lullaby.mp3
+  Mykola Lysenko, By the Cradle (Lullaby)
+  Performed by Zenovija-Anna Danchak
+  Licence: CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Lysenko-Lullaby_(%C2%AB%D0%9F%D1%96%D1%81%D0%BD%D1%8F_%D0%BF%D1%80%D0%B8_%D0%BA%D0%BE%D0%BB%D0%B8%D1%81%D1%86%D1%96%C2%BB).ogg
+
+rachmaninoff-vocalise-viola.mp3
+  Sergei Rachmaninoff, Vocalise, Op. 34 No. 14, for viola and piano
+  Performed by Iulia Adriana Cazacu, viola; Verona Maier, piano
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_e638ceb3_b31e_47db_8022_214e231012fb
+  Recording © Radio România (SRR), via Culturalia and Europeana
+  Applause after the music cut
+
+tchaikovsky-nocturne-cello.mp3
+  Pyotr Ilyich Tchaikovsky, Nocturne in C-sharp minor, Op. 19 No. 4, for cello and piano
+  Performed by Ștefan Cazacu, cello; Steluța Radu, piano
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_4603b87b_1606_44a7_9713_58bf552fad87
+  Recording © Radio România (SRR), via Culturalia and Europeana
+
+glinka-mozart-variations-harp.mp3
+  Mikhail Glinka, Variations on a Theme of Mozart
+  Performed by Ion Ivan Roncea
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://www.europeana.eu/item/937/Culturalia_1f631dec_fc43_42c2_9d55_ce1bbda62a76
+  Recording © Radio România (SRR), via Culturalia and Europeana
+  Applause after the music cut
+
+venu-alap-sashidhar.mp3
+  Traditional (Carnatic), Carnatic alap for venu (excerpt of a concert)
+  Performed by T. Sashidhar, venu; V. V. Ravi, violin
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freesound.org/people/xserra/sounds/125852/
+  Recorded by Xavier Serra
+
+sarod-alap-chordia.mp3
+  Traditional (Hindustani), Hindustani alap for sarod (excerpt of a concert)
+  Performed by Parag Chordia
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freesound.org/people/xserra/sounds/126403/
+  Recorded by Xavier Serra
+
+sitar-alap-ganguly.mp3
+  Traditional (Hindustani), Hindustani alap for sitar (excerpt of a concert)
+  Performed by Sourav Ganguly
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freesound.org/people/xserra/sounds/125985/
+  Recorded by Xavier Serra
+
+veena-nilotpala.mp3
+  Muthuswami Dikshitar, Shri Nilotpala Nayike, raga Ritigaula
+  Performed by L. Ramakrishnan
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/shrInilotpalanayike
+
+guqin-yangguan-sandie.mp3
+  Traditional (Chinese), Yangguan Sandie (Three Refrains on the Yang Pass)
+  Performed by Charlie Huang
+  Licence: CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg
+
+guqin-pei-lan.mp3
+  Traditional (Chinese), Pei Lan (Admiring the Orchid), on silk strings
+  Performed by Charlie Huang
+  Licence: CC BY 2.5
+  https://creativecommons.org/licenses/by/2.5/
+  Source: https://commons.wikimedia.org/wiki/File:Pei_Lan.ogg
+
+gamelan-kraton-2.mp3
+  Traditional (Javanese), Javanese court gamelan, excerpt 2
+  Performed by Musicians of the Kraton Ngayogyakarta
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gamelan_angka_2_Kraton_Ngayogyakarta.ogg
+
+bali-xylophone.mp3
+  Traditional (Balinese), Bali xylophone
+  Performed by Two street musicians, Bali
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Bali_xylophone.ogg
+  Recorded by thedialogueproject
+
+setar-farrokhzadi.mp3
+  Alireza Farrokhzadi, Setar improvisation
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://freesound.org/people/sonsbcnintercultural/sounds/256120/
+
+cheremisinov-crystal-echoes.mp3
+  Sergey Cheremisinov, Crystal Echoes (from the album "Sea & Night")
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Sergey_Cheremisinov/Sea__Night/Sergey_Cheremisinov_-_Sea__Night_-_02_Crystal_Echoes/
+
+cheremisinov-mindful-choice.mp3
+  Sergey Cheremisinov, Mindful Choice (from the album "Metamorphoses")
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Sergey_Cheremisinov/metamorphoses/mindful-choice/
+
+macleod-clean-soul.mp3
+  Kevin MacLeod, Clean Soul (from the collection "Calming")
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Clean_Soul_1388/
+
+macleod-silver-blue-light.mp3
+  Kevin MacLeod, Silver Blue Light (from the collection "Calming")
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Silver_Blue_Light/
+
+ketsa-morning-stillness.mp3
+  Ketsa, Morning Stillness (from the album "Modern Meditations")
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Ketsa/modern-meditations/morning-stillness/
+
+ketsa-meditation.mp3
+  Ketsa, Meditation (from the album "Modern Meditations")
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Ketsa/modern-meditations/meditation-5/
+
+axletree-fath-mo-bhuartha.mp3
+  Axletree, Fath Mo Bhuartha (from "Meditations on a Low Whistle"; a traditional Irish air)
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Axletree/meditations-on-a-low-whistle-atmospheric-flute-ongoing-project/fath-mo-bhuartha-1/
+
+axletree-reservoir-sunset.mp3
+  Axletree, Reservoir Sunset (from the album "Erthe")
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/Axletree/erthe/reservoir-sunset-remastered/
+
+qin-hito-gyokudo.mp3
+  Uragami Gyokudō, Hito (Man's Nature)
+  Performed by Stephen Addiss
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Hito.ogg
+  Recorded live, 1987
+
+marcello-shakuhachi-adagio.mp3
+  Alessandro Marcello, Oboe Concerto in D minor: II. Adagio, played on the shakuhachi
+  Performed by Robin Eve, shakuhachi; Miki Chamber Orchestra
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://archive.org/details/MarcelloShakuhachiConcerto
+  The slow movement, cut from a recording of the whole concerto
+
+koto-hollowell.mp3
+  David Hollowell, Koto Scale Improv
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://archive.org/details/KotoScaleImprov
+
+gilliam-piano-koto.mp3
+  Luke Gilliam, Music for Piano, Koto and Tape
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://freemusicarchive.org/music/luke-gilliam/single/music-for-piano-koto-and-tape/
+
+kora-solo.mp3
+  Ronan Malléjac, Solo kora
+  Licence: CC0 1.0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://freesound.org/people/nome_diva/sounds/585284/
+  Recorded by nome_diva
+
+gesualdo-moro-lasso.mp3
+  Carlo Gesualdo, Madrigals, Book VI (1611): "Moro, lasso, al mio duolo", for five voices
+  Performed by MIT Chamber Chorus; William Cutter, conductor
+  Licence: CC BY-SA 2.0
+  https://creativecommons.org/licenses/by-sa/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg
+
+monteverdi-cor-mio-mentre-vi-miro.mp3
+  Claudio Monteverdi, Madrigals, Book IV (1603): "Cor mio, mentre vi miro"
+  Performed by MIT Chamber Chorus; William Cutter, conductor
+  Licence: CC BY-SA 2.0
+  https://creativecommons.org/licenses/by-sa/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Monteverdi-cor_mio_mentre_vi_miro.ogg
+
+monteverdi-cruda-amarilli.mp3
+  Claudio Monteverdi, Madrigals, Book V (1605): "Cruda Amarilli"
+  Performed by MIT Chamber Chorus; William Cutter, conductor
+  Licence: CC BY-SA 2.0
+  https://creativecommons.org/licenses/by-sa/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Monteverdi_-_cruda_amarilli.ogg
+
+monteverdi-non-si-levava-ancor.mp3
+  Claudio Monteverdi, Madrigals, Book II (1590): "Non si levava ancor l'alba novella"
+  Performed by MIT Chamber Chorus; William Cutter, conductor
+  Licence: CC BY-SA 2.0
+  https://creativecommons.org/licenses/by-sa/2.0/
+  Source: https://commons.wikimedia.org/wiki/File:Monteverdi_-_non_si_levav%27ancor.ogg
+
+purcell-hear-my-prayer.mp3
+  Henry Purcell, "Hear my prayer, O Lord", Z. 15, for eight voices
+  Performed by MIT Chamber Chorus
+  Licence: CC BY-SA 1.0
+  https://creativecommons.org/licenses/by-sa/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Purcell_hear_my_prayer,_o_lord.ogg
+
+beethoven-symphony-5-allegro.mp3
+  Ludwig van Beethoven, Symphony No. 5 in C minor, Op. 67: I. Allegro con brio
+  Performed by Skidmore College Orchestra
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg
+  Cut: the first playing of the exposition (0:00-1:42) is left out, so it starts at the composer's own repeat, with the same opening motif, and runs to the end
+  1.4 s of silence added in front, so the fade-in does not soften the opening motif
+
+beethoven-moonlight-adagio.mp3
+  Ludwig van Beethoven, Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 ("Moonlight"): I. Adagio sostenuto
+  Performed by Paul Pitman
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_'moonlight',_op._27_no._2_-_i._adagio_sostenuto.ogg
+
+beethoven-fur-elise.mp3
+  Ludwig van Beethoven, Bagatelle No. 25 in A minor, WoO 59 ("Für Elise")
+  Performed by eldüendesüarez
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Beethoven_-_Fuer_Elise_(Piano_Performance_by_eldüendesüarez).wav
+
+beethoven-ode-to-joy.mp3
+  Ludwig van Beethoven, Symphony No. 9 in D minor, Op. 125: "Ode to Joy" theme, as the Anthem of Europe
+  Performed by United States Navy Band
+  Licence: Public domain (performance and recording: work of the United States Navy Band, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:European_continental_anthem,_performed_by_the_United_States_Navy_Band.wav
+  Arrangement for band, long version with introduction; the arranger is not named on the page
+
+bach-jesu-joy.mp3
+  J. S. Bach, Cantata "Herz und Mund und Tat und Leben", BWV 147: chorale "Jesus bleibet meine Freude"
+  Performed by Orchestra Gli Armonici
+  Licence: CC0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg
+  Applause after the music cut
+
+bach-toccata-d-minor.mp3
+  J. S. Bach, Toccata and Fugue in D minor, BWV 565: Toccata
+  Performed by Kevin MacLeod
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100350
+  The toccata only: cut at 2:22, where the fugue begins
+  1.4 s of silence added in front, so the fade-in does not soften the opening
+
+pachelbel-canon.mp3
+  Johann Pachelbel, Canon in D major, P. 37
+  Performed by United States Air Force Band, Strolling Strings
+  Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; arrangement (Frank Hudson) likewise; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3
+  Arrangement: Frank Hudson
+  From "The Strolling Strings 50th Anniversary", 2004
+
+vivaldi-winter-allegro.mp3
+  Antonio Vivaldi, Violin Concerto in F minor, RV 297 ("Winter"): I. Allegro non molto
+  Performed by United States Air Force Band, Air Force Strings; Jessica Dan, violin
+  Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_Air_Force_Strings_-_United_States_Air_Force_Band.mp3
+  From "Wintertime", 1999
+
+vivaldi-winter-largo.mp3
+  Antonio Vivaldi, Violin Concerto in F minor, RV 297 ("Winter"): II. Largo
+  Performed by John Harrison, violin; Wichita State University Chamber Players; Robert Turizziani, conductor
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg
+  Live, 6 February 2000
+
+bach-brandenburg-3-allegro.mp3
+  J. S. Bach, Brandenburg Concerto No. 3 in G major, BWV 1048: I. [Allegro]
+  Performed by Advent Chamber Orchestra
+  Licence: CC BY-SA 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/us/
+  Source: https://freemusicarchive.org/music/Advent_Chamber_Orchestra/Selections_from_the_December_2006_Concert/Advent_Chamber_Orchestra_-_03_-_Bach_-_Brandenburg_Concerto_No_3_allegro/
+  Licence: CC BY-SA 3.0 United States
+  Live, December 2006
+
+mozart-symphony-40-allegro.mp3
+  Wolfgang Amadeus Mozart, Symphony No. 40 in G minor, K. 550: I. Molto allegro
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://archive.org/details/MusopenCollectionAsFlac
+
+mozart-figaro-overture.mp3
+  Wolfgang Amadeus Mozart, Le nozze di Figaro, K. 492: Overture
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://archive.org/details/MusopenCollectionAsFlac
+
+mozart-rondo-alla-turca.mp3
+  Wolfgang Amadeus Mozart, Piano Sonata No. 11 in A major, K. 331: III. Rondo alla Turca
+  Performed by Mugur G. Anghelache
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://archive.org/details/pandacd-799-mozart-piano-sonatas
+
+mozart-sonata-facile.mp3
+  Wolfgang Amadeus Mozart, Piano Sonata No. 16 in C major, K. 545: I. Allegro
+  Performed by Mugur G. Anghelache
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://archive.org/details/pandacd-799-mozart-piano-sonatas
+
+grieg-mountain-king.mp3
+  Edvard Grieg, Peer Gynt Suite No. 1, Op. 46: IV. In the Hall of the Mountain King
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://archive.org/details/MusopenCollectionAsFlac
+
+grieg-anitras-dance.mp3
+  Edvard Grieg, Peer Gynt Suite No. 1, Op. 46: III. Anitra's Dance
+  Performed by Musopen Symphony
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://archive.org/details/MusopenCollectionAsFlac
+
+tchaikovsky-waltz-of-the-flowers.mp3
+  Pyotr Ilyich Tchaikovsky, The Nutcracker, Op. 71a: Waltz of the Flowers
+  Performed by United States Air Force Band, Concert Band
+  Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; arrangement (Lawrence Odom) likewise; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3
+  Arrangement for wind band: Lawrence Odom
+  From "Christmas on Stage and Screen", 1996
+
+tchaikovsky-sugar-plum-fairy.mp3
+  Pyotr Ilyich Tchaikovsky, The Nutcracker, Op. 71a: Dance of the Sugar Plum Fairy
+  Performed by Kevin MacLeod
+  Licence: CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100625
+  Slightly arranged by Kevin MacLeod (incompetech.com), "for more punch and bass"
+
+chopin-nocturne-op9-1.mp3
+  Frédéric Chopin, Nocturne in B-flat minor, Op. 9 No. 1
+  Performed by Olga Gurevich (Musopen)
+  Licence: CC0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/musopen-chopin
+
+chopin-waltz-op64-2.mp3
+  Frédéric Chopin, Waltz No. 7 in C-sharp minor, Op. 64 No. 2
+  Performed by Olga Gurevich (Musopen)
+  Licence: CC0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/musopen-chopin
+
+chopin-minute-waltz.mp3
+  Frédéric Chopin, Waltz No. 6 in D-flat major, Op. 64 No. 1 ("Minute")
+  Performed by Olga Gurevich (Musopen)
+  Licence: CC0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/musopen-chopin
+
+chopin-fantaisie-impromptu.mp3
+  Frédéric Chopin, Impromptu No. 4 in C-sharp minor, Op. 66 ("Fantaisie-Impromptu")
+  Performed by Frank Lévy (Musopen)
+  Licence: CC0
+  https://creativecommons.org/publicdomain/zero/1.0/
+  Source: https://archive.org/details/musopen-chopin
+
+chopin-prelude-op28-4.mp3
+  Frédéric Chopin, Prelude in E minor, Op. 28 No. 4
+  Performed by Ivan Ilić
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Ivan_Ilić-Chopin_Prelude_Opus_28_n.4.ogg
+  Recorded in Paris, October 2005
+
+schumann-traumerei.mp3
+  Robert Schumann, Kinderszenen, Op. 15: VII. Träumerei
+  Performed by Musopen (pianist not named)
+  Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg
+
+rachmaninoff-prelude-c-sharp-minor.mp3
+  Sergei Rachmaninoff, Morceaux de fantaisie, Op. 3: No. 2, Prelude in C-sharp minor
+  Performed by Martin Wörner
+  Licence: CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Source: https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_Morceaux_de_fantasie_op._3_No._2_c_sharp_minor.ogg
+  Recording: Tobias Lohner, May 2005
+
+elgar-salut-d-amour.mp3
+  Edward Elgar, Salut d'amour, Op. 12
+  Performed by Emanuel Salvador, violin; Pau Casan, piano
+  Licence: CC BY 3.0
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://commons.wikimedia.org/wiki/File:Edward_Elgar_-_Salut_d'amour,_Op._12_-_Emanuel_Salvador_and_Pau_Casan_(2011).ogg
+
+arirang-army-strings.mp3
+  Traditional (Korean), Arirang, Korean folk song
+  Performed by United States Army Strings, with tenor
+  Licence: Public domain (performance and recording: work of the United States Army Band, a US government work; composition: traditional)
+  https://creativecommons.org/publicdomain/mark/1.0/
+  Source: https://commons.wikimedia.org/wiki/File:Arirang_(USAS).ogg
+  From "The United States Army Strings", 2007

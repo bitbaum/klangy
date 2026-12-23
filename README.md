@@ -1,3 +1,44 @@
 # Klangy
 
-Say what you feel and hear it. A music app for the web.
+Say what you feel and hear it. A music app for the web, at
+<https://klangy.orangecat.ch>. Beta: running, not finished.
+
+- **Listen.** Write "something melancholic for a rainy night, no singing", or
+  press a feeling, and a set is put together. Every offer says why it is there.
+- **Playlists.** Drag, rename, copy, undo, best order, pieces that would fit.
+- **Mix.** Two decks, by hand or by themselves.
+- **Make.** "Moonlight as deep house" is a finished track; every part can be opened.
+
+What it learns of a listener stays in their browser. The recordings are public
+domain, CC0, CC BY or CC BY-SA, each with its source: `player/audio/CREDITS.txt`.
+
+## How it is built
+
+| Where                                                                              | What                                                                    |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [`@bitbaum/soundkit`](https://github.com/bitbaum/kits/tree/main/packages/soundkit) | The engine: sets, likeness, taste, mixing, the studio. Improve it there |
+| `player/`                                                                          | The app a person sees: static files, five languages, no framework       |
+| `app/`, `lib/`                                                                     | The server around it: accounts, health, security headers                |
+| `scripts/stage.mjs`                                                                | Puts `player/` and the two packages it uses into `public/`              |
+
+## Run it
+
+```bash
+pnpm install
+pnpm dev                     # http://localhost:3000
+```
+
+The player needs no database. Accounts do: `cp .env.example .env.local`, fill in
+`DATABASE_URL`, then `pnpm run db:migrate`. `pnpm run verify` is the definition
+of done, and CI runs it verbatim.
+
+The recordings are not in this repository. They are served through this site
+from the origin in `RECORDINGS_ORIGIN` (tlonix.com when it is not set).
+
+### Words
+
+The English page is `player/index.html`; words in scripts go through `t("…")`.
+After changing either: `python3 -I player/tools/i18n/build.py`, translate the new
+keys in `player/i18n/<language>.json`, then the same command with `--build`.
+
+MIT licensed. The recordings keep their own licences.

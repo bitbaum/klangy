@@ -1,0 +1,5034 @@
+{
+ "moods": [
+  "Night",
+  "Rain",
+  "Morning",
+  "Deep"
+ ],
+ "vibes": [
+  "Passionate",
+  "Psychedelic",
+  "Dreamlike",
+  "Melancholic",
+  "Tender",
+  "Serene",
+  "Sacred",
+  "Vast",
+  "Dark",
+  "Playful"
+ ],
+ "genres": [
+  "Classical",
+  "Piano",
+  "Opera",
+  "Choral",
+  "Early music",
+  "World",
+  "Ambient",
+  "Electronic"
+ ],
+ "regions": [
+  "Europe",
+  "Eastern Europe",
+  "Caucasus",
+  "Middle East",
+  "North Africa",
+  "Sub-Saharan Africa",
+  "Central Asia",
+  "South Asia",
+  "East Asia",
+  "Southeast Asia",
+  "North America",
+  "Latin America",
+  "Caribbean",
+  "Oceania"
+ ],
+ "eras": [
+  "Medieval",
+  "Renaissance",
+  "Baroque",
+  "Classical",
+  "Romantic",
+  "Modern",
+  "Contemporary",
+  "Traditional"
+ ],
+ "processing": "Every file here was changed in the same way: re-encoded to MP3 (LAME VBR, 44.1 kHz stereo; measured averages between 41 and 119 kb/s, most between 75 and 100), metadata removed, leading and trailing silence trimmed (and applause after the music, where a credit says so), loudness evened out (EBU R128, -20 LUFS, true peak at most -1.4 dBTP), a 1.5 s fade-in and a 3.5 s fade-out added.",
+ "tracks": [
+  {
+   "id": "bach-goldberg-aria",
+   "title": "Goldberg Variations: Aria",
+   "work": "Goldberg Variations BWV 988: Aria",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/OpenGoldbergVariations",
+   "checked": "2026-12-18",
+   "seconds": 298,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Tender"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Goldberg Variations\", 2012)",
+    "Licence: CC0 1.0 (public domain dedication)"
+   ]
+  },
+  {
+   "id": "satie-gymnopedie-1",
+   "title": "Gymnopédie No. 1",
+   "work": "Gymnopédie No. 1 (\"Lent et douloureux\")",
+   "composer": "Erik Satie",
+   "performer": "Robin Alciatore (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "PD-author, Musopen"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
+   "checked": "2026-12-18",
+   "seconds": 181,
+   "mood": "Rain",
+   "vibes": [
+    "Serene",
+    "Melancholic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.1,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Performed by Robin Alciatore, via Musopen",
+    "Licence: public domain (PD-author, Musopen)"
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op9-2",
+   "title": "Nocturne in E-flat major, Op. 9 No. 2",
+   "composer": "Frédéric Chopin",
+   "performer": "Frank Lévy (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._2_in_E-flat_major,_Op._9_No._2_(Frank_Levy).flac",
+   "checked": "2026-12-18",
+   "seconds": 270,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -18.5,
+    "truePeak": -1.7
+   },
+   "notes": [
+    "Performed by Frank Lévy, for Musopen's \"Set Chopin Free\" (c. 2014)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "debussy-clair-de-lune",
+   "title": "Clair de lune",
+   "work": "Suite bergamasque: Clair de lune",
+   "composer": "Claude Debussy",
+   "performer": "Laurens Goedhart",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg",
+   "checked": "2026-12-18",
+   "seconds": 303,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Tender"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by Laurens Goedhart, 2011",
+    "Licence: CC BY 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "bach-wtc-prelude-1",
+   "title": "Prelude in C major, BWV 846",
+   "work": "The Well-Tempered Clavier, Book 1: Prelude No. 1 in C major, BWV 846",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/bach-well-tempered-clavier-book-1",
+   "checked": "2026-12-18",
+   "seconds": 162,
+   "mood": "Morning",
+   "vibes": [
+    "Serene"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.8,
+    "truePeak": -3.4
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Well-Tempered Clavier\", 2015)",
+    "Licence: released into the public domain by the artist; CC0 1.0 on\nhttps://archive.org/details/OpenWell-TemperedClavier_Book_I and marked\nPublic Domain Mark 1.0 on the audio item below."
+   ]
+  },
+  {
+   "id": "satie-gnossienne-1",
+   "title": "Gnossienne No. 1",
+   "composer": "Erik Satie",
+   "performer": "La Pianista",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Satie_-_Gnossienne_1.ogg",
+   "checked": "2026-12-18",
+   "seconds": 218,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Psychedelic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -18.9,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by La Pianista, 2010",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op37-1",
+   "title": "Nocturne in G minor, Op. 37 No. 1",
+   "composer": "Frédéric Chopin",
+   "performer": "Constantin Stephan (Musopen)",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Chopin-_Nocturne_op._37_no._1.ogg",
+   "checked": "2026-12-18",
+   "seconds": 321,
+   "mood": "Deep",
+   "vibes": [
+    "Melancholic",
+    "Sacred"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.4,
+    "truePeak": -6.5
+   },
+   "notes": [
+    "Performed by Constantin Stephan, via Musopen",
+    "Licence: CC0 1.0"
+   ]
+  },
+  {
+   "id": "debussy-arabesque-1",
+   "title": "Arabesque No. 1",
+   "composer": "Claude Debussy",
+   "performer": "Patrizia Prati",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Claude_Debussy_-_Premi%C3%A8re_Arabesque_-_Patrizia_Prati.ogg",
+   "checked": "2026-12-18",
+   "seconds": 291,
+   "mood": "Morning",
+   "vibes": [
+    "Dreamlike",
+    "Playful"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Performed live by Patrizia Prati, Museo del Romanticismo, Madrid, 2016-05-17",
+    "Licence: CC BY-SA 4.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "bach-goldberg-variation-13",
+   "title": "Goldberg Variations: Variation 13",
+   "work": "Goldberg Variations BWV 988: Variation 13",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/OpenGoldbergVariations",
+   "checked": "2026-12-18",
+   "seconds": 254,
+   "mood": "Rain",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.4,
+    "truePeak": -3.8
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Goldberg Variations\", 2012)",
+    "Licence: CC0 1.0"
+   ]
+  },
+  {
+   "id": "bach-goldberg-variation-15",
+   "title": "Goldberg Variations: Variation 15 (Canone alla Quinta)",
+   "work": "Goldberg Variations BWV 988: Variation 15 (Canone alla Quinta)",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/OpenGoldbergVariations",
+   "checked": "2026-12-18",
+   "seconds": 273,
+   "mood": "Deep",
+   "vibes": [
+    "Melancholic",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.3
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Goldberg Variations\", 2012)",
+    "Licence: CC0 1.0"
+   ]
+  },
+  {
+   "id": "bach-goldberg-variation-21",
+   "title": "Goldberg Variations: Variation 21 (Canone alla Settima)",
+   "work": "Goldberg Variations BWV 988: Variation 21 (Canone alla Settima)",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/OpenGoldbergVariations",
+   "checked": "2026-12-18",
+   "seconds": 235,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Goldberg Variations\", 2012)",
+    "Licence: CC0 1.0"
+   ]
+  },
+  {
+   "id": "bach-wtc-prelude-8",
+   "title": "Prelude in E-flat minor, BWV 853",
+   "work": "The Well-Tempered Clavier, Book 1: Prelude No. 8 in E-flat minor, BWV 853",
+   "composer": "J. S. Bach",
+   "performer": "Kimiko Ishizaka",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/bach-well-tempered-clavier-book-1",
+   "checked": "2026-12-18",
+   "seconds": 238,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by Kimiko Ishizaka (\"The Open Well-Tempered Clavier\", 2015)",
+    "Licence: released into the public domain by the artist; CC0 1.0 on\nhttps://archive.org/details/OpenWell-TemperedClavier_Book_I and marked\nPublic Domain Mark 1.0 on the audio item below."
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op72-1",
+   "title": "Nocturne in E minor, Op. 72 No. 1",
+   "composer": "Frédéric Chopin",
+   "performer": "Luke Faulkner (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._19_in_E_minor,_Op._72_No._1_(Luke_Faulkner).flac",
+   "checked": "2026-12-18",
+   "seconds": 270,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.6
+   },
+   "notes": [
+    "Performed by Luke Faulkner, for Musopen's \"Set Chopin Free\" (c. 2014)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op27-1",
+   "title": "Nocturne in C-sharp minor, Op. 27 No. 1",
+   "composer": "Frédéric Chopin",
+   "performer": "Luke Faulkner (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._7_in_C-sharp_minor,_Op._27_No._1_(Luke_Faulkner).flac",
+   "checked": "2026-12-18",
+   "seconds": 345,
+   "mood": "Deep",
+   "vibes": [
+    "Dark",
+    "Passionate",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.5
+   },
+   "notes": [
+    "Performed by Luke Faulkner, for Musopen's \"Set Chopin Free\" (c. 2014)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "chopin-nocturne-c-sharp-minor",
+   "title": "Nocturne in C-sharp minor, B. 49 (Lento con gran espressione)",
+   "work": "Nocturne in C-sharp minor, B. 49 (\"Lento con gran espressione\")",
+   "composer": "Frédéric Chopin",
+   "performer": "Frank Lévy (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Nocturne_No._20_in_C-sharp_minor,_B._49_(Frank_Levy).flac",
+   "checked": "2026-12-18",
+   "seconds": 222,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -1.7
+   },
+   "notes": [
+    "Performed by Frank Lévy, for Musopen's \"Set Chopin Free\" (c. 2014)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "chopin-prelude-op28-15",
+   "title": "Prelude in D-flat major, Op. 28 No. 15 (\"Raindrop\")",
+   "composer": "Frédéric Chopin",
+   "performer": "Ivan Ilić",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Ivan_Ili%C4%87-Chopin_-_Prelude_no._15_in_D_flat_major.ogg",
+   "checked": "2026-12-18",
+   "seconds": 264,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.4
+   },
+   "notes": [
+    "Performed by Ivan Ilić, Paris, October 2005",
+    "Licence: CC BY 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "debussy-cathedrale-engloutie",
+   "title": "La Cathédrale engloutie",
+   "work": "Préludes, Book 1: La Cathédrale engloutie",
+   "composer": "Claude Debussy",
+   "performer": "Ivan Ilić",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:La_Cath%C3%A9drale_engloutie_-_Claude_Debussy_-_performed_by_Ivan_Ilic.ogg",
+   "checked": "2026-12-18",
+   "seconds": 325,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Vast",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.8
+   },
+   "notes": [
+    "Performed by Ivan Ilić, Paris, April 2006",
+    "Licence: CC BY 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "debussy-danse-sacree",
+   "title": "Danse sacrée",
+   "work": "Danse sacrée (Danses pour harpe et orchestre, L 103)",
+   "composer": "Claude Debussy",
+   "performer": "United States Marine Chamber Orchestra; Karen Grimsey, harp",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the U.S. Marine Band, PD-USGov-Military-Marines; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Danse_Sacr%C3%A9e.ogg",
+   "checked": "2026-12-18",
+   "seconds": 290,
+   "mood": "Morning",
+   "vibes": [
+    "Dreamlike",
+    "Sacred",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "harp",
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.1
+   },
+   "notes": [
+    "Performed by the United States Marine Chamber Orchestra, Jason K. Fettig,\nconductor, Karen Grimsey, harp, 2010-08-14",
+    "Licence: public domain (performance and recording: work of the U.S. Marine Band,\nPD-USGov-Military-Marines; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "grieg-morning-mood",
+   "title": "Peer Gynt Suite No. 1: Morning Mood",
+   "work": "Peer Gynt Suite No. 1, Op. 46: Morning Mood",
+   "composer": "Edvard Grieg",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_I._Morning_Mood_(Musopen_Symphony).flac",
+   "checked": "2026-12-18",
+   "seconds": 228,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Vast"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -1.6
+   },
+   "notes": [
+    "Performed by the Musopen Symphony (2012)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "grieg-holberg-air",
+   "title": "Holberg Suite, Op. 40: Air",
+   "work": "Holberg Suite (\"From Holberg's Time\"), Op. 40: Air",
+   "composer": "Edvard Grieg",
+   "performer": "United States Marine Chamber Orchestra",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the U.S. Marine Band, PD-USGov-Military-Marines; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Grieg's_Suite_for_Strings,_Op._40,_%22From_Holberg%E2%80%99s_Time%22_-_IV._Air_-_Chamber_Orchestra_-_United_States_Marine_Band.mp3",
+   "checked": "2026-12-18",
+   "seconds": 317,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.7
+   },
+   "notes": [
+    "Performed by the United States Marine Chamber Orchestra, Jason K. Fettig,\nconductor, 2013-08-17",
+    "Licence: public domain (performance and recording: work of the U.S. Marine Band,\nPD-USGov-Military-Marines; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "schubert-sonata-d664-andante",
+   "title": "Piano Sonata in A major, D. 664: Andante",
+   "composer": "Franz Schubert",
+   "performer": "Paul Pitman (Musopen)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Schubert_-_Piano_Sonata_No._13_in_A_major,_D664_-_II._Andante_(Paul_Pitman).flac",
+   "checked": "2026-12-18",
+   "seconds": 289,
+   "mood": "Morning",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.5
+   },
+   "notes": [
+    "Performed by Paul Pitman, via Musopen (2012)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "suk-meditation",
+   "title": "Meditation on the Old Czech Chorale \"St Wenceslas\", Op. 35a",
+   "composer": "Josef Suk",
+   "performer": "Musopen String Quartet",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old, Suk died 1935"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Suk_-_Meditation_on_the_Old_Czech_Chorale_Saint_Wenceslas,_Op._35a_(Musopen_String_Quartet).flac",
+   "checked": "2026-12-18",
+   "seconds": 405,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Passionate",
+    "Vast"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "string quartet"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Performed by the Musopen String Quartet (2012)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old,\nSuk died 1935)"
+   ]
+  },
+  {
+   "id": "scott-buckley-sleep",
+   "title": "Sleep",
+   "work": "Sleep (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/sleep/",
+   "checked": "2026-12-18",
+   "seconds": 181,
+   "mood": "Night",
+   "vibes": [
+    "Serene",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -6.5
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-she-moved-mountains",
+   "title": "She Moved Mountains",
+   "work": "She Moved Mountains (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/she-moved-mountains/",
+   "checked": "2026-12-18",
+   "seconds": 306,
+   "mood": "Night",
+   "vibes": [
+    "Vast",
+    "Passionate"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.4
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-the-long-dark",
+   "title": "The Long Dark",
+   "work": "The Long Dark (2023)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/the-long-dark/",
+   "checked": "2026-12-18",
+   "seconds": 438,
+   "mood": "Deep",
+   "vibes": [
+    "Dark",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.8
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-petrichor",
+   "title": "Petrichor",
+   "work": "Petrichor (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/petrichor/",
+   "checked": "2026-12-18",
+   "seconds": 269,
+   "mood": "Rain",
+   "vibes": [
+    "Tender",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -6.5
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-tears-in-rain",
+   "title": "Tears in Rain",
+   "work": "Tears in Rain (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/tears-in-rain/",
+   "checked": "2026-12-18",
+   "seconds": 335,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -5
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-borealis",
+   "title": "Borealis",
+   "work": "Borealis (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/borealis/",
+   "checked": "2026-12-18",
+   "seconds": 389,
+   "mood": "Morning",
+   "vibes": [
+    "Vast",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.5
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-hymn-to-the-dawn",
+   "title": "Hymn to the Dawn",
+   "work": "Hymn to the Dawn (2022)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/hymn-to-the-dawn/",
+   "checked": "2026-12-18",
+   "seconds": 417,
+   "mood": "Morning",
+   "vibes": [
+    "Vast",
+    "Sacred"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.5
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-candlepower",
+   "title": "Candlepower",
+   "work": "Candlepower (from the album \"Divider\", 2011)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/divider/",
+   "checked": "2026-12-18",
+   "seconds": 335,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Serene"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-cylinder-five",
+   "title": "Cylinder Five",
+   "work": "Cylinder Five (from the album \"Cylinders\", 2014)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/cylinders/",
+   "checked": "2026-12-18",
+   "seconds": 174,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Melancholic"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -7.3
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-cylinder-four",
+   "title": "Cylinder Four",
+   "work": "Cylinder Four (from the album \"Cylinders\", 2014)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/cylinders/",
+   "checked": "2026-12-18",
+   "seconds": 177,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -6.4
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "lee-rosevere-cloudloop",
+   "title": "Cloudloop",
+   "work": "Cloudloop (from \"Music For Podcasts 6\", 2019)",
+   "composer": "Lee Rosevere",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://archive.org/details/leerosevere_musicforpodcasts_6",
+   "checked": "2026-12-18",
+   "seconds": 296,
+   "mood": "Morning",
+   "vibes": [
+    "Dreamlike",
+    "Playful"
+   ],
+   "genres": [
+    "Electronic",
+    "Ambient"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.1
+   },
+   "notes": [
+    "Performed by Lee Rosevere",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "lee-rosevere-decompress",
+   "title": "Decompress",
+   "work": "Decompress (from \"Music For Podcasts 5\", 2018)",
+   "composer": "Lee Rosevere",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://archive.org/details/leerosevere_musicforpodcasts_5",
+   "checked": "2026-12-18",
+   "seconds": 240,
+   "mood": "Rain",
+   "vibes": [
+    "Serene",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Electronic",
+    "Ambient"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.4
+   },
+   "notes": [
+    "Performed by Lee Rosevere",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "gesualdo-tenebrae-omnes-amici-mei",
+   "title": "Tenebrae Responsoria, Good Friday 1: Omnes amici mei",
+   "work": "Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 1: Omnes amici mei (respond and verse, published as two tracks, joined into one file)",
+   "composer": "Carlo Gesualdo",
+   "performer": "Collegium Cantorum",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://archive.org/details/jamendo-118892",
+   "checked": "2026-12-18",
+   "seconds": 175,
+   "mood": "Night",
+   "vibes": [
+    "Passionate",
+    "Sacred",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.1
+   },
+   "notes": [
+    "Performed by Collegium Cantorum (album \"Sjöberg | Gesualdo | Rheinberger\", Jamendo,\n2013)",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "gesualdo-tenebrae-velum-templi",
+   "title": "Tenebrae Responsoria, Good Friday 2: Velum templi",
+   "work": "Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 2: Velum templi (respond and verse, published as two tracks, joined into one file)",
+   "composer": "Carlo Gesualdo",
+   "performer": "Collegium Cantorum",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://archive.org/details/jamendo-118892",
+   "checked": "2026-12-18",
+   "seconds": 160,
+   "mood": "Deep",
+   "vibes": [
+    "Passionate",
+    "Sacred",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.9
+   },
+   "notes": [
+    "Performed by Collegium Cantorum (album \"Sjöberg | Gesualdo | Rheinberger\", Jamendo,\n2013)",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "gesualdo-tenebrae-tamquam-ad-latronem",
+   "title": "Tenebrae Responsoria, Good Friday 4: Tamquam ad latronem",
+   "work": "Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 4: Tamquam ad latronem",
+   "composer": "Carlo Gesualdo",
+   "performer": "Collegium Cantorum",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://archive.org/details/jamendo-118892",
+   "checked": "2026-12-18",
+   "seconds": 120,
+   "mood": "Rain",
+   "vibes": [
+    "Passionate",
+    "Sacred",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by Collegium Cantorum (album \"Sjöberg | Gesualdo | Rheinberger\", Jamendo,\n2013)",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "gesualdo-tenebrae-tenebrae-factae-sunt",
+   "title": "Tenebrae Responsoria, Good Friday 5: Tenebrae factae sunt",
+   "work": "Tenebrae Responsoria (1611), Feria VI (Good Friday), Responsory 5: Tenebrae factae sunt",
+   "composer": "Carlo Gesualdo",
+   "performer": "Collegium Cantorum",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://archive.org/details/jamendo-118892",
+   "checked": "2026-12-18",
+   "seconds": 225,
+   "mood": "Deep",
+   "vibes": [
+    "Passionate",
+    "Sacred",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.3
+   },
+   "notes": [
+    "Performed by Collegium Cantorum (album \"Sjöberg | Gesualdo | Rheinberger\", Jamendo,\n2013)",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "tallis-lamentations-1",
+   "title": "Lamentations of Jeremiah I",
+   "work": "Lamentations of Jeremiah I (\"Incipit lamentatio\")",
+   "composer": "Thomas Tallis",
+   "performer": "The Tudor Consort",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://freemusicarchive.org/music/The_Tudor_Consort/Live_in_Concert/07_Lamentations_I/",
+   "checked": "2026-12-18",
+   "seconds": 532,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Melancholic",
+    "Vast"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by The Tudor Consort, Wellington (album \"Live in Concert\", Free Music\nArchive, 2010)",
+    "Licence: CC BY 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "lobo-versa-est-in-luctum",
+   "title": "Versa est in luctum",
+   "work": "\"Versa est in luctum\" (1602)",
+   "composer": "Alonso Lobo",
+   "performer": "The Tudor Consort",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://freemusicarchive.org/music/The_Tudor_Consort/Live_in_Concert/06_Versa_est_in_Luctum/",
+   "checked": "2026-12-18",
+   "seconds": 281,
+   "mood": "Night",
+   "vibes": [
+    "Sacred",
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -4.5
+   },
+   "notes": [
+    "Performed by The Tudor Consort, Wellington (album \"Live in Concert\", Free Music\nArchive, 2010)",
+    "Licence: CC BY 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "satie-gnossienne-3",
+   "title": "Gnossienne No. 3",
+   "composer": "Erik Satie",
+   "performer": "La Pianista",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gnossienne_3_(Satie).ogg",
+   "checked": "2026-12-18",
+   "seconds": 163,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Psychedelic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by La Pianista, 2010",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "satie-gnossienne-5",
+   "title": "Gnossienne No. 5",
+   "composer": "Erik Satie",
+   "performer": "La Pianista",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gnossienne_5_(Satie).ogg",
+   "checked": "2026-12-18",
+   "seconds": 172,
+   "mood": "Morning",
+   "vibes": [
+    "Playful",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.7
+   },
+   "notes": [
+    "Performed by La Pianista, 2010",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "satie-gnossienne-4",
+   "title": "Gnossienne No. 4",
+   "composer": "Erik Satie",
+   "performer": "La Pianista",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gnossienne_4_(Satie).ogg",
+   "checked": "2026-12-18",
+   "seconds": 139,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Psychedelic",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by La Pianista, 2010",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "satie-gymnopedie-3",
+   "title": "Gymnopédie No. 3",
+   "composer": "Erik Satie",
+   "performer": "Teknopazzo",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_no.3.ogg",
+   "checked": "2026-12-18",
+   "seconds": 156,
+   "mood": "Rain",
+   "vibes": [
+    "Serene",
+    "Melancholic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.7
+   },
+   "notes": [
+    "Performed by Teknopazzo (Wikimedia Commons user)",
+    "Licence: CC0 1.0"
+   ]
+  },
+  {
+   "id": "debussy-reflets-dans-l-eau",
+   "title": "Images I: Reflets dans l'eau",
+   "work": "Images, Book 1: Reflets dans l'eau",
+   "composer": "Claude Debussy",
+   "performer": "Giorgi Latso",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Debussy_,_Reflets_dans_l%27eau.ogg",
+   "checked": "2026-12-18",
+   "seconds": 326,
+   "mood": "Rain",
+   "vibes": [
+    "Dreamlike",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Performed by Giorgi Latso, recorded 2017-05-13",
+    "Licence: CC BY-SA 4.0 (performance); composition public domain",
+    "Note: the applause at the end of the recording was cut."
+   ]
+  },
+  {
+   "id": "ravel-oiseaux-tristes",
+   "title": "Miroirs: Oiseaux tristes",
+   "work": "Miroirs: II. Oiseaux tristes",
+   "composer": "Maurice Ravel",
+   "performer": "Olena Havyuk-Sheremet",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Miroirs_-_2._Oiseaux_tristes.flac",
+   "checked": "2026-12-18",
+   "seconds": 214,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -1.6
+   },
+   "notes": [
+    "Performed by Olena Havyuk-Sheremet, Lviv Conservatory, recorded 2014-04-01",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "ravel-la-vallee-des-cloches",
+   "title": "Miroirs: La vallée des cloches",
+   "work": "Miroirs: V. La vallée des cloches",
+   "composer": "Maurice Ravel",
+   "performer": "Olena Havyuk-Sheremet",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Miroirs_-_5._La_vall%C3%A9e_des_cloches.flac",
+   "checked": "2026-12-18",
+   "seconds": 283,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Performed by Olena Havyuk-Sheremet, Lviv Conservatory, recorded 2014-04-01",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "ravel-valses-nobles-assez-lent",
+   "title": "Valses nobles et sentimentales: Assez lent",
+   "work": "Valses nobles et sentimentales: II. Assez lent",
+   "composer": "Maurice Ravel",
+   "performer": "Judit Casals (ESMUC)",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Ravel_ValsesNoblesEtSentimentales_AssezLent_Esmuc.flac",
+   "checked": "2026-12-18",
+   "seconds": 158,
+   "mood": "Morning",
+   "vibes": [
+    "Dreamlike",
+    "Tender",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Performed by Judit Casals, Escola Superior de Música de Catalunya (ESMUC), 2023",
+    "Licence: CC BY-SA 4.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "ravel-le-gibet",
+   "title": "Gaspard de la nuit: Le Gibet",
+   "work": "Gaspard de la nuit: II. Le Gibet",
+   "composer": "Maurice Ravel",
+   "performer": "OE1FEU",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel-_Gaspard_de_la_Nuit-_II_Le_Gibet.flac",
+   "checked": "2026-12-18",
+   "seconds": 423,
+   "mood": "Deep",
+   "vibes": [
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.7
+   },
+   "notes": [
+    "Performed by OE1FEU (Wikimedia Commons user), recorded 2020-04-03",
+    "Licence: CC BY-SA 4.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "bach-cello-suite-1-prelude",
+   "title": "Cello Suite No. 1, BWV 1007: Prelude",
+   "work": "Cello Suite No. 1 in G major, BWV 1007: Prelude",
+   "composer": "J. S. Bach",
+   "performer": "John Michel",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:JOHN_MICHEL_CELLO-J_S_BACH_CELLO_SUITE_1_in_G_Prelude.ogg",
+   "checked": "2026-12-18",
+   "seconds": 130,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Vast"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "cello"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.3
+   },
+   "notes": [
+    "Performed by John Michel, cello",
+    "Licence: CC BY-SA 3.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "haydn-lark-adagio",
+   "title": "String Quartet Op. 64 No. 5 \"The Lark\": Adagio cantabile",
+   "work": "String Quartet in D major, Op. 64 No. 5 \"The Lark\": II. Adagio cantabile",
+   "composer": "Joseph Haydn",
+   "performer": "Musopen String Quartet",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Haydn_-_String_Quartet,_Op._64_No._5_in_D_major_%27The_Lark%27_-_II._Adagio._Cantabile_(Musopen_String_Quartet).flac",
+   "checked": "2026-12-18",
+   "seconds": 290,
+   "mood": "Morning",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "string quartet"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Performed by the Musopen String Quartet (2012)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "borodin-notturno",
+   "title": "String Quartet No. 2: Notturno",
+   "work": "String Quartet No. 2 in D major: III. Notturno (Andante)",
+   "composer": "Alexander Borodin",
+   "performer": "Musopen String Quartet",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._2_in_D_major_-_III._Notturno._Andante_(Musopen_String_Quartet).flac",
+   "checked": "2026-12-18",
+   "seconds": 546,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Passionate",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "string quartet"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by the Musopen String Quartet (2012)",
+    "Licence: public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "abing-erquan-yingyue",
+   "title": "Erquan Yingyue (The Moon Reflected in the Second Spring)",
+   "work": "Erquan Yingyue (\"The Moon Reflected in the Second Spring\"), for erhu",
+   "composer": "Abing (Hua Yanjun)",
+   "performer": "Zhang Peijian",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:%E4%BA%8C%E6%B3%89%E6%98%A0%E6%9C%88.ogg",
+   "checked": "2026-12-18",
+   "seconds": 268,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "East Asia",
+   "era": "Modern",
+   "instruments": [
+    "erhu"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5
+   },
+   "notes": [
+    "Performed by Zhang Peijian; recorded by David290",
+    "Licence: CC BY-SA 4.0 (performance); composition public domain"
+   ]
+  },
+  {
+   "id": "sergo-tel-duduk-improvisation",
+   "title": "Duduk Improvisation 2",
+   "work": "\"duduk-improvisation2\" (album \"April\", Jamendo, 2010)",
+   "composer": "SERGO.TEL",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:SERGO.TEL_-_April_-_duduk-improvisation2.ogg",
+   "checked": "2026-12-18",
+   "seconds": 177,
+   "mood": "Deep",
+   "vibes": [
+    "Melancholic",
+    "Vast"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "Caucasus",
+   "era": "Contemporary",
+   "instruments": [
+    "duduk"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -5.9
+   },
+   "notes": [
+    "Performed by SERGO.TEL, duduk",
+    "Licence: CC BY 3.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-cirrus",
+   "title": "Cirrus",
+   "work": "Cirrus (2023)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/cirrus/",
+   "checked": "2026-12-18",
+   "seconds": 417,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.4
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-decoherence",
+   "title": "Decoherence",
+   "work": "Decoherence (2022)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/decoherence/",
+   "checked": "2026-12-18",
+   "seconds": 615,
+   "mood": "Deep",
+   "vibes": [
+    "Vast",
+    "Psychedelic",
+    "Dark"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.3
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-meanwhile",
+   "title": "Meanwhile",
+   "work": "Meanwhile (2025)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/meanwhile/",
+   "checked": "2026-12-18",
+   "seconds": 324,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Tender"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -5.7
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "scott-buckley-there-is-a-place",
+   "title": "There Is a Place",
+   "work": "There Is a Place (2019)",
+   "composer": "Scott Buckley",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://www.scottbuckley.com.au/library/there-is-a-place/",
+   "checked": "2026-12-18",
+   "seconds": 321,
+   "mood": "Night",
+   "vibes": [
+    "Serene",
+    "Tender"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Oceania",
+   "era": "Contemporary",
+   "instruments": [
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.8
+   },
+   "notes": [
+    "Performed by Scott Buckley",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-readers-do-you-read",
+   "title": "Readers! Do You Read?",
+   "work": "Readers! Do You Read? (from the album \"Reappear\", 2012)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/reappear/",
+   "checked": "2026-12-18",
+   "seconds": 303,
+   "mood": "Rain",
+   "vibes": [
+    "Dreamlike",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.1
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-is-that-you-or-are-you-you",
+   "title": "Is That You or Are You You?",
+   "work": "Is That You or Are You You? (from the album \"Reappear\", 2012)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/reappear/",
+   "checked": "2026-12-18",
+   "seconds": 299,
+   "mood": "Night",
+   "vibes": [
+    "Playful",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -7.4
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "chris-zabriskie-cylinder-two",
+   "title": "Cylinder Two",
+   "work": "Cylinder Two (from the album \"Cylinders\", 2014)",
+   "composer": "Chris Zabriskie",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://chriszabriskie.com/cylinders/",
+   "checked": "2026-12-18",
+   "seconds": 228,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.9
+   },
+   "notes": [
+    "Performed by Chris Zabriskie",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "lee-rosevere-featherlight",
+   "title": "Featherlight",
+   "work": "Featherlight (from \"Music For Podcasts\", 2015)",
+   "composer": "Lee Rosevere",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://archive.org/details/MusicForPodcasts01",
+   "checked": "2026-12-18",
+   "seconds": 431,
+   "mood": "Night",
+   "vibes": [
+    "Serene",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.8
+   },
+   "notes": [
+    "Performed by Lee Rosevere",
+    "Licence: CC BY 3.0"
+   ]
+  },
+  {
+   "id": "lee-rosevere-thoughtful",
+   "title": "Thoughtful",
+   "work": "Thoughtful (from \"Music For Podcasts 2\", 2016)",
+   "composer": "Lee Rosevere",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://archive.org/details/MusicForPodcasts02",
+   "checked": "2026-12-18",
+   "seconds": 238,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -6.2
+   },
+   "notes": [
+    "Performed by Lee Rosevere",
+    "Licence: CC BY 3.0"
+   ]
+  },
+  {
+   "id": "lee-rosevere-how-i-used-to-see-the-stars",
+   "title": "How I Used To See The Stars",
+   "work": "How I Used To See The Stars (from \"Music For Podcasts 4\", 2017)",
+   "composer": "Lee Rosevere",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://archive.org/details/MusicForPodcasts04",
+   "checked": "2026-12-18",
+   "seconds": 278,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient",
+    "Electronic"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.4
+   },
+   "notes": [
+    "Performed by Lee Rosevere",
+    "Licence: CC BY 3.0"
+   ]
+  },
+  {
+   "id": "dvorak-song-to-the-moon",
+   "title": "Rusalka: Song to the Moon",
+   "work": "Rusalka, Op. 114: \"Song to the Moon\" (Měsíčku na nebi hlubokém)",
+   "composer": "Antonín Dvořák",
+   "performer": "United States Navy Band; Susan Kavinski, soprano",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Navy Band, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:%22Song_to_the_Moon%22_from_Dvo%C5%99%C3%A1k%27s_Rusalka_-_United_States_Navy_Band.ogg",
+   "checked": "2026-12-23",
+   "seconds": 394,
+   "mood": "Night",
+   "vibes": [
+    "Passionate",
+    "Dreamlike",
+    "Tender"
+   ],
+   "genres": [
+    "Opera",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "voice",
+    "wind band"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -4
+   }
+  },
+  {
+   "id": "handel-ombra-mai-fu",
+   "title": "Serse: Ombra mai fu",
+   "work": "Serse, HWV 40: \"Ombra mai fu\"",
+   "composer": "George Frideric Handel",
+   "performer": "Les Arts Florissants; Lea Desandre, mezzo-soprano",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Les_Arts_Florissants_-_Handel%27s_Serse,_HWV_40_-_Ombra_mai_fu.ogg",
+   "checked": "2026-12-23",
+   "seconds": 175,
+   "mood": "Deep",
+   "vibes": [
+    "Serene",
+    "Tender"
+   ],
+   "genres": [
+    "Opera",
+    "Early music"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "voice",
+    "string orchestra"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   }
+  },
+  {
+   "id": "mendelssohn-scottish-adagio",
+   "title": "Symphony No. 3 \"Scottish\": Adagio",
+   "work": "Symphony No. 3 in A minor, Op. 56 \"Scottish\": III. Adagio",
+   "composer": "Felix Mendelssohn",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._3_in_A_minor,_Op._56_%27Scottish%27_-_III._Adagio_(Musopen_Symphony).flac",
+   "checked": "2026-12-23",
+   "seconds": 567,
+   "mood": "Deep",
+   "vibes": [
+    "Vast",
+    "Passionate",
+    "Melancholic"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   }
+  },
+  {
+   "id": "dvorak-american-lento",
+   "title": "String Quartet No. 12 \"American\": Lento",
+   "work": "String Quartet No. 12 in F major, Op. 96 \"American\": II. Lento",
+   "composer": "Antonín Dvořák",
+   "performer": "Musopen String Quartet",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Dvo%C5%99%C3%A1k_-_String_Quartet_No._12_in_F_major,_Op._96_%27American%27_-_II._Lento_(Musopen_String_Quartet).flac",
+   "checked": "2026-12-23",
+   "seconds": 469,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "string quartet"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   }
+  },
+  {
+   "id": "mahler-ich-bin-der-welt",
+   "title": "Ich bin der Welt abhanden gekommen",
+   "work": "Rückert-Lieder: \"Ich bin der Welt abhanden gekommen\"",
+   "composer": "Gustav Mahler",
+   "performer": "United States Navy Band; Susan Kavinski, soprano",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Navy Band, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:%22Ich_bin_der_Welt_abhanden_gekommen%22_from_R%C3%BCckert-Lieder_-_United_States_Navy_Band.ogg",
+   "checked": "2026-12-23",
+   "seconds": 356,
+   "mood": "Deep",
+   "vibes": [
+    "Serene",
+    "Melancholic",
+    "Vast"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Modern",
+   "instruments": [
+    "voice",
+    "wind band"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.6
+   }
+  },
+  {
+   "id": "purcell-o-let-me-weep",
+   "title": "The Fairy Queen: O let me weep",
+   "work": "The Fairy Queen, Z. 629, Act V: \"O let me weep\" (The Plaint)",
+   "composer": "Henry Purcell",
+   "performer": "ESMUC early music choir and orchestra",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActV_OLetMeWeep_Z629_Esmuc.flac",
+   "checked": "2026-12-23",
+   "seconds": 383,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Dark"
+   ],
+   "genres": [
+    "Opera",
+    "Early music"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "voice",
+    "string orchestra"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Recorded live"
+   ]
+  },
+  {
+   "id": "bach-air-usaf",
+   "title": "Orchestral Suite No. 3: Air",
+   "work": "Orchestral Suite No. 3 in D major, BWV 1068: II. Air",
+   "composer": "J. S. Bach",
+   "performer": "United States Air Force Strings",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Air Force Band, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Air_-_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+   "checked": "2026-12-23",
+   "seconds": 174,
+   "mood": "Deep",
+   "vibes": [
+    "Serene",
+    "Sacred"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -7.2
+   }
+  },
+  {
+   "id": "haydn-87-adagio",
+   "title": "Symphony No. 87: Adagio",
+   "work": "Symphony No. 87 in A major, Hob. I:87: II. Adagio",
+   "composer": "Joseph Haydn",
+   "performer": "Les Arts Florissants",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Les_Arts_Florissants_-_Haydn%27s_Symphony_No._87_in_A_major,_Hob.I-87_-_II._Adagio.ogg",
+   "checked": "2026-12-23",
+   "seconds": 394,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Playful"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.6
+   }
+  },
+  {
+   "id": "brahms-3-poco-allegretto",
+   "title": "Symphony No. 3: Poco allegretto",
+   "work": "Symphony No. 3 in F major, Op. 90: III. Poco allegretto",
+   "composer": "Johannes Brahms",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Brahms_-_Symphony_No._3_in_F_major,_Op._90_-_III._Poco_allegretto_(Musopen_Symphony).flac",
+   "checked": "2026-12-23",
+   "seconds": 368,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.6
+   }
+  },
+  {
+   "id": "beethoven-pathetique-adagio",
+   "title": "Sonata \"Pathétique\": Adagio cantabile",
+   "work": "Piano Sonata No. 8 in C minor, Op. 13 \"Pathétique\": II. Adagio cantabile",
+   "composer": "Ludwig van Beethoven",
+   "performer": "Paul Pitman",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Beethoven,_Sonata_No._8_in_C_Minor_Pathetique,_Op._13_-_II._Adagio_cantabile.ogg",
+   "checked": "2026-12-23",
+   "seconds": 297,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Serene",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   }
+  },
+  {
+   "id": "saint-saens-swan",
+   "title": "The Swan",
+   "work": "The Carnival of the Animals: XIII. The Swan",
+   "composer": "Camille Saint-Saëns",
+   "performer": "Alisa Weilerstein, cello; Jason Yoder, piano",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States White House, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:20091104_Alisa_Weilerstein_and_Jason_Yoder_-_Saint_Sa%C3%ABns%27_The_Swan.ogg",
+   "checked": "2026-12-23",
+   "seconds": 152,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   },
+   "notes": [
+    "Recorded live at the White House, 4 November 2009",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "tchaikovsky-andante-cantabile",
+   "title": "Andante cantabile",
+   "work": "String Quartet No. 1, Op. 11: Andante cantabile, for cello and strings",
+   "composer": "Pyotr Ilyich Tchaikovsky",
+   "performer": "New York Classical Players; Madeline Fayette, cello",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:NYCP_Tchaikovsky_Andante_cantabile.webm",
+   "checked": "2026-12-23",
+   "seconds": 473,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Melancholic"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "cello",
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   },
+   "notes": [
+    "Recorded live"
+   ]
+  },
+  {
+   "id": "rachmaninoff-vespers-fragments",
+   "title": "All-Night Vigil: two fragments",
+   "work": "All-Night Vigil, Op. 37: two fragments",
+   "composer": "Sergei Rachmaninoff",
+   "performer": "Romanian Radio Academic Choir; Dan Mihai Goia, conductor",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_b9476dbf_32e1_4cbd_844f_54a270421e93",
+   "checked": "2026-12-23",
+   "seconds": 258,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Vast"
+   ],
+   "genres": [
+    "Choral",
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Modern",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.1
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "tchaikovsky-cherubic-hymn",
+   "title": "Liturgy of St John Chrysostom: Cherubic Hymn",
+   "work": "Liturgy of St John Chrysostom, Op. 41: Cherubic Hymn",
+   "composer": "Pyotr Ilyich Tchaikovsky",
+   "performer": "Romanian Radio Academic Choir",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_6e86714c_761e_47d4_ab7c_3e1408104881",
+   "checked": "2026-12-23",
+   "seconds": 296,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Serene"
+   ],
+   "genres": [
+    "Choral",
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "bortniansky-cherubic-hymn",
+   "title": "Cherubic Hymn",
+   "composer": "Dmitry Bortniansky",
+   "performer": "Romanian Radio Academic Choir",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_4708fc3d_a0e3_440d_98ac_4fe560d04b77",
+   "checked": "2026-12-23",
+   "seconds": 218,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Serene"
+   ],
+   "genres": [
+    "Choral",
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Classical",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20.2,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "lysenko-sadness",
+   "title": "Elegy \"Sadness\"",
+   "composer": "Mykola Lysenko",
+   "performer": "Julija Zavins'ka",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Lysenko-Sadness_elegy_(piano).ogg",
+   "checked": "2026-12-23",
+   "seconds": 180,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.4
+   }
+  },
+  {
+   "id": "lysenko-lullaby",
+   "title": "By the Cradle (Lullaby)",
+   "composer": "Mykola Lysenko",
+   "performer": "Zenovija-Anna Danchak",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Lysenko-Lullaby_(%C2%AB%D0%9F%D1%96%D1%81%D0%BD%D1%8F_%D0%BF%D1%80%D0%B8_%D0%BA%D0%BE%D0%BB%D0%B8%D1%81%D1%86%D1%96%C2%BB).ogg",
+   "checked": "2026-12-23",
+   "seconds": 300,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.7
+   }
+  },
+  {
+   "id": "rachmaninoff-vocalise-viola",
+   "title": "Vocalise",
+   "work": "Vocalise, Op. 34 No. 14, for viola and piano",
+   "composer": "Sergei Rachmaninoff",
+   "performer": "Iulia Adriana Cazacu, viola; Verona Maier, piano",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_e638ceb3_b31e_47db_8022_214e231012fb",
+   "checked": "2026-12-23",
+   "seconds": 257,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Modern",
+   "instruments": [
+    "viola",
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.1
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "tchaikovsky-nocturne-cello",
+   "title": "Nocturne, Op. 19 No. 4",
+   "work": "Nocturne in C-sharp minor, Op. 19 No. 4, for cello and piano",
+   "composer": "Pyotr Ilyich Tchaikovsky",
+   "performer": "Ștefan Cazacu, cello; Steluța Radu, piano",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_4603b87b_1606_44a7_9713_58bf552fad87",
+   "checked": "2026-12-23",
+   "seconds": 217,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "cello",
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.4
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana"
+   ]
+  },
+  {
+   "id": "glinka-mozart-variations-harp",
+   "title": "Variations on a Theme of Mozart",
+   "composer": "Mikhail Glinka",
+   "performer": "Ion Ivan Roncea",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://www.europeana.eu/item/937/Culturalia_1f631dec_fc43_42c2_9d55_ce1bbda62a76",
+   "checked": "2026-12-23",
+   "seconds": 305,
+   "mood": "Morning",
+   "vibes": [
+    "Playful",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Eastern Europe",
+   "era": "Romantic",
+   "instruments": [
+    "harp"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.3
+   },
+   "notes": [
+    "Recording © Radio România (SRR), via Culturalia and Europeana",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "venu-alap-sashidhar",
+   "title": "Alap on the bamboo flute",
+   "work": "Carnatic alap for venu (excerpt of a concert)",
+   "composer": "Traditional (Carnatic)",
+   "performer": "T. Sashidhar, venu; V. V. Ravi, violin",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freesound.org/people/xserra/sounds/125852/",
+   "checked": "2026-12-23",
+   "seconds": 313,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "South Asia",
+   "era": "Traditional",
+   "instruments": [
+    "bamboo flute",
+    "violin"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -7.2
+   },
+   "notes": [
+    "Recorded by Xavier Serra"
+   ]
+  },
+  {
+   "id": "sarod-alap-chordia",
+   "title": "Alap on the sarod",
+   "work": "Hindustani alap for sarod (excerpt of a concert)",
+   "composer": "Traditional (Hindustani)",
+   "performer": "Parag Chordia",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freesound.org/people/xserra/sounds/126403/",
+   "checked": "2026-12-23",
+   "seconds": 172,
+   "mood": "Night",
+   "vibes": [
+    "Vast",
+    "Serene"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "South Asia",
+   "era": "Traditional",
+   "instruments": [
+    "sarod"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.1
+   },
+   "notes": [
+    "Recorded by Xavier Serra"
+   ]
+  },
+  {
+   "id": "sitar-alap-ganguly",
+   "title": "Alap on the sitar",
+   "work": "Hindustani alap for sitar (excerpt of a concert)",
+   "composer": "Traditional (Hindustani)",
+   "performer": "Sourav Ganguly",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freesound.org/people/xserra/sounds/125985/",
+   "checked": "2026-12-23",
+   "seconds": 164,
+   "mood": "Deep",
+   "vibes": [
+    "Psychedelic",
+    "Vast"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "South Asia",
+   "era": "Traditional",
+   "instruments": [
+    "sitar"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2
+   },
+   "notes": [
+    "Recorded by Xavier Serra"
+   ]
+  },
+  {
+   "id": "veena-nilotpala",
+   "title": "Shri Nilotpala Nayike",
+   "work": "Shri Nilotpala Nayike, raga Ritigaula",
+   "composer": "Muthuswami Dikshitar",
+   "performer": "L. Ramakrishnan",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/shrInilotpalanayike",
+   "checked": "2026-12-23",
+   "seconds": 507,
+   "mood": "Morning",
+   "vibes": [
+    "Sacred",
+    "Serene"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "South Asia",
+   "era": "Traditional",
+   "instruments": [
+    "veena"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -1.8
+   }
+  },
+  {
+   "id": "guqin-yangguan-sandie",
+   "title": "Yangguan Sandie (Three Refrains on the Yang Pass)",
+   "composer": "Traditional (Chinese)",
+   "performer": "Charlie Huang",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Guqin-Yangguan_Sandie.ogg",
+   "checked": "2026-12-23",
+   "seconds": 343,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Serene"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "East Asia",
+   "era": "Traditional",
+   "instruments": [
+    "guqin"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   }
+  },
+  {
+   "id": "guqin-pei-lan",
+   "title": "Pei Lan (Admiring the Orchid)",
+   "work": "Pei Lan (Admiring the Orchid), on silk strings",
+   "composer": "Traditional (Chinese)",
+   "performer": "Charlie Huang",
+   "licence": {
+    "id": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Pei_Lan.ogg",
+   "checked": "2026-12-23",
+   "seconds": 491,
+   "mood": "Night",
+   "vibes": [
+    "Serene",
+    "Dreamlike"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "East Asia",
+   "era": "Traditional",
+   "instruments": [
+    "guqin"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.4,
+    "truePeak": -4.6
+   }
+  },
+  {
+   "id": "gamelan-kraton-2",
+   "title": "Court gamelan of Yogyakarta",
+   "work": "Javanese court gamelan, excerpt 2",
+   "composer": "Traditional (Javanese)",
+   "performer": "Musicians of the Kraton Ngayogyakarta",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gamelan_angka_2_Kraton_Ngayogyakarta.ogg",
+   "checked": "2026-12-23",
+   "seconds": 235,
+   "mood": "Deep",
+   "vibes": [
+    "Psychedelic",
+    "Sacred",
+    "Vast"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "Southeast Asia",
+   "era": "Traditional",
+   "instruments": [
+    "gamelan"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6
+   }
+  },
+  {
+   "id": "bali-xylophone",
+   "title": "Bali xylophone",
+   "composer": "Traditional (Balinese)",
+   "performer": "Two street musicians, Bali",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Bali_xylophone.ogg",
+   "checked": "2026-12-23",
+   "seconds": 153,
+   "mood": "Morning",
+   "vibes": [
+    "Playful",
+    "Psychedelic",
+    "Serene"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "Southeast Asia",
+   "era": "Traditional",
+   "instruments": [
+    "bamboo xylophone"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3
+   },
+   "notes": [
+    "Recorded by thedialogueproject"
+   ]
+  },
+  {
+   "id": "setar-farrokhzadi",
+   "title": "Setar improvisation",
+   "composer": "Alireza Farrokhzadi",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://freesound.org/people/sonsbcnintercultural/sounds/256120/",
+   "checked": "2026-12-23",
+   "seconds": 225,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Psychedelic"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "Middle East",
+   "era": "Traditional",
+   "instruments": [
+    "setar"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   }
+  },
+  {
+   "id": "cheremisinov-crystal-echoes",
+   "title": "Crystal Echoes",
+   "work": "Crystal Echoes (from the album \"Sea & Night\")",
+   "composer": "Sergey Cheremisinov",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Sergey_Cheremisinov/Sea__Night/Sergey_Cheremisinov_-_Sea__Night_-_02_Crystal_Echoes/",
+   "checked": "2026-12-23",
+   "seconds": 215,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Eastern Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -7.2
+   }
+  },
+  {
+   "id": "cheremisinov-mindful-choice",
+   "title": "Mindful Choice",
+   "work": "Mindful Choice (from the album \"Metamorphoses\")",
+   "composer": "Sergey Cheremisinov",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Sergey_Cheremisinov/metamorphoses/mindful-choice/",
+   "checked": "2026-12-23",
+   "seconds": 320,
+   "mood": "Deep",
+   "vibes": [
+    "Vast",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Eastern Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -5.4
+   }
+  },
+  {
+   "id": "macleod-clean-soul",
+   "title": "Clean Soul",
+   "work": "Clean Soul (from the collection \"Calming\")",
+   "composer": "Kevin MacLeod",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Clean_Soul_1388/",
+   "checked": "2026-12-23",
+   "seconds": 305,
+   "mood": "Rain",
+   "vibes": [
+    "Serene",
+    "Melancholic"
+   ],
+   "genres": [
+    "Piano",
+    "Ambient"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -3.3
+   }
+  },
+  {
+   "id": "macleod-silver-blue-light",
+   "title": "Silver Blue Light",
+   "work": "Silver Blue Light (from the collection \"Calming\")",
+   "composer": "Kevin MacLeod",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Kevin_MacLeod/Calming/Silver_Blue_Light/",
+   "checked": "2026-12-23",
+   "seconds": 349,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Serene"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2.1
+   }
+  },
+  {
+   "id": "ketsa-morning-stillness",
+   "title": "Morning Stillness",
+   "work": "Morning Stillness (from the album \"Modern Meditations\")",
+   "composer": "Ketsa",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Ketsa/modern-meditations/morning-stillness/",
+   "checked": "2026-12-23",
+   "seconds": 230,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Electronic",
+    "Ambient"
+   ],
+   "region": "Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -9.2
+   }
+  },
+  {
+   "id": "ketsa-meditation",
+   "title": "Meditation",
+   "work": "Meditation (from the album \"Modern Meditations\")",
+   "composer": "Ketsa",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Ketsa/modern-meditations/meditation-5/",
+   "checked": "2026-12-23",
+   "seconds": 272,
+   "mood": "Deep",
+   "vibes": [
+    "Serene",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Electronic",
+    "Ambient"
+   ],
+   "region": "Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -9.4
+   }
+  },
+  {
+   "id": "axletree-fath-mo-bhuartha",
+   "title": "Fath Mo Bhuartha",
+   "work": "Fath Mo Bhuartha (from \"Meditations on a Low Whistle\"; a traditional Irish air)",
+   "composer": "Axletree",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Axletree/meditations-on-a-low-whistle-atmospheric-flute-ongoing-project/fath-mo-bhuartha-1/",
+   "checked": "2026-12-23",
+   "seconds": 255,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient",
+    "World"
+   ],
+   "region": "Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "low whistle",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -6.8
+   }
+  },
+  {
+   "id": "axletree-reservoir-sunset",
+   "title": "Reservoir Sunset",
+   "work": "Reservoir Sunset (from the album \"Erthe\")",
+   "composer": "Axletree",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/Axletree/erthe/reservoir-sunset-remastered/",
+   "checked": "2026-12-23",
+   "seconds": 283,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Vast"
+   ],
+   "genres": [
+    "Ambient"
+   ],
+   "region": "Europe",
+   "era": "Contemporary",
+   "instruments": [
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.8
+   }
+  },
+  {
+   "id": "qin-hito-gyokudo",
+   "title": "Hito (Man's Nature)",
+   "composer": "Uragami Gyokudō",
+   "performer": "Stephen Addiss",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Hito.ogg",
+   "checked": "2026-12-23",
+   "seconds": 147,
+   "mood": "Night",
+   "vibes": [
+    "Serene",
+    "Melancholic"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "East Asia",
+   "era": "Traditional",
+   "instruments": [
+    "qin"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   },
+   "notes": [
+    "Recorded live, 1987"
+   ]
+  },
+  {
+   "id": "marcello-shakuhachi-adagio",
+   "title": "Oboe Concerto: Adagio, on shakuhachi",
+   "work": "Oboe Concerto in D minor: II. Adagio, played on the shakuhachi",
+   "composer": "Alessandro Marcello",
+   "performer": "Robin Eve, shakuhachi; Miki Chamber Orchestra",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://archive.org/details/MarcelloShakuhachiConcerto",
+   "checked": "2026-12-23",
+   "seconds": 254,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Passionate",
+    "Dreamlike"
+   ],
+   "genres": [
+    "World",
+    "Classical"
+   ],
+   "region": "East Asia",
+   "era": "Baroque",
+   "instruments": [
+    "shakuhachi",
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5.5
+   },
+   "notes": [
+    "The slow movement, cut from a recording of the whole concerto"
+   ]
+  },
+  {
+   "id": "koto-hollowell",
+   "title": "Koto Scale Improv",
+   "composer": "David Hollowell",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://archive.org/details/KotoScaleImprov",
+   "checked": "2026-12-23",
+   "seconds": 321,
+   "mood": "Deep",
+   "vibes": [
+    "Dreamlike",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Ambient",
+    "World"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   }
+  },
+  {
+   "id": "gilliam-piano-koto",
+   "title": "Music for Piano, Koto and Tape",
+   "composer": "Luke Gilliam",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://freemusicarchive.org/music/luke-gilliam/single/music-for-piano-koto-and-tape/",
+   "checked": "2026-12-23",
+   "seconds": 541,
+   "mood": "Deep",
+   "vibes": [
+    "Psychedelic",
+    "Dreamlike",
+    "Dark"
+   ],
+   "genres": [
+    "Ambient",
+    "World"
+   ],
+   "region": "North America",
+   "era": "Contemporary",
+   "instruments": [
+    "piano",
+    "koto"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   }
+  },
+  {
+   "id": "kora-solo",
+   "title": "Solo kora",
+   "composer": "Ronan Malléjac",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://freesound.org/people/nome_diva/sounds/585284/",
+   "checked": "2026-12-23",
+   "seconds": 100,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Tender"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "Sub-Saharan Africa",
+   "era": "Contemporary",
+   "instruments": [
+    "kora"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.6,
+    "truePeak": -4.5
+   },
+   "notes": [
+    "Recorded by nome_diva"
+   ]
+  },
+  {
+   "id": "gesualdo-moro-lasso",
+   "title": "Moro, lasso, al mio duolo",
+   "work": "Madrigals, Book VI (1611): \"Moro, lasso, al mio duolo\", for five voices",
+   "composer": "Carlo Gesualdo",
+   "performer": "MIT Chamber Chorus; William Cutter, conductor",
+   "licence": {
+    "id": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg",
+   "checked": "2026-12-23",
+   "seconds": 151,
+   "mood": "Night",
+   "vibes": [
+    "Passionate",
+    "Psychedelic",
+    "Dark",
+    "Melancholic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2.5
+   }
+  },
+  {
+   "id": "monteverdi-cor-mio-mentre-vi-miro",
+   "title": "Cor mio, mentre vi miro",
+   "work": "Madrigals, Book IV (1603): \"Cor mio, mentre vi miro\"",
+   "composer": "Claudio Monteverdi",
+   "performer": "MIT Chamber Chorus; William Cutter, conductor",
+   "licence": {
+    "id": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Monteverdi-cor_mio_mentre_vi_miro.ogg",
+   "checked": "2026-12-23",
+   "seconds": 114,
+   "mood": "Night",
+   "vibes": [
+    "Passionate",
+    "Tender"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   }
+  },
+  {
+   "id": "monteverdi-cruda-amarilli",
+   "title": "Cruda Amarilli",
+   "work": "Madrigals, Book V (1605): \"Cruda Amarilli\"",
+   "composer": "Claudio Monteverdi",
+   "performer": "MIT Chamber Chorus; William Cutter, conductor",
+   "licence": {
+    "id": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Monteverdi_-_cruda_amarilli.ogg",
+   "checked": "2026-12-23",
+   "seconds": 146,
+   "mood": "Rain",
+   "vibes": [
+    "Passionate",
+    "Melancholic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   }
+  },
+  {
+   "id": "monteverdi-non-si-levava-ancor",
+   "title": "Non si levava ancor",
+   "work": "Madrigals, Book II (1590): \"Non si levava ancor l'alba novella\"",
+   "composer": "Claudio Monteverdi",
+   "performer": "MIT Chamber Chorus; William Cutter, conductor",
+   "licence": {
+    "id": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Monteverdi_-_non_si_levav%27ancor.ogg",
+   "checked": "2026-12-23",
+   "seconds": 247,
+   "mood": "Morning",
+   "vibes": [
+    "Passionate",
+    "Tender"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Renaissance",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   }
+  },
+  {
+   "id": "purcell-hear-my-prayer",
+   "title": "Hear my prayer, O Lord",
+   "work": "\"Hear my prayer, O Lord\", Z. 15, for eight voices",
+   "composer": "Henry Purcell",
+   "performer": "MIT Chamber Chorus",
+   "licence": {
+    "id": "CC BY-SA 1.0",
+    "url": "https://creativecommons.org/licenses/by-sa/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Purcell_hear_my_prayer,_o_lord.ogg",
+   "checked": "2026-12-23",
+   "seconds": 126,
+   "mood": "Deep",
+   "vibes": [
+    "Sacred",
+    "Passionate",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Early music",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "choir"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   }
+  },
+  {
+   "id": "beethoven-symphony-5-allegro",
+   "title": "Symphony No. 5: first movement (\"Fate\")",
+   "work": "Symphony No. 5 in C minor, Op. 67: I. Allegro con brio",
+   "composer": "Ludwig van Beethoven",
+   "performer": "Skidmore College Orchestra",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_symphony_no._5_in_c_minor,_op._67_-_i._allegro_con_brio.ogg",
+   "checked": "2026-12-23",
+   "seconds": 399,
+   "mood": "Deep",
+   "vibes": [
+    "Passionate",
+    "Dark",
+    "Vast"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by Skidmore College Orchestra",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)",
+    "Cut: the first playing of the exposition (0:00-1:42) is left out, so it starts at the composer's own repeat, with the same opening motif, and runs to the end",
+    "1.4 s of silence added in front, so the fade-in does not soften the opening motif"
+   ]
+  },
+  {
+   "id": "beethoven-moonlight-adagio",
+   "title": "Moonlight Sonata: first movement",
+   "work": "Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 (\"Moonlight\"): I. Adagio sostenuto",
+   "composer": "Ludwig van Beethoven",
+   "performer": "Paul Pitman",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_'moonlight',_op._27_no._2_-_i._adagio_sostenuto.ogg",
+   "checked": "2026-12-23",
+   "seconds": 331,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Dreamlike",
+    "Dark"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.1
+   },
+   "notes": [
+    "Performed by Paul Pitman",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "beethoven-fur-elise",
+   "title": "Für Elise",
+   "work": "Bagatelle No. 25 in A minor, WoO 59 (\"Für Elise\")",
+   "composer": "Ludwig van Beethoven",
+   "performer": "eldüendesüarez",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Beethoven_-_Fuer_Elise_(Piano_Performance_by_eldüendesüarez).wav",
+   "checked": "2026-12-23",
+   "seconds": 174,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Tender"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by eldüendesüarez",
+    "Licence: CC BY-SA 4.0"
+   ]
+  },
+  {
+   "id": "beethoven-ode-to-joy",
+   "title": "Ode to Joy (Anthem of Europe)",
+   "work": "Symphony No. 9 in D minor, Op. 125: \"Ode to Joy\" theme, as the Anthem of Europe",
+   "composer": "Ludwig van Beethoven",
+   "performer": "United States Navy Band",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Navy Band, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:European_continental_anthem,_performed_by_the_United_States_Navy_Band.wav",
+   "checked": "2026-12-23",
+   "seconds": 115,
+   "mood": "Morning",
+   "vibes": [
+    "Vast",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "wind band"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -5
+   },
+   "notes": [
+    "Performed by United States Navy Band",
+    "Licence: Public domain (performance and recording: work of the United States Navy Band, a US government work; composition: PD-old)",
+    "Arrangement for band, long version with introduction; the arranger is not named on the page"
+   ]
+  },
+  {
+   "id": "bach-jesu-joy",
+   "title": "Jesu, Joy of Man's Desiring",
+   "work": "Cantata \"Herz und Mund und Tat und Leben\", BWV 147: chorale \"Jesus bleibet meine Freude\"",
+   "composer": "J. S. Bach",
+   "performer": "Orchestra Gli Armonici",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Bach,_BWV_147,_10._Jesus_bleibet_meine_Freude.ogg",
+   "checked": "2026-12-23",
+   "seconds": 191,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Sacred",
+    "Tender"
+   ],
+   "genres": [
+    "Classical",
+    "Choral"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "choir",
+    "orchestra"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -4.2
+   },
+   "notes": [
+    "Performed by Orchestra Gli Armonici",
+    "Licence: CC0",
+    "Applause after the music cut"
+   ]
+  },
+  {
+   "id": "bach-toccata-d-minor",
+   "title": "Toccata in D minor (organ)",
+   "work": "Toccata and Fugue in D minor, BWV 565: Toccata",
+   "composer": "J. S. Bach",
+   "performer": "Kevin MacLeod",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100350",
+   "checked": "2026-12-23",
+   "seconds": 144,
+   "mood": "Deep",
+   "vibes": [
+    "Dark",
+    "Vast",
+    "Sacred"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "organ"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.2,
+    "truePeak": -3.8
+   },
+   "notes": [
+    "Performed by Kevin MacLeod",
+    "Licence: CC BY 4.0",
+    "The toccata only: cut at 2:22, where the fugue begins",
+    "1.4 s of silence added in front, so the fade-in does not soften the opening"
+   ]
+  },
+  {
+   "id": "pachelbel-canon",
+   "title": "Canon in D",
+   "work": "Canon in D major, P. 37",
+   "composer": "Johann Pachelbel",
+   "performer": "United States Air Force Band, Strolling Strings",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Air Force Band, a US government work; arrangement (Frank Hudson) likewise; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Canon_(2004)_-_Strolling_Strings_-_United_States_Air_Force_Band.mp3",
+   "checked": "2026-12-23",
+   "seconds": 222,
+   "mood": "Morning",
+   "vibes": [
+    "Serene",
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -7.3
+   },
+   "notes": [
+    "Performed by United States Air Force Band, Strolling Strings",
+    "Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; arrangement (Frank Hudson) likewise; composition: PD-old)",
+    "Arrangement: Frank Hudson",
+    "From \"The Strolling Strings 50th Anniversary\", 2004"
+   ]
+  },
+  {
+   "id": "vivaldi-winter-allegro",
+   "title": "The Four Seasons, Winter: first movement",
+   "work": "Violin Concerto in F minor, RV 297 (\"Winter\"): I. Allegro non molto",
+   "composer": "Antonio Vivaldi",
+   "performer": "United States Air Force Band, Air Force Strings; Jessica Dan, violin",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Air Force Band, a US government work; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_4_Winter_Air_Force_Strings_-_United_States_Air_Force_Band.mp3",
+   "checked": "2026-12-23",
+   "seconds": 191,
+   "mood": "Rain",
+   "vibes": [
+    "Passionate",
+    "Dark"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "violin",
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Performed by United States Air Force Band, Air Force Strings; Jessica Dan, violin",
+    "Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; composition: PD-old)",
+    "From \"Wintertime\", 1999"
+   ]
+  },
+  {
+   "id": "vivaldi-winter-largo",
+   "title": "The Four Seasons, Winter: Largo",
+   "work": "Violin Concerto in F minor, RV 297 (\"Winter\"): II. Largo",
+   "composer": "Antonio Vivaldi",
+   "performer": "John Harrison, violin; Wichita State University Chamber Players; Robert Turizziani, conductor",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:11_-_Vivaldi_Winter_mvt_2_Largo_-_John_Harrison_violin.ogg",
+   "checked": "2026-12-23",
+   "seconds": 128,
+   "mood": "Rain",
+   "vibes": [
+    "Tender",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "violin",
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Performed by John Harrison, violin; Wichita State University Chamber Players; Robert Turizziani, conductor",
+    "Licence: CC BY-SA 4.0",
+    "Live, 6 February 2000"
+   ]
+  },
+  {
+   "id": "bach-brandenburg-3-allegro",
+   "title": "Brandenburg Concerto No. 3: first movement",
+   "work": "Brandenburg Concerto No. 3 in G major, BWV 1048: I. [Allegro]",
+   "composer": "J. S. Bach",
+   "performer": "Advent Chamber Orchestra",
+   "licence": {
+    "id": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/us/"
+   },
+   "source": "https://freemusicarchive.org/music/Advent_Chamber_Orchestra/Selections_from_the_December_2006_Concert/Advent_Chamber_Orchestra_-_03_-_Bach_-_Brandenburg_Concerto_No_3_allegro/",
+   "checked": "2026-12-23",
+   "seconds": 315,
+   "mood": "Morning",
+   "vibes": [
+    "Playful",
+    "Serene"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Baroque",
+   "instruments": [
+    "string orchestra",
+    "harpsichord"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -3.1
+   },
+   "notes": [
+    "Performed by Advent Chamber Orchestra",
+    "Licence: CC BY-SA 3.0",
+    "Licence: CC BY-SA 3.0 United States",
+    "Live, December 2006"
+   ]
+  },
+  {
+   "id": "mozart-symphony-40-allegro",
+   "title": "Symphony No. 40: first movement",
+   "work": "Symphony No. 40 in G minor, K. 550: I. Molto allegro",
+   "composer": "Wolfgang Amadeus Mozart",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://archive.org/details/MusopenCollectionAsFlac",
+   "checked": "2026-12-23",
+   "seconds": 358,
+   "mood": "Rain",
+   "vibes": [
+    "Passionate",
+    "Melancholic"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.7
+   },
+   "notes": [
+    "Performed by Musopen Symphony",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "mozart-figaro-overture",
+   "title": "The Marriage of Figaro: Overture",
+   "work": "Le nozze di Figaro, K. 492: Overture",
+   "composer": "Wolfgang Amadeus Mozart",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://archive.org/details/MusopenCollectionAsFlac",
+   "checked": "2026-12-23",
+   "seconds": 239,
+   "mood": "Morning",
+   "vibes": [
+    "Playful"
+   ],
+   "genres": [
+    "Classical",
+    "Opera"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -4.5
+   },
+   "notes": [
+    "Performed by Musopen Symphony",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "mozart-rondo-alla-turca",
+   "title": "Rondo alla Turca (Turkish March)",
+   "work": "Piano Sonata No. 11 in A major, K. 331: III. Rondo alla Turca",
+   "composer": "Wolfgang Amadeus Mozart",
+   "performer": "Mugur G. Anghelache",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://archive.org/details/pandacd-799-mozart-piano-sonatas",
+   "checked": "2026-12-23",
+   "seconds": 211,
+   "mood": "Morning",
+   "vibes": [
+    "Playful"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.7
+   },
+   "notes": [
+    "Performed by Mugur G. Anghelache",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "mozart-sonata-facile",
+   "title": "Sonata facile: first movement",
+   "work": "Piano Sonata No. 16 in C major, K. 545: I. Allegro",
+   "composer": "Wolfgang Amadeus Mozart",
+   "performer": "Mugur G. Anghelache",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://archive.org/details/pandacd-799-mozart-piano-sonatas",
+   "checked": "2026-12-23",
+   "seconds": 262,
+   "mood": "Morning",
+   "vibes": [
+    "Playful",
+    "Serene"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Classical",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.2
+   },
+   "notes": [
+    "Performed by Mugur G. Anghelache",
+    "Licence: CC BY 4.0"
+   ]
+  },
+  {
+   "id": "grieg-mountain-king",
+   "title": "In the Hall of the Mountain King",
+   "work": "Peer Gynt Suite No. 1, Op. 46: IV. In the Hall of the Mountain King",
+   "composer": "Edvard Grieg",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://archive.org/details/MusopenCollectionAsFlac",
+   "checked": "2026-12-23",
+   "seconds": 152,
+   "mood": "Deep",
+   "vibes": [
+    "Playful",
+    "Dark",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -6.7
+   },
+   "notes": [
+    "Performed by Musopen Symphony",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "grieg-anitras-dance",
+   "title": "Anitra's Dance",
+   "work": "Peer Gynt Suite No. 1, Op. 46: III. Anitra's Dance",
+   "composer": "Edvard Grieg",
+   "performer": "Musopen Symphony",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://archive.org/details/MusopenCollectionAsFlac",
+   "checked": "2026-12-23",
+   "seconds": 237,
+   "mood": "Night",
+   "vibes": [
+    "Playful",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "string orchestra"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -1.8
+   },
+   "notes": [
+    "Performed by Musopen Symphony",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "tchaikovsky-waltz-of-the-flowers",
+   "title": "Waltz of the Flowers",
+   "work": "The Nutcracker, Op. 71a: Waltz of the Flowers",
+   "composer": "Pyotr Ilyich Tchaikovsky",
+   "performer": "United States Air Force Band, Concert Band",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Air Force Band, a US government work; arrangement (Lawrence Odom) likewise; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Waltz_of_the_Flowers_-_Concert_Band_-_United_States_Air_Force_Band.mp3",
+   "checked": "2026-12-23",
+   "seconds": 446,
+   "mood": "Morning",
+   "vibes": [
+    "Dreamlike",
+    "Playful"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "wind band",
+    "harp"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -1.5
+   },
+   "notes": [
+    "Performed by United States Air Force Band, Concert Band",
+    "Licence: Public domain (performance and recording: work of the United States Air Force Band, a US government work; arrangement (Lawrence Odom) likewise; composition: PD-old)",
+    "Arrangement for wind band: Lawrence Odom",
+    "From \"Christmas on Stage and Screen\", 1996"
+   ]
+  },
+  {
+   "id": "tchaikovsky-sugar-plum-fairy",
+   "title": "Dance of the Sugar Plum Fairy",
+   "work": "The Nutcracker, Op. 71a: Dance of the Sugar Plum Fairy",
+   "composer": "Pyotr Ilyich Tchaikovsky",
+   "performer": "Kevin MacLeod",
+   "licence": {
+    "id": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100625",
+   "checked": "2026-12-23",
+   "seconds": 118,
+   "mood": "Night",
+   "vibes": [
+    "Playful",
+    "Dreamlike",
+    "Psychedelic"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "celesta",
+    "orchestra",
+    "synthesizer"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by Kevin MacLeod",
+    "Licence: CC BY 4.0",
+    "Slightly arranged by Kevin MacLeod (incompetech.com), \"for more punch and bass\""
+   ]
+  },
+  {
+   "id": "chopin-nocturne-op9-1",
+   "title": "Nocturne in B-flat minor, Op. 9 No. 1",
+   "work": "Nocturne in B-flat minor, Op. 9 No. 1",
+   "composer": "Frédéric Chopin",
+   "performer": "Olga Gurevich (Musopen)",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/musopen-chopin",
+   "checked": "2026-12-23",
+   "seconds": 335,
+   "mood": "Night",
+   "vibes": [
+    "Melancholic",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -1.9
+   },
+   "notes": [
+    "Performed by Olga Gurevich (Musopen)",
+    "Licence: CC0"
+   ]
+  },
+  {
+   "id": "chopin-waltz-op64-2",
+   "title": "Waltz in C-sharp minor, Op. 64 No. 2",
+   "work": "Waltz No. 7 in C-sharp minor, Op. 64 No. 2",
+   "composer": "Frédéric Chopin",
+   "performer": "Olga Gurevich (Musopen)",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/musopen-chopin",
+   "checked": "2026-12-23",
+   "seconds": 227,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Playful"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -2.6
+   },
+   "notes": [
+    "Performed by Olga Gurevich (Musopen)",
+    "Licence: CC0"
+   ]
+  },
+  {
+   "id": "chopin-minute-waltz",
+   "title": "Minute Waltz",
+   "work": "Waltz No. 6 in D-flat major, Op. 64 No. 1 (\"Minute\")",
+   "composer": "Frédéric Chopin",
+   "performer": "Olga Gurevich (Musopen)",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/musopen-chopin",
+   "checked": "2026-12-23",
+   "seconds": 105,
+   "mood": "Morning",
+   "vibes": [
+    "Playful"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -4
+   },
+   "notes": [
+    "Performed by Olga Gurevich (Musopen)",
+    "Licence: CC0"
+   ]
+  },
+  {
+   "id": "chopin-fantaisie-impromptu",
+   "title": "Fantaisie-Impromptu",
+   "work": "Impromptu No. 4 in C-sharp minor, Op. 66 (\"Fantaisie-Impromptu\")",
+   "composer": "Frédéric Chopin",
+   "performer": "Frank Lévy (Musopen)",
+   "licence": {
+    "id": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "source": "https://archive.org/details/musopen-chopin",
+   "checked": "2026-12-23",
+   "seconds": 323,
+   "mood": "Rain",
+   "vibes": [
+    "Passionate",
+    "Dreamlike"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -5.2
+   },
+   "notes": [
+    "Performed by Frank Lévy (Musopen)",
+    "Licence: CC0"
+   ]
+  },
+  {
+   "id": "chopin-prelude-op28-4",
+   "title": "Prelude in E minor",
+   "work": "Prelude in E minor, Op. 28 No. 4",
+   "composer": "Frédéric Chopin",
+   "performer": "Ivan Ilić",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Ivan_Ilić-Chopin_Prelude_Opus_28_n.4.ogg",
+   "checked": "2026-12-23",
+   "seconds": 108,
+   "mood": "Rain",
+   "vibes": [
+    "Melancholic",
+    "Tender"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by Ivan Ilić",
+    "Licence: CC BY 3.0",
+    "Recorded in Paris, October 2005"
+   ]
+  },
+  {
+   "id": "schumann-traumerei",
+   "title": "Träumerei (Dreaming)",
+   "work": "Kinderszenen, Op. 15: VII. Träumerei",
+   "composer": "Robert Schumann",
+   "performer": "Musopen (pianist not named)",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "recording: PD-author, Musopen; composition: PD-old"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg",
+   "checked": "2026-12-23",
+   "seconds": 196,
+   "mood": "Night",
+   "vibes": [
+    "Dreamlike",
+    "Tender"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20.1,
+    "truePeak": -3.5
+   },
+   "notes": [
+    "Performed by Musopen (pianist not named)",
+    "Licence: Public domain (recording: PD-author, Musopen; composition: PD-old)"
+   ]
+  },
+  {
+   "id": "rachmaninoff-prelude-c-sharp-minor",
+   "title": "Prelude in C-sharp minor",
+   "work": "Morceaux de fantaisie, Op. 3: No. 2, Prelude in C-sharp minor",
+   "composer": "Sergei Rachmaninoff",
+   "performer": "Martin Wörner",
+   "licence": {
+    "id": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_Morceaux_de_fantasie_op._3_No._2_c_sharp_minor.ogg",
+   "checked": "2026-12-23",
+   "seconds": 225,
+   "mood": "Deep",
+   "vibes": [
+    "Dark",
+    "Passionate"
+   ],
+   "genres": [
+    "Piano",
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -19.9,
+    "truePeak": -2
+   },
+   "notes": [
+    "Performed by Martin Wörner",
+    "Licence: CC BY-SA 4.0",
+    "Recording: Tobias Lohner, May 2005"
+   ]
+  },
+  {
+   "id": "elgar-salut-d-amour",
+   "title": "Salut d'amour",
+   "work": "Salut d'amour, Op. 12",
+   "composer": "Edward Elgar",
+   "performer": "Emanuel Salvador, violin; Pau Casan, piano",
+   "licence": {
+    "id": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Edward_Elgar_-_Salut_d'amour,_Op._12_-_Emanuel_Salvador_and_Pau_Casan_(2011).ogg",
+   "checked": "2026-12-23",
+   "seconds": 150,
+   "mood": "Morning",
+   "vibes": [
+    "Tender"
+   ],
+   "genres": [
+    "Classical"
+   ],
+   "region": "Europe",
+   "era": "Romantic",
+   "instruments": [
+    "violin",
+    "piano"
+   ],
+   "vocals": false,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -3.9
+   },
+   "notes": [
+    "Performed by Emanuel Salvador, violin; Pau Casan, piano",
+    "Licence: CC BY 3.0"
+   ]
+  },
+  {
+   "id": "arirang-army-strings",
+   "title": "Arirang",
+   "work": "Arirang, Korean folk song",
+   "composer": "Traditional (Korean)",
+   "performer": "United States Army Strings, with tenor",
+   "licence": {
+    "id": "Public domain",
+    "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "basis": "performance and recording: work of the United States Army Band, a US government work; composition: traditional"
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Arirang_(USAS).ogg",
+   "checked": "2026-12-23",
+   "seconds": 102,
+   "mood": "Night",
+   "vibes": [
+    "Tender",
+    "Melancholic"
+   ],
+   "genres": [
+    "World"
+   ],
+   "region": "East Asia",
+   "era": "Traditional",
+   "instruments": [
+    "voice",
+    "string orchestra"
+   ],
+   "vocals": true,
+   "loudness": {
+    "lufs": -20,
+    "truePeak": -8.4
+   },
+   "notes": [
+    "Performed by United States Army Strings, with tenor",
+    "Licence: Public domain (performance and recording: work of the United States Army Band, a US government work; composition: traditional)",
+    "From \"The United States Army Strings\", 2007"
+   ]
+  }
+ ]
+}

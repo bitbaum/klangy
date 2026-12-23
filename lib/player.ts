@@ -1,0 +1,19 @@
+/**
+ * The player is the static app in player/ (scripts/stage.mjs copies it into
+ * public/). These are its addresses: the English one at the root, one for each
+ * other language. Pages with accounts live beside it under /en, /de and /fr.
+ */
+export const PLAYER_LANGUAGES = ["de", "fr", "es", "pt-BR"] as const;
+
+const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${code}`)]);
+
+export function isPlayer(pathname: string): boolean {
+  return ADDRESSES.has(pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname);
+}
+
+/**
+ * Where the recordings are. 439 MB of MP3 do not belong in a code repository;
+ * until they have a home of their own they are served by tlonix.com, through
+ * this origin, so the player and its sound engine never leave it.
+ */
+export const RECORDINGS = process.env.RECORDINGS_ORIGIN || "https://tlonix.com";
