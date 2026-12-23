@@ -11,6 +11,7 @@ self.MSG = {
 "Add {title}": "Añadir {title}",
 "Add {title} to a playlist": "Añadir {title} a una lista",
 "Age": "Edad",
+"All the controls": "Todos los controles",
 "All the music. Now: {title}": "Toda la música. Ahora: {title}",
 "All the music. Now: {title}, {why}": "Toda la música. Ahora: {title}, {why}",
 "Ambient": "Ambient",
