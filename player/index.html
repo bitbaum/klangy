@@ -50,6 +50,7 @@
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
 <script src="js/say.js" defer></script>
+<script src="js/guide.js" defer></script>
 <script src="js/account.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/desk.js" defer></script>
@@ -153,6 +154,55 @@
     <h2 class="sr" id="decks-title">Mix</h2>
     <div class="mix-mode" role="group" aria-label="How to mix"><button type="button" class="chip" data-mix-mode="simple" aria-pressed="true" hidden>Simple</button><button type="button" class="chip" data-mix-mode="desk" aria-pressed="false" hidden>The desk</button></div>
     <section class="desk" id="desk" aria-label="The desk"></section>
+    <section class="first" id="first" aria-labelledby="first-title">
+      <h3 id="first-title">Mix two pieces. One press.</h3>
+      <p>Klangy puts two pieces that go well together on the decks and starts the first. Then you slide from one to the other: that is mixing.</p>
+      <button type="button" class="btn primary" id="first-go">Start a mix</button>
+    </section>
+    <div class="decks" id="mix-decks">
+      <article class="deck" data-deck="0" aria-label="Deck A">
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck A" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+        <p class="deck-facts"></p>
+        <details class="deck-more"><summary>Change the sound</summary>
+        <div class="deck-knobs">
+          <label>Tone <input type="range" class="deck-tone" min="-1" max="1" step="0.02" value="0"></label>
+          <label>Speed <input type="range" class="deck-rate" min="0.7" max="1.3" step="0.005" value="1"></label>
+          <label>Distort <input type="range" class="deck-fx" data-fx="drive" min="0" max="1" step="0.02" value="0"></label>
+          <label>Echo <input type="range" class="deck-fx" data-fx="echo" min="0" max="1" step="0.02" value="0"></label>
+          <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
+        </div>
+        </details>
+        <div class="deck-find"><label for="deck-q0">Put on this deck</label><input type="search" id="deck-q0" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
+        <ul class="deck-picks"></ul>
+      </article>
+      <article class="deck" data-deck="1" aria-label="Deck B">
+        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
+        <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck B" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+        <p class="deck-facts"></p>
+        <details class="deck-more"><summary>Change the sound</summary>
+        <div class="deck-knobs">
+          <label>Tone <input type="range" class="deck-tone" min="-1" max="1" step="0.02" value="0"></label>
+          <label>Speed <input type="range" class="deck-rate" min="0.7" max="1.3" step="0.005" value="1"></label>
+          <label>Distort <input type="range" class="deck-fx" data-fx="drive" min="0" max="1" step="0.02" value="0"></label>
+          <label>Echo <input type="range" class="deck-fx" data-fx="echo" min="0" max="1" step="0.02" value="0"></label>
+          <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
+        </div>
+        </details>
+        <div class="deck-find"><label for="deck-q1">Put on this deck</label><input type="search" id="deck-q1" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
+        <ul class="deck-picks"></ul>
+      </article>
+    </div>
+    <div class="mixbar">
+      <label class="mix-fade"><span>A</span><input type="range" id="mix-x" min="0" max="1" step="0.005" value="0" aria-label="Slide from deck A to deck B"><span>B</span></label>
+      <div class="mstage-actions">
+        <button type="button" class="btn small primary" id="mix-auto" aria-pressed="false">Let it mix</button>
+        <button type="button" class="btn small" id="mix-now">Blend now</button>
+        <button type="button" class="btn small quiet" id="mix-stop">Stop</button>
+        <button type="button" class="btn small quiet" id="mix-rec" aria-pressed="false">Record this mix</button>
+      </div>
+      <p class="mix-say" id="mix-say" aria-live="polite"></p>
+    </div>
     <section class="beats" id="beats" aria-labelledby="beats-title">
       <div class="beats-head">
         <h3 id="beats-title">Change it</h3>
@@ -163,6 +213,7 @@
         <p class="beats-say" id="touch-say" aria-live="polite"></p>
       </div>
       <div class="chips" id="grooves" role="group" aria-label="Beats"></div>
+      <details class="beats-hand" id="beats-hand"><summary>Play the drums yourself</summary>
       <div class="beats-row">
         <button type="button" class="btn small" id="beat-on" aria-pressed="false">Beat</button>
         <span class="beats-tempo"><button type="button" class="ma-ic" id="beat-less" aria-label="Slower">−</button><output id="beat-bpm">90</output><button type="button" class="ma-ic" id="beat-more" aria-label="Faster">+</button></span>
@@ -179,48 +230,21 @@
         <button type="button" class="btn small quiet" id="beat-clear">Clear mine</button>
         <p class="beats-hint">Play the drums on your keyboard: the letters are on the pads. What you keep goes round in time.</p>
       </div>
+      </details>
     </section>
-    <div class="decks" id="mix-decks">
-      <article class="deck" data-deck="0" aria-label="Deck A">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">A</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck A"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
-        <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck A" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
-        <p class="deck-facts"></p>
-        <div class="deck-knobs">
-          <label>Tone <input type="range" class="deck-tone" min="-1" max="1" step="0.02" value="0"></label>
-          <label>Speed <input type="range" class="deck-rate" min="0.7" max="1.3" step="0.005" value="1"></label>
-          <label>Distort <input type="range" class="deck-fx" data-fx="drive" min="0" max="1" step="0.02" value="0"></label>
-          <label>Echo <input type="range" class="deck-fx" data-fx="echo" min="0" max="1" step="0.02" value="0"></label>
-          <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
-        </div>
-        <div class="deck-find"><label for="deck-q0">Put on this deck</label><input type="search" id="deck-q0" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
-        <ul class="deck-picks"></ul>
-      </article>
-      <article class="deck" data-deck="1" aria-label="Deck B">
-        <div class="deck-head"><span class="deck-n" aria-hidden="true">B</span><p class="deck-now"><b class="deck-title">Empty</b><span class="deck-by">Choose a piece below</span></p><button type="button" class="mstage-play deck-play" aria-pressed="false" aria-label="Play or pause deck B"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button></div>
-        <div class="wave deck-wave" role="slider" tabindex="0" aria-label="Position on deck B" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
-        <p class="deck-facts"></p>
-        <div class="deck-knobs">
-          <label>Tone <input type="range" class="deck-tone" min="-1" max="1" step="0.02" value="0"></label>
-          <label>Speed <input type="range" class="deck-rate" min="0.7" max="1.3" step="0.005" value="1"></label>
-          <label>Distort <input type="range" class="deck-fx" data-fx="drive" min="0" max="1" step="0.02" value="0"></label>
-          <label>Echo <input type="range" class="deck-fx" data-fx="echo" min="0" max="1" step="0.02" value="0"></label>
-          <label>Space <input type="range" class="deck-fx" data-fx="space" min="0" max="1" step="0.02" value="0"></label>
-        </div>
-        <div class="deck-find"><label for="deck-q1">Put on this deck</label><input type="search" id="deck-q1" class="deck-q" autocomplete="off" spellcheck="false" placeholder="Title, composer, instrument"></div>
-        <ul class="deck-picks"></ul>
-      </article>
-    </div>
-    <div class="mixbar">
-      <label class="mix-fade"><span>A</span><input type="range" id="mix-x" min="0" max="1" step="0.005" value="0" aria-label="Slide from deck A to deck B"><span>B</span></label>
-      <div class="mstage-actions">
-        <button type="button" class="btn small primary" id="mix-auto" aria-pressed="false">Let it mix</button>
-        <button type="button" class="btn small" id="mix-now">Blend now</button>
-        <button type="button" class="btn small quiet" id="mix-stop">Stop</button>
-        <button type="button" class="btn small quiet" id="mix-rec" aria-pressed="false">Record this mix</button>
-      </div>
-      <p class="mix-say" id="mix-say" aria-live="polite"></p>
-    </div>
   </div>
+  <aside class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <button type="button" class="guide-tab" id="guide-tab" aria-expanded="false" aria-controls="guide-body"><span id="guide-title">Guide</span> <span class="n" id="guide-count"></span></button>
+      <div class="guide-body" id="guide-body" hidden>
+        <ol class="guide-steps" id="guide-steps"></ol>
+        <p class="guide-done" id="guide-done" hidden></p>
+        <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> Explain a control when I point at it or tap it</label>
+        <div class="guide-chat" id="guide-chat" hidden></div>
+      </div>
+    </div>
+  </aside>
+  <p class="tip" id="tip" role="tooltip" hidden></p>
 </section>
 
 <section class="ma-view" data-view="make" aria-labelledby="make-title" hidden>

@@ -311,6 +311,7 @@ onPage((signal) => {
     function paintDecks() {
       if (signal.aborted) return;
       const M = D()?.M, s = [state(0), state(1)];
+      $("#first").hidden = !!(s[0].track || s[1].track);
       deckEls.forEach((el, i) => {
         const x = s[i].track;
         el.classList.toggle("playing", s[i].playing);
@@ -355,7 +356,22 @@ onPage((signal) => {
       on($(".deck-rate", el), "input", (e) => { const M = decks(); M.setRate(i, Number(e.target.value)); if (M.onAir() === i) sk.tuneBeat(D().B, M.deck(i)); });
       $$(".deck-fx", el).forEach((f) => on(f, "input", () => decks().setEffect(i, f.dataset.fx, Number(f.value))));
     });
-    on(fade, "input", () => decks().setFader(Number(fade.value)));
+    on(fade, "input", () => {
+      const M = decks(), v = Number(fade.value);
+      M.setFader(v);
+      // the deck somebody slides towards has to sound, or sliding is silence
+      const to = v > 0.02 && state(1).track && !state(1).playing ? 1 : v < 0.98 && state(0).track && !state(0).playing ? 0 : -1;
+      if (to >= 0 && state(to ? 0 : 1).playing) M.play(to);
+    });
+    // the first mix: one press puts two pieces that go together on the decks and starts the first
+    on($("#first-go"), "click", () => {
+      const M = decks();
+      hush();
+      const a = P.track() || visible[0] || cat.tracks[0];
+      const near = cat.tracks.filter((x) => x.id !== a.id).map((x) => [match.cost(a, x), x]).sort((p, q) => p[0] - q[0]).slice(0, 3);
+      M.stop(); M.setFader(0); M.load(0, a); M.load(1, near[Math.floor(Math.random() * near.length)][1]); M.play(0);
+      paintDecks();
+    });
     on($("#mix-now"), "click", () => { const M = decks(); hush(); if (!M.upcoming().length && !(state(0).track && state(1).track)) M.setPool(visible); M.blend(); });
     on($("#mix-stop"), "click", () => { if (D()) { D().M.stop(); D().B.stop(); } });
     on(autoBtn, "click", () => { const M = decks(); if (M.auto()) return M.setAuto(false); hush(); const set = lists.now(); if (set?.ids.length) M.setList(tracksOf(set.ids)); else M.setPool(visible.length ? visible : cat.tracks); M.setAuto(true); });
