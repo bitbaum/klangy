@@ -6,7 +6,9 @@ Say what you feel and hear it. A music app for the web, at
 - **Listen.** Write "something melancholic for a rainy night, no singing", or
   press a feeling, and a set is put together. Every offer says why it is there.
 - **Playlists.** Drag, rename, copy, undo, best order, pieces that would fit.
-- **Mix.** Two decks, by hand or by themselves.
+- **Mix.** Two records to touch. Put one on and it says what goes with it and
+  why; the second is made to fit. Pads, a sentence under each record, a keyboard,
+  a controller, or it mixes by itself.
 - **Make.** "Moonlight as deep house" is a finished track; every part can be opened.
 
 What it learns of a listener stays in their browser. The recordings are public
@@ -34,6 +36,15 @@ of done, and CI runs it verbatim.
 
 The recordings are not in this repository. They are served through this site
 from the origin in `RECORDINGS_ORIGIN` (tlonix.com when it is not set).
+
+### A new recording
+
+1. Read its licence on its own page: public domain, CC0, CC BY or CC BY-SA.
+2. `player/tools/music/import.mjs` prepares the file. It goes to
+   `site/audio/` in [bitbaum/tlonix](https://github.com/bitbaum/tlonix).
+3. Write its entry in `player/data/music.json`.
+4. `player/tools/music/analyse.mjs` measures it, `player/tools/ear` lets the music
+   model hear it, `player/tools/music/credits.mjs` writes the credits.
 
 ### Words
 

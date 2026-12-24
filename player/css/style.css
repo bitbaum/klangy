@@ -29,6 +29,18 @@
   --select-bg: #e8c07a;  /* selecting text lights it in the moon's gold (night ink on gold: 10.7:1)… */
   --select-ink: #0c1422;
 
+  /* one colour for each feeling: the two of a piece colour its label, its record and the light around it (js/cover.js) */
+  --feel-passionate: oklch(0.66 0.19 22);
+  --feel-psychedelic: oklch(0.67 0.2 332);
+  --feel-dreamlike: oklch(0.73 0.13 293);
+  --feel-melancholic: oklch(0.64 0.12 256);
+  --feel-tender: oklch(0.82 0.1 48);
+  --feel-serene: oklch(0.79 0.1 186);
+  --feel-sacred: oklch(0.84 0.13 86);
+  --feel-vast: oklch(0.72 0.13 232);
+  --feel-dark: oklch(0.48 0.14 283);
+  --feel-playful: oklch(0.83 0.17 128);
+
   /* semantic */
   --color-ground: var(--ground);
   --color-surface: var(--surface-1);
@@ -89,6 +101,21 @@
   --select-bg: #8c5f1a;  /* …and by day in the darker day gold, with light text (5.6:1) */
   --select-ink: #f9fbfd;
   color-scheme: light;
+}
+
+/* Over the records the lights are down, whatever the hour: the colours of the music are the light there. */
+.ma[data-now="decks"] {
+  --ground: #050507; --ground-2: #08080b; --surface-1: #0d0d12; --surface-2: #13131a; --surface-3: #1a1a22; --ground-rgb: 5, 5, 7; --fg-rgb: 255, 255, 255;
+  --ink-1: #ededf0; --ink-2: #c4c4cc; --ink-3: #a4a4ae; --ink-4: #8b8b95; --ink-5: #7a7a84; --accent: #e8c07a; --accent-ink: #e8c07a; --phosphor: #7fe0d0;
+  --color-ground: var(--ground); --color-surface: var(--surface-1); --color-surface-raised: var(--surface-2);
+  --color-line: rgba(var(--fg-rgb), 0.075); --color-line-strong: rgba(var(--fg-rgb), 0.16);
+  --color-text: var(--ink-1); --color-text-muted: var(--ink-3); --color-text-faint: var(--ink-4); --color-text-ghost: var(--ink-5);
+  --color-accent: var(--accent); --color-accent-text: var(--accent-ink);
+  --color-accent-soft: color-mix(in srgb, var(--accent) 5%, transparent); --color-accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  /* the vinyl itself, and how well two pieces stand together */
+  --vinyl: #09090c; --vinyl-groove: #17171d; --on-colour: #0a0a0e;
+  --fit-good: oklch(0.8 0.11 170); --fit-made: var(--accent); --fit-soso: oklch(0.78 0.11 60); --fit-bad: oklch(0.7 0.17 25);
+  color: var(--color-text); color-scheme: dark;
 }
 
 /* --------------------------------------------------------------- base */
@@ -1069,12 +1096,7 @@ html:not(.can-ask) .how-ask { display: none; } /* only with the guide switched o
 .sim-act { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* the Orbis */
-.steps-3 { margin-top: var(--space-5); display: grid; gap: var(--space-4); }
-@media (min-width: 900px) { .steps-3 { grid-template-columns: repeat(3, 1fr); } }
-.steps-3 article { border-top: 1px solid var(--color-line-strong); padding-top: var(--space-3); }
-.steps-3 .k { font: 400 var(--step--2)/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-text); }
-.steps-3 p { margin-top: 0.8rem; color: var(--color-text-muted); }
-.flow { margin-top: var(--space-5); list-style: none; counter-reset: fl; display: grid; gap: 0; }
+@media (min-width: 900px) { .flow { margin-top: var(--space-5); list-style: none; counter-reset: fl; display: grid; gap: 0; }
 @media (min-width: 1000px) { .flow { grid-template-columns: repeat(5, 1fr); gap: var(--space-3); } }
 .flow li { counter-increment: fl; padding: var(--space-3) 0; border-top: 1px solid var(--color-line); position: relative; }
 .flow li::before { content: counter(fl, decimal-leading-zero); font: 400 var(--step--2)/1 var(--font-mono); color: var(--color-text-ghost); }
@@ -2029,9 +2051,7 @@ html.ask-open .mpill, html.ask-open .dock { visibility: hidden; }
 .mfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1.5rem; margin: 0; }
 .mfacts dt { font-size: var(--step--2); color: var(--color-text-faint); }
 .mfacts dd { margin: 0.1rem 0 0; font-size: var(--step--1); color: var(--color-text); overflow-wrap: anywhere; }
-/* two decks and what lies between them */
-.decks { display: grid; gap: var(--space-3); margin-top: var(--space-4); }
-@media (min-width: 900px) { .decks { grid-template-columns: 1fr 1fr; } }
+/* a card with something that plays */
 .deck { min-width: 0; display: grid; align-content: start; gap: 0.75rem; padding: 1.25rem 1.35rem; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); transition: border-color 0.4s var(--ease); }
 .deck.air { border-color: var(--color-accent); }
 .deck-head { display: flex; align-items: center; gap: 0.9rem; }
@@ -2044,21 +2064,12 @@ html.ask-open .mpill, html.ask-open .dock { visibility: hidden; }
 .deck.playing .deck-play .i-play { display: none; }
 .deck.playing .deck-play .i-pause { display: block; }
 .deck-knobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.25rem 1rem; }
-.deck label, .mix-fade { font-size: var(--step--2); color: var(--color-text-muted); }
-.deck input[type="range"], .mixbar input[type="range"] { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--color-accent); }
-.deck-find { display: grid; gap: 0.35rem; }
-.deck-find input { width: 100%; min-height: 2.75rem; padding: 0 0.85rem; border-radius: var(--radius-small); border: 1px solid var(--color-line-strong); background: rgba(var(--fg-rgb), 0.04); color: var(--color-text); font: inherit; }
-.deck-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.mixbar { display: grid; gap: 0.75rem; justify-items: center; margin-top: var(--space-3); }
-.mix-fade { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; width: min(100%, 34rem); }
-.mixbar .mstage-actions { justify-content: center; }
-.mixbar [aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: #0c0c10; }
-.mix-say { margin: 0; min-height: 1.5em; font-size: var(--step--1); color: var(--color-text-muted); text-align: center; }
+.deck label { font-size: var(--step--2); color: var(--color-text-muted); }
+.deck input[type="range"] { width: 100%; min-height: 2.75rem; margin: 0; accent-color: var(--color-accent); }
 .beats { display: grid; gap: 1rem; margin-bottom: var(--space-3); padding: 1.25rem 1.35rem 1.5rem; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-surface); }
 .beats h3 { margin: 0 0 0.6rem; font: 400 var(--step-2)/1.2 var(--font-serif); }
 .beats-ask { display: flex; gap: 0.6rem; }
 .beats-ask input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 1rem; border-radius: var(--radius-small); border: 1px solid var(--color-line-strong); background: rgba(var(--fg-rgb), 0.04); color: var(--color-text); font: inherit; }
-#grooves { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .beats-say { margin: 0.5rem 0 0; min-height: 1.5em; font-size: var(--step--1); color: var(--color-text-muted); }
 .beats .chip[aria-pressed="true"], .beats .btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: #0c0c10; }
 .beats-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
@@ -2073,12 +2084,6 @@ html.ask-open .mpill, html.ask-open .dock { visibility: hidden; }
 .pad kbd { border: 0; background: none; padding: 0; font: 400 var(--step-1)/1 var(--font-mono); color: var(--color-accent-text); }
 .pad.hit { animation: pad-hit 0.28s ease-out; }
 @keyframes pad-hit { from { background: var(--color-accent); } }
-.steps { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; }
-.steps i { height: 0.55rem; border-radius: 2px; background: rgba(var(--fg-rgb), 0.1); }
-.steps i:nth-child(4n + 1) { background: rgba(var(--fg-rgb), 0.18); }
-.steps i.on { background: rgba(var(--fg-rgb), 0.42); }
-.steps i.mine { background: var(--color-accent); }
-.steps i.now { box-shadow: 0 0 0 1px var(--color-text); }
 @media (max-width: 760px) { .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); } .beats-ask { flex-wrap: wrap; } .beats-ask input { flex-basis: 100%; } }
 @media (hover: none) and (pointer: coarse) { .pad kbd, .beats-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .pad.hit { animation: none; background: var(--color-accent); } }

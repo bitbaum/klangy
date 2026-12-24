@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { guidePrompt, readModelGuide, type Page } from "./guide";
+import { guidePrompt, MAX_GUIDE_PROMPT, readModelGuide, type Page } from "./guide";
 
 const page: Page = {
-  mode: "simple",
-  step: "Slide slowly from A to B.",
+  left: "Clair de lune",
+  right: "",
+  step: "Tap something on the right.",
   controls: [
     { name: "slider", what: "On the left you hear A, on the right B." },
     { name: "blend-now", what: "Goes over to the other deck now." },
@@ -40,9 +41,24 @@ describe("guidePrompt", () => {
       { role: "assistant", text: "Hello." },
     ]);
     expect(prompt).toContain("- slider: On the left you hear A, on the right B.");
-    expect(prompt).toContain("The step they are at: Slide slowly from A to B.");
+    expect(prompt).toContain("On the left record: Clair de lune. On the right record: nothing.");
+    expect(prompt).toContain("The page itself says to them now: Tap something on the right.");
     expect(prompt).toContain("They: <<<hello>>>");
     expect(prompt.trimEnd().endsWith("The question: <<<Was ist ein Takt?>>>")).toBe(true);
+  });
+
+  it("is short enough to be asked with everything the page can send", () => {
+    const controls = Array.from({ length: 45 }, (_, i) => ({
+      name: `thing-${i}`,
+      what: "x".repeat(110),
+    }));
+    const before = Array.from({ length: 6 }, () => ({
+      role: "user" as const,
+      text: "y".repeat(400),
+    }));
+    expect(guidePrompt("z".repeat(400), { ...page, controls }, before).length).toBeLessThan(
+      MAX_GUIDE_PROMPT,
+    );
   });
 
   it("cannot be closed from inside the question or the page", () => {

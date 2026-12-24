@@ -7,6 +7,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   // every write is told to the page, so js/sync.js can take it to a person's other devices
   const store = local && { getItem: (k) => local.getItem(k), setItem: (k, v) => { local.setItem(k, v); if (k === "klangy:sets") window.dispatchEvent(new Event("klangy:sets")); } };
   const kept = sk.playlistStore(store, "klangy:sets"), match = rec.matcher;
+  const C = window.KlangyCover;
   const setEl = $("#mset"), listEl = $("#mset-list"), nameEl = $("#mset-name"), sayEl = $("#mset-say"), scroller = $("#main");
   const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
   let set = null; // { name, ids, ask?, take?, wish?, relaxed?, kept? }
@@ -34,7 +35,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     $("#mset-empty").hidden = !!list.length;
     listEl.innerHTML = list.map((x, i) => {
       const seam = seamOf(x, list[i + 1]);
-      return `<li class="mset-item" data-row="${esc(x.id)}"><button type="button" class="mset-grip" data-grip aria-label="${esc(t("Move {title}: drag, or press the up and down keys", x))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5h8M8 14.5h8"/></svg></button><button type="button" class="mset-btn" data-setpick="${esc(x.id)}" data-mpick="${esc(x.id)}"><span class="mset-n" aria-hidden="true">${i + 1}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${(x.vibes || []).map((v) => esc(word(v))).join(", ")}</span></span></button><button type="button" class="mset-x" data-setdrop="${i}" aria-label="${esc(t("Take {title} out", x))}">×</button>${seam ? `<span class="mset-seam">${esc(seam)}</span>` : ""}</li>`;
+      return `<li class="mset-item" data-row="${esc(x.id)}"><button type="button" class="mset-grip" data-grip aria-label="${esc(t("Move {title}: drag, or press the up and down keys", x))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5h8M8 14.5h8"/></svg></button><button type="button" class="mset-btn" data-setpick="${esc(x.id)}" data-mpick="${esc(x.id)}"><span class="mset-n" aria-hidden="true">${i + 1}</span>${C.html(x)}<span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${(x.vibes || []).map((v) => esc(word(v))).join(", ")}</span></span></button><button type="button" class="mset-x" data-setdrop="${i}" aria-label="${esc(t("Take {title} out", x))}">×</button>${seam ? `<span class="mset-seam">${esc(seam)}</span>` : ""}</li>`;
     }).join("");
     paintFit();
     repaint();
@@ -46,7 +47,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     const offers = rec.offers({ taste: taste.all(), ...verdicts(), with: list, limit: 4, adventure: adventure(), day, take: fitTake });
     $("#mset-fit-list").innerHTML = offers.map(row).join("");
   }
-  const row = (o) => `<li class="moffer"><button type="button" class="moffer-play" data-mpick="${esc(o.track.id)}" aria-label="${esc(t("Play {title}", o.track))}">${icon}</button><span class="mtrack-body"><strong class="mtrack-title">${esc(o.track.title)}</strong><span class="mtrack-meta">${esc(o.track.composer)} · ${esc(because(o))}</span></span><button type="button" class="mset-x" data-offer="${esc(o.track.id)}" aria-label="${esc(t("Add {title}", o.track))}">+</button></li>`;
+  const row = (o) => `<li class="moffer"><button type="button" class="moffer-play" data-mpick="${esc(o.track.id)}" aria-label="${esc(t("Play {title}", o.track))}">${C.html(o.track)}${icon}</button><span class="mtrack-body"><strong class="mtrack-title">${esc(o.track.title)}</strong><span class="mtrack-meta">${esc(o.track.composer)} · ${esc(because(o))}</span></span><button type="button" class="mset-x" data-offer="${esc(o.track.id)}" aria-label="${esc(t("Add {title}", o.track))}">+</button></li>`;
 
   // ---- every change goes through here, so every change can be taken back
   function change(next, words, touch) {
@@ -268,5 +269,5 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   on($("#mfor-list"), "click", (e) => { const b = e.target.closest("[data-offer]"); if (b) ask(b.dataset.offer, b); });
   on($("#mfor-forget"), "click", () => { taste.forget(); P.queue().liked.slice().forEach((id) => P.like(id)); paintKept(); paintFor(); say(t("Forgotten. Your playlists are still here.")); });
 
-  return { show, ask, paintKept, paintFor, paintSet: paint, now: () => set, undo };
+  return { show, ask, paintKept, paintFor, paintSet: paint, now: () => set, kept: () => kept.all(), undo };
 };

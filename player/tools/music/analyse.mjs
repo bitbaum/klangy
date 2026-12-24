@@ -1,0 +1,152 @@
+// Listens to every recording with arithmetic and writes player/data/music-sound.json: what @bitbaum/soundkit needs to
+// say which pieces sound alike, what fits on top of what, and how one goes over into the next.
+//   AUDIO=<folder with the .mp3 files> nix shell nixpkgs#ffmpeg-headless -c node player/tools/music/analyse.mjs
+//   node player/tools/music/analyse.mjs --check          every piece of the catalogue has its numbers, and no other
+// The recordings are not in this repository (lib/player.ts says where they are served from). WORKERS=2 leaves the
+// computer to whoever is using it. Only pieces that are in data/music.json are measured.
+// Per piece: motion (0-1, how much happens), bright (0-1, dull to brilliant), range (0-1, even to wide), timbre (twelve
+// numbers for the colour of the sound, each on the scale of this catalogue), keyIn and keyOut (the key of its first and
+// last 45 seconds, only when clear), from and to (where the music has properly begun and where it starts to leave), wave
+// (its outline, 96 letters, a = silent, z = loudest), notesIn and notesOut (its first and last 20 seconds as twelve notes,
+// 0-99), enters and leaves (how loud it begins and ends against its usual level, dB). And from hear(): steady (0-1; from
+// 0.6 on it runs on a machine's grid), bpm (only then, and exact), notes (all of it as twelve notes), tonal (0-1, how much
+// of it is notes and not drums), punch (0-1, how hard it strikes), low (0-1, how much bass).
+// "ear" is what a music model heard (tools/ear); it is kept from the file that is there.
+// It also writes data/heard/<id>.json: every beat with its harmony and its bass, the bars, the key and the phrases worth
+// taking. The decks and the studio work from these. SCORES has what the printed scores say.
+// These are measurements, not judgements: what a piece is LIKE (its vibes) is a person's word in data/music.json.
+import { spawn, spawnSync } from "node:child_process";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+const { hear, notesOf, packHeard, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
+
+const SELF = fileURLToPath(import.meta.url), ROOT = join(dirname(SELF), "../.."), OUT = join(ROOT, "data/music-sound.json"), AUDIO = process.env.AUDIO || join(ROOT, "audio");
+const ids = JSON.parse(readFileSync(join(ROOT, "data/music.json"), "utf8")).tracks.map((x) => x.id).sort();
+
+// beats to a bar, and the key, where the score is known; arrangements and performances at another pitch have no key here
+const SCORES = Object.fromEntries(`bach-goldberg-aria 3 G; satie-gymnopedie-1 3 D; satie-gymnopedie-3 3 Am; chopin-nocturne-op9-2 4 Eb; debussy-clair-de-lune 3 C#; bach-wtc-prelude-1 4 C;
+satie-gnossienne-1 4 Fm; satie-gnossienne-3 4 Am; satie-gnossienne-4 4 Dm; satie-gnossienne-5 4 G; chopin-nocturne-op37-1 4 Gm; debussy-arabesque-1 4 E; bach-goldberg-variation-13 3 G; bach-goldberg-variation-15 4 Gm;
+bach-goldberg-variation-21 4 Gm; bach-wtc-prelude-8 3 Ebm; chopin-nocturne-op72-1 4 Em; chopin-nocturne-op27-1 4 C#m; chopin-nocturne-c-sharp-minor 4 C#m; chopin-prelude-op28-15 4 C#; debussy-cathedrale-engloutie 3 C;
+grieg-morning-mood 3 E; grieg-holberg-air 3 Gm; schubert-sonata-d664-andante 3 D; debussy-reflets-dans-l-eau 4 C#; ravel-oiseaux-tristes 4 Ebm; ravel-valses-nobles-assez-lent 3 -; ravel-le-gibet 4 Ebm; bach-cello-suite-1-prelude 4 G;
+haydn-lark-adagio 3 A; borodin-notturno 3 A; dvorak-song-to-the-moon 3 F#; handel-ombra-mai-fu 3 F; mendelssohn-scottish-adagio 4 A; dvorak-american-lento 3 Dm; bach-air-usaf 4 D; haydn-87-adagio 3 D; brahms-3-poco-allegretto 3 Cm;
+beethoven-pathetique-adagio 4 Ab; saint-saens-swan 3 G; tchaikovsky-andante-cantabile 4 Bb; marcello-shakuhachi-adagio 3 -;
+beethoven-symphony-5-allegro 4 Cm; beethoven-moonlight-adagio 4 C#m; beethoven-fur-elise 3 Am; beethoven-ode-to-joy 4 -; bach-jesu-joy 3 G; bach-toccata-d-minor 4 Dm; pachelbel-canon 4 D; vivaldi-winter-allegro 4 Fm; vivaldi-winter-largo 4 Eb;
+bach-brandenburg-3-allegro 4 G; mozart-symphony-40-allegro 4 Gm; mozart-figaro-overture 4 D; mozart-rondo-alla-turca 4 Am; mozart-sonata-facile 4 C; grieg-mountain-king 4 Bm; grieg-anitras-dance 3 Am; tchaikovsky-waltz-of-the-flowers 3 -;
+tchaikovsky-sugar-plum-fairy 4 Em; chopin-nocturne-op9-1 3 Bbm; chopin-waltz-op64-2 3 C#m; chopin-minute-waltz 3 C#; chopin-fantaisie-impromptu 4 C#m; chopin-prelude-op28-4 4 Em; schumann-traumerei 4 F;
+rachmaninoff-prelude-c-sharp-minor 4 C#m; elgar-salut-d-amour 4 E; arirang-army-strings 3 -`.split(";").map((l) => { const [id, m, k] = l.trim().split(" "); return [id, { metre: +m, key: k }]; }));
+
+const NAME = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+const MAJOR = [6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3.66, 2.29, 2.88]; // Krumhansl & Kessler 1982
+const MINOR = [6.33, 2.68, 3.52, 5.38, 2.6, 3.53, 2.54, 4.75, 3.98, 2.69, 3.34, 3.17];
+const clamp = (v) => Math.min(1, Math.max(0, v)), round = (v, d = 2) => +v.toFixed(d), mean = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+const quantile = (a, q) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(q * s.length))]; };
+function decode(file, rate) {
+  const r = spawnSync("ffmpeg", ["-nostdin", "-v", "error", "-i", file, "-vn", "-ac", "1", "-ar", String(rate), "-f", "f32le", "-"], { maxBuffer: 2 ** 30 });
+  if (r.status !== 0) throw new Error(`${file}: ${r.error ?? r.stderr}`);
+  return new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + (r.stdout.length & ~3)));
+}
+function spectra(N) {
+  const win = Float64Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N)), cos = Float64Array.from({ length: N / 2 }, (_, i) => Math.cos((2 * Math.PI * i) / N)), sin = Float64Array.from({ length: N / 2 }, (_, i) => -Math.sin((2 * Math.PI * i) / N));
+  const re = new Float64Array(N), im = new Float64Array(N), mag = new Float64Array(N / 2);
+  return (x, o) => {
+    for (let i = 0; i < N; i++) { re[i] = x[o + i] * win[i]; im[i] = 0; }
+    for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { const t = re[i]; re[i] = re[j]; re[j] = t; } }
+    for (let len = 2; len <= N; len <<= 1) { const h = len / 2, step = N / len; for (let k = 0; k < h; k++) { const c = cos[k * step], s = sin[k * step]; for (let i = k; i < N; i += len) { const j = i + h, r = re[j] * c - im[j] * s, q = re[j] * s + im[j] * c; re[j] = re[i] - r; im[j] = im[i] - q; re[i] += r; im[i] += q; } } }
+    for (let k = 0; k < N / 2; k++) mag[k] = Math.hypot(re[k], im[k]);
+    return mag;
+  };
+}
+const corr = (a, b) => { const ma = mean(a), mb = mean(b); let n = 0, p = 0, q = 0; for (let i = 0; i < 12; i++) { n += (a[i] - ma) * (b[i] - mb); p += (a[i] - ma) ** 2; q += (b[i] - mb) ** 2; } return n / Math.sqrt(p * q || 1); };
+const wheel = (k) => (((k.minor ? k.t + 3 : k.t) % 12) * 7) % 12, apart = (p, q) => { const d = Math.abs(wheel(p) - wheel(q)); return Math.min(d, 12 - d) + (p.minor === q.minor ? 0 : 1); };
+// the key of a stretch of sound: its spectral peaks (65-1050 Hz) folded into twelve notes at the recording's own pitch,
+// held against the 24 keys; "" unless the best is clearly ahead of every key that is not its close relative
+function keyOf(x, rate) {
+  const N = 8192, spec = spectra(N), peaks = [];
+  for (let o = 0; o + N <= x.length; o += N / 2) {
+    const m = spec(x, o), here = []; let sum = 0;
+    for (let k = 49; k < 780; k++) if (m[k] > m[k - 1] && m[k] >= m[k + 1]) { const d = (0.5 * (m[k - 1] - m[k + 1])) / (m[k - 1] - 2 * m[k] + m[k + 1] || 1); here.push([12 * Math.log2(((k + d) * rate) / N / 440) + 69, m[k]]); sum += m[k]; }
+    if (sum > 0.5) for (const [p, v] of here) if (v > sum * 0.01) peaks.push([p, Math.sqrt(v / sum)]);
+  }
+  let sx = 0, sy = 0; for (const [p, w] of peaks) { sx += w * Math.cos(2 * Math.PI * p); sy += w * Math.sin(2 * Math.PI * p); }
+  const tune = Math.atan2(sy, sx) / (2 * Math.PI), chroma = Array(12).fill(0);
+  for (const [p, w] of peaks) chroma[((Math.round(p - tune) % 12) + 12) % 12] += w;
+  const all = []; for (let t = 0; t < 12; t++) for (const minor of [false, true]) all.push({ t, minor, r: corr(chroma, Array.from({ length: 12 }, (_, i) => (minor ? MINOR : MAJOR)[(i - t + 12) % 12])) });
+  all.sort((p, q) => q.r - p.r);
+  const lead = all[0].r - all.find((k) => apart(all[0], k) > 1).r;
+  return all[0].r > 0.6 && lead > 0.15 ? `${NAME[all[0].t]} ${all[0].minor ? "minor" : "major"}` : "";
+}
+function analyse(id) {
+  const RATE = 22050, x = decode(join(AUDIO, `${id}.mp3`), RATE), N = 2048, HOP = 512, spec = spectra(N), secs = x.length / RATE;
+  const hz = (k) => (k * RATE) / N, mel = (f) => 2595 * Math.log10(1 + f / 700), top = mel(8000), BANDS = 26;
+  const band = Array.from({ length: N / 2 }, (_, k) => Math.floor((mel(hz(k)) / top) * BANDS));
+  const flux = [], cent = [], cep = Array(13).fill(0); let last = new Float64Array(BANDS), heard = 0;
+  for (let o = 0; o + N <= x.length; o += HOP) {
+    const m = spec(x, o), b = new Float64Array(BANDS); let sum = 0, at = 0;
+    for (let k = 2; k < N / 2; k++) { const p = m[k] * m[k]; sum += p; at += p * hz(k); if (band[k] < BANDS) b[band[k]] += p; }
+    const l = b.map((v) => Math.log10(v + 1e-3)); let f = 0; for (let i = 0; i < BANDS; i++) f += Math.max(0, l[i] - last[i]);
+    flux.push(f / BANDS); last = l;
+    if (sum > 1e-2) { heard++; cent.push(at / sum); for (let c = 1; c < 13; c++) for (let i = 0; i < BANDS; i++) cep[c] += l[i] * Math.cos((Math.PI * c * (i + 0.5)) / BANDS); }
+  }
+  // the outline, and where the piece has begun and where it leaves: within 9 dB of its usual level
+  const S = Math.floor(RATE / 2), lev = []; for (let i = 0; i + S <= x.length; i += S) { let e = 0; for (let k = i; k < i + S; k++) e += x[k] * x[k]; lev.push(10 * Math.log10(e / S + 1e-9)); }
+  const usual = quantile(lev, 0.5), first = lev.findIndex((v) => v > usual - 9), end = lev.length - 1 - [...lev].reverse().findIndex((v) => v > usual - 9);
+  const W = 96, wave = Array.from({ length: W }, (_, i) => { let e = 0; const a = Math.floor((i * x.length) / W), b = Math.floor(((i + 1) * x.length) / W); for (let k = a; k < b; k++) e += x[k] * x[k]; return Math.sqrt(e / (b - a)); }), loudest = Math.max(...wave);
+  const low = decode(join(AUDIO, `${id}.mp3`), 11025), part = 45 * 11025;
+  const seam = listen(id, low, x, RATE, lev, usual);
+  return {
+    ...seam, id, attacks: mean(flux), centroid: quantile(cent, 0.5), spread: quantile(lev, 0.9) - quantile(lev, 0.1), cep: cep.slice(1).map((v) => v / heard),
+    keyIn: keyOf(low.subarray(0, part), 11025), keyOut: keyOf(low.subarray(Math.max(0, low.length - part)), 11025),
+    from: round(Math.min(first / 2, 20), 1), to: round(Math.max(end / 2 + 0.5, secs - 25), 1), wave: wave.map((v) => String.fromCharCode(97 + Math.round((25 * v) / loudest))).join(""),
+  };
+}
+
+// beats, harmony and phrases for the studio, and the two ends for what follows what
+function listen(id, low, x, rate, lev, usual) {
+  const score = SCORES[id], known = {};
+  if (score) known.metre = score.metre;
+  let h = hear([low], 11025, known);
+  if (score && score.key !== "-") {
+    // a recording may sound a little above or below the score (an old pitch, a fast tape): the key is moved to where it sounds
+    const all = Array(12).fill(0); h.chroma.forEach((c) => c.forEach((v, i) => (all[i] += v)));
+    const minor = score.key.endsWith("m"), root = NAME.indexOf(minor ? score.key.slice(0, -1) : score.key), share = (r) => corr(all, Array.from({ length: 12 }, (_, i) => (minor ? MINOR : MAJOR)[(i - r + 24) % 12]));
+    const at = [0, -1, 1].map((d) => [share(root + d) + (d ? 0 : 0.05), (root + d + 12) % 12]).sort((a, b) => b[0] - a[0])[0][1];
+    h = { ...h, key: { root: at, minor } };
+  }
+  mkdirSync(join(ROOT, "data/heard"), { recursive: true });
+  writeFileSync(join(ROOT, "data/heard", `${id}.json`), JSON.stringify(packHeard(h)) + "\n");
+  const begin = h.beats[0] ?? 0, end = h.beats[h.beats.length - 1] ?? h.seconds;
+  const notes = (a, z) => { const s = Array(12).fill(0); h.beats.forEach((b, i) => { if (b >= a && b <= z) h.chroma[i].forEach((v, k) => (s[k] += v * (0.3 + h.loud[i]))); }); const top = Math.max(...s) || 1; return s.map((v) => Math.round((99 * v) / top)); };
+  const level = (l) => round(10 * Math.log10(mean(l.map((v) => 10 ** (v / 10)))) - usual, 1);
+  return { notesIn: notes(begin, begin + 20), notesOut: notes(end - 20, end), enters: level(lev.slice(0, 20)), leaves: level(lev.slice(-20)),
+    steady: round(h.steady), ...(h.steady >= LOCKS && { bpm: round(h.bpm, 3) }), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
+}
+
+if (process.argv.includes("--worker")) {
+  for (const id of process.argv.slice(process.argv.indexOf("--worker") + 1)) console.log(JSON.stringify(analyse(id)));
+} else if (process.argv.includes("--check")) {
+  const have = Object.keys(JSON.parse(readFileSync(OUT, "utf8")).tracks), missing = ids.filter((i) => !have.includes(i)), extra = have.filter((i) => !ids.includes(i));
+  const heard = readdirSync(join(ROOT, "data/heard")).map((f) => f.slice(0, -5));
+  missing.push(...ids.filter((i) => !heard.includes(i))); extra.push(...heard.filter((i) => !ids.includes(i)));
+  if (missing.length || extra.length) { console.error(`data/music-sound.json: missing ${missing.join(", ") || "none"}; no longer there ${extra.join(", ") || "none"}: run node tools/music/analyse.mjs`); process.exit(1); }
+  console.log(`data/music-sound.json: ${have.length} recordings measured`);
+} else {
+  // RAW=<file> keeps what each recording measured, so that a run that was stopped goes on where it was
+  const RAW = process.env.RAW, raw = RAW && existsSync(RAW) ? readFileSync(RAW, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((t) => ids.includes(t.id)) : [];
+  const left = ids.filter((id) => !raw.some((t) => t.id === id)), n = Math.max(1, Math.min(Number(process.env.WORKERS) || 6, availableParallelism() - 2));
+  await Promise.all(Array.from({ length: n }, (_, w) => new Promise((ok, no) => {
+    const p = spawn(process.execPath, [SELF, "--worker", ...left.filter((_, i) => i % n === w)], { stdio: ["ignore", "pipe", "inherit"] }); let s = "";
+    p.stdout.on("data", (d) => { s += d; const lines = s.split("\n"); s = lines.pop(); for (const l of lines) if (l) { raw.push(JSON.parse(l)); if (RAW) appendFileSync(RAW, l + "\n"); } });
+    p.on("close", (c) => (c ? no(new Error("a worker failed")) : ok()));
+  })));
+  raw.sort((a, b) => (a.id < b.id ? -1 : 1));
+  const before = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).tracks : {};
+  const scale = (get) => { const v = raw.map(get), lo = quantile(v, 0.05), hi = quantile(v, 0.95); return (t) => round(clamp((get(t) - lo) / (hi - lo || 1))); };
+  const motion = scale((t) => t.attacks), bright = scale((t) => Math.log2(t.centroid)), range = scale((t) => t.spread);
+  const m = raw[0].cep.map((_, i) => mean(raw.map((t) => t.cep[i]))), sd = m.map((v, i) => Math.sqrt(mean(raw.map((t) => (t.cep[i] - v) ** 2))) || 1);
+  const tracks = Object.fromEntries(raw.map((t) => [t.id, { motion: motion(t), bright: bright(t), range: range(t), timbre: t.cep.map((v, i) => round((v - m[i]) / sd[i], 1)), ...(t.keyIn && { keyIn: t.keyIn }), ...(t.keyOut && { keyOut: t.keyOut }), ...(t.bpm && { bpm: t.bpm }), steady: t.steady, notes: t.notes, tonal: t.tonal, punch: t.punch, low: t.low, notesIn: t.notesIn, notesOut: t.notesOut, enters: t.enters, leaves: t.leaves, from: t.from, to: t.to, wave: t.wave, ...(before[t.id]?.ear && { ear: before[t.id].ear }) }]));
+  for (const f of readdirSync(join(ROOT, "data/heard"))) if (!ids.includes(f.slice(0, -5))) unlinkSync(join(ROOT, "data/heard", f)); // made here, of a recording that is gone
+  writeFileSync(OUT, `{\n"made": "tools/music/analyse.mjs",\n"tracks": {\n${Object.entries(tracks).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
+  console.log(`wrote data/music-sound.json: ${raw.length} recordings`);
+}

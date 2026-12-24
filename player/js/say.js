@@ -5,17 +5,20 @@
 // where there is no such server, everything is as it was.
 onPage(() => {
   if (!OWN_PAGES) return;
-  const boxes = ["#ask-q", "#touch-q", "#st-q", "#st-c"].map((id) => {
-    const input = $(id); if (!input) return null;
+  const boxFor = (input) => {
+    if (!input) return null;
     const slot = document.createElement("div");
     slot.className = "say-box"; slot.hidden = true;
     input.before(slot);
     const label = input.getAttribute("aria-label") || $(`label[for="${input.id}"]`)?.textContent || $("#" + (input.getAttribute("aria-labelledby") || "x"))?.textContent || input.placeholder;
     return { input, slot, label: label.trim() };
-  }).filter(Boolean);
+  };
+  const boxes = ["#ask-q", "#st-q", "#st-c"].map((id) => boxFor($(id))).filter(Boolean);
   if (!boxes.length) return;
   window.KlangySay = {
     boxes,
+    /** A box drawn later than this (the two in Mix). */
+    add(input) { const box = boxFor(input); if (!box) return; if (this.mount) this.mount(box); else boxes.push(box); },
     transcribeUrl: "/api/transcribe",
     labels: {
       voice: t("Say it instead of typing"), voiceStop: t("Stop recording"), cancelRecording: t("Cancel the recording"), confirmRecording: t("Done, use what I said"),

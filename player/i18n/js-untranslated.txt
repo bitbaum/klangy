@@ -2,7 +2,6 @@
 # tools/i18n/build.py --check fails on a sentence not in this list; the list may only shrink.
 js/molecules-data.js: a turn of DNA
 js/molecules.js: main section
-js/music-page.js: btn small quiet
 js/music-page.js: deep house
 js/music.js: .ml-list section
 js/music.js: Early music

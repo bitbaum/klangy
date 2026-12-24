@@ -1,182 +1,108 @@
-// The guide (Mix): the way in for somebody who has never mixed. Three things, all on the page:
-//  - steps to a first mix, ticked off as the person does them, each with "Show me";
-//  - what a control does, said beside it when it is pointed at, tapped or reached with Tab;
-//  - a box to ask anything. On the web a model answers (/api/guide) and may point at a control;
-//    the thread and the box are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
-// What is done and whether the guide is open is kept in this browser.
+// Help in Mix. The screen says by itself what can be done next (the line at its top, js/stage.js); this is for whoever
+// wants to know more:
+//  - what a thing does, said beside it when it is pointed at, held for a moment with a finger or reached with Tab;
+//  - a box to ask anything. On the web a model answers (/api/guide) and may point at a control; the thread and the box
+//    are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
+// Whether things are explained is kept in this browser.
 onPage((signal) => {
   const el = $("#guide"), view = el?.closest("[data-view]"), tip = $("#tip");
   if (!el || !view) return;
   const on = (node, type, fn, o) => node.addEventListener(type, fn, { signal, ...o });
-  const box = $(".ma-in", view);
-  const mode = () => (box.dataset.mix === "desk" ? "desk" : "simple");
-
-  // ---- what each control does: [name, where it is, what it does]. The first that fits is said.
-  const FADER = t("The slider between the decks. On the left you hear A, on the right B, in between both. Moving it is mixing.");
-  const RECORD = t("Records what you hear into a file you can keep.");
+  // ---- what each thing does: [name, where it is, what it does]. The first that fits is said.
+  const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold.");
+  const pad = (name, what) => [name, `[data-pad="${name}"]`, `${what} ${HOLD}`];
   const HELP = [
-    ["start-a-mix", "#first-go", t("Puts two pieces that go well together on the decks and starts the first.")],
-    ["simple", '[data-mix-mode="simple"]', t("Two decks and a slider. Enough for a real mix.")],
-    ["the-desk", '[data-mix-mode="desk"]', t("The full desk: speed without changing the pitch, loops, places to come back to, the keyboard and a controller.")],
-    ["play", ".deck-play", t("Starts or pauses this deck. Two decks playing at once: that is a mix.")],
-    ["picture", ".deck-wave", t("The whole piece as a picture. Click anywhere to jump there.")],
-    ["key-and-tempo", ".deck-facts", t("The key and the tempo of this piece. Pieces in the same or a neighbouring key sound good together.")],
-    ["change-the-sound", ".deck-more > summary", t("Opens five sliders that change how this deck sounds.")],
-    ["tone", ".deck-tone", t("To the left it gets dark and muffled, to the right thin and bright.")],
-    ["speed", ".deck-rate", t("Faster or slower, like a record: the pitch goes with it.")],
-    ["distort", '[data-fx="drive"]', t("Makes it rough and dirty.")],
-    ["echo", '[data-fx="echo"]', t("Repeats the sound, fading away.")],
-    ["space", '[data-fx="space"]', t("Puts the sound into a big hall.")],
-    ["pieces", "#crate", t("Every piece, with what fits the sounding one first. Drag one onto a deck, or press A or B beside it.")],
-    ["sound-field", "#fxpad", t("Press and drag here: up is more echo, distortion or space, left is darker, right is brighter. Let go and it is gone.")],
-    ["slider", "#mix-x, .mix-fade", FADER],
-    ["let-it-mix", "#mix-auto", t("Klangy mixes by itself, one piece after another, until you stop it.")],
-    ["blend-now", "#mix-now", t("Goes over to the other deck now, in the way that suits these two pieces.")],
-    ["stop", "#mix-stop", t("Stops both decks and the beat.")],
-    ["record", "#mix-rec", RECORD],
-    ["say-a-change", "#touch", t("Say what you want in your own words: “add a house beat”, “more echo”, “slower”.")],
-    ["beats", "#grooves", t("A drum pattern under the music, in step with it. Press one to hear it.")],
-    ["play-the-drums", ".beats-hand > summary", t("Opens drums you play yourself, and the tempo of the beat.")],
-    ["beat", "#beat-on", t("The beat on or off.")],
-    ["tempo-of-the-beat", ".beats-tempo", t("How fast the beat goes, in beats a minute.")],
-    ["tap-the-tempo", "#beat-tap", t("Tap along with the music a few times: the beat takes that tempo.")],
-    ["first-beat", "#beat-one", t("Press on the first beat of a bar: the drums line up with the music there.")],
-    ["bass", "#beat-bass", t("A bass line under the beat, in the key of the piece.")],
-    ["loudness-of-the-beat", ".beats-level", t("How loud the beat is.")],
-    ["drums", "#pads", t("Drums to play yourself, with a tap or the letter on your keyboard.")],
-    ["keep-what-I-play", "#beat-rec", t("Keeps what you play on the drums: it then goes round in time.")],
-    ["take-back", "#beat-undo, #beat-clear", t("Takes away what you played.")],
-    ["desk-play", '[data-c$=".play"]', t("Starts or stops this deck.")],
-    ["desk-cue", '[data-c$=".cue"]', t("Goes back to the place where this deck started, so you can bring the piece in again.")],
-    ["desk-in-step", '[data-c$=".sync"]', t("This deck takes the other deck's tempo and lines up its beats, so both pulse together.")],
-    ["desk-same-pitch", '[data-c$=".keylock"]', t("When on, a change of speed does not change how high it sounds.")],
-    ["desk-jump", '[data-c$=".back"], [data-c$=".on"]', t("Jumps four beats back or on, and stays in time.")],
-    ["desk-loop", '[data-c$=".loop"]', t("Repeats the last beats round and round until you press it again.")],
-    ["desk-loop-length", '[data-c$=".loopHalf"], [data-c$=".loopDouble"]', t("Makes the loop half or twice as long.")],
-    ["desk-places", '[data-c*=".hot"]', t("A place to come back to. The first press remembers this place, later presses jump to it.")],
-    ["desk-nudge", '[data-c$=".slower"], [data-c$=".faster"]', t("A short push or pull, to bring the beats of the two decks together by ear.")],
-    ["desk-speed", ".dk-speed > label", t("The tempo of this deck. With “Same pitch” on, it sounds no higher or lower.")],
-    ["desk-high-middle-low", '[data-c$=".high"], [data-c$=".mid"], [data-c$=".low"]', t("More or less of the high, middle or low sounds. Two basses at once sound muddy: turn one down.")],
-    ["desk-filter", '[data-c$=".filter"]', t("One slider that muffles to the left and thins out to the right. Good for bringing a piece in or taking it out.")],
-    ["desk-echo", '[data-c$=".echo"]', t("Repeats the sound, fading away.")],
-    ["desk-loudness", '[data-c$=".level"]', t("How loud this deck is.")],
-    ["desk-slider", ".dk-fader", FADER],
-    ["desk-go-over", '[data-c="toA"], [data-c="toB"]', t("Goes over to that deck by itself, in the way and over the number of bars chosen below.")],
-    ["desk-how-to-go-over", "#dk-way", t("How to go over: a fade, swapping the basses, a filter, an echo or a cut.")],
-    ["desk-how-long", "#dk-bars", t("How long going over takes. A bar is four beats.")],
-    ["desk-record", '[data-c="record"]', RECORD],
-    ["desk-controller", "#dk-midi, #dk-learn", t("Connects a DJ controller that is plugged into this computer.")],
-    ["desk-all-the-controls", "#dk-more", t("Shows every control. You can mix without them.")],
-    ["desk-picture", ".dk-over, .dk-zoom", t("The piece as a picture: the lines are its beats. Click to jump.")],
-    ["desk-numbers", ".dk-nums", t("Beats a minute, the key, and the time left.")],
+    ["stop-or-start", ".rec-play", t("Stops or starts this record.")],
+    ["record-in-the-hand", ".rec-plate", t("Take the record in your hand: pull it, push it, scratch. Let go and it plays on where it would have been.")],
+    ["place-in-the-piece", ".rec-rim", t("The whole piece as a circle, loud where it is wide. Press anywhere on it to go there.")],
+    ["another", ".sd-next", t("Puts the next best piece on this side.")],
+    ["choose", ".sd-choose", t("Shows what else could go on this side. The record plays on until you choose.")],
+    pad("echo", t("Repeats the sound in time, fading away.")), pad("distort", t("Makes it rough and dirty.")), pad("water", t("As if it played under water.")),
+    pad("room", t("Puts it into a huge hall.")), pad("radio", t("As if it came out of a small old radio.")), pad("chop", t("Cuts the sound open and shut in time: it gives a calm piece a pulse.")),
+    pad("stutter", t("Repeats a tiny piece over and over, then plays on as if nothing had happened.")), pad("slow", t("Pulls the record down: slower and lower.")),
+    ["how-much", ".sd-much", t("How much of the last thing you switched on.")],
+    ["say-it", ".sd-say", t("Say or type what should come onto this side, or what should happen to what is on it. Any language.")],
+    ["what-goes-with-it", ".pick", t("What goes with the other record, and why. Tap a piece and you hear both.")],
+    ["notes", '[data-f="notes"]', t("When the notes of two pieces lie right beside each other they rub. Moving one of them a few notes up or down makes nearly any two agree.")],
+    ["beat", '[data-f="beat"]', t("Two beats have to walk in step, so one runs a little faster or slower. A piece without a beat has nothing to fall out of step: it floats.")],
+    ["room-for-both", '[data-f="room"]', t("Two basses sound like mud, two voices like noise. So one of them makes room while both are heard.")],
+    ["make-them-fit", ".sw", t("On: Klangy moves the notes, the speed and the bass so that the two fit. Off: both as they were recorded. Switch it to hear the difference.")],
+    ["slider", ".fade", t("Left you hear the left record, right the right one, in the middle both. Sliding it is mixing.")],
+    ["blend", '[data-way="blend"]', t("Goes over slowly, in time, and swaps the basses half way.")],
+    ["drop", '[data-way="cut"]', t("Waits for the bar, then the new one drops in at once.")],
+    ["echo-out", '[data-way="echo"]', t("Leaves the old one in its own echo.")],
+    ["sweep", '[data-way="filter"]', t("The old one thins out to nothing while the new one opens up.")],
+    ["spin-back", '[data-way="spin"]', t("Throws the old record backwards; the new one drops on the next bar.")],
+    ["drums", ".drum", t("Drums and a bass under what plays, in its tempo and its key. Press the small record to hear them.")],
+    ["mix-by-itself", "#st-pilot", t("Klangy chooses the next piece, makes it fit and goes over, again and again, until you touch something.")],
+    ["record-it", "#st-tape", t("Records what you hear into a file you can keep.")],
+    ["more-controls", "#st-all", t("Speed, notes, bass, loops, places to come back to, and a controller. You can mix without them.")],
+    ["speed", '[data-knob="speed"]', t("Faster or slower; it sounds no higher or lower.")],
+    ["low-middle-high", '[data-knob="low"], [data-knob="mid"], [data-knob="high"]', t("More or less of the low, middle or high sounds.")],
+    ["loudness", '[data-knob="level"]', t("How loud this record is.")],
+    ["a-note-up-or-down", '[data-act="lower"], [data-act="higher"]', t("Moves the whole piece a note down or up.")],
+    ["loop", '[data-act="loop"]', t("Repeats four beats until you press it again.")],
+    ["jump", '[data-act="back"], [data-act="on"]', t("Jumps four beats back or on, and stays in time.")],
+    ["places", ".sd-hots", t("A place to come back to: the first press remembers it, later ones jump there. Shift and a press forgets it.")],
+    ["a-controller", ".wires", t("Plug in any DJ controller or pads, and teach each knob by touching it.")],
   ];
   const helpFor = (node) => { for (const h of HELP) { const hit = node.closest?.(h[1]); if (hit && view.contains(hit)) return [h, hit]; } return null; };
 
   // ---- kept in this browser
   const KEY = "klangy:guide";
   const kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-  kept.done ??= {};
   kept.tips ??= true;
-  kept.open ??= matchMedia("(min-width: 60rem)").matches;
-  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ tips: kept.tips })); } catch {} };
 
-  // ---- said beside a control
+  // ---- said beside a thing
   let tipFor = null, wait = 0, gone = 0;
   function hideTip() { clearTimeout(wait); clearTimeout(gone); tip.hidden = true; tipFor = null; }
   function showTip(words, at, forMs) {
     tip.textContent = words; tip.hidden = false;
-    const r = at.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-    const below = r.bottom + 10 + h < innerHeight - 8;
+    // above it, so that what lies below stays free for the hand; pads as a whole, so that no pad is covered by the words about another
+    const about = at.closest(".p8s, .ways-row") || at, r = at.getBoundingClientRect(), top = about.getBoundingClientRect().top, w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2))}px`;
-    tip.style.top = `${below ? r.bottom + 10 : Math.max(8, r.top - h - 10)}px`;
+    tip.style.top = `${top - h - 8 > 8 ? top - h - 8 : Math.min(innerHeight - h - 8, r.bottom + 8)}px`;
     clearTimeout(gone);
     if (forMs) gone = setTimeout(hideTip, forMs);
   }
-  function explain(node, touch) {
+  function explain(node, after) {
     if (!kept.tips) return;
     const found = helpFor(node);
     if (!found) return hideTip();
     if (found[1] === tipFor) return;
     hideTip(); tipFor = found[1];
-    if (touch) showTip(found[0][2], found[1], 4500);
-    else wait = setTimeout(() => showTip(found[0][2], found[1], 0), 350);
+    wait = setTimeout(() => showTip(found[0][2], found[1], 6000), after);
   }
-  on(view, "pointerover", (e) => explain(e.target, e.pointerType !== "mouse"));
+  // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played
+  on(view, "pointerover", (e) => { if (e.pointerType === "mouse") explain(e.target, 700); });
+  on(view, "pointerdown", (e) => { if (e.pointerType === "mouse") return hideTip(); if (!e.target.closest(".p8, .rec-plate, input[type=range]")) explain(e.target, 650); });
+  on(view, "pointerup", (e) => { if (e.pointerType !== "mouse") clearTimeout(wait); });
   on(view, "pointerleave", hideTip);
-  on(view, "focusin", (e) => { if (e.target.matches?.(":focus-visible")) explain(e.target, false); });
+  on(view, "focusin", (e) => { if (e.target.matches?.(":focus-visible")) explain(e.target, 300); });
   on(view, "focusout", hideTip);
-  on($("#main") || view, "scroll", hideTip, { passive: true });
-  on(document, "keydown", (e) => { if (e.key === "Escape") hideTip(); });
+  on(view, "scroll", hideTip, { passive: true, capture: true });
+  on(document, "keydown", hideTip, { capture: true });
   const tipsBox = $("#guide-tips");
   tipsBox.checked = kept.tips;
   on(tipsBox, "change", () => { kept.tips = tipsBox.checked; keep(); hideTip(); });
 
-  // ---- the steps
-  const STEPS = {
-    simple: [
-      ["start", "#first-go", t("Press “Start a mix”. Klangy puts two pieces that go together on the decks and plays the first.")],
-      ["slide", "#mix-x", t("Slide slowly from A to B. For a moment you hear both: you are mixing.")],
-      ["blend", "#mix-now", t("Press “Blend now”. Klangy goes over for you, and says under the slider why it does it that way.")],
-      ["next", "#crate", t("Drag another piece from the list onto the silent deck, or press A or B beside it. What fits best is on top.")],
-      ["beat", "#grooves", t("Give it a beat: press “House”, or say what you want under “Change it”.")],
-      ["record", "#mix-rec", t("Press “Record this mix”, mix a little, press it again: the file is yours.")],
-    ],
-    desk: [
-      ["dk-a", "#crate", t("Put a piece on deck A: drag one from the list, or press “A” beside it.")],
-      ["dk-play", '[data-c="a.play"]', t("Press “Play” on A.")],
-      ["dk-b", "#crate", t("Put a piece on deck B: what fits A is on top of the list.")],
-      ["dk-sync", '[data-c="b.sync"]', t("Press “In step” on B: it takes A's tempo, so the two pulse together.")],
-      ["dk-over", '[data-c="toB"]', t("Press “To B”. The desk goes over in eight bars. That was a mix by hand.")],
-    ],
-  };
-  const stepsEl = $("#guide-steps"), doneEl = $("#guide-done"), countEl = $("#guide-count"), body = $("#guide-body"), tab = $("#guide-tab");
-  const shown = (sel) => $$(sel, view).find((n) => n.offsetParent !== null) || null;
-  const showMe = (id) => `<br><button type="button" class="btn small show" data-show-me="${id}">${esc(t("Show me"))}</button>`;
-  function paint() {
-    const list = STEPS[mode()], next = list.find((s) => !kept.done[s[0]]), left = list.filter((s) => !kept.done[s[0]]).length;
-    stepsEl.innerHTML = list.map((s, i) => `<li class="${kept.done[s[0]] ? "done" : s === next ? "now" : ""}"><button type="button" class="tick" data-step="${s[0]}" aria-pressed="${!!kept.done[s[0]]}" aria-label="${esc(t("Step {n}, done or not", { n: i + 1 }))}">${kept.done[s[0]] ? "✓" : ""}</button><span>${esc(s[2])}${s === next ? showMe(s[0]) : ""}</span></li>`).join("");
-    doneEl.hidden = !!next;
-    doneEl.textContent = next ? "" : mode() === "desk" ? t("You have mixed by hand. “All the controls” shows the rest; ask below when you want to know what one is for.") : t("That was a mix. Keep going, or try “The desk” at the top: the same, with more in your hands.");
-    countEl.textContent = left ? t("{n} of {all}", { n: list.length - left + 1, all: list.length }) : "";
-    el.classList.toggle("open", kept.open);
-    body.hidden = !kept.open;
-    tab.setAttribute("aria-expanded", String(kept.open));
-  }
-  const mark = (id) => { if (kept.done[id] || !STEPS[mode()].some((s) => s[0] === id)) return; kept.done[id] = true; keep(); paint(); };
-  /** Brings a control into view and rings it. */
+  // its button stands with the others at the top once Mix is drawn
+  new MutationObserver((_, o) => { const acts = $(".st-acts", view); if (acts) { acts.append(el); o.disconnect(); } }).observe($("#stage"), { childList: true });
+  const body = $("#guide-body"), tab = $("#guide-tab");
+  function show(open) { el.classList.toggle("open", open); body.hidden = !open; tab.setAttribute("aria-expanded", String(open)); }
+  on(tab, "click", () => show(body.hidden));
+  on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); tab.focus(); } });
+  /** Brings a thing into view and rings it. */
   function point(sel) {
-    const at = typeof sel === "string" ? shown(sel) : sel;
+    const at = $$(sel, view).find((n) => n.offsetParent !== null);
     if (!at) return false;
-    at.closest("details:not([open])")?.setAttribute("open", "");
-    at.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    at.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
     at.classList.add("guide-ring");
     setTimeout(() => at.classList.remove("guide-ring"), 3800);
+    if (matchMedia("(max-width: 760px)").matches) show(false);
     return true;
   }
-  on(tab, "click", () => { kept.open = !kept.open; keep(); paint(); });
-  on(stepsEl, "click", (e) => {
-    const tick = e.target.closest("[data-step]"), show = e.target.closest("[data-show-me]");
-    if (tick) { kept.done[tick.dataset.step] = !kept.done[tick.dataset.step]; keep(); paint(); }
-    if (show) { point(STEPS[mode()].find((s) => s[0] === show.dataset.showMe)[1]); if (matchMedia("(max-width: 760px)").matches) { kept.open = false; paint(); } }
-  });
-
-  // ---- what the person does, seen from the page
-  let low = 1, high = 0;
-  on(view, "input", (e) => { if (e.target.id !== "mix-x") return; const v = Number(e.target.value); low = Math.min(low, v); high = Math.max(high, v); if (high - low > 0.5) mark("slide"); });
-  on(view, "submit", (e) => { if (e.target.id === "touch") mark("beat"); }, { capture: true });
-  on(view, "click", (e) => {
-    const at = (sel) => e.target.closest(sel);
-    if (at("#first-go")) mark("start");
-    if (at("#mix-now")) mark("blend");
-    if (at("#grooves > button") || at("#beat-on")) mark("beat");
-    if (at("#mix-rec")) mark("record");
-    if (at('[data-c="a.play"]')) mark("dk-play");
-    if (at('[data-c="b.sync"]')) mark("dk-sync");
-    if (at('[data-c="toB"]')) mark("dk-over");
-  });
-  on(document, "klangy:put", (e) => mark(e.detail.mode === "desk" ? (e.detail.on ? "dk-b" : "dk-a") : "next"));
-  // a mix started some other way (a playlist sent to the decks) is a start too
-  new MutationObserver(() => { if ($(".deck.playing", view)) mark("start"); paint(); }).observe(box, { attributes: true, attributeFilter: ["class", "data-mix"], subtree: true });
 
   // ---- ask anything (the web only: a model answers)
   const chat = $("#guide-chat");
@@ -189,10 +115,9 @@ onPage((signal) => {
       language: LANG,
       labels: { placeholder: t("Ask anything about mixing"), send: t("Ask"), failed: t("No answer came. Try again."), title: t("Or ask") },
       starters: [t("What do I do first?"), t("How do I make two pieces fit together?"), t("What is a beat, a bar, a key?")],
-      /** What the model is told about the page: where the person is and what is on it. */
-      context: () => ({ mode: mode(), step: STEPS[mode()].find((s) => !kept.done[s[0]])?.[2] || "", controls: HELP.filter((h) => (mode() === "desk") === h[0].startsWith("desk-") || /^(simple|the-desk)$/.test(h[0])).map((h) => ({ name: h[0], what: h[2] })) }),
+      /** What the model is told about the page: what is on it, and what the page itself advises next. */
+      context: () => { const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }; return { left: now.left, right: now.right, step: now.next, controls: HELP.map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) }; },
       point: (name) => { const h = HELP.find((x) => x[0] === name); return h ? point(h[1]) : false; },
     };
   }
-  paint();
 });

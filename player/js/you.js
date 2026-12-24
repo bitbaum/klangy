@@ -7,6 +7,7 @@ onPage((signal) => {
   if (!view || !window.KlangySound) return;
   window.KlangySound.ready.then(({ P, sk, cat, taste, word }) => {
     if (signal.aborted) return;
+    const C = window.KlangyCover;
     const today = () => sk.dayNumber(siteMoment().date);
     const KEY = "klangy:days";
     let days = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } })().filter(Number.isFinite);
@@ -25,7 +26,7 @@ onPage((signal) => {
     function todayCard(big) {
       const x = pieceOf(today()), heard = taste.all()[x.id]?.day === today(), n = streak();
       const days28 = Array.from({ length: 28 }, (_, i) => today() - 27 + i).map((d) => `<i class="${days.includes(d) ? "on" : ""}${d === today() ? " now" : ""}"></i>`).join("");
-      return `<div class="today-card"><p class="mstage-eyebrow">${esc(t("Today's piece"))}</p>
+      return `<div class="today-card">${C.html(x, "big")}<p class="mstage-eyebrow">${esc(t("Today's piece"))}</p>
         <p class="today-title">${link(x)}</p><p class="today-by">${byLink(x.composer)}${feelings(x) ? ` · ${feelings(x)}` : ""}</p>
         <div class="mstage-actions">${playBtn(x, heard ? t("Play it again") : t("Play"))}<span class="today-note">${esc(heard ? t("Heard today. Tomorrow there is another.") : t("One piece a day, the same for everybody. Tomorrow there is another."))}</span></div>
         ${big || n > 1 ? `<p class="today-days">${esc(n > 1 ? t("{n} days in a row", { n }) : n === 1 ? t("You listened today.") : t("Listen today and a row of days begins."))}</p>` : ""}

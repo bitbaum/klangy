@@ -28,6 +28,10 @@ function pageAt(href) {
 }
 
 // onPage(fn) runs fn with an AbortSignal that ends with the page: pass it to listeners on window and document.
+/** An iPhone whose switch is on silent mutes sound a page makes itself, though not a file it plays. A mix and a made piece
+    are music too. While this is on the phone refuses the microphone, so it is taken back before somebody speaks. */
+const outLoud = (yes = true) => { try { if (navigator.audioSession) navigator.audioSession.type = yes ? "playback" : "auto"; } catch { /* an older browser */ } };
+document.addEventListener("pointerdown", (e) => { if (e.target.closest?.('[class*="ck-"]')) outLoud(false); }, true);
 const page = { ctl: new AbortController() };
 function onPage(fn) {
   try { fn(page.ctl.signal); } catch (e) { window.reportError?.(e); }
