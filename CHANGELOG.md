@@ -21,6 +21,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Share what you made.** "Share it" under a piece in Make gives it a link.
+  Whoever opens the link hears the piece and can change it into their own. No
+  account is needed. Only the recipe is kept, never sound, so a piece made
+  from your own recording cannot have a link. {#share-it}
+- **Play along.** Under a piece in Make: eight notes taken from the piece's own
+  key, so nothing you press sounds wrong, and four drums. On the keyboard or
+  by touch, and "Record what I play" keeps it in the piece. {#play-along}
 - **Your own music on the decks.** "Add your own music" in Mix takes files
   from your phone or computer, and files dragged from the computer onto a deck
   go straight there. They play from your device, are not sent anywhere, and

@@ -308,6 +308,13 @@
         <button type="button" class="chip" data-say="cleaner">Más limpio</button>
       </div>
       <p class="beats-say" id="st-did" aria-live="polite"></p>
+      <details class="st-along" id="st-along">
+        <summary>Toca con ella</summary>
+        <p class="deck-hint">Cada nota de aquí encaja con la pieza: nada puede sonar mal. Usa las teclas indicadas o toca la pantalla.</p>
+        <div class="pads" id="st-notes" role="group" aria-label="Notas"></div>
+        <div class="pads st-drumpads" id="st-drums" role="group" aria-label="Batería"></div>
+        <div class="beats-row"><button type="button" class="btn small" id="st-along-rec" aria-pressed="false">Grabar lo que toco</button></div>
+      </details>
       <div class="deck-knobs" id="st-macros"></div>
       <div class="beats-row">
         <span class="beats-tempo"><button type="button" class="ma-ic" id="st-slower" aria-label="Más lento">−</button><output id="st-bpm">90</output><button type="button" class="ma-ic" id="st-faster" aria-label="Más rápido">+</button></span>
@@ -315,8 +322,10 @@
         <button type="button" class="btn small quiet" id="st-higher">Más agudo</button>
         <button type="button" class="btn small" id="st-again">Otra versión</button>
         <button type="button" class="btn small" id="st-save">Guardar el archivo</button>
+        <button type="button" class="btn small" id="st-share">Compartir</button>
         <button type="button" class="btn small quiet" id="st-deck">Ponerlo en un plato</button>
       </div>
+      <p class="st-link" id="st-link" hidden><span id="st-link-say"></span> <a id="st-link-a" href="/"></a></p>
       <p class="st-credits" id="st-credits"></p>
     </article>
     <button type="button" class="btn st-more" id="st-more" data-own-pop aria-expanded="false" aria-controls="st-pro" hidden>Abrir</button>

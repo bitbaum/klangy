@@ -102,7 +102,7 @@ onPage((signal) => {
       try {
         const [bytes, heard] = await Promise.all([
           fetch(new URL(x.src || `audio/${x.id}.mp3`, document.baseURI)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }),
-          fetch(new URL(`data/heard/${x.id}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          x.mine ? null : fetch(new URL(`data/heard/${x.id}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
         const buf = await e.ctx.decodeAudioData(bytes);
         if (mine !== loads[i]) return;
