@@ -7,7 +7,14 @@ const good = (): Project =>
   projectFrom(compose("Dreamlike", { seed: 3, seconds: 60 }), "deep house", "A night piece");
 const withSound = (source: string): Project => {
   const p = good();
-  const part = { name: "part", source, semitones: 0, from: 1, seconds: 4 };
+  const part: Project["sounds"][string] = {
+    name: "part",
+    source,
+    semitones: 0,
+    make: "take",
+    from: 1,
+    seconds: 4,
+  };
   return { ...p, sounds: { ...p.sounds, s1: part } };
 };
 

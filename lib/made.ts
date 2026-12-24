@@ -10,7 +10,7 @@
  * shape by soundkit's own `checkProject`, the sources against our catalogue,
  * and every text for length, since a stranger will read it on our page.
  */
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { checkProject, type Project } from "@bitbaum/soundkit";
 
 export const MADE_LIMITS = { bytes: 400_000, name: 80, text: 300, credits: 24 } as const;
@@ -59,7 +59,7 @@ export function readMade(body: unknown, known: (id: string) => boolean): Made | 
 /** A name for the link: ten letters and digits nobody can guess, none of them easy to misread. */
 export function madeId(): string {
   const letters = "abcdefghjkmnpqrstuvwxyz23456789";
-  return [...randomBytes(10)].map((byte) => letters[byte % letters.length]).join("");
+  return Array.from({ length: 10 }, () => letters[randomInt(letters.length)]).join("");
 }
 
 export const isMadeId = (id: unknown): id is string =>
