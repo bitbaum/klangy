@@ -89,7 +89,16 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
 
   // ---- the left: what it is made of
   let choosing = -1; // the slot something is being chosen for
+  /** What was heard in the first piece: from it the chooser says exactly what a second one needs, and which manners hardly stretch it. */
   const heardNow = [null, null];
+  let listened = "";
+  function listen(a) {
+    const id = S.now() ? S.now().from || "" : a.id; if (id === listened) return;
+    listened = id; heardNow[0] = null;
+    const star = (easy) => { if (listened === id) for (const b of $$("[data-manner-is]", host)) b.classList.toggle("easy", easy.has(b.dataset.mannerIs)); };
+    if (!id) return star(new Set());
+    S.heard(id).then((h) => { if (listened !== id) return; heardNow[0] = h; if (choosing === 1) pick.paint(1); return S.easyFor(id).then(star); }).catch(() => star(new Set()));
+  }
   const slots = { side: (i) => ({ track: i ? second() : first()?.sound?.notes ? first() : null, heard: heardNow[i] }), state: () => ({ transpose: 0, rate: 1, position: 0 }), gone: () => [], sounding: () => false, warm() {}, heardOf: (x) => S.heard(x.id).catch(() => null) };
   const newHtml = () => `<p class="pk-note">${esc(t("Klangy writes it on this computer, by rules and chance: no AI model makes it, and it is yours, for anything."))}</p><div class="mk-feels">${sk.FEELINGS.map((f) => `<button type="button" class="pk" data-new="${esc(f)}" style="--c1:${C.colour(f)};--c2:${C.colour(f)}"><i class="feel" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(word(f))}</b></span><span class="pk-why">${esc(STYLE[S.FEEL_STYLE[f]])}</span></span></button>`).join("")}</div>`;
   let before = [];
@@ -113,6 +122,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     }
     for (const i of [0, 1]) { const at = $(`.pick[data-slot="${i}"]`, host), was = at.hidden; at.hidden = choosing !== i; if (was && !at.hidden) pick.paint(i); }
     view.style.cssText = C.vars(a);
+    listen(a);
   }
   function choose(slot) {
     choosing = choosing === slot ? -1 : slot; pick.fresh(0); pick.fresh(1); el("q").value = ""; paintLeft(); if (choosing >= 0) { pick.paint(choosing); if (matchMedia("(pointer: fine)").matches) el("q").focus({ preventScroll: true }); if (!choosing) S.kept().then((l) => { before = l; if (choosing === 0) pick.paint(0); }); }
@@ -147,7 +157,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     hands++; later();
   }
   let hands = 0;
-  const nameOfNote = (n) => sk.NAMES[((n % 12) + 12) % 12];
+  const keyOf = () => sk.parseKey(S.now()?.key || "C minor"), nameOfNote = (n) => sk.noteName(n, keyOf());
   on($(".whl-host", wheelEl), "pointermove", (e) => {
     if (e.pointerType !== "mouse" || !S.now()) return;
     const u = wheel.under(e.clientX, e.clientY), r = wheelEl.getBoundingClientRect();
@@ -168,7 +178,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     const words = box.value.trim(); if (!words) return;
     touched = true; el("mean").hidden = true;
     const r = await S.sentence(words, { style: plan.style, piece: plan.ids[0] });
-    if (!S.said() || S.said().startsWith(t("Done: {what}.", { what: "" }).slice(0, 4))) box.value = "";
+    if (!r?.missed) box.value = ""; // what was not understood stays, to be put another way
     suggest(r?.others || [], r?.style);
   });
   function suggest(list, style) {
@@ -262,7 +272,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   navigator.keyboard?.getLayoutMap?.().then((m) => { m.forEach((v, k) => legend.set(k, v.toUpperCase())); paintAlong(true); }).catch(() => {});
   const leadOf = () => { const l = S.now()?.tracks || []; return l.find((y) => y.instrument && y.role === "lead") || l.find((y) => y.instrument && y.role !== "bass") || l.find((y) => y.instrument) || null; };
   const kitOf = () => S.now()?.tracks.find((y) => y.kit) || null;
-  const fitting = () => { const [r, m] = (S.now()?.key || "C minor").split(" "), root = sk.NAMES.indexOf(r), steps = m === "minor" ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9]; return NOTE_KEYS.map((_, i) => 60 + (root > 6 ? root - 12 : root) + steps[i % 5] + 12 * Math.floor(i / 5)); };
+  const fitting = () => { const k = keyOf(), steps = k.minor ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9]; return NOTE_KEYS.map((_, i) => 60 + (k.tonic > 6 ? k.tonic - 12 : k.tonic) + steps[i % 5] + 12 * Math.floor(i / 5)); };
   function paintAlong(again) {
     const p = S.now(), lead = leadOf(), kit = kitOf(), key = `${!!p}${lead?.id}${kit?.id}${p?.key}`;
     if (!again && along.dataset.for === key) return; along.dataset.for = key;
@@ -281,7 +291,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   // a keyboard or pads on a cable: every key goes to the nearest note that fits the piece; the drum channel (10, with the notes
   // every drum machine agrees on) strikes the drums. Nothing is taught, nothing is set up.
   const GM = { 35: "kick", 36: "kick", 37: "rim", 38: "snare", 40: "snare", 39: "clap", 42: "hat", 44: "hat", 46: "open", 45: "tom", 47: "tom", 51: "ride" };
-  const fits = (n) => { const [r, m] = S.now().key.split(" "), root = sk.NAMES.indexOf(r), inKey = new Set((m === "minor" ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((x) => (x + root) % 12)); for (const d of [0, -1, 1, -2, 2]) if (inKey.has((((n + d) % 12) + 12) % 12)) return n + d; return n; };
+  const fits = (n) => sk.intoKey(n, keyOf());
   function fromCable(msg) {
     if (!S.now() || app.dataset.now !== "make" || msg?.kind !== "note") return;
     const from = `m${msg.channel}-${msg.number}`, lead = leadOf();

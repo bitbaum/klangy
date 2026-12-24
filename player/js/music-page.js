@@ -41,7 +41,7 @@ onPage((signal) => {
     const minutes = (list) => Math.round(list.reduce((s, x) => s + x.seconds, 0) / 60);
     const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name);
     const pieceLink = (x) => `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(x.title)}</a>`;
-    const keyName = (k) => { const m = /^(\S+) (major|minor)$/.exec(k || ""); return m ? (m[2] === "major" ? t("{note} major", { note: m[1] }) : t("{note} minor", { note: m[1] })) : ""; };
+    const keyName = (k) => { const m = /^(\S+) (major|minor)$/.exec(sk.writtenKey(k || "")); return m ? (m[2] === "major" ? t("{note} major", { note: m[1] }) : t("{note} minor", { note: m[1] })) : ""; };
 
     // ---- a waveform one can point at: the outline of the whole piece, filled as far as it has played
     function wave(el, o) {
@@ -279,7 +279,7 @@ onPage((signal) => {
       view = pageAt(location.href);
       const shared = sk.setFromParams(p, cat);
       if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
-      if (!shared && (view.piece || view.artist || [...p.keys()].some((k) => k !== "view"))) open("all");
+      if (!shared && (view.piece || view.artist || q || sk.isNarrowed(sel))) open("all");
       paintProfile(); paintList(); paintStage();
       return shared;
     }

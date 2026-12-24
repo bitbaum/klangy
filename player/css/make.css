@@ -67,6 +67,8 @@
 .mk-rec { container-type: inline-size; align-items: stretch; justify-content: space-between; }
 .whl { --edge: max(50% - 50cqw, -4.5rem); --whl-line: rgba(var(--fg-rgb), 0.5); --whl-hand: var(--color-text); position: relative; isolation: isolate; flex: 1000 1 0; align-self: center; aspect-ratio: 1; min-height: 15rem; max-height: min(47rem, 100cqw); }
 .whl .sd-light { top: 50%; width: 138%; }
+/* a piece is held over it */
+.whl.drop { border-radius: 50%; box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--color-accent) 80%, transparent), 0 0 5rem color-mix(in srgb, var(--color-accent) 45%, transparent); }
 .whl-host, .whl-rim, .whl-go { position: absolute; inset: 0; width: 100%; height: 100%; }
 .whl-rim { pointer-events: none; overflow: visible; }
 .whl-rim path { fill: none; stroke-width: 1.7; stroke-linecap: round; stroke: rgba(var(--fg-rgb), 0.22); }
@@ -163,9 +165,10 @@
 [data-is="plan"] .pt-dice { visibility: hidden; }
 [data-is="plan"] .pt-bar::after { content: none; }
 .mk-nums { display: flex; justify-content: space-between; gap: 0.25rem; }
-.num { display: flex; align-items: center; min-width: 0; }
-.num .btn { min-width: 2.2rem; min-height: 2.2rem; padding: 0; font-size: 1.1rem; }
-.num > span { min-width: 2.6rem; padding: 0 0.1rem; display: grid; justify-items: center; gap: 0.15rem; }
+.num { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; min-width: 0; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
+.num .btn { min-width: 2.2rem; min-height: 2.4rem; padding: 0; border-color: transparent; background: none; font-size: 1.1rem; }
+.num .btn:hover { background: rgba(var(--fg-rgb), 0.1); }
+.num > span { min-width: 2.2rem; display: grid; justify-items: center; gap: 0.15rem; }
 .num output { font: 500 0.9rem/1 var(--font-sans); white-space: nowrap; }
 .num small { font: 400 0.68rem/1 var(--font-sans); color: var(--color-text-faint); white-space: nowrap; }
 .mk-out { display: flex; gap: 0.3rem; }

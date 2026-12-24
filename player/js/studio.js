@@ -239,32 +239,42 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   // ---- a sentence: a piece and a manner, something new, or what should happen to what is there
   const more = (w) => t("more {what}", { what: w }), less = (w) => t("less {what}", { what: w });
   const DID = {
-    slower: t("slower"), faster: t("faster"), darker: t("darker"), brighter: t("brighter"), dirtier: t("dirtier"), cleaner: t("cleaner"), echo: more(t("echo")), space: more(t("space")), dry: t("drier"), wobble: t("wobbling"), crushed: t("crushed"), pumping: t("pumping"), shorter: t("shorter"), longer: t("longer"), other: t("another version"),
+    slower: t("slower"), faster: t("faster"), darker: t("darker"), brighter: t("brighter"), dirtier: t("dirtier"), cleaner: t("cleaner"), echo: more(t("echo")), space: more(t("space")), dry: t("drier"), wobble: t("wobbling"), crushed: t("crushed"), pumping: t("pumping"), louder: t("louder"), quieter: t("quieter"),
     "less darker": t("brighter"), "less brighter": t("darker"), "less dirtier": t("cleaner"), "less cleaner": t("dirtier"), "less echo": less(t("echo")), "less space": less(t("space")), "less dry": more(t("space")), "less wobble": t("steadier"), "less crushed": t("cleaner"), "less pumping": t("steadier"),
+    swing: t("more groove"), "less swing": t("straighter"), backwards: t("backwards"), "less backwards": t("forwards again"), break: t("a break in the middle"), drop: t("a drop"), shorter: t("shorter"), longer: t("longer"), all: t("everything back in"), reset: t("as it was made"), other: t("another version"), else: t("another piece"),
   };
+  const listed = (l) => { try { return new Intl.ListFormat(LANG, { type: "conjunction" }).format(l); } catch { return l.join(", "); } };
+  const partIn = (x) => (x === "original" ? t("the recording") : inside(PART[x] || DRUM[x] || x));
   /** One thing that was done, as a person would say it. */
-  function told({ what, name, value, like }) {
-    const part = PART[name] ? inside(PART[name]) : "";
+  function told({ what, parts, words, by, style, key, bpm }) {
+    const part = parts?.length ? listed(parts.map(partIn)) : "";
     switch (what) {
-      case "tempo": return t("{n} beats a minute", { n: value });
-      case "higher": return t("higher, now in {key}", { key: keyName(name) });
-      case "lower": return t("lower, now in {key}", { key: keyName(name) });
+      case "tempo": return t("{n} beats a minute", { n: bpm });
+      case "key": return t("now in {key}", { key: keyName(key) });
+      case "higher": return t("higher, now in {key}", { key: keyName(key) });
+      case "lower": return t("lower, now in {key}", { key: keyName(key) });
       case "only": return t("only {part}", { part });
       case "without": return t("without {part}", { part });
-      case "less": return less(part);
-      case "more": return more(part);
-      case "with": return t("with {part}", { part });
+      case "less": return t("{part} quieter", { part });
+      case "more": return t("{part} louder", { part });
+      case "with": return t("with {part}", { part: words || part });
       case "another": return t("{part} played differently", { part });
-      case "like": return t("{part} as in {style}", { part, style: STYLE[like] || like });
-      case "style": return t("as {style}", { style: STYLE[name] || name });
-      case "picture": return `“${name}”`;
-      default: return part ? t("{part}: {what}", { part, what: DID[what] || what }) : DID[what] || what;
+      case "like": return t("{part} as in {style}", { part, style: STYLE[style] || style });
+      case "style": return t("as {style}", { style: STYLE[style] || style });
+      case "picture": {
+        // in the person's own words, and what it is made of: so one learns what the words do
+        const flat = (x) => ` ${wordsOf(x).join(" ")} `, made = [...new Set(by.map((x) => DID[x] || x))], same = made.length === 1 && (flat(made[0]).includes(flat(words)) || flat(words).includes(flat(made[0])));
+        const said = same || !words ? made.join(", ") : `${words} (${made.slice(0, 3).join(", ")})`;
+        return part ? `${part}: ${said}` : said;
+      }
+      default: return part ? `${DID[what] || what} (${part})` : DID[what] || what;
     }
   }
   const doneSay = (did, missed = []) => [did.length ? t("Done: {what}.", { what: [...new Set(did.map(told))].join(", ") }) : "", missed.length ? t("Not understood: {what}.", { what: missed.join(", ") }) : ""].filter(Boolean).join(" ");
 
   /** What was understood is done, one step to take back; a part that is to be played differently is made again for it. */
   async function carry(c, words) {
+    if (c.other === "piece") return void (await somethingElse(c.style));
     const own = c.did.filter((d) => d.what !== "style" && d.what !== "other");
     if (c.style || c.other) {
       const ok = await (c.style ? restyle(c.style, c.other ? anySeed() : undefined) : another());
@@ -276,14 +286,35 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   }
   async function put(c) { const next = c.again ? sk.retaken(c.project, c.again.roles, c.again.take, await maker(c.project)) : c.project; await commit(next); }
 
+  /** "Something else": another piece of the same feeling, in the manner that is on; new music where new music was. */
+  function somethingElse(style = now().style || "faded tape") {
+    const [from] = madeFrom() || [], x = byId.get(from), feel = now().feeling;
+    if (!from) return invent(feel || "Dreamlike", style, anySeed(), { fresh: true });
+    const near = cat.tracks.filter((y) => y.id !== from && y.vibes.some((v) => x?.vibes.includes(v))), l = near.length ? near : cat.tracks;
+    return remix([l[Math.floor(Math.random() * l.length)].id], style, anySeed(), { fresh: true });
+  }
+  /** What is no wish but a button: "undo that", "stop". */
+  function pressed(which) {
+    if (which === "play") { if (!st.state().playing) void st.play(); say(); }
+    if (which === "stop") { st.pause(); say(); }
+    if (which === "undo") say(undo() ? t("Taken back.") : t("There is nothing to take back."));
+    if (which === "redo") { redo(); say(); }
+    if (which === "save") void save();
+  }
+
   const wordsOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const styleNames = Object.fromEntries(Object.entries(STYLE).map(([k, v]) => [v, k]));
-  /** Anything anybody writes into the box. Resolves to `{ others, style }` when a name could mean more than one piece. */
+  /** Anything anybody writes into the box. Resolves to `{ others, style }` when a name could mean more than one piece, and `missed` when it was not understood. */
   async function sentence(text, o = {}) {
     const words = text.trim(), p = o.anew ? null : now();
     if (!words) return {};
+    const button = p && sk.commandIn(words, LANG);
+    if (button) { pressed(button); return {}; }
     const s = sk.saidIn(sk.langOf(words, LANG)), all = wordsOf(words);
-    const idea = sk.readIdea(words, cat.tracks, styleNames), [best, ...others] = idea.tracks;
+    const idea = sk.readIdea(words, cat.tracks, styleNames);
+    // "another Chopin" is not the one that is on
+    if (p && idea.tracks[0]?.id === p.from && /(^|\s)(another|other|next|different|ander|nächst|autre|suivant|otr[oa]|siguiente|outr[oa]|próxim)/i.test(words)) idea.tracks.push(idea.tracks.shift());
+    const [best, ...others] = idea.tracks;
     const c = p ? sk.changeByWords(p, words, LANG) : null, own = c?.did.filter((d) => d.what !== "style") || [];
     // "something dark" asks for another piece, "play it darker" is about this one
     const find = sk.readSay(words, cat, { ...s, lexicon: lexicon(words), loaded: !!p }).find, asks = !!find;
@@ -292,19 +323,28 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const named = best && !idea.unsure && (find?.title || !feel || w.like.length > 0);
     // a piece was named: "Moonlight as deep house", "add the Swan"; but "only the piano" is about what is there
     if (named && !(c && own.length && !c.unknown.length)) {
-      const style = idea.style || o.style || p?.style || "faded tape", at = new Set(wordsOf([best.title, best.work, best.composer, best.performer, idea.second?.title, idea.second?.composer].join(" ")));
-      const onTop = p?.from && !idea.second && p.from !== best.id && [...s.adds, t("on top"), t("over it"), t("with")].some((w) => ` ${all.join(" ")} `.includes(` ${wordsOf(w).join(" ")} `));
+      const style = idea.style || p?.style || o.style || "faded tape", at = new Set(wordsOf([best.title, best.work, best.composer, best.performer, idea.second?.title, idea.second?.composer].join(" ")));
+      // "add the Swan", "with the Swan", "the Swan over it": the second piece of this one
+      const onTop = p?.from && !idea.second && p.from !== best.id && (all[0] === wordsOf(t("with"))[0] || s.adds.some((w) => ` ${all.join(" ")} `.includes(` ${wordsOf(w).join(" ")} `)));
       const ok = await remix(onTop ? [p.from, best.id] : [best.id, idea.second?.id].filter(Boolean), style, anySeed(), { fresh: !onTop });
       // "… and slower": what was said beside the names is about the new one
       const rest = words.split(/\s+/).filter((w) => !wordsOf(w).some((x) => at.has(x))).join(" "), then = ok && now() ? sk.changeByWords(now(), rest, LANG) : null;
-      const also = then?.did.filter((d) => !["style", "other", "with", "only"].includes(d.what)) || [];
+      const also = then?.did.filter((d) => !["style", "other", "else", "with", "only"].includes(d.what)) || [];
       if (also.length) { await put(then); say(doneSay(also)); }
       return idea.second ? {} : { others, style };
     }
     const anew = feel && (asks || !p); // "something dark" is a new piece, "darker" is this one
+    /** "Something dark with rain, no drums": what is said beside the feeling and the manner, on the piece that was written for it. */
+    const beside = async () => {
+      let rest = ` ${words.toLowerCase()} `;
+      if (idea.style) for (const n of [STYLE[idea.style], ...sk.STYLES[idea.style].called]) rest = rest.replace(` ${n.toLowerCase()} `, " ");
+      rest = rest.split(/\s+/).filter((x) => !(sk.readWish(x, cat, lexicon(x)).feel[feel] > 0)).join(" ");
+      const c = now() && sk.changeByWords(now(), rest, LANG), also = c?.did.filter((d) => !["style", "other", "else", "all"].includes(d.what)) || [];
+      if (also.length) { await put(c); say(doneSay(also)); }
+    };
     if (c?.did.length && !anew && c.unknown.length <= 2 * c.did.length) { await carry(c, words); return {}; }
-    if (feel && (anew || !c?.did.length)) { await invent(feel, idea.style || FEEL_STYLE[feel], anySeed(), { fresh: true }); return {}; }
-    if (best) { await remix([best.id], idea.style || o.style || p?.style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); return { others, style: idea.style }; }
+    if (feel && (anew || !c?.did.length)) { if (await invent(feel, idea.style || FEEL_STYLE[feel], anySeed(), { fresh: true })) await beside(); return {}; }
+    if (best) { await remix([best.id], idea.style || p?.style || o.style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); return { others, style: idea.style, missed: true }; }
     if (idea.style && !p) { await remix([o.piece || byId.keys().next().value], idea.style, anySeed(), { fresh: true }); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
     const read = await model(words, p);
@@ -315,7 +355,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (!p && read?.style) { await remix([o.piece || byId.keys().next().value], read.style, anySeed(), { fresh: true }); return {}; }
     if (c?.did.length) { await carry(c, words); return {}; }
     say(p ? t("Try: no drums, slower, more echo on the bass, drums like jungle, as if under water. Or name another piece.") : t("Name a piece, a feeling or a manner: Moonlight as deep house, something dark, synthwave."));
-    return {};
+    return { missed: true };
   }
   /** What a model made of a sentence, once for each; null when it has no answer in time, undefined when nobody waits for it any more. */
   const read = new Map();
@@ -436,6 +476,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
         const sid = await own(new Blob(bits, { type: rec.mimeType }), t("My recording")), { seconds } = await source(sid);
         const late = (stream.getAudioTracks()[0]?.getSettings().latency ?? 0.02) * (now().bpm / 60);
         await commit(sk.addRecording(now(), { source: sid, name: t("My recording"), seconds, at: Math.max(0, from - late) }));
+        say(t("There you are. Take it back with undo.")); await st.play(from); // heard at once, from where it began
       } catch (x) { fail(x); }
     };
     if (!st.state().playing) await st.play();

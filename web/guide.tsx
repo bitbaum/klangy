@@ -1,4 +1,4 @@
-// "Ask anything" in the Mix guide: @bitbaum/chatkit's thread and composer, so the
+// "Ask anything" in the guide of Mix and Make: @bitbaum/chatkit's thread and composer, so the
 // microphone, Retry and the failure states are the fleet's and not a second chat.
 // player/js/guide.js hands over the slot, the words and what is on the page; an
 // answer may name a control, and the player rings it.
@@ -9,7 +9,7 @@ import {
   type ChatMessageData,
   type ComposerLabelOverrides,
 } from "@bitbaum/chatkit/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 export type HandedGuide = {
@@ -17,8 +17,9 @@ export type HandedGuide = {
   askUrl: string;
   transcribeUrl: string;
   language: string;
-  labels: { placeholder: string; send: string; failed: string; title: string };
-  starters: string[];
+  labels: { send: string; failed: string; title: string };
+  /** For the page that is open; "klangy:guide" is heard when that is another one. */
+  asks: () => { placeholder: string; starters: string[] };
   context: () => unknown;
   point: (name: string) => boolean;
 };
@@ -28,7 +29,13 @@ type Said = { answer: string | null; point?: string };
 function Guide({ handed, voice }: { handed: HandedGuide; voice: ComposerLabelOverrides }) {
   const [messages, setMessages] = useState<ChatMessageData[]>([]);
   const [sending, setSending] = useState(false);
+  const [asks, setAsks] = useState(handed.asks);
   const turn = useRef(0);
+  useEffect(() => {
+    const other = () => setAsks(handed.asks());
+    document.addEventListener("klangy:guide", other);
+    return () => document.removeEventListener("klangy:guide", other);
+  }, [handed]);
 
   async function send(question: string, earlier: ChatMessageData[]) {
     const id = String(++turn.current);
@@ -73,7 +80,7 @@ function Guide({ handed, voice }: { handed: HandedGuide; voice: ComposerLabelOve
         empty={
           <ChatStarters
             title={handed.labels.title}
-            starters={handed.starters}
+            starters={asks.starters}
             onPick={(question) => void send(question, messages)}
           />
         }
@@ -82,7 +89,7 @@ function Guide({ handed, voice }: { handed: HandedGuide; voice: ComposerLabelOve
         onSend={(text) => {
           void send(text, messages);
         }}
-        placeholder={handed.labels.placeholder}
+        placeholder={asks.placeholder}
         sending={sending}
         density="compact"
         voice={{ transcribeUrl: handed.transcribeUrl, lang: handed.language }}

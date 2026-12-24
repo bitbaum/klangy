@@ -219,10 +219,9 @@ window.KlangyWheel = function wheel({ signal, sk, host, S, open, changed }) {
     const player = ring.list.find((k) => k.instrument); if (!player) return { ring };
     const near = list.filter((e) => e.note !== undefined && here > e.at - 0.12 && here < e.at + e.beats + 0.06).map((e) => [Math.abs(height(ring, e.note) - r) * (box.width / 2), e]).sort((a, b) => a[0] - b[0])[0];
     if (near && near[0] < (touch ? 13 : 7)) return { ring, track: near[1].track, note: near[1].note, beat: Math.max(near[1].at, 0), off: true, e: near[1], from };
-    const raw = ring.lo + ((r - ring.in) / (ring.out - ring.in)) * (ring.hi - ring.lo + 1) - 0.5, scaleOf = inKey(p.key), note = [0, 1, -1, 2, -2].map((d) => Math.round(raw) + d).find((x) => scaleOf.has(((x % 12) + 12) % 12)), step = Math.round(beat * 2) / 2;
+    const raw = ring.lo + ((r - ring.in) / (ring.out - ring.in)) * (ring.hi - ring.lo + 1) - 0.5, note = sk.intoKey(raw, sk.parseKey(p.key)), step = Math.round(beat * 2) / 2;
     return { ring, track: player.id, note, beat: (from + step) % p.beats, from, e: { at: from + (step % span()), beats: 0.5, loud: 0.75, note } };
   }
-  const inKey = (key) => { const [r, m] = key.split(" "), root = sk.NAMES.indexOf(r); return new Set((m === "minor" ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((x) => (x + root) % 12)); };
   /** Puts it there or takes it away, and lets it be heard. */
   function put(u, want) {
     const got = u.drum ? sk.withHit(p, u.track, u.beat, u.drum, { grid: u.grid }) : sk.withNote(p, u.track, u.beat, u.note);

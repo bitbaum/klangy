@@ -147,12 +147,11 @@ window.KlangyTimeline = function timeline({ signal, sk, cat, S, quiet }) {
     } else if (c.kind === "notes") {
       const ns = c.notes.map((y) => y.note), mid = track()?.role === "bass" ? 38 : 62, lo = Math.min(...(ns.length ? ns : [mid - 5])) - 4, hi = Math.max(...(ns.length ? ns : [mid + 7])) + 4;
       roll = { lo, hi, loop: c.loop };
-      const scale = inKey(p.key);
-      edit.innerHTML = `<div class="pr-roll" style="--n:${hi - lo + 1};--beats:${c.loop};--m:${p.metre}"><div class="pr-keys">${Array.from({ length: hi - lo + 1 }, (_, i) => `<span class="${scale.has((hi - i) % 12) ? "in" : ""}">${(hi - i) % 12 === 0 || i === hi - lo ? sk.NAMES[(hi - i) % 12] + (Math.floor((hi - i) / 12) - 1) : ""}</span>`).join("")}</div><div class="pr-grid" id="pr-grid">${c.notes.map((y, i) => `<i class="pr-note" data-note="${i}" style="--x:${y.at};--w:${Math.min(y.beats, c.loop - y.at)};--y:${hi - y.note};--v:${y.loud}"><i data-long></i></i>`).join("")}<i class="pr-in"></i></div></div><p class="beats-hint">${esc(t("Press in the grid for a note, press a note to take it away; drag it, or its end."))}</p>`;
+      const k = sk.parseKey(p.key);
+      edit.innerHTML = `<div class="pr-roll" style="--n:${hi - lo + 1};--beats:${c.loop};--m:${p.metre}"><div class="pr-keys">${Array.from({ length: hi - lo + 1 }, (_, i) => `<span class="${sk.inKey(hi - i, k) ? "in" : ""}">${(hi - i) % 12 === 0 || i === hi - lo ? sk.noteName(hi - i, k) + (Math.floor((hi - i) / 12) - 1) : ""}</span>`).join("")}</div><div class="pr-grid" id="pr-grid">${c.notes.map((y, i) => `<i class="pr-note" data-note="${i}" style="--x:${y.at};--w:${Math.min(y.beats, c.loop - y.at)};--y:${hi - y.note};--v:${y.loud}"><i data-long></i></i>`).join("")}<i class="pr-in"></i></div></div><p class="beats-hint">${esc(t("Press in the grid for a note, press a note to take it away; drag it, or its end."))}</p>`;
     } else edit.innerHTML = `<div class="beats-row"><button type="button" class="chip" data-back aria-pressed="${!!c.reverse}">${esc(t("Backwards"))}</button><label class="beats-level">${esc(t("Loudness"))} <input type="range" min="0" max="2" step="0.02" value="${c.gain}" data-c="gain"></label><label class="beats-level">${esc(t("Fade in"))} <input type="range" min="0" max="${Math.min(16, c.beats)}" step="0.05" value="${c.in}" data-c="in"></label><label class="beats-level">${esc(t("Fade out"))} <input type="range" min="0" max="${Math.min(16, c.beats)}" step="0.05" value="${c.out}" data-c="out"></label></div>`;
     if (edit.firstElementChild) edit.firstElementChild.scrollLeft = x;
   }
-  const inKey = (key) => { const [r, m] = key.split(" "), root = sk.NAMES.indexOf(r); return new Set((m === "minor" ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11]).map((x) => (x + root) % 12)); };
   on(edit, "click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.step !== undefined) {
@@ -197,9 +196,9 @@ window.KlangyTimeline = function timeline({ signal, sk, cat, S, quiet }) {
     const x = player(), key = x ? `${x.id}${x.kit || ""}${x.instrument ? octave : ""}${now().key}` : "none";
     if (hands.dataset.for === key) return; hands.dataset.for = key;
     if (!x) { hands.innerHTML = ""; return; }
-    const scale = inKey(now().key);
+    const k = sk.parseKey(now().key);
     hands.innerHTML = `<p class="mf-label">${esc(t("Play it: {part}", { part: trackName(x) }))}</p>` + (x.kit ? `<div class="pads">${Object.entries(PADS).map(([c, d]) => `<button type="button" class="pad" data-pad="${d}"><kbd>${esc(says(c))}</kbd><span>${esc(DRUM[d])}</span></button>`).join("")}</div>`
-      : `<div class="pr-piano">${KEYS.map((c, i) => { const n = base(x) + i; return `<button type="button" class="${[1, 3, 6, 8, 10].includes(n % 12) ? "black" : "white"}${scale.has(n % 12) ? " in" : ""}" data-key="${n}" aria-label="${sk.NAMES[n % 12]}"><kbd>${esc(says(c))}</kbd></button>`; }).join("")}</div><div class="beats-row"><button type="button" class="btn small quiet" data-oct="-1">${esc(t("Lower"))}</button><button type="button" class="btn small quiet" data-oct="1">${esc(t("Higher"))}</button><p class="beats-hint">${esc(t("The marked keys belong to the key of the piece."))}</p></div>`);
+      : `<div class="pr-piano">${KEYS.map((c, i) => { const n = base(x) + i; return `<button type="button" class="${[1, 3, 6, 8, 10].includes(n % 12) ? "black" : "white"}${sk.inKey(n, k) ? " in" : ""}" data-key="${n}" aria-label="${sk.noteName(n, k)}"><kbd>${esc(says(c))}</kbd></button>`; }).join("")}</div><div class="beats-row"><button type="button" class="btn small quiet" data-oct="-1">${esc(t("Lower"))}</button><button type="button" class="btn small quiet" data-oct="1">${esc(t("Higher"))}</button><p class="beats-hint">${esc(t("The marked keys belong to the key of the piece."))}</p></div>`);
   }
   const lit = (el) => { if (!el) return; el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); };
   const beatPad = (d) => { const x = player(); if (x?.kit) { st.strike(x.id, d); lit($(`[data-pad="${d}"]`, hands)); } };
