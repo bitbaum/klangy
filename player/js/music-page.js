@@ -384,6 +384,7 @@ onPage((signal) => {
       air: () => D()?.M.onAir() ?? 0,
       load(i, x) { const M = decks(); M.load(i, x); paintDecks(); },
       stop() { if (D()) { D().M.stop(); D().B.stop(); } },
+      quietStudio: () => studio.pause(),
       sound: (i) => { const s = state(i); return { tone: s.tone, ...s.effects }; },
       setSound(i, name, v) { const M = decks(); if (name === "tone") M.setTone(i, v); else M.setEffect(i, name, v); },
     };
@@ -560,7 +561,7 @@ onPage((signal) => {
 
     // ---- the studio (js/studio.js): new music, remixes, and everything one can do to them
     const studio = window.KlangyStudio({ signal, sk, cat, P, word, clock, lexicon, keyName, open,
-      quiet: () => { if (P.playing()) P.pause(); if (D()) { D().M.stop(); D().B.stop(); } },
+      quiet: () => { if (P.playing()) P.pause(); if (D()) { D().M.stop(); D().B.stop(); } window.KlangyDesk?.stop(); },
       // a finished piece goes on a deck like any recording, so it can be mixed into another; the effects of the last one stay behind
       toDeck: (track, sound, bpm) => {
         const d = sound.getChannelData(0), n = Math.floor(d.length / 96);

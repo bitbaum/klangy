@@ -210,6 +210,8 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   $("#st-styles").innerHTML = sk.STYLE_NAMES.map((s) => `<button type="button" class="chip" data-style="${esc(s)}" aria-pressed="false">${esc(STYLE[s])}</button>`).join("");
   on($("#st-styles"), "click", (e) => { const s = e.target.closest("[data-style]")?.dataset.style; if (s && now()) restyle(s); });
   on($("#st-change"), "submit", (e) => { e.preventDefault(); change($("#st-c").value); });
+  // the same changes with one press, for somebody who does not know the words yet
+  on($("#st-quick"), "click", (e) => { const b = e.target.closest("[data-say]"); if (b) change(b.dataset.say); });
   on($("#st-again"), "click", () => restyle(now().style, anySeed()));
   on($("#st-play"), "click", () => { if (!now()) return; quiet(); st.toggle(); });
   on($("#st-undo"), "click", () => { hist = sk.undone(hist); lastKey = ""; apply(); });
