@@ -19,6 +19,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Hear it as.** Every piece's page has thirteen buttons: faded tape, trip
+  hop, drum and bass, deep house, ambient and more. One press and the studio
+  makes that version of the piece. {#hear-it-as}
+- **In numbers.** A piece's page shows what was measured in its recording: how
+  much it moves, how dark or bright it is, how far it goes from quiet to loud.
+  A composer's or player's page shows the same across all their recordings
+  here, with their usual keys and tempo, and "Make something new from these
+  numbers". {#in-numbers}
 - **Today's piece.** One piece a day, the same for everybody, on the first
   page. Tomorrow there is another. {#todays-piece}
 - **You.** A page of your own: the days you listened and how many in a row,

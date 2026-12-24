@@ -209,6 +209,43 @@ onPage((signal) => {
     const profile = $("#mprofile");
     const fact = (k, v) => v ? `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>` : "";
     const heardOf = (x) => { const h = taste.all()[x.id]; return h?.n ? (h.n === 1 ? t("Heard once") : t("Heard {n} times", { n: h.n })) : t("Not heard yet"); };
+    // ---- in numbers: what the program that heard every recording measured, said plainly. For a person it is
+    // the middle of their recordings here. The same numbers choose the manner for "something new like this".
+    const meter = (label, low, high, v) => `<div class="mnum"><span class="mnum-k">${esc(label)}</span><span class="mnum-bar"><i style="left:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></i></span><span class="mnum-ends"><small>${esc(low)}</small><small>${esc(high)}</small></span></div>`;
+    function measured(list) {
+      const heard = list.map((y) => y.sound).filter((y) => y && y.motion != null);
+      if (!heard.length) return null;
+      const mid = (k) => heard.reduce((sum, y) => sum + (y[k] ?? 0), 0) / heard.length;
+      const beats = list.map((y) => y.sound?.bpm).filter(Boolean).map(Math.round), keys = new Map();
+      for (const y of list) { const k = keyName(y.key || y.sound?.keyIn); if (k) keys.set(k, (keys.get(k) || 0) + 1); }
+      return { n: heard.length, motion: mid("motion"), bright: mid("bright"), range: mid("range"), beats, keys: [...keys].sort((m, k) => k[1] - m[1]).slice(0, 3).map((k) => k[0]) };
+    }
+    function inWords(m) {
+      const said = [m.motion < 0.25 ? t("still") : m.motion > 0.54 ? t("full of movement") : "", m.bright < 0.4 ? t("dark") : m.bright > 0.83 ? t("bright") : "", m.range < 0.22 ? t("even in loudness") : m.range > 0.56 ? t("from very quiet to very loud") : ""].filter(Boolean);
+      return said.length ? said.join(", ") : t("in the middle of everything here");
+    }
+    /** The studio's manner nearest to these numbers: its tempo for the movement, its tone for the brightness. */
+    function mannerFor(m) {
+      const tempo = 60 + m.motion * 115, tone = (m.bright - 0.5) * 0.3;
+      return Object.entries(sk.STYLES).map(([name, st]) => [Math.abs((st.bpm[0] + st.bpm[1]) / 2 - tempo) / 115 + Math.abs(st.master.tone - tone) * 2 + Math.abs(st.master.space - (1 - m.motion)) * 0.3, name]).sort((p, r) => p[0] - r[0])[0][1];
+    }
+    function numbers(list, one) {
+      const m = measured(list);
+      if (!m) return "";
+      const tempo = m.beats.length ? (Math.min(...m.beats) === Math.max(...m.beats) ? t("{n} beats a minute", { n: m.beats[0] }) : t("{low} to {high} beats a minute", { low: Math.min(...m.beats), high: Math.max(...m.beats) })) : "";
+      return `<p class="mf-label">${esc(t("In numbers"))}</p><div class="mnums">${meter(t("Movement"), t("still"), t("always moving"), m.motion)}${meter(t("Colour"), t("dark"), t("bright"), m.bright)}${meter(t("Loudness"), t("even"), t("quiet to loud"), m.range)}</div>
+        <p class="mnum-line">${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(", ") }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`;
+    }
+    const asChip = (id, style) => `<button type="button" class="chip" data-as="${esc(style)}" data-of="${esc(id)}">${esc(t(style))}</button>`;
+    const hearAs = (x) => `<p class="mf-label">${esc(t("Hear it as"))}</p><div class="mf-chips">${sk.STYLE_NAMES.map((st) => asChip(x.id, st)).join("")}</div>`;
+    function newLike(a, all) {
+      const m = measured(all);
+      if (!m) return "";
+      const feel = new Map();
+      for (const y of all) for (const v of y.vibes || []) if (sk.FEELINGS.includes(v)) feel.set(v, (feel.get(v) || 0) + 1);
+      const feeling = [...feel].sort((p, r) => r[1] - p[1])[0]?.[0] || "Dreamlike", style = mannerFor(m);
+      return `<div class="mstage-actions"><button type="button" class="btn small" data-manner="${esc(`${feeling} ${style}`)}">${esc(t("Make something new from these numbers"))}</button><span class="mnum-line">${esc(t("{feeling}, {style}", { feeling: word(feeling), style: t(style) }))}</span></div>`;
+    }
     function paintProfile() {
       const x = byId.get(view.piece), a = people.get(view.artist);
       profile.hidden = !x && !a;
@@ -217,6 +254,7 @@ onPage((signal) => {
         profile.innerHTML = `<p class="mstage-eyebrow">${esc(t("Piece"))}</p><h3 class="mset-title" tabindex="-1">${esc(x.title)}</h3><p class="mstage-sub">${artistLink(x.composer)}${x.performer && x.performer !== x.composer ? `, ${t("played by {name}", { name: artistLink(x.performer) })}` : ""}</p>
           <dl class="mfacts">${fact(t("Work"), x.work ? `<span lang="mul">${esc(x.work)}</span>` : "")}${fact(t("Feeling"), (x.vibes || []).map((v) => esc(word(v))).join(", "))}${fact(t("Instrument"), (x.instruments || []).map((v) => esc(word(v))).join(", "))}${fact(t("Era"), esc(word(x.era || "")))}${fact(t("Region"), esc(word(x.region || "")))}${fact(t("Key"), esc(key))}${fact(t("Beat"), s?.bpm ? esc(t("{n} a minute", { n: Math.round(s.bpm) })) : "")}${fact(t("Length"), clock(x.seconds))}${fact(t("You"), esc(heardOf(x)))}${fact(t("Licence"), `${licence(x)} · <a href="${esc(x.source)}">${esc(t("Source record"))}</a>`)}</dl>
           <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
+          ${numbers([x], true)}${hearAs(x)}
           <p class="mf-label">${esc(t("Goes with"))}</p><ul class="mgoes">${goes(x, 6).map(({ track: y, why: w }) => `<li><a href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a> <span>${esc(w)}</span> <button type="button" class="btn small quiet" data-both="${esc(x.id)} ${esc(y.id)}">${esc(t("Both in one track"))}</button></li>`).join("")}</ul>`;
       } else if (a) {
         const all = [...a.wrote, ...a.plays], tally = (f) => { const n = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => n.set(v, (n.get(v) || 0) + 1))); return [...n].sort((m, k) => k[1] - m[1]).slice(0, 4).map(([v]) => esc(word(v))).join(", "); };
@@ -225,6 +263,7 @@ onPage((signal) => {
         profile.innerHTML = `<p class="mstage-eyebrow">${esc(a.wrote.length ? t("Composer") : t("Performer"))}</p><h3 class="mset-title" tabindex="-1">${esc(a.name)}</h3><p class="mstage-sub">${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))} · ${esc(t("you have heard {n} of them", { n: all.filter((y) => taste.all()[y.id]?.n > 0).length }))}</p>
           <dl class="mfacts">${fact(t("Feeling"), tally("vibes"))}${fact(t("Instrument"), tally("instruments"))}${fact(t("Era"), esc([...new Set(all.map((y) => word(y.era || "")))].join(", ")))}</dl>
           <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button><a class="btn small quiet" href="${OWN_PAGES ? HOME : "?"}" data-go>${esc(t("Close"))}</a></div>
+          ${numbers(all, false)}${newLike(a, all)}
           ${near.size ? `<p class="mf-label">${esc(t("Close to"))}</p><div class="mf-chips">${[...near].sort((m, k) => k[1] - m[1]).slice(0, 5).map(([n]) => `<a class="chip" href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join("")}</div>` : ""}`;
       } else profile.innerHTML = "";
     }
@@ -269,6 +308,8 @@ onPage((signal) => {
       if (b.dataset.mpick) pick(b.dataset.mpick);
       else if (b.dataset.add) lists.ask(b.dataset.add, b);
       else if (b.dataset.mixit) { startMix(byId.get(b.dataset.mixit)); open("decks"); }
+      else if (b.dataset.as) studio.remixOf([b.dataset.of], b.dataset.as);
+      else if (b.dataset.manner) studio.wish(b.dataset.manner);
       else if (b.dataset.remix) studio.remixOf([b.dataset.remix]);
       else if (b.dataset.both) studio.remixOf(b.dataset.both.split(" "), "deep house");
       else if (b.dataset.all != null) P.setList(visible.map((x) => x.id));
