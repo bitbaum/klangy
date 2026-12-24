@@ -391,6 +391,10 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .dragging { cursor: grabbing; }
 .dragging .deck[data-deck], .dragging .dk-deck { outline: 2px dashed var(--color-line-strong); outline-offset: 2px; }
 .dragging .drop-here { outline: 3px solid var(--color-accent) !important; background: var(--surface-2, rgb(255 255 255 / 0.06)); }
+.crate-own { cursor: pointer; }
+.crate-own:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.st-quick { margin-top: 0.25rem; }
+.st-quick .chip { min-height: 2.75rem; padding: 0 1rem; }
 /* the sound field */
 .fxpad .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .fxpad .chip { min-height: 2.75rem; padding: 0 1rem; display: inline-flex; align-items: center; gap: 0.5rem; }

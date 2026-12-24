@@ -30,14 +30,31 @@ onPage((signal) => {
     }
     const fitWord = (fit) => `<span class="crate-fit" data-fit="${fit}">${esc(FIT[fit])}</span>`;
     const putOn = (x, i) => `<button type="button" class="btn small crate-put" data-on="${i}" aria-label="${esc(t("Put {title} on deck {name}", { title: x.title, name: NAME[i] }))}">${NAME[i]}</button>`;
+    const targetAt = (x, y) => { const d = document.elementFromPoint(x, y)?.closest(".deck[data-deck], .dk-deck[data-d]"); return d && view.contains(d) ? d : null; };
+    // ---- music of one's own: files chosen or dropped here play from this device and are not sent anywhere.
+    // They are gone when the page is closed, and they are not measured, so nothing is said about how they fit.
+    const mine = [];
+    function addFiles(files) {
+      const added = [];
+      for (const f of files) {
+        if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i.test(f.name)) continue;
+        const x = { id: `mine:${Date.now().toString(36)}${mine.length}`, title: f.name.replace(/\.[a-z0-9]+$/i, "").replace(/[_]+/g, " "), composer: t("Your file"), src: URL.createObjectURL(f), mine: true, vibes: [] };
+        mine.unshift(x); byId.set(x.id, x); added.push(x);
+      }
+      if (added.length) paint();
+      return added;
+    }
+    signal.addEventListener("abort", () => mine.forEach((x) => URL.revokeObjectURL(x.src)));
     function paint() {
       if (drag) return;
       const words = q.value.trim(), a = beside(), here = new Set((decks()?.tracks() || []).map((x) => x?.id));
+      const typed = words.toLowerCase();
       let found = sk.findTracks(cat, words).filter((x) => !here.has(x.id));
-      if (!words && a) found = found.map((x) => [fitOf(a, x) + rec.matcher.cost(a, x), x]).sort((p, r) => p[0] - r[0]).map((p) => p[1]);
-      sayEl.textContent = words ? "" : a ? t("What fits {title} comes first. Drag a piece onto a deck, or press A or B.", { title: a.title }) : t("Drag a piece onto a deck, or press A or B.");
+      if (!words && a && !a.mine) found = found.map((x) => [fitOf(a, x) + rec.matcher.cost(a, x), x]).sort((p, r) => p[0] - r[0]).map((p) => p[1]);
+      sayEl.textContent = words ? "" : a && !a.mine ? t("What fits {title} comes first. Drag a piece onto a deck, or press A or B.", { title: a.title }) : t("Drag a piece onto a deck, or press A or B.");
+      found = [...mine.filter((x) => !here.has(x.id) && (!typed || x.title.toLowerCase().includes(typed))), ...found];
       listEl.innerHTML = found.slice(0, 40).map((x) => {
-        const fit = a && a.id !== x.id ? fitOf(a, x) : -1;
+        const fit = a && a.id !== x.id && !a.mine && !x.mine ? fitOf(a, x) : -1;
         const facts = [x.composer, keyOf(x), x.sound?.bpm ? t("{n} beats a minute", { n: Math.round(x.sound.bpm) }) : ""].filter(Boolean).join(" · ");
         return `<li data-id="${esc(x.id)}"><span class="crate-grip" data-grip aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M8 9.5h8M8 14.5h8"/></svg></span><span class="crate-what"><b>${esc(x.title)}</b><span>${esc(facts)}</span></span>${fit >= 0 ? fitWord(fit) : ""}${putOn(x, 0)}${putOn(x, 1)}</li>`;
       }).join("") || `<li class="crate-none">${esc(t("Nothing matches."))}</li>`;
@@ -51,6 +68,17 @@ onPage((signal) => {
       paint();
     }
     on(q, "input", paint);
+    on($("#crate-file"), "change", (e) => { addFiles(e.target.files); e.target.value = ""; });
+    // files dragged in from the computer: onto a deck they go straight there, anywhere else into the list
+    on(view, "dragover", (e) => { if ([...(e.dataTransfer?.types || [])].includes("Files")) { e.preventDefault(); targetAt(e.clientX, e.clientY)?.classList.add("drop-here"); } });
+    on(view, "dragleave", () => $$(".drop-here", view).forEach((n) => n.classList.remove("drop-here")));
+    on(view, "drop", (e) => {
+      if (!e.dataTransfer?.files?.length) return;
+      e.preventDefault();
+      $$(".drop-here", view).forEach((n) => n.classList.remove("drop-here"));
+      const over = targetAt(e.clientX, e.clientY), added = addFiles(e.dataTransfer.files);
+      if (over && added[0]) put(added[0].id, Number(over.dataset.deck ?? over.dataset.d));
+    });
     on(listEl, "click", (e) => { const b = e.target.closest(".crate-put"); if (b) put(b.closest("li").dataset.id, Number(b.dataset.on)); });
     on(document, "klangy:decks", paint);
     let heard = P.track()?.id;
@@ -59,7 +87,6 @@ onPage((signal) => {
     new MutationObserver(paint).observe(box, { attributes: true, attributeFilter: ["data-mix"] });
 
     // ---- dragging: a small card follows the pointer, the deck under it lights up
-    const targetAt = (x, y) => { const d = document.elementFromPoint(x, y)?.closest(".deck[data-deck], .dk-deck[data-d]"); return d && view.contains(d) ? d : null; };
     function begin(e) {
       const x = byId.get(drag.li.dataset.id);
       drag.on = true;

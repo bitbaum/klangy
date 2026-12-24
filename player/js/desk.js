@@ -57,7 +57,7 @@ onPage((signal) => {
           <label class="dk-fader"><span>A</span><input type="range" data-c="fader" min="0" max="1" step="0.005" value="0" aria-label="${esc(t("Slide from deck A to deck B"))}"><span>B</span></label>
           <div class="dk-row dk-go">${btn("toA", esc(t("To A")))}${btn("toB", esc(t("To B")))}</div>
           <div class="dk-row dk-go"><select id="dk-way" aria-label="${esc(t("How to go over"))}">${Object.entries(WAYS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select><select id="dk-bars" aria-label="${esc(t("Over how many bars"))}">${[2, 4, 8, 16, 32].map((n) => `<option value="${n}"${n === 8 ? " selected" : ""}>${esc(t("{n} bars", { n }))}</option>`).join("")}</select></div>
-          <div class="dk-row dk-x">${btn("record", esc(t("Record the set")))}<button type="button" class="dk-b" id="dk-midi"><span>${esc(t("Connect a controller"))}</span></button><button type="button" class="dk-b" id="dk-learn" aria-pressed="false" hidden><span>${esc(t("Teach it"))}</span></button></div>
+          <div class="dk-row">${btn("record", esc(t("Record the set")))}<button type="button" class="dk-b" id="dk-midi"><span>${esc(t("Connect a controller"))}</span></button><button type="button" class="dk-b" id="dk-learn" aria-pressed="false" hidden><span>${esc(t("Teach it"))}</span></button></div>
           <button type="button" class="dk-b dk-more" id="dk-more" aria-pressed="false"><span>${esc(t("All the controls"))}</span></button>
           <p class="dk-say" id="dk-say" aria-live="polite"></p>
         </div>${deckHtml(1)}
@@ -226,7 +226,7 @@ onPage((signal) => {
 
     // ---- the list of pieces: what goes with the deck that plays comes first
     // ---- hands: pointer, keys, a controller
-    const hush = () => { if (P.playing()) P.pause(); window.KlangyMix?.stop(); window.KlangyStudio?.pause?.(); };
+    const hush = () => { if (P.playing()) P.pause(); window.KlangyMix?.stop(); window.KlangyMix?.quietStudio(); };
     // what the list of pieces (js/crate.js) needs of the desk, and the one rule of Mix: only one of the player,
     // the simple decks and the desk sounds
     window.KlangyDesk = {

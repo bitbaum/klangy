@@ -6,6 +6,8 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- The desk and a piece playing in Make could sound at the same time.
+  {#desk-and-make}
 - After opening a piece's page, the decks could not find the recordings and
   stayed silent. {#decks-after-piece}
 - **Only one thing sounds.** The player, the simple decks and the desk could
@@ -19,6 +21,15 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Your own music on the decks.** "Add your own music" in Mix takes files
+  from your phone or computer, and files dragged from the computer onto a deck
+  go straight there. They play from your device, are not sent anywhere, and
+  are gone when you close the page. {#own-music}
+- **Change a made piece with one press.** Under a piece in Make: Darker,
+  Brighter, More drums, No drums, More bass, More melody, More echo, Dreamier,
+  Dirtier, Cleaner. {#one-press}
+- On the desk, "Connect a controller" and "Record the set" are always in
+  view. {#controller-in-view}
 - **Hear it as.** Every piece's page has thirteen buttons: faded tape, trip
   hop, drum and bass, deep house, ambient and more. One press and the studio
   makes that version of the piece. {#hear-it-as}

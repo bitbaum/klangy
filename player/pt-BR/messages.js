@@ -450,6 +450,7 @@ self.MSG = {
 "You listened today.": "Você ouviu hoje.",
 "You loved these, and it has been a while": "Você amou estas, e já faz um tempo",
 "Your account": "Sua conta",
+"Your file": "Seu arquivo",
 "Your set": "Seu set",
 "a part…": "uma parte…",
 "a short overlap is safe": "uma sobreposição curta é segura",

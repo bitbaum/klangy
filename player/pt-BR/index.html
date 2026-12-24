@@ -210,6 +210,7 @@
       <div class="crate-head">
         <h3 id="crate-title">Escolha uma peça</h3>
         <input type="search" id="crate-q" autocomplete="off" spellcheck="false" aria-labelledby="crate-title" placeholder="Título, compositor, instrumento">
+        <label class="btn small crate-own">Adicionar sua música<input type="file" id="crate-file" accept="audio/*" multiple class="sr"></label>
       </div>
       <p class="crate-say" id="crate-say" aria-live="polite"></p>
       <ol class="crate-list" id="crate-list"></ol>
@@ -294,6 +295,18 @@
         <input type="text" id="st-c" autocomplete="off" spellcheck="false" maxlength="160" aria-label="Mude dizendo" placeholder="no drums, slower, more echo on the bass">
         <button type="submit" class="btn">Transformar</button>
       </form>
+      <div class="mf-chips st-quick" id="st-quick" role="group" aria-label="Mude com um toque">
+        <button type="button" class="chip" data-say="darker">Mais escuro</button>
+        <button type="button" class="chip" data-say="brighter">Mais claro</button>
+        <button type="button" class="chip" data-say="more drums">Mais bateria</button>
+        <button type="button" class="chip" data-say="no drums">Sem bateria</button>
+        <button type="button" class="chip" data-say="more bass">Mais baixo</button>
+        <button type="button" class="chip" data-say="more melody">Mais melodia</button>
+        <button type="button" class="chip" data-say="more echo">Mais eco</button>
+        <button type="button" class="chip" data-say="more space">Mais sonhador</button>
+        <button type="button" class="chip" data-say="dirtier">Mais sujo</button>
+        <button type="button" class="chip" data-say="cleaner">Mais limpo</button>
+      </div>
       <p class="beats-say" id="st-did" aria-live="polite"></p>
       <div class="deck-knobs" id="st-macros"></div>
       <div class="beats-row">
