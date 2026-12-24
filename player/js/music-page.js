@@ -110,22 +110,20 @@ onPage((signal) => {
     on($("#ms-surprise"), "click", () => { P.surprise(); if (!P.playing()) { P.next(true); } });
 
     // ---- a set: from words, from a feeling, from the list, from a link
-    // In another language the word list also knows that language's words for each feeling (the messages below hold them).
+    // Words for sound, feelings and time are soundkit's, in every language of this page (saidIn); a sentence in another one
+    // of them is read in that. The catalogue's own words are added as this page says them.
     const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-    const lexicon = (() => {
-      const L = structuredClone(sk.LEXICON);
-      const add = (words, v) => words.split(",").map(plain).filter(Boolean).forEach((w) => { L.feel[w] ??= { [v]: 1 }; });
-      add(t("passionate, passion, intense, in love"), "Passionate"); add(t("psychedelic, trippy, strange"), "Psychedelic");
-      add(t("dreamy, dreamlike, dream, floating"), "Dreamlike"); add(t("melancholic, sad, sadness, longing"), "Melancholic");
-      add(t("tender, gentle, soft, warm"), "Tender"); add(t("calm, peaceful, quiet, relaxing, relax"), "Serene");
-      add(t("sacred, spiritual, holy, prayer"), "Sacred"); add(t("vast, epic, space, cosmic"), "Vast");
-      add(t("dark, gloomy, eerie"), "Dark"); add(t("playful, happy, light, joy"), "Playful");
-      add(t("night, evening"), "Night"); add(t("rain, rainy"), "Rain"); add(t("morning, sunrise"), "Morning"); add(t("concentrate, focus, reading, work"), "Deep");
-      for (const v of [...used.vibes, ...used.moods]) L.feel[plain(word(v))] ??= { [v]: 1 };
-      for (const v of [...used.genres, ...used.instruments, ...used.regions, ...used.eras]) L.must[plain(word(v))] ??= v;
-      L.skip.push(...t("something, some, music, for, a, an, the, and, with, to, my, me, very, please").split(",").map(plain));
-      return L;
-    })();
+    const lexicons = new Map();
+    function lexicon(words) {
+      const lang = sk.langOf(words, LANG);
+      if (!lexicons.has(lang)) {
+        const L = structuredClone(sk.saidIn(lang).lexicon);
+        for (const v of [...used.vibes, ...used.moods]) L.feel[plain(word(v))] ??= { [v]: 1 };
+        for (const v of [...used.genres, ...used.instruments, ...used.regions, ...used.eras]) L.must[plain(word(v))] ??= v;
+        lexicons.set(lang, L);
+      }
+      return lexicons.get(lang);
+    }
     const askQ = $("#ask-q");
     const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
     function understood(s) {
@@ -144,7 +142,7 @@ onPage((signal) => {
     let asked = 0;
     const helped = new Map(); // a sentence a model has read once is not sent again
     function make(words, take = 0, wish = helped.get(words.trim())) {
-      const made = sk.makeSet(cat, words, { minutes: Number($("#ask-min").value), day, take, lexicon, wish, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
+      const made = sk.makeSet(cat, words, { minutes: Number($("#ask-min").value), day, take, lexicon: lexicon(words), wish, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
       show({ name: words.trim() || t("For this hour"), ids: made.tracks.map((x) => x.id), ask: words || " ", take, wish: made.wish, relaxed: made.relaxed }, true);
       const mine = ++asked;
       // What the player did not understand by itself, a model reads on the web (any language), choosing only among
@@ -173,7 +171,7 @@ onPage((signal) => {
     on($("#ask"), "submit", (e) => {
       e.preventDefault();
       // "add house beats" while something plays is about what plays
-      const { touch, unknown } = sk.readTouch(askQ.value, touchWords);
+      const { touch, unknown } = sk.readTouch(askQ.value, sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
       if (touch.beat && !unknown.length && (P.playing() || stage2.sounding())) return stage2.say(askQ.value);
       make(askQ.value);
     });
@@ -316,10 +314,10 @@ onPage((signal) => {
       else if (b.dataset.add) lists.ask(b.dataset.add, b);
       else if (b.dataset.mixit) stage2.put(byId.get(b.dataset.mixit));
       else if (b.dataset.hear) stage2.both(...b.dataset.hear.split(" ").map((id) => byId.get(id)));
-      else if (b.dataset.as) studio.remixOf([b.dataset.of], b.dataset.as);
-      else if (b.dataset.manner) studio.wish(b.dataset.manner);
-      else if (b.dataset.remix) studio.remixOf([b.dataset.remix]);
-      else if (b.dataset.both) studio.remixOf(b.dataset.both.split(" "), "deep house");
+      else if (b.dataset.as) making.remixOf([b.dataset.of], b.dataset.as);
+      else if (b.dataset.manner) making.wish(b.dataset.manner);
+      else if (b.dataset.remix) making.remixOf([b.dataset.remix]);
+      else if (b.dataset.both) making.remixOf(b.dataset.both.split(" "), "deep house");
       else if (b.dataset.all != null) P.setList(visible.map((x) => x.id));
       else if (b.dataset.from) {
         const x = byId.get(b.dataset.from), near = [x, ...match.after(x, 9).map((f) => f.track)];
@@ -327,48 +325,26 @@ onPage((signal) => {
       }
     });
 
-    // ---- words that change what plays, in the page's language too (the messages below hold them)
-    const touchWords = (() => {
-      const out = { ...sk.TOUCHES }, put = (words, to) => words.split(",").forEach((w) => { if (w.trim()) out[w.trim().toLowerCase()] = to; });
-      put(t("beat, beats, drums, rhythm"), { beat: true });
-      put(t("bass"), { bass: true });
-      put(t("distort, distorted, distortion, dirty"), { effects: { drive: 0.6 } });
-      put(t("echo, delay"), { effects: { echo: 0.6 } });
-      put(t("space, reverb, spacious, church"), { effects: { space: 0.6 } });
-      put(t("slower, slowed, slow"), sk.TOUCHES.slowed);
-      put(t("faster, sped up"), sk.TOUCHES.faster);
-      put(t("underwater, muffled"), sk.TOUCHES.underwater);
-      put(t("original, reset, clean"), { reset: true });
-      if (LANG === "en") return out; // what follows soundkit knows in English
-      put(t("darker, gloomier"), sk.TOUCHES.darker); put(t("brighter, clearer"), sk.TOUCHES.brighter);
-      put(t("higher, up a note"), sk.TOUCHES.higher); put(t("lower, down a note"), sk.TOUCHES.lower);
-      put(t("louder, turn it up"), sk.TOUCHES.louder); put(t("quieter, turn it down"), sk.TOUCHES.quieter);
-      put(t("less bass"), { low: -0.6 }); put(t("more bass"), { low: 0.6 }); put(t("no bass"), { bass: false, low: -1 });
-      put(t("chopped, chop"), sk.TOUCHES.chop); put(t("stutter, stuttering"), sk.TOUCHES.stutter); put(t("old radio, telephone"), sk.TOUCHES.radio);
-      put(t("no, without, less, off"), "no"); put(t("with, but"), "yes"); put(t("a little, slightly, a bit"), "little"); put(t("very, a lot, much, strongly"), "lots");
-      // words that say nothing by themselves; English ones soundkit knows, and some of them mean something there ("no", "with")
-      for (const w of `${t("something, some, music, for, a, an, the, and, with, to, my, me, very, please")}, ${t("add, put, make, more, little, bit, it, song")}`.split(",")) out[w.trim().toLowerCase()] ??= {};
-      return out;
-    })();
-    const list = (words) => words.split(",").map((w) => w.trim().toLowerCase()), asks = [...sk.ASKS, ...list(t("play, find, something, another, next, music, song, piece"))], points = [...sk.POINTS, ...list(t("this, that, the, it, my"))];
-
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
     const odds = () => rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden });
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, touchWords, asks, points, open, odds, playlists: () => lists.kept(),
+    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists: () => lists.kept(),
       quietOthers: () => { if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 
-    // ---- the studio (js/studio.js): new music, remixes, and everything one can do to them
-    const studio = window.KlangyStudio({ signal, sk, cat, P, word, clock, lexicon, keyName, open,
-      quiet: () => { if (P.playing()) P.pause(); stage2.stop(); },
+    // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
+    const hush = () => { if (P.playing()) P.pause(); stage2.stop(); };
+    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush });
+    const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, word, clock, keyName, odds, playlists: () => lists.kept(), open, quiet: hush,
+      timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another
-      toDeck: (track) => stage2.put({ ...track, mine: true }) });
-    on($("#ms-remix"), "click", () => studio.remixOf([P.track().id]));
+      toDeck: (track) => stage2.put(track) });
+    window.KlangyNow = () => (app.dataset.now === "make" ? making.now() : stage2.now()); // js/guide.js tells the model what is on the screen
+    on($("#ms-remix"), "click", () => making.remixOf([P.track().id]));
     on($("#ms-mix"), "click", () => open("decks")); // what plays goes on there by itself
 
     // ---- asked from outside the page: the desktop's command and Virgil (bitbaum/tlonix, music/shell)
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
-    const ASKS = { play: (a) => { askQ.value = a.words; stage2.stop(); make(a.words); }, make: (a) => studio.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return studio.change(a.words); stage2.say(a.words); }, pause: quiet, resume: () => { if (!P.playing() && !stage2.sounding()) P.toggle(); } };
+    const ASKS = { play: (a) => { askQ.value = a.words; stage2.stop(); make(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); stage2.say(a.words); }, pause: quiet, resume: () => { if (!P.playing() && !stage2.sounding()) P.toggle(); } };
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => ASKS[a?.do]?.(a) };
 

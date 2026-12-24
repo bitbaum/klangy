@@ -249,6 +249,16 @@
 @media (min-width: 760.02px) and (max-width: 1240px) { .st-acts > .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts > .btn { padding: 0 0.8rem; } }
 @media (max-height: 760px) and (min-width: 1080.02px) { .stage { gap: 0.5rem var(--gap); min-height: 36rem; } .sd { gap: 0.5rem; padding: 0.6rem 0.8rem 0.8rem; } .p8 { min-height: 2.9rem; } .pk { min-height: 3.1rem; } .fit3 { gap: 0.3rem; } }
 
+/* between a phone and a wide window the two tools need the width: the rail folds up, a sign and a short word each */
+@media (min-width: 760.02px) and (max-width: 1280px) and (min-height: 500.02px) {
+  .ma:is([data-now="decks"], [data-now="make"]) { grid-template-columns: calc(5rem + env(safe-area-inset-left, 0px)) minmax(0, 1fr); }
+  .ma:is([data-now="decks"], [data-now="make"]) .ma-nav { padding-inline: max(0.35rem, env(safe-area-inset-left, 0px)) 0.35rem; }
+  .ma:is([data-now="decks"], [data-now="make"]) :is(.ma-home span, .ma-nav .mkept, .ma-acct) { display: none; }
+  .ma:is([data-now="decks"], [data-now="make"]) .ma-home { justify-content: center; padding: 0; }
+  .ma:is([data-now="decks"], [data-now="make"]) .ma-tabs button { flex-direction: column; justify-content: center; gap: 0.3rem; min-height: 3.6rem; padding: 0.3rem 0; font-size: 0.72rem; }
+  .ma:is([data-now="decks"], [data-now="make"]) .ma-tabs button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
 /* ---- a phone: the two records on top, and below them what is needed now. While a side is empty that is the list of what
    goes there; once both are on it is the slider, the ways over and the pads of one side at a time. */
 @media (max-width: 760px) {

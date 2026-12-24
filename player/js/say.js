@@ -13,11 +13,11 @@ onPage(() => {
     const label = input.getAttribute("aria-label") || $(`label[for="${input.id}"]`)?.textContent || $("#" + (input.getAttribute("aria-labelledby") || "x"))?.textContent || input.placeholder;
     return { input, slot, label: label.trim() };
   };
-  const boxes = ["#ask-q", "#st-q", "#st-c"].map((id) => boxFor($(id))).filter(Boolean);
+  const boxes = ["#ask-q"].map((id) => boxFor($(id))).filter(Boolean);
   if (!boxes.length) return;
   window.KlangySay = {
     boxes,
-    /** A box drawn later than this (the two in Mix). */
+    /** A box drawn later than this (the two in Mix, the one in Make). */
     add(input) { const box = boxFor(input); if (!box) return; if (this.mount) this.mount(box); else boxes.push(box); },
     transcribeUrl: "/api/transcribe",
     labels: {
