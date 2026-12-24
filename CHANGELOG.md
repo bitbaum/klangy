@@ -21,6 +21,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **A keyboard or drum pads on a cable.** "Connect a keyboard or pads" under
+  Play along: every key lands on the nearest note that fits the piece, and
+  drum pads strike the drums. Nothing to set up. {#keyboard-on-a-cable}
 - **Share what you made.** "Share it" under a piece in Make gives it a link.
   Whoever opens the link hears the piece and can change it into their own. No
   account is needed. Only the recipe is kept, never sound, so a piece made

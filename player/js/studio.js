@@ -327,6 +327,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
       if (signal.aborted) return;
       open("make");
       if (!x || sk.checkProject(x.project).length) { say.textContent = t("That link does not lead to a piece any more."); return; }
+      say.textContent = t("Opening the piece somebody sent you…");
       await take(x.project, { fresh: true, play: false });
       say.textContent = t("Somebody made this and sent you the link. Press play, then change anything: it becomes yours.");
     }).catch(() => {});
@@ -647,6 +648,30 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, (e) => alongLift(`a${e.pointerId}`), { signal });
   on(along, "click", (e) => { const b = e.target.closest(".pad"); if (!b || e.detail !== 0) return; if (b.dataset.drum) alongHit(b.dataset.drum); else { alongPress(Number(b.dataset.note), "enter"); setTimeout(() => alongLift("enter"), 300); } });
   on($("#st-along-rec"), "click", () => rec());
+  // a keyboard or pads on a cable: every key goes to the nearest note that fits the piece; the drum channel
+  // (10, with the notes every drum machine agrees on) strikes the drums. Nothing is taught, nothing is set up.
+  const GM = { 35: "kick", 36: "kick", 37: "rim", 38: "snare", 40: "snare", 39: "clap", 42: "hat", 44: "hat", 46: "open", 45: "tom", 47: "tom", 51: "ride" };
+  const fits = (n) => { const scale = inKey(now().key); for (const d of [0, -1, 1, -2, 2]) if (scale.has((((n + d) % 12) + 12) % 12)) return n + d; return n; };
+  function fromCable(msg) {
+    if (!now() || app.dataset.now !== "make" || msg?.kind !== "note") return;
+    const from = `m${msg.channel}-${msg.number}`, kit = kitOf(), lead = leadOf();
+    if (msg.value <= 0) return alongLift(from);
+    if (msg.channel === 10 && kit && GM[msg.number]) { quietOthers(); st.strike(kit.id, GM[msg.number], msg.value); lit($(`[data-drum="${GM[msg.number]}"]`, along)); return; }
+    if (!lead || alongHeld.has(from)) return;
+    const n = fits(msg.number);
+    alongHeld.set(from, [lead.id, n, -1]); quietOthers(); st.press(lead.id, n, msg.value);
+  }
+  window.KlangyCable = fromCable; // the browser test plays through this, as a cable would
+  on($("#st-midi"), "click", async () => {
+    if (!navigator.requestMIDIAccess) { say.textContent = t("This browser cannot hear a keyboard. Chrome, Edge and Firefox can."); return; }
+    try {
+      const access = await navigator.requestMIDIAccess(), hear = (port) => { port.onmidimessage = (ev) => fromCable(sk.readMidi(ev.data)); };
+      access.inputs.forEach(hear);
+      access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") hear(ev.port); };
+      const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
+      say.textContent = names.length ? t("Connected: {names}. Play: every key lands on a note that fits.", { names: names.join(", ") }) : t("Nothing is plugged in yet. Plug it in: it is heard at once.");
+    } catch { say.textContent = t("The browser did not allow it."); }
+  });
   const typing = (e) => e.target.closest?.("input:not([type=range]), textarea, select");
   const active = () => app.dataset.now === "make" && now();
   document.addEventListener("keydown", (e) => {

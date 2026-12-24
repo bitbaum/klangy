@@ -463,7 +463,11 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   #mix-decks .deck-head { gap: 0.5rem; align-items: start; }
   #mix-decks .deck-n { font-size: var(--step-1); }
   #mix-decks .deck-play { width: 2.75rem; height: 2.75rem; flex: none; }
-  #mix-decks .deck-by { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mix-decks .deck-by { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* closed, the guide is only its round mark, so it covers no button */
+  .guide:not(.open) .guide-tab { width: auto; padding: 0.5rem; }
+  .guide:not(.open) .guide-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .guide:not(.open) .guide-tab::after { width: 2rem; height: 2rem; font-size: 1.1rem; }
   #mix-decks .deck-title { font-size: var(--step-0); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #mix-decks .deck-wave { height: 2.5rem; }
   #mix-decks .deck-facts { font-size: var(--step--2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
