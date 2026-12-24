@@ -397,7 +397,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   document.addEventListener("keydown", (e) => {
     if (app.dataset.now !== "make" || view.hidden || typing(e.target)) return;
     const mod = e.ctrlKey || e.metaKey, take = () => { e.preventDefault(); e.stopPropagation(); };
-    if (mod && e.code === "KeyZ") { take(); if (e.shiftKey) S.redo(); else S.undo(); return; }
+    if (mod && /^[zy]$/i.test(e.key)) { take(); if (e.shiftKey || /y/i.test(e.key)) S.redo(); else S.undo(); return; } // the letter, wherever the keyboard has it
     if (mod || e.altKey) return;
     if (e.code === "Space" && !e.target.closest?.("button, a, summary")) { take(); if (!e.repeat) press(); return; }
     if (!S.now() || timeline.isOpen()) return;

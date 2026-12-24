@@ -225,7 +225,8 @@
 .stage.all .wires { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
 .wires p { flex-basis: 100%; margin: 0; font-size: var(--step--2); color: var(--color-text-muted); }
 .stage.learning :is(.p8, .way, .rec, .fade input) { outline: 1px dashed var(--color-accent); outline-offset: 2px; }
-.turns { display: none; }
+.turns { display: none; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border-radius: 14px; background: rgba(var(--fg-rgb), 0.06); }
+.turns button { min-height: 2.5rem; border: 0; border-radius: 11px; background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); }
 
 /* the mix goes on while one looks around: the bar below says so */
 .mixing-bar { grid-area: bar; display: none; align-items: center; gap: 0.9rem; padding: 0.6rem max(1.25rem, env(safe-area-inset-right)) max(0.6rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left)); border-top: 1px solid var(--color-line); background: var(--color-ground); }
@@ -305,8 +306,7 @@
   .ways { grid-row: 5; }
   .ways h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .way { min-height: 3.5rem; }
-  .turns { grid-row: 6; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; padding: 0.25rem; border-radius: 14px; background: rgba(var(--fg-rgb), 0.06); }
-  .turns button { min-height: 2.5rem; border: 0; border-radius: 11px; background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); }
+  .turns { grid-row: 6; display: grid; }
   .stage[data-on="0"] .turns [data-turn="0"], .stage[data-on="1"] .turns [data-turn="1"] { background: var(--color-surface-raised); color: var(--color-text); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
   .sd > .p8s { grid-row: 7; }
   .p8 { min-height: 3.3rem; font-size: 0.75rem; }

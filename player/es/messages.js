@@ -332,6 +332,7 @@ self.MSG = {
 "Press the wide ring: a drum comes there, or goes.": "Pulsa el anillo ancho: ahí entra un golpe, o se va.",
 "Press the wide ring: a note comes there, or goes.": "Pulsa el anillo ancho: ahí entra una nota, o se va.",
 "Press what the controller should move: a pad, a way over, the slider.": "Pulsa lo que debe mover el controlador: un pad, una forma de pasar, el deslizador.",
+"Press “Record my voice” and sing over it.": "Pulsa «Grabar mi voz» y canta encima.",
 "Psychedelic": "Psicodélica",
 "Public domain": "Dominio público",
 "Public domain dedication": "Cedido al dominio público",

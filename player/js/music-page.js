@@ -124,6 +124,8 @@ onPage((signal) => {
       }
       return lexicons.get(lang);
     }
+    /** "Dunkle Lieder" as the word lists have it: "dunkel lied". */
+    const bare = (words) => sk.bare(words, sk.langOf(words, LANG));
     const askQ = $("#ask-q");
     const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
     function understood(s) {
@@ -142,7 +144,7 @@ onPage((signal) => {
     let asked = 0;
     const helped = new Map(); // a sentence a model has read once is not sent again
     function make(words, take = 0, wish = helped.get(words.trim())) {
-      const made = sk.makeSet(cat, words, { minutes: Number($("#ask-min").value), day, take, lexicon: lexicon(words), wish, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
+      const made = sk.makeSet(cat, bare(words), { minutes: Number($("#ask-min").value), day, take, lexicon: lexicon(words), wish, hidden: P.queue().hidden, cost: match.cost, odds: rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden }) });
       show({ name: words.trim() || t("For this hour"), ids: made.tracks.map((x) => x.id), ask: words || " ", take, wish: made.wish, relaxed: made.relaxed }, true);
       const mine = ++asked;
       // What the player did not understand by itself, a model reads on the web (any language), choosing only among
@@ -171,7 +173,7 @@ onPage((signal) => {
     on($("#ask"), "submit", (e) => {
       e.preventDefault();
       // "add house beats" while something plays is about what plays
-      const { touch, unknown } = sk.readTouch(askQ.value, sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
+      const { touch, unknown } = sk.readTouch(bare(askQ.value), sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
       if (touch.beat && !unknown.length && (P.playing() || stage2.sounding())) return stage2.say(askQ.value);
       make(askQ.value);
     });

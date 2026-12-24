@@ -302,6 +302,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (which === "save") void save();
   }
 
+  /** "Add vocals", "let me sing": in the five languages. */
+  const SINGS = /\b(vocals?|vocais|vocales|rap|sing|singen|gesang|chanter|cantar)\b/i;
   const wordsOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const styleNames = Object.fromEntries(Object.entries(STYLE).map(([k, v]) => [v, k]));
   /** Anything anybody writes into the box. Resolves to `{ others, style }` when a name could mean more than one piece, and `missed` when it was not understood. */
@@ -318,7 +320,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const c = p ? sk.changeByWords(p, words, LANG) : null, own = c?.did.filter((d) => d.what !== "style") || [];
     // "something dark" asks for another piece, "play it darker" is about this one
     const find = sk.readSay(words, cat, { ...s, lexicon: lexicon(words), loaded: !!p }).find, asks = !!find;
-    const w = sk.readWish(idea.rest || words, cat, lexicon(words)), feel = Object.entries(w.feel).filter(([v]) => sk.FEELINGS.includes(v)).sort((a, b) => b[1] - a[1])[0]?.[0];
+    const w = sk.readWish(sk.bare(idea.rest || words, s.lang), cat, lexicon(words)), feel = Object.entries(w.feel).filter(([v]) => sk.FEELINGS.includes(v)).sort((a, b) => b[1] - a[1])[0]?.[0];
     // a word that is a feeling names no piece, unless the whole of it is a title: "something dark" is not The Long Dark
     const named = best && !idea.unsure && (find?.title || !feel || w.like.length > 0);
     // a piece was named: "Moonlight as deep house", "add the Swan"; but "only the piano" is about what is there
@@ -336,7 +338,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const anew = feel && (asks || !p); // a feeling that is asked for is a new piece; a comparison is about this one
     /** "Something dark with rain, no drums": what is said beside the feeling and the manner, on the piece that was written for it. */
     const beside = async () => {
-      let rest = ` ${words.toLowerCase()} `;
+      let rest = ` ${sk.bare(words, s.lang).toLowerCase()} `;
       if (idea.style) for (const n of [STYLE[idea.style], ...sk.STYLES[idea.style].called]) rest = rest.replace(` ${n.toLowerCase()} `, " ");
       rest = rest.split(/\s+/).filter((x) => !(sk.readWish(x, cat, lexicon(x)).feel[feel] > 0)).join(" ");
       const c = now() && sk.changeByWords(now(), rest, LANG), also = c?.did.filter((d) => !["style", "other", "else", "all"].includes(d.what)) || [];
@@ -346,6 +348,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (feel && (anew || !c?.did.length)) { if (await invent(feel, idea.style || FEEL_STYLE[feel], anySeed(), { fresh: true })) await beside(); return {}; }
     if (best) { await remix([best.id], idea.style || p?.style || o.style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); return { others, style: idea.style, missed: true }; }
     if (idea.style && !p) { await remix([o.piece || byId.keys().next().value], idea.style, anySeed(), { fresh: true }); return {}; }
+    // a voice is not made here, it is yours
+    if (p && SINGS.test(words) && navigator.mediaDevices?.getUserMedia) { say(t("Press “Record my voice” and sing over it.")); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
     const read = o.read ? null : await model(words, p); // once: what a model wrote is not sent to one again
     if (read === undefined) return {}; // something else was asked for meanwhile

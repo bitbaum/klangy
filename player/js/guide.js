@@ -105,9 +105,13 @@ onPage((signal) => {
   // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played.
   // The record in Make says by itself what is under the mouse.
   const PLAYED = ".p8, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
+  // Who has just pressed something is doing, not asking: nothing is said until the mouse has left that place.
+  let pressed = null;
+  const over = (e) => { if (e.target.closest(TELLS)) hideTip(); else explain(e.target, 700); };
   for (const view of Object.values(views)) {
-    on(view, "pointerover", (e) => { if (e.pointerType !== "mouse") return; if (e.target.closest(TELLS)) hideTip(); else explain(e.target, 700); });
-    on(view, "pointerdown", (e) => { if (e.pointerType === "mouse") return hideTip(); if (!e.target.closest(PLAYED)) explain(e.target, 650); });
+    on(view, "pointerover", (e) => { if (e.pointerType === "mouse" && !pressed) over(e); });
+    on(view, "pointermove", (e) => { if (!pressed || e.buttons || Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) < 14) return; pressed = null; over(e); });
+    on(view, "pointerdown", (e) => { if (e.pointerType === "mouse") { pressed = [e.clientX, e.clientY]; return hideTip(); } if (!e.target.closest(PLAYED)) explain(e.target, 650); });
     on(view, "pointerup", (e) => { if (e.pointerType !== "mouse") clearTimeout(wait); });
     on(view, "pointerleave", hideTip);
     on(view, "focusin", (e) => { if (e.target.matches?.(":focus-visible")) explain(e.target, 300); });
