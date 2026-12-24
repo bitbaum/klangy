@@ -19,6 +19,14 @@ on purpose, and nothing is described as built unless it is.
 - [x] A music model has listened to every recording, and decides what sounds alike {#ear-likeness}
 - [ ] Genre and instruments proposed by it, checked by a person
 
+### Making music without having learnt it {#make}
+
+- [x] What you make is a record: press a ring, and a drum or a note is there {#make-is-new}
+- [x] Two recordings in one piece {#second-piece}
+- [x] Say what should change, in five languages {#say-it-in-make}
+- [x] A link for what you made; whoever opens it can go on from there {#share-it}
+- [ ] In the manner of somebody you name, from what was measured in their recordings
+
 ### A desk to play by hand {#desk}
 
 - [x] Two decks in time: loops, places to come back to, the same pitch at another speed {#desk-decks}
