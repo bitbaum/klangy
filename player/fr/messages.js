@@ -230,6 +230,7 @@ self.MSG = {
 "Only {part}": "Seulement {part}",
 "Open hat": "Charleston ouvert",
 "Open it up": "Ouvrir",
+"Opening the piece somebody sent you…": "Ouverture du morceau qu’on vous a envoyé…",
 "Opens drums you play yourself, and the tempo of the beat.": "Ouvre une batterie que vous jouez vous-même, et le tempo du beat.",
 "Opens five sliders that change how this deck sounds.": "Ouvre cinq curseurs qui changent le son de cette platine.",
 "Opera": "Opéra",

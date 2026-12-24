@@ -327,6 +327,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
       if (signal.aborted) return;
       open("make");
       if (!x || sk.checkProject(x.project).length) { say.textContent = t("That link does not lead to a piece any more."); return; }
+      say.textContent = t("Opening the piece somebody sent you…");
       await take(x.project, { fresh: true, play: false });
       say.textContent = t("Somebody made this and sent you the link. Press play, then change anything: it becomes yours.");
     }).catch(() => {});
