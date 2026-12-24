@@ -112,6 +112,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     else hist = sk.did(hist, p);
     if ("feeling" in o) feeling = o.feeling;
     lastKey = "";
+    $("#st-link").hidden = true;
     card.hidden = false; busy(true); bar.hidden = false; bar.value = 0.15;
     const was = st.state().playing;
     paint();
@@ -261,7 +262,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   function paintState(s = st.state()) {
     card.classList.toggle("playing", s.playing); $("#st-play").setAttribute("aria-pressed", String(s.playing));
     if (s.making) { bar.hidden = false; bar.value = Math.max(bar.value, 0.15 + (0.85 * s.making.done) / (s.making.of || 1)); } else if (!rendering && !card.classList.contains("busy")) bar.hidden = true;
-    $("#pr-rec").setAttribute("aria-pressed", String(s.recording || !!mic)); $("#pr-loop").setAttribute("aria-pressed", String(!!s.loop)); $("#pr-click").setAttribute("aria-pressed", String(s.metronome));
+    $("#pr-rec").setAttribute("aria-pressed", String(s.recording || !!mic)); $("#st-along-rec").setAttribute("aria-pressed", String(!!s.recording)); paintAlong(); $("#pr-loop").setAttribute("aria-pressed", String(!!s.loop)); $("#pr-click").setAttribute("aria-pressed", String(s.metronome));
     $("#pr-play").setAttribute("aria-pressed", String(s.playing)); $("#pr-play").textContent = s.playing ? t("Pause") : t("Play");
   }
   st.subscribe(() => paintState());
@@ -298,6 +299,38 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     try { await fn((x) => { bar.value = x; }); say.textContent = ""; } catch (e) { fail(e); } finally { rendering = false; bar.hidden = true; }
   }
   on($("#st-save"), "click", () => working(t("Writing the file…"), async (told) => { const p = now(), b = await render(p, null, told); down(new Blob([sk.toWav(b, { title: p.name, comment: comment(p) })], { type: "audio/" + "wav" }), `${p.name}.wav`); }));
+  // ---- a link for what was made: the server keeps the recipe, and whoever opens the link hears it made again
+  const share = $("#st-share"), linkEl = $("#st-link");
+  share.hidden = !OWN_PAGES;
+  const mineIn = (p) => Object.values(p.sounds).some((r) => String(r.source).startsWith("own:"));
+  on(share, "click", async () => {
+    const p = now();
+    if (!p) return;
+    linkEl.hidden = true;
+    if (mineIn(p)) { say.textContent = t("A piece made from your own recording cannot have a link: the recording never left this device."); return; }
+    say.textContent = t("Making a link…");
+    try {
+      const r = await fetch(new URL("/api/made", location.origin), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ project: p }), signal });
+      if (!r.ok) throw new Error(r.status === 429 ? t("That is many links for one hour. Try again later.") : "");
+      const link = `${location.origin}${HOME}?made=${(await r.json()).id}`;
+      const sent = navigator.share && matchMedia("(pointer: coarse)").matches ? await navigator.share({ title: p.name, url: link }).then(() => true, () => false) : false;
+      const copied = sent ? false : await navigator.clipboard?.writeText(link).then(() => true, () => false);
+      say.textContent = "";
+      $("#st-link-say").textContent = copied ? t("The link is copied. Whoever opens it hears this piece and can change it:") : t("Whoever opens this link hears this piece and can change it:");
+      Object.assign($("#st-link-a"), { href: link, textContent: link });
+      linkEl.hidden = false;
+    } catch (e) { fail(e); }
+  });
+  const sharedId = new URLSearchParams(location.search).get("made");
+  if (OWN_PAGES && /^[a-z0-9]{10}$/.test(sharedId || "")) {
+    fetch(new URL(`/api/made?id=${sharedId}`, location.origin), { signal }).then((r) => (r.ok ? r.json() : null)).then(async (x) => {
+      if (signal.aborted) return;
+      open("make");
+      if (!x || sk.checkProject(x.project).length) { say.textContent = t("That link does not lead to a piece any more."); return; }
+      await take(x.project, { fresh: true, play: false });
+      say.textContent = t("Somebody made this and sent you the link. Press play, then change anything: it becomes yours.");
+    }).catch(() => {});
+  }
   on($("#st-deck"), "click", () => working(t("Putting it on a deck…"), async (told) => {
     const p = now(), b = await render(p, null, told);
     st.pause();
@@ -591,6 +624,29 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   on(hands, "pointerdown", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.pad) { e.preventDefault(); beatPad(b.dataset.pad); } else if (b.dataset.key) { e.preventDefault(); press(Number(b.dataset.key), `p${e.pointerId}`); } });
   for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, (e) => lift(`p${e.pointerId}`), { signal });
   on(hands, "click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.oct) { octave = Math.max(-2, Math.min(2, octave + Number(b.dataset.oct))); paintHands(); } else if (e.detail === 0 && b.dataset.pad) beatPad(b.dataset.pad); else if (e.detail === 0 && b.dataset.key) { press(Number(b.dataset.key), "enter"); setTimeout(() => lift("enter"), 300); } });
+  // ---- play along, for somebody who has never played: eight notes taken from the piece's own key, with the
+  // two that can clash left out, and four drums. On the keys, or by touch. The pro side has the whole keyboard.
+  const along = $("#st-along"), NOTE_KEYS = ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK"], DRUM_KEYS = { KeyZ: "kick", KeyX: "snare", KeyC: "clap", KeyV: "hat" };
+  const leadOf = () => now()?.tracks.find((y) => y.instrument && y.role === "lead") || now()?.tracks.find((y) => y.instrument && y.role !== "bass") || now()?.tracks.find((y) => y.instrument) || null;
+  const kitOf = () => now()?.tracks.find((y) => y.kit) || null;
+  const fitting = () => { const [r, m] = now().key.split(" "), root = sk.NAMES.indexOf(r), steps = m === "minor" ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9]; return NOTE_KEYS.map((_, i) => 60 + (root > 6 ? root - 12 : root) + steps[i % 5] + 12 * Math.floor(i / 5)); };
+  function paintAlong() {
+    const p = now(), lead = p && leadOf(), kit = p && kitOf(), key = p ? `${lead?.id}${kit?.id}${p.key}${legend.size}` : "none";
+    if (along.dataset.for === key) return; along.dataset.for = key;
+    along.hidden = !lead && !kit;
+    $("#st-notes").hidden = !lead; $("#st-drums").hidden = !kit;
+    $("#st-notes").innerHTML = lead ? fitting().map((n, i) => `<button type="button" class="pad" data-note="${i}"><kbd>${esc(says(NOTE_KEYS[i]))}</kbd><span>${esc(sk.NAMES[((n % 12) + 12) % 12])}</span></button>`).join("") : "";
+    $("#st-drums").innerHTML = kit ? Object.entries(DRUM_KEYS).map(([c, d]) => `<button type="button" class="pad" data-drum="${d}"><kbd>${esc(says(c))}</kbd><span>${esc(DRUM[d])}</span></button>`).join("") : "";
+  }
+  const alongHeld = new Map();
+  const alongPress = (i, from) => { const x = leadOf(); if (!x || alongHeld.has(from)) return; const n = fitting()[i]; alongHeld.set(from, [x.id, n, i]); quietOthers(); st.press(x.id, n); $(`[data-note="${i}"]`, along)?.classList.add("down"); };
+  const alongLift = (from) => { const h = alongHeld.get(from); if (!h) return; alongHeld.delete(from); st.release(h[0], h[1]); $(`[data-note="${h[2]}"]`, along)?.classList.remove("down"); };
+  const alongHit = (d) => { const x = kitOf(); if (!x) return; quietOthers(); st.strike(x.id, d); lit($(`[data-drum="${d}"]`, along)); };
+  const quietOthers = () => { if (!st.state().playing) quiet(); };
+  on(along, "pointerdown", (e) => { const b = e.target.closest(".pad"); if (!b) return; e.preventDefault(); if (b.dataset.drum) alongHit(b.dataset.drum); else alongPress(Number(b.dataset.note), `a${e.pointerId}`); });
+  for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, (e) => alongLift(`a${e.pointerId}`), { signal });
+  on(along, "click", (e) => { const b = e.target.closest(".pad"); if (!b || e.detail !== 0) return; if (b.dataset.drum) alongHit(b.dataset.drum); else { alongPress(Number(b.dataset.note), "enter"); setTimeout(() => alongLift("enter"), 300); } });
+  on($("#st-along-rec"), "click", () => rec());
   const typing = (e) => e.target.closest?.("input:not([type=range]), textarea, select");
   const active = () => app.dataset.now === "make" && now();
   document.addEventListener("keydown", (e) => {
@@ -599,6 +655,11 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     if (mod && e.code === "KeyZ") { take1(); $(e.shiftKey ? "#st-redo" : "#st-undo").click(); return; }
     if (mod || e.altKey) return;
     if (e.code === "Space" && !e.target.closest?.("button, a, summary")) { take1(); quiet(); st.toggle(); return; }
+    if (pro.hidden && along.open && !along.hidden) {
+      const i = NOTE_KEYS.indexOf(e.code);
+      if (i >= 0) { take1(); if (!e.repeat) alongPress(i, e.code); } else if (DRUM_KEYS[e.code]) { take1(); if (!e.repeat) alongHit(DRUM_KEYS[e.code]); }
+      return;
+    }
     if (pro.hidden) return;
     if ((e.key === "Delete" || e.key === "Backspace") && sel.clip) { take1(); gone(); return; }
     if (sel.clip && e.target.dataset?.clip && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { take1(); const c = clip(), cid = c.id; commit(sk.moveClip(now(), cid, c.at + (e.key === "ArrowLeft" ? -1 : 1) * (snap || 0.25))).then(() => $(`[data-clip="${CSS.escape(cid)}"]`, lanes)?.focus({ preventScroll: true })); return; }
@@ -606,8 +667,8 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     if (x.kit && PADS[e.code]) { take1(); if (!e.repeat) beatPad(PADS[e.code]); }
     else if (x.instrument && KEYS.includes(e.code)) { take1(); if (!e.repeat) press(base(x) + KEYS.indexOf(e.code), e.code); }
   }, { signal, capture: true });
-  document.addEventListener("keyup", (e) => lift(e.code), { signal });
-  addEventListener("blur", () => [...downKeys.keys()].forEach(lift), { signal });
+  document.addEventListener("keyup", (e) => { lift(e.code); alongLift(e.code); }, { signal });
+  addEventListener("blur", () => { [...downKeys.keys()].forEach(lift); [...alongHeld.keys()].forEach(alongLift); }, { signal });
 
   async function rec() {
     if (mic) return mic.stop();

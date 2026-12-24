@@ -29,5 +29,17 @@ export const playlistShelf = pgTable("playlist_shelves", {
   ...timestamps,
 });
 
+/**
+ * A piece somebody made and gave a link to (lib/made.ts): the recipe, never sound. Anybody with the link may
+ * open it and go on from there. It outlives the account of whoever made it.
+ */
+export const madePiece = pgTable("made_pieces", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  project: jsonb("project").$type<Record<string, unknown>>().notNull(),
+  userId: text("user_id").references(() => user.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 export type User = typeof user.$inferSelect;
 export type ModelKey = typeof modelKey.$inferSelect;

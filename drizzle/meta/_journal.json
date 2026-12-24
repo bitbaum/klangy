@@ -15,6 +15,13 @@
       "when": 1798045472111,
       "tag": "0001_playlists",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798072140137,
+      "tag": "0002_made",
+      "breakpoints": true
     }
   ]
 }
