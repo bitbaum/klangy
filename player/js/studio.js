@@ -126,7 +126,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
   const named = (p, what) => ({ ...p, name: t("{piece}, {style}", { piece: what, style: STYLE[p.style] || p.style }) });
 
   async function remix(ids, style, seed = anySeed(), o = {}) {
-    st.context().resume?.(); // while the press still counts as one: a browser gives sound only then
+    outLoud(); st.context().resume?.(); // while the press still counts as one: a browser gives sound only then
     busy(true); bar.hidden = false; bar.value = 0.05;
     const [a, b] = ids;
     say.textContent = b ? t("Bringing {a} and {b} together…", { a: titleOf(a), b: titleOf(b) }) : t("Listening to {title}…", { title: titleOf(a) });
@@ -138,7 +138,7 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     } catch (e) { fail(e); }
   }
   async function invent(feel, style, seed = anySeed(), o = {}) {
-    st.context().resume?.();
+    outLoud(); st.context().resume?.();
     busy(true); bar.hidden = false; bar.value = 0.1;
     const title = t("{feeling} no. {n}", { feeling: word(feel), n: seed });
     say.textContent = t("Writing {title}…", { title });
@@ -388,13 +388,14 @@ window.KlangyStudio = function studioPage({ signal, sk, cat, P, word, clock, lex
     const f = e.target.files[0]; e.target.value = "";
     if (!f) return;
     if (f.size > 120e6) { say.textContent = t("That file is too large: up to 120 MB."); return; }
-    st.context().resume?.();
+    outLoud(); st.context().resume?.();
     try { const sid = await own(f, f.name.replace(/\.\w+$/, "").slice(0, 60)); await remix([sid], now()?.style || "faded tape", anySeed(), { fresh: true }); } catch (x) { fail(x instanceof DOMException ? new Error(t("That file is no sound this browser can read.")) : x); }
   });
   let mic = null;
   async function sing() {
     if (mic) return mic.stop();
     let stream;
+    outLoud(false);
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); } catch { say.textContent = t("The microphone was not allowed."); return; }
     const rec = new MediaRecorder(stream), bits = []; let from = 0;
     mic = rec; quiet();

@@ -12,10 +12,13 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 
 export type HandedSay = {
-  boxes: { input: HTMLInputElement; slot: HTMLElement; label: string }[];
+  boxes: SayBox[];
   labels: NonNullable<DictationFieldProps["labels"]>;
   transcribeUrl: string;
+  /** Put here once this file runs: a box made after that (Mix draws its own) is given to it. */
+  mount?: (box: SayBox) => void;
 };
+type SayBox = { input: HTMLInputElement; slot: HTMLElement; label: string };
 
 // the box's own value, past the accessor this file puts on the element
 const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
@@ -39,12 +42,18 @@ function join(input: HTMLInputElement) {
     },
   });
   input.focus = () => focus?.();
+  // what a box asks for changes with what lies on the record above it
+  new MutationObserver(() => heard.forEach((tell) => tell())).observe(input, {
+    attributes: true,
+    attributeFilter: ["placeholder"],
+  });
   return {
     subscribe(tell: () => void) {
       heard.add(tell);
       return () => heard.delete(tell);
     },
     value: () => read(input),
+    placeholder: () => input.placeholder,
     /** What a person typed or said: the player hears it as typing. */
     typed(next: string) {
       write(input, next);
@@ -62,19 +71,18 @@ type Joined = ReturnType<typeof join>;
 function Box({
   box,
   label,
-  placeholder,
   maxLength,
   labels,
   transcribeUrl,
 }: {
   box: Joined;
   label: string;
-  placeholder: string;
   maxLength?: number;
   labels: HandedSay["labels"];
   transcribeUrl: string;
 }) {
   const value = useSyncExternalStore(box.subscribe, box.value);
+  const placeholder = useSyncExternalStore(box.subscribe, box.placeholder);
   const handle = useRef<DictationFieldHandle>(null);
   useEffect(() => {
     box.focusGoesTo(() => handle.current?.focus());
@@ -97,12 +105,11 @@ function Box({
 }
 
 export function mountSay(handed: HandedSay) {
-  for (const { input, slot, label } of handed.boxes) {
+  const mount = ({ input, slot, label }: SayBox) => {
     createRoot(slot).render(
       <Box
         box={join(input)}
         label={label}
-        placeholder={input.placeholder}
         maxLength={input.maxLength > 0 ? input.maxLength : undefined}
         labels={handed.labels}
         transcribeUrl={handed.transcribeUrl}
@@ -110,5 +117,7 @@ export function mountSay(handed: HandedSay) {
     );
     input.hidden = true;
     slot.hidden = false;
-  }
+  };
+  handed.boxes.forEach(mount);
+  handed.mount = mount;
 }

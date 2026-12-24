@@ -909,10 +909,12 @@ const mulT = (M, v) => [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1
       sync();
     }
     // the hour changes the whole palette: the theme flips data-phase, the sky follows
-    const mo = new MutationObserver(() => { if (isDay() !== day) { render(); drawNear(performance.now() / 1000); } });
+    const mo = new MutationObserver(() => { if (isDay() !== day && W) { render(); drawNear(performance.now() / 1000); } });
     mo.observe(root, { attributes: true, attributeFilter: ["data-phase"] });
     // words that appear later (today's World on the home page) are words the Moon must stay clear of: choose again
-    const shown = new MutationObserver(() => { render(); drawNear(performance.now() / 1000); });
+    // hidden when it was laid out, or the window changed meanwhile: then it is laid out again first
+    const again = () => { if (!far.clientWidth) return; if (far.clientWidth !== W) layout(); else render(); drawNear(performance.now() / 1000); };
+    const shown = new MutationObserver(again);
     shown.observe(host, { attributes: true, attributeFilter: ["hidden"], subtree: true });
     signal.addEventListener("abort", () => { mo.disconnect(); shown.disconnect(); running = false; document.querySelector("body > .sky-label")?.classList.remove("on"); });
     let rz;
@@ -926,7 +928,7 @@ const mulT = (M, v) => [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1
       const go = onScreen && !document.hidden && !signal.aborted;
       if (go && !running) { running = true; requestAnimationFrame(frame); } else if (!go) running = false;
     };
-    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); });
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen && far.clientWidth !== W) again(); sync(); });
     io.observe(host);
     signal.addEventListener("abort", () => io.disconnect());
     document.addEventListener("visibilitychange", sync, { signal });

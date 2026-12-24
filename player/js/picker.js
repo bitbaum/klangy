@@ -1,0 +1,217 @@
+// Choosing what goes onto a record, in the very place where that record is missing (js/stage.js puts one on each side).
+// It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
+// would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
+// has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
+window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, playlists, place, choose, both, dropAt }) {
+  const C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
+  const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
+  const files = []; // somebody's own, for as long as the page is open
+  const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", words: "", found: null, more: 40, next: [] }));
+  const find = (id) => byId.get(id) || files.find((x) => x.id === id);
+  /** What everything on side `i` is measured against: the piece on the other side. */
+  const beside = (i) => B.side(i ? 0 : 1).track;
+
+  // ---- why a piece is offered, in a few words: what it brings, and what is changed for it
+  const KIND = { beat: t("Gives it a beat"), tune: t("Puts a tune on top"), step: t("Stays in step"), alike: t("Sounds like it"), turn: t("Nobody would expect it") };
+  const notesWord = (n) => (n > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n }) : t("{n, plural, one {# note} other {# notes}} down", { n: -n }));
+  function brings(x, kind, rate, a) {
+    const s = x.sound || {}, bpm = Math.round(s.bpm || 0);
+    if (kind === "beat") {
+      // a beat at 174 is felt at 87: how fast it is said to be is how one would nod to it
+      const nod = bpm > 135 ? bpm / 2 : bpm, soft = (s.punch ?? 0.5) < 0.42, hard = (s.punch ?? 0.5) > 0.85;
+      if (nod < 82) return soft ? t("a soft, slow beat") : hard ? t("a heavy, slow beat") : t("a slow beat");
+      if (nod < 108) return soft ? t("a soft, easy beat") : hard ? t("a heavy, easy beat") : t("an easy beat");
+      return soft ? t("a soft, quick beat") : hard ? t("a hard, quick beat") : t("a quick beat");
+    }
+    if (kind === "step") { const by = Math.round(Math.abs(rate - 1) * 100); return !by ? t("the same step") : rate > 1 ? t("in step, {n}% faster", { n: by }) : t("in step, {n}% slower", { n: by }); }
+    if (kind === "tune") { const what = (x.instruments || [])[0]; return what && what !== "synthesizer" ? t("{what} over the beat", { what: word(what) }) : t("floats over the beat"); }
+    if (kind === "turn") return t("nothing like it");
+    const both = (x.vibes || []).filter((v) => a?.vibes?.includes(v));
+    return both.length ? t("also {what}", { what: both.map((v) => word(v).toLowerCase()).join(", ") }) : t("a sound close to it");
+  }
+  const exact = new Map(); // how two pieces were found to fit, by both and by how the first is played
+  const keyOf = (i, x) => { const o = i ? 0 : 1, s = B.state(o); return `${beside(i)?.id}/${x.id}/${s.transpose}/${s.rate.toFixed(2)}`; };
+  /** What it would take: from its measurements at once, from its beats and harmony when those are here. */
+  function why(i, x, p) {
+    const f = exact.get(keyOf(i, x)), n = f ? f.notes.semitones - B.state(i ? 0 : 1).transpose : p?.semitones ?? 0;
+    const beat = f?.beat.is ?? p?.beat;
+    if (beat === "apart") return t("walks in another step: better after it than over it");
+    const notes = f?.notes.is === "rub" ? t("the notes rub a little") : n ? t("{moved} and it fits", { moved: notesWord(n) }) : t("the notes agree");
+    return [p ? brings(x, p.kind, f?.beat.rate ?? p.rate, beside(i)) : "", notes].filter(Boolean).join(" · ");
+  }
+  const facts = (x) => [x.sound?.bpm ? t("{n} beats a minute", { n: Math.round(x.sound.bpm) }) : t("no beat"), ...(x.vibes || []).slice(0, 2).map((v) => word(v).toLowerCase())].join(" · ");
+  const options = (i) => { const o = i ? 0 : 1, s = B.state(o); return { cost: rec.matcher.cost, odds: odds(), without: [B.side(0).track, B.side(1).track, ...B.gone().slice(0, 6)].filter(Boolean).map((x) => x.id), rate: s.rate, shift: s.transpose }; };
+
+  // ---- the lists
+  const row = (i, x, reason) => `<li><button type="button" class="pk" data-pick="${esc(x.id)}">${C.html(x)}<span class="pk-what"><span class="pk-name"><b>${esc(x.title)}</b> ${esc(x.composer)}</span><span class="pk-why">${esc(reason)}</span></span><svg class="ic pk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg></button></li>`;
+  const group = (label, rows) => (rows.length ? `<h4 class="pk-kind">${esc(label)}</h4><ul class="pk-list">${rows.join("")}</ul>` : "");
+  const none = (words) => `<p class="pk-none">${esc(words)}</p>`;
+  const small = (attrs, label) => `<button type="button" class="chip" ${attrs}>${esc(label)}</button>`;
+  /** With nothing playing yet: today's piece, what the player was at, and something of every kind. */
+  function openers(take) {
+    const day = sk.dayNumber(siteMoment().date) + take * 7, first = take ? null : P.track(), out = first ? [first] : [], o = odds();
+    const beats = cat.tracks.filter((x) => (x.sound?.steady ?? 0) >= sk.LOCKS), calm = cat.tracks.filter((x) => (x.sound?.steady ?? 0) < sk.LOCKS);
+    const from = (list, n, salt) => list.map((x, k) => [sk.seeded(day * 131 + k * 17 + salt) * o(x), x]).sort((a, b) => b[0] - a[0]).map((p) => p[1]).filter((x) => !out.includes(x)).slice(0, n);
+    return { calm: [...out, ...from(calm, out.length ? 2 : 3, 1)], beats: from(beats, 3, 2) };
+  }
+  // The one press that shows what mixing is. Of all the pieces with a beat this one agrees with the nocturne best: its
+  // bass and drums are all it has, so the tune stays Chopin's, and one note up is what it takes.
+  const SHOW = ["chopin-nocturne-op9-2", "microfluid-morning-monochrome"].map((id) => byId.get(id)).filter(Boolean);
+  const showMe = () => (SHOW.length < 2 ? "" : `<button type="button" class="pk pk-show" data-show-me><span class="covers">${SHOW.map((x) => C.html(x)).join("")}</span><span class="pk-what"><span class="pk-name"><b>${esc(t("Show me how it sounds"))}</b></span><span class="pk-why">${esc(t("Chopin, and a beat under it that was made to fit"))}</span></span><svg class="ic pk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg></button>`);
+  /** What is offered on side `i` now, as { label, list: [{ x, p }] }. */
+  function offered(i) {
+    const a = beside(i), l = look[i];
+    if (!a) { const o = openers(l.take); return [{ label: t("Something calm"), list: o.calm.map((x) => ({ x })) }, { label: t("Something with a beat"), list: o.beats.map((x) => ({ x })) }]; }
+    if (!a.sound?.notes) return [];
+    const low = innerHeight < 820 && innerWidth > 900;
+    return sk.partnersFor(a, cat.tracks, { ...options(i), each: 3, take: l.take }).map((k, n) => ({ label: KIND[k.kind], list: k.list.slice(0, n && low ? 2 : 3).map((p) => ({ x: p.track, p })) }));
+  }
+  function listed(i) {
+    const l = look[i], a = beside(i), o = options(i);
+    let list = cat.tracks.filter((x) => (!l.feel || x.vibes?.includes(l.feel)) && (!l.beat || ((x.sound?.steady ?? 0) >= sk.LOCKS) === (l.beat === "beat")) && x.id !== a?.id);
+    const scored = list.map((x) => ({ x, p: a?.sound?.notes ? sk.partnerOf(a, x, o) : null }));
+    return a?.sound?.notes ? scored.sort((p, q) => (q.p?.suits ?? 0) - (p.p?.suits ?? 0)) : scored;
+  }
+  const typed = (i) => { const l = look[i], a = beside(i), w = l.words.toLowerCase(), o = options(i); return [...files.filter((x) => x.title.toLowerCase().includes(w)), ...sk.findTracks(cat, l.words)].filter((x) => x.id !== a?.id).map((x) => ({ x, p: a?.sound?.notes && x.sound?.notes ? sk.partnerOf(a, x, o) : null })); };
+  const line = (i) => ({ x, p }) => row(i, x, beside(i) && (p || exact.has(keyOf(i, x))) ? why(i, x, p) : x.mine && !x.sound ? t("your file") : facts(x));
+
+  function body(i) {
+    const l = look[i];
+    if (l.words.length > 1) { const all = typed(i).slice(0, 30); return all.length ? group(t("Found"), all.map(line(i))) : none(t("No title or name like that. Press Enter, and it is read as a wish.")); }
+    if (l.found) return group(t("For “{words}”", { words: l.found.words }), l.found.list.map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)));
+    if (l.tab === "all") {
+      const all = listed(i), chips = [small(`data-beat="beat" aria-pressed="${l.beat === "beat"}"`, t("with a beat")), small(`data-beat="calm" aria-pressed="${l.beat === "calm"}"`, t("without")), ...(cat.vibes || []).map((v) => small(`data-feel="${esc(v)}" aria-pressed="${l.feel === v}" style="--c1:${C.colour(v)}"`, word(v)))];
+      return `<div class="pk-chips">${chips.join("")}</div>` + (all.length ? `<ul class="pk-list">${all.slice(0, l.more).map(line(i)).join("")}</ul>${all.length > l.more ? `<i class="pk-more" data-more></i>` : ""}` : none(t("Nothing matches.")));
+    }
+    if (l.tab === "mine") {
+      const loved = (P.queue().liked || []).map((id) => byId.get(id)).filter(Boolean), kept = playlists();
+      return `<label class="btn small pk-file">${esc(t("Add music from this device"))}<input type="file" accept="audio/*" multiple class="sr" data-files></label><p class="pk-note">${esc(t("It plays from here and is not sent anywhere. Klangy listens to it on your device, so it can say what fits."))}</p>`
+        + group(t("Your files"), files.map((x) => ({ x, p: null })).map(line(i))) + group(t("Loved"), loved.slice(0, 40).map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)))
+        + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)))).join("");
+    }
+    const all = offered(i);
+    if (!all.length) return none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
+    return (beside(i) ? "" : showMe()) + all.map((k) => group(k.label, k.list.map(line(i)))).join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
+  }
+  const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
+
+  function paint(i) {
+    const el = place(i);
+    if (!el || el.hidden || drag) return;
+    const top = $(".pk-body", el)?.scrollTop || 0, same = el.dataset.tab === look[i].tab;
+    el.dataset.tab = look[i].tab;
+    el.innerHTML = tabs(i) + `<div class="pk-body">${body(i)}</div>`;
+    if (same) $(".pk-body", el).scrollTop = top;
+    const more = $("[data-more]", el);
+    if (more) { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); look[i].more += 60; paint(i); } }); io.observe(more); }
+    refine(i);
+  }
+  /** The few that are in view are looked at closely, one after the other, and say then exactly what they take. */
+  let looking = [0, 0];
+  async function refine(i) {
+    const el = place(i), turn = ++looking[i], o = i ? 0 : 1, a = B.side(o);
+    if (!a.heard) return;
+    const ids = $$("[data-pick]", el).slice(0, 9).map((b) => b.dataset.pick);
+    if (ids[0] && B.sounding() && look[i].tab === "fit") setTimeout(() => { if (turn === looking[i]) B.warm(find(ids[0])); }, 1500);
+    for (const id of ids) {
+      const x = find(id), key = keyOf(i, x);
+      if (!exact.has(key)) {
+        const h = await B.heardOf(x);
+        if (turn !== looking[i] || signal.aborted || !B.side(o).heard) return;
+        if (!h) continue;
+        const s = B.state(o);
+        exact.set(key, sk.fitOver({ heard: B.side(o).heard, at: s.position + 1, rate: s.rate, shift: s.transpose, sings: B.side(o).track.vocals === true }, { heard: h, sings: x.vocals === true }));
+        if (exact.size > 400) exact.delete(exact.keys().next().value);
+      }
+      const b = $(`[data-pick="${CSS.escape(id)}"] .pk-why`, el), p = beside(i)?.sound?.notes && x.sound?.notes ? partner(i, id) : null;
+      if (b && p) b.textContent = why(i, x, p);
+    }
+  }
+  /** The kind a piece was offered as, or the one it is most plainly. */
+  const partner = (i, id) => (look[i].tab === "fit" && !look[i].found && look[i].words.length < 2 ? offered(i).flatMap((k) => k.list).find((q) => q.x.id === id)?.p : null) ?? sk.partnerOf(beside(i), find(id), options(i));
+
+  /** A piece was chosen here: what else was offered is kept, for "another one". */
+  function take(i, id) {
+    const x = find(id);
+    if (!x) return;
+    const all = $$("[data-pick]", place(i)).map((b) => b.dataset.pick), at = all.indexOf(id);
+    look[i].next = [...all.slice(at + 1), ...all.slice(0, Math.max(0, at))].map(find).filter(Boolean);
+    Object.assign(look[i], { words: "", found: null });
+    choose(i, x);
+  }
+  /** The next best for this side, without choosing: first what was offered with the last one, then more of the same kind. */
+  function another(i) {
+    const l = look[i], here = new Set([B.side(0).track?.id, B.side(1).track?.id]);
+    while (l.next.length) { const x = l.next.shift(); if (!here.has(x.id)) return x; }
+    const a = beside(i);
+    if (!a?.sound?.notes) return cat.tracks[Math.floor(Math.random() * cat.tracks.length)];
+    const all = sk.partnersFor(a, cat.tracks, { ...options(i), each: 3, take: ++l.take }).flatMap((k) => k.list.map((p) => p.track));
+    if (!all.length) l.take = 0;
+    l.next = all.slice(1);
+    return all[0] ?? null;
+  }
+  /** What answers a wish, the best first; the first is what is put on. */
+  function answer(i, wish) {
+    const a = beside(i), o = options(i);
+    const list = sk.answerFind(wish, cat, { suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: B.side(i).track ?? a, without: [a?.id, B.side(i).track?.id].filter(Boolean), limit: 9 });
+    Object.assign(look[i], { words: "", found: list.length ? { words: wish.words, list } : null });
+    return [...list];
+  }
+  function addFiles(list) {
+    const added = [];
+    for (const f of list) {
+      if (!/^audio\//.test(f.type) && !/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac)$/i.test(f.name)) continue;
+      const x = { id: `mine-${Date.now().toString(36)}${files.length}`, title: f.name.replace(/\.[a-z0-9]+$/i, "").replace(/_+/g, " "), composer: t("Your file"), file: f, mine: true, vibes: [], genres: [], era: "Contemporary", seconds: 0 };
+      files.unshift(x); added.push(x);
+    }
+    return [...added];
+  }
+
+  // ---- hands: a press chooses; with a mouse a row can also be taken to either record
+  let drag = null;
+  for (const i of [0, 1]) {
+    const el = place(i);
+    on(el, "click", (e) => {
+      const at = (s) => e.target.closest(s), l = look[i], b = at("[data-pick]");
+      if (b) { if (!drag) take(i, b.dataset.pick); return; }
+      if (at("[data-show-me]")) return both(...SHOW);
+      if (at("[data-tab]")) Object.assign(l, { tab: at("[data-tab]").dataset.tab, words: "", found: null, more: 40 });
+      else if (at("[data-feel]")) l.feel = l.feel === at("[data-feel]").dataset.feel ? "" : at("[data-feel]").dataset.feel;
+      else if (at("[data-beat]")) l.beat = l.beat === at("[data-beat]").dataset.beat ? "" : at("[data-beat]").dataset.beat;
+      else if (at("[data-others]")) l.take++;
+      if (at("[data-tab],[data-feel],[data-beat],[data-others]")) paint(i);
+    });
+    on(el, "change", (e) => { if (!e.target.matches("[data-files]")) return; const added = addFiles(e.target.files); e.target.value = ""; if (added.length === 1) choose(i, added[0]); else paint(i); });
+    on(el, "pointerdown", (e) => {
+      const b = e.target.closest("[data-pick]");
+      if (!b || e.pointerType !== "mouse" || e.button) return;
+      const from = [e.clientX, e.clientY];
+      const move = (m) => {
+        if (!drag) {
+          if (Math.hypot(m.clientX - from[0], m.clientY - from[1]) < 8) return;
+          drag = document.createElement("div"); drag.className = "pk-ghost"; drag.innerHTML = $(".cover", b).outerHTML; document.body.append(drag);
+        }
+        m.preventDefault();
+        drag.style.transform = `translate(${m.clientX - 28}px, ${m.clientY - 28}px)`;
+        dropAt(m.clientX, m.clientY);
+      };
+      const up = (m) => {
+        removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+        if (!drag) return;
+        drag.remove();
+        const to = dropAt(m.clientX, m.clientY, true);
+        setTimeout(() => { drag = null; if (to >= 0 && m.type === "pointerup") { const x = find(b.dataset.pick); if (x) choose(to, x); } }, 0); // the click that follows is not a choice
+      };
+      addEventListener("pointermove", move, { signal, passive: false }); addEventListener("pointerup", up, { signal }); addEventListener("pointercancel", up, { signal });
+    });
+    on(el, "dragstart", (e) => e.preventDefault());
+  }
+  return {
+    paint, another, answer, addFiles, find,
+    why: (i, x) => { const a = beside(i); return a?.sound?.notes && x.sound?.notes ? why(i, x, sk.partnerOf(a, x, options(i))) : ""; },
+    type(i, words) { look[i].words = words.trim(); if (words.trim()) look[i].found = null; paint(i); },
+    fresh(i) { Object.assign(look[i], { tab: "fit", take: 0, words: "", found: null, more: 40 }); },
+    /** The best of what is offered on this side now. */
+    best: (i) => offered(i).flatMap((k) => k.list)[0]?.x ?? null,
+  };
+};

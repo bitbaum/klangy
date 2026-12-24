@@ -1,7 +1,14 @@
 import { clientIp } from "limitkit";
 import { z } from "zod";
 import { ask } from "@/lib/ai";
-import { Before, guidePrompt, MAX_QUESTION, Page, readModelGuide } from "@/lib/guide";
+import {
+  Before,
+  guidePrompt,
+  MAX_GUIDE_PROMPT,
+  MAX_QUESTION,
+  Page,
+  readModelGuide,
+} from "@/lib/guide";
 import { limits, tooMany } from "@/lib/limits";
 
 /**
@@ -31,6 +38,7 @@ export async function POST(request: Request) {
   const outcome = await ask(guidePrompt(question, page, before), {
     env: process.env,
     signal: AbortSignal.any([request.signal, AbortSignal.timeout(15_000)]),
+    most: MAX_GUIDE_PROMPT,
   }).catch(() => null);
   const said = outcome?.ok ? readModelGuide(outcome.text, page) : null;
   return Response.json(said ?? { answer: null }, { headers: quiet });

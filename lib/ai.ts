@@ -51,11 +51,13 @@ export async function ask(
     ownModel?: ByokConfig | null;
     signal?: AbortSignal;
     fetchImpl?: typeof fetch;
+    /** Longer than usual, for a prompt that is mostly ours (the guide sends what is on the page). */
+    most?: number;
   },
 ): Promise<AskOutcome> {
   const text = prompt.trim();
   if (!text) return { ok: false, error: "empty_prompt" };
-  if (text.length > MAX_PROMPT) return { ok: false, error: "too_long" };
+  if (text.length > (options.most ?? MAX_PROMPT)) return { ok: false, error: "too_long" };
 
   const own = options.ownModel ?? null;
   let chain: Link[];

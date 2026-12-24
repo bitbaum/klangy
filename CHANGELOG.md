@@ -4,10 +4,40 @@ What changed for the people who use Klangy, newest first.
 
 ## Unreleased
 
+### Changed
+
+- **Mix is new.** One screen with two records instead of a simple view and a
+  desk. Take a record in your hand and pull it back, press it to stop, press
+  its rim to go to another place. What you can do to a record lies under that
+  record, and one sentence at the top always says what you can do next.
+  {#mix-is-new}
+- **What goes with it, and why.** While one record plays, the empty side lists
+  what fits: pieces that give it a beat, put a tune on top, stay in step,
+  sound like it, or that nobody would expect. Every line says the reason, for
+  example "a slow beat, 1 note up and it fits". Tap one and you hear both.
+  {#goes-with-it}
+- **"Do they fit?" has an answer.** Three lines between the records: the notes,
+  the beat, and the room each one takes. Klangy moves the second piece a few
+  notes, runs it a little faster or slower and lets one bass wait, so nearly
+  any two pieces fit. One switch turns that off, so you hear the difference.
+  {#do-they-fit}
+- **Klangy hears a beat properly.** It now tells a machine's beat from
+  somebody playing freely, and finds the tempo to a hundredth. Before, it
+  thought a nocturne had a steady beat and heard some techno at half its
+  speed, so what it called fitting often did not. {#beat-heard}
+
 ### Fixed
 
+- Two pieces playing in Mix start on the same beat and stay on it.
+  {#same-beat}
+- On a phone held sideways and on an upright tablet everything in Mix is in
+  view and big enough for a finger. {#sideways}
+- On an iPhone switched to silent, Mix and Make are heard like any other music.
+  {#silent-switch}
 - The desk and a piece playing in Make could sound at the same time.
   {#desk-and-make}
+- "About" says again what is true: which sentences a model reads, and what
+  comes next. {#about-is-true}
 - After opening a piece's page, the decks could not find the recordings and
   stayed silent. {#decks-after-piece}
 - **Only one thing sounds.** The player, the simple decks and the desk could
@@ -21,6 +51,25 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say it to a record.** A sentence under each record, typed or spoken, in any
+  language: "under water, with a little echo", "add a house beat", "something
+  slower", "Satie". {#say-it-to-a-record}
+- **Eight pads.** Echo, distort, under water, big room, old radio, chop,
+  stutter, slow down. Tap and it stays, hold and it lasts as long as your
+  finger. {#eight-pads}
+- **Five ways to go over**, on the bar and in time: blend, drop, echo out,
+  sweep, spin back. {#five-ways}
+- **"Show me how it sounds"**: one press, and Chopin gets a beat that was made
+  to fit. {#show-me}
+- **It mixes by itself** for as long as you like: it chooses, makes it fit and
+  goes over. Touch anything and it is yours again. {#mixes-by-itself}
+- **Every piece has a face**: a picture drawn from its own sound, in the
+  colours of its two feelings. {#faces}
+- **The mix goes on while you look around.** A bar at the bottom brings you
+  back to it. {#mix-goes-on}
+- **Twenty-four more electronic recordings**: IDM, drum and bass, dubstep,
+  techno and ambient, by Massju, cdk, Monoculture, Fature, Ibunshi, Microfluid
+  and others. There are 185 now. {#electronic-2}
 - **Twenty-three electronic recordings**: techno, drum and bass, dubstep, IDM,
   house and ambient, by Boktor, Dafuqex, Drumsynth, Fanu, Photophob, Side 9000,
   Softspace, Kevin MacLeod and others. Each is under CC0, CC BY or CC BY-SA,
