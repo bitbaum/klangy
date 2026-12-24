@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isPlayer, PLAYER_LANGUAGES } from "./player";
 
@@ -57,3 +57,19 @@ it("every recording has its source, its licence and its measurements", () => {
     expect(sound[track.id], track.id).toBeTruthy();
   }
 });
+
+// A block left open swallows every rule after it: once, half the stylesheet applied to wide screens only.
+it.each(readdirSync(new URL("../player/css/", import.meta.url)).filter((f) => f.endsWith(".css")))(
+  "%s closes every block it opens",
+  (file) => {
+    const css = read(`css/${file}`)
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/"[^"\n]*"/g, "");
+    const open: string[] = [];
+    for (const [, before = "", brace] of css.matchAll(/([^{}]*)([{}])/g)) {
+      if (brace === "{") open.push((before.split(";").pop() ?? "").trim());
+      else expect(open.pop(), `one "}" too many after ${before.trim()}`).toBeDefined();
+    }
+    expect(open).toEqual([]);
+  },
+);

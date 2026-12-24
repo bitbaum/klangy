@@ -118,7 +118,9 @@
 .sd-say { position: relative; display: flex; align-items: center; gap: 0.4rem; }
 .sd-say > input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 1rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: rgba(var(--ground-rgb), 0.55); color: var(--color-text); font: inherit; }
 .sd-say > input::placeholder { color: var(--color-text-faint); font-style: italic; font-family: var(--font-serif); font-size: 1.12em; }
-.sd-say .say-box { flex: 1; min-width: 0; --ck-radius: 1.6rem; }
+.sd-say .say-box { flex: 1; min-width: 0; --ck-radius-sm: 1.65rem; }
+.sd-say .ck-field { padding: 0 0.5rem; }
+.sd-say .ck-field-input { min-height: 3.15rem; } /* the whole box can be tapped */
 .sd-go { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--color-text); color: var(--color-ground); cursor: pointer; }
 .sd-go .ic { width: 1.3rem; height: 1.3rem; stroke-width: 1.9; }
 .sd-go:hover { background: var(--color-accent); }

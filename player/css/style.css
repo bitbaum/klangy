@@ -1096,7 +1096,7 @@ html:not(.can-ask) .how-ask { display: none; } /* only with the guide switched o
 .sim-act { margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* the Orbis */
-@media (min-width: 900px) { .flow { margin-top: var(--space-5); list-style: none; counter-reset: fl; display: grid; gap: 0; }
+.flow { margin-top: var(--space-5); list-style: none; counter-reset: fl; display: grid; gap: 0; }
 @media (min-width: 1000px) { .flow { grid-template-columns: repeat(5, 1fr); gap: var(--space-3); } }
 .flow li { counter-increment: fl; padding: var(--space-3) 0; border-top: 1px solid var(--color-line); position: relative; }
 .flow li::before { content: counter(fl, decimal-leading-zero); font: 400 var(--step--2)/1 var(--font-mono); color: var(--color-text-ghost); }

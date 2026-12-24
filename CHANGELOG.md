@@ -36,6 +36,8 @@ What changed for the people who use Klangy, newest first.
   {#silent-switch}
 - The desk and a piece playing in Make could sound at the same time.
   {#desk-and-make}
+- "About" says again what is true: which sentences a model reads, and what
+  comes next. {#about-is-true}
 - After opening a piece's page, the decks could not find the recordings and
   stayed silent. {#decks-after-piece}
 - **Only one thing sounds.** The player, the simple decks and the desk could
