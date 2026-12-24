@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="css/vendor/chat.css">
 <link rel="stylesheet" href="css/listen.css">
 <link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/make.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -49,7 +50,6 @@
 <script src="js/molecules.js" defer></script>
 <script src="js/sky-data.js" defer></script>
 <script src="js/sky.js" defer></script>
-<script src="js/studio.js" defer></script>
 <script src="js/playlists.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
@@ -59,6 +59,10 @@
 <script src="js/booth.js" defer></script>
 <script src="js/picker.js" defer></script>
 <script src="js/stage.js" defer></script>
+<script src="js/studio.js" defer></script>
+<script src="js/wheel.js" defer></script>
+<script src="js/timeline.js" defer></script>
+<script src="js/make.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/you.js" defer></script>
 </head>
@@ -172,105 +176,44 @@
       </div>
     </div>
   </aside>
-  <p class="tip" id="tip" role="tooltip" hidden></p>
 </section>
 
-<section class="ma-view" data-view="make" aria-labelledby="make-title" hidden>
-  <div class="ma-in">
-    <h2 class="make-title" id="make-title">Diga, e é uma faixa.</h2>
-    <form class="ask make-ask" id="st-ask">
-      <input id="st-q" type="text" autocomplete="off" maxlength="200" aria-labelledby="make-title" placeholder="Moonlight como deep house">
-      <button type="submit" class="btn primary" id="st-go">Criar</button>
-    </form>
-    <div class="st-try" id="st-try" role="group" aria-label="Ideias"></div>
-    <label class="btn small quiet st-own">Usar uma gravação sua<input type="file" id="st-file" accept="audio/*" class="sr"></label>
-    <p class="make-say" id="st-say" aria-live="polite"></p>
-    <div class="mf-chips" id="st-mean" hidden></div>
-    <progress id="st-bar" max="1" value="0" hidden aria-labelledby="st-say"></progress>
-
-    <article class="deck st-card" id="st-card" aria-labelledby="st-title" hidden>
-      <div class="deck-head">
-        <button type="button" class="mstage-play deck-play" id="st-play" aria-pressed="false" aria-label="Tocar ou pausar"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
-        <p class="deck-now"><b class="deck-title" id="st-title"></b><span class="deck-by" id="st-facts"></span></p>
-        <span class="st-hist"><button type="button" class="ma-ic" id="st-undo" aria-label="Desfazer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6 4.5 10l4 4M5 10h9a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" class="ma-ic" id="st-redo" aria-label="Refazer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15.5 6 4 4-4 4M19 10h-9a5 5 0 0 0 0 10h3"/></svg></button></span>
-      </div>
-      <div class="st-map" id="st-map" role="slider" tabindex="0" aria-label="Posição na peça" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
-      <div class="st-styles" id="st-styles" role="group" aria-label="À maneira de"></div>
-      <form class="beats-ask" id="st-change">
-        <input type="text" id="st-c" autocomplete="off" spellcheck="false" maxlength="160" aria-label="Mude dizendo" placeholder="no drums, slower, more echo on the bass">
-        <button type="submit" class="btn">Transformar</button>
-      </form>
-      <div class="mf-chips st-quick" id="st-quick" role="group" aria-label="Mude com um toque">
-        <button type="button" class="chip" data-say="darker">Mais escuro</button>
-        <button type="button" class="chip" data-say="brighter">Mais claro</button>
-        <button type="button" class="chip" data-say="more drums">Mais bateria</button>
-        <button type="button" class="chip" data-say="no drums">Sem bateria</button>
-        <button type="button" class="chip" data-say="more bass">Mais baixo</button>
-        <button type="button" class="chip" data-say="more melody">Mais melodia</button>
-        <button type="button" class="chip" data-say="more echo">Mais eco</button>
-        <button type="button" class="chip" data-say="more space">Mais sonhador</button>
-        <button type="button" class="chip" data-say="dirtier">Mais sujo</button>
-        <button type="button" class="chip" data-say="cleaner">Mais limpo</button>
-      </div>
-      <p class="beats-say" id="st-did" aria-live="polite"></p>
-      <details class="st-along" id="st-along">
-        <summary>Toque junto</summary>
-        <p class="deck-hint">Cada nota aqui combina com a peça: nada pode soar errado. Use as teclas indicadas ou toque na tela.</p>
-        <div class="pads" id="st-notes" role="group" aria-label="Notas"></div>
-        <div class="pads st-drumpads" id="st-drums" role="group" aria-label="Bateria"></div>
-        <div class="beats-row"><button type="button" class="btn small" id="st-along-rec" aria-pressed="false">Gravar o que eu toco</button><button type="button" class="btn small quiet" id="st-midi">Conectar um teclado ou pads</button></div>
-      </details>
-      <div class="deck-knobs" id="st-macros"></div>
-      <div class="beats-row">
-        <span class="beats-tempo"><button type="button" class="ma-ic" id="st-slower" aria-label="Mais lento">−</button><output id="st-bpm">90</output><button type="button" class="ma-ic" id="st-faster" aria-label="Mais rápido">+</button></span>
-        <button type="button" class="btn small quiet" id="st-lower">Mais grave</button>
-        <button type="button" class="btn small quiet" id="st-higher">Mais agudo</button>
-        <button type="button" class="btn small" id="st-again">Outra versão</button>
-        <button type="button" class="btn small" id="st-save">Salvar o arquivo</button>
-        <button type="button" class="btn small" id="st-share">Compartilhar</button>
-        <button type="button" class="btn small quiet" id="st-deck">Pôr em um deck</button>
-      </div>
-      <p class="st-link" id="st-link" hidden><span id="st-link-say"></span> <a id="st-link-a" href="/"></a></p>
-      <p class="st-credits" id="st-credits"></p>
-    </article>
-    <button type="button" class="btn st-more" id="st-more" data-own-pop aria-expanded="false" aria-controls="st-pro" hidden>Abrir</button>
-
-    <section class="st-pro" id="st-pro" aria-label="Todas as partes" hidden>
-      <div class="beats-row pr-bar">
-        <button type="button" class="btn small primary" id="pr-play" aria-pressed="false">Tocar</button>
-        <button type="button" class="btn small pr-rec" id="pr-rec" aria-pressed="false">Gravar</button>
-        <output class="pr-pos" id="pr-pos">1.1</output>
-        <button type="button" class="chip" id="pr-loop" aria-pressed="false">Repetir esta parte</button>
-        <button type="button" class="chip" id="pr-click" aria-pressed="false">Clique</button>
-        <label class="beats-level"><span>Grade</span> <select id="pr-snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0">Off</option></select></label>
-        <label class="beats-level"><span>Ajustar o que eu toco</span> <select id="pr-grid-q"><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.3333333">1/12</option><option value="0">Off</option></select></label>
-        <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="Menor">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="Maior">+</button></span>
-      </div>
-      <div class="pr-scroll" id="pr-scroll" tabindex="0" role="region" aria-label="Linha do tempo"><div class="pr-lanes" id="pr-lanes"></div></div>
-      <div class="beats-row">
-        <button type="button" class="btn small quiet" id="pr-cut">Cortar em dois</button>
-        <button type="button" class="btn small quiet" id="pr-double">Duplicar</button>
-        <button type="button" class="btn small quiet" id="pr-del">Excluir</button>
-        <button type="button" class="btn small quiet" id="pr-twice">Tocar esta parte duas vezes</button>
-        <button type="button" class="btn small quiet" id="pr-less">Tirar esta parte</button>
-      </div>
-      <div class="pr-edit" id="pr-edit" hidden></div>
-      <div class="deck pr-strip" id="pr-strip" hidden></div>
-      <div class="pr-hands" id="pr-hands"></div>
-      <div class="beats-row">
-        <label class="beats-level"><span>Adicionar</span> <select id="pr-add"><option value="">a part…</option><option value="drums">Drums</option><option value="bass">Bass</option><option value="chords">Chords</option><option value="lead">Tune</option></select></label>
-        <label class="beats-level">ou uma gravação <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="Title, composer"></label><datalist id="pr-pieces"></datalist>
-        <button type="button" class="btn small" id="pr-mic">Gravar o microfone</button>
-      </div>
-      <div class="beats-row">
-        <button type="button" class="btn small quiet" id="pr-stems">Salvar cada parte como arquivo</button>
-        <button type="button" class="btn small quiet" id="pr-out">Salvar o projeto</button>
-        <label class="btn small quiet">Abrir um projeto<input type="file" id="pr-in" accept="application/json,.json" class="sr"></label>
-      </div>
-    </section>
-    <div class="mkept" id="st-past" hidden><span class="mf-label">Feitas antes</span><div class="mf-chips" id="st-past-list"></div></div>
-    <p class="make-note">A música é feita neste computador, por regras e acaso: nenhum modelo de IA a faz, e nenhuma música é enviada. Na web, uma frase que o Klangy não entende sozinho, ou que você fala, é lida por um modelo e não é guardada. Um remix mantém a licença da gravação, e o arquivo salvo leva seus créditos.</p>
-  </div>
+<section class="ma-view stage-view" data-view="make" aria-labelledby="make-title" hidden>
+  <h2 class="sr" id="make-title">Criar</h2>
+  <div class="stage making" id="make"></div>
+  <section class="st-pro" id="st-pro" aria-label="Todas as partes" hidden>
+    <div class="beats-row pr-bar">
+      <button type="button" class="btn small primary" id="pr-play" aria-pressed="false">Tocar</button>
+      <button type="button" class="btn small pr-rec" id="pr-rec" aria-pressed="false">Gravar</button>
+      <output class="pr-pos" id="pr-pos">1.1</output>
+      <button type="button" class="chip" id="pr-loop" aria-pressed="false">Repetir esta parte</button>
+      <button type="button" class="chip" id="pr-click" aria-pressed="false">Clique</button>
+      <label class="beats-level"><span>Grade</span> <select id="pr-snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0">Off</option></select></label>
+      <label class="beats-level"><span>Ajustar o que eu toco</span> <select id="pr-grid-q"><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.3333333">1/12</option><option value="0">Off</option></select></label>
+      <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="Menor">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="Maior">+</button></span>
+    </div>
+    <div class="pr-scroll" id="pr-scroll" tabindex="0" role="region" aria-label="Linha do tempo"><div class="pr-lanes" id="pr-lanes"></div></div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-cut">Cortar em dois</button>
+      <button type="button" class="btn small quiet" id="pr-double">Duplicar</button>
+      <button type="button" class="btn small quiet" id="pr-del">Excluir</button>
+      <button type="button" class="btn small quiet" id="pr-twice">Tocar esta parte duas vezes</button>
+      <button type="button" class="btn small quiet" id="pr-less">Tirar esta parte</button>
+    </div>
+    <div class="pr-edit" id="pr-edit" hidden></div>
+    <div class="deck pr-strip" id="pr-strip" hidden></div>
+    <div class="pr-hands" id="pr-hands"></div>
+    <div class="beats-row">
+      <label class="beats-level"><span>Adicionar</span> <select id="pr-add"><option value="">a part…</option><option value="drums">Drums</option><option value="bass">Bass</option><option value="chords">Chords</option><option value="lead">Tune</option></select></label>
+      <label class="beats-level">ou uma gravação <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="Title, composer"></label><datalist id="pr-pieces"></datalist>
+      <button type="button" class="btn small" id="pr-mic">Gravar o microfone</button>
+    </div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-stems">Salvar cada parte como arquivo</button>
+      <button type="button" class="btn small quiet" id="pr-out">Salvar o projeto</button>
+      <label class="btn small quiet">Abrir um projeto<input type="file" id="pr-in" accept="application/json,.json" class="sr"></label>
+    </div>
+  </section>
 </section>
 
 <section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
@@ -296,6 +239,7 @@
     <p class="small"><a href="https://github.com/bitbaum/klangy">Código-fonte</a> · <a href="audio/CREDITS.txt">Todos os créditos</a> · Teclas: <kbd>M</kbd> tocar ou pausar, <kbd>N</kbd> próxima, <kbd>←</kbd> <kbd>→</kbd> dez segundos.</p>
   </div>
 </section>
+<p class="tip" id="tip" role="tooltip" hidden></p>
 </main>
 
 <section class="ma-bar mstage" id="music-stage" aria-label="Tocando agora">

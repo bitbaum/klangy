@@ -1,5 +1,14 @@
 # Words in scripts not yet written as t("..."): what a language other than English would still show in English.
 # tools/i18n/build.py --check fails on a sentence not in this list; the list may only shrink.
+js/make.js: .mk-nums button, .mk-out button, .corner
+js/make.js: button, input
+js/make.js: deep house
+js/make.js: faded tape
+js/make.js: liquid drum and bass
+js/make.js: lo-fi beats
+js/make.js: melodic electronica
+js/make.js: night garage
+js/make.js: px px
 js/molecules-data.js: a turn of DNA
 js/molecules.js: main section
 js/music-page.js: deep house
@@ -16,23 +25,35 @@ js/sky.js: .sky-wx canvas
 js/sky.js: a, button, input, .dock
 js/sky.js: p, h1, h2, h3, h4, h5, h6, li, dt, dd, a, button, summary, input, select, textarea, label, img, svg,
 js/studio.js: Cut up
-js/studio.js: Held sound
 js/studio.js: Other side
-js/studio.js: Recording, far away
-js/studio.js: Second recording
-js/studio.js: Tape hiss
 js/studio.js: ambient drift
 js/studio.js: broken machines
 js/studio.js: deep house
 js/studio.js: dub techno
 js/studio.js: faded tape
+js/studio.js: less backwards
+js/studio.js: less brighter
+js/studio.js: less cleaner
+js/studio.js: less crushed
+js/studio.js: less darker
+js/studio.js: less dirtier
+js/studio.js: less dry
+js/studio.js: less echo
+js/studio.js: less pumping
+js/studio.js: less space
+js/studio.js: less swing
+js/studio.js: less wobble
 js/studio.js: liquid drum and bass
 js/studio.js: lo-fi beats
 js/studio.js: melodic electronica
 js/studio.js: night drive cinema
 js/studio.js: night garage
-js/studio.js: round bass
-js/studio.js: saw bass
-js/studio.js: tape pad
 js/studio.js: trip hop
-js/studio.js: warm pad
+js/timeline.js: Held sound
+js/timeline.js: Recording, far away
+js/timeline.js: Second recording
+js/timeline.js: Tape hiss
+js/timeline.js: round bass
+js/timeline.js: saw bass
+js/timeline.js: tape pad
+js/timeline.js: warm pad

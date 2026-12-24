@@ -333,7 +333,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       if (also.length) { await put(then); say(doneSay(also)); }
       return idea.second ? {} : { others, style };
     }
-    const anew = feel && (asks || !p); // "something dark" is a new piece, "darker" is this one
+    const anew = feel && (asks || !p); // a feeling that is asked for is a new piece; a comparison is about this one
     /** "Something dark with rain, no drums": what is said beside the feeling and the manner, on the piece that was written for it. */
     const beside = async () => {
       let rest = ` ${words.toLowerCase()} `;

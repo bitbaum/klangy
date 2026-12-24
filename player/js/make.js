@@ -412,7 +412,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   // ---- a phone has the record on top, and below it one thing at a time
   const turns = document.createElement("div");
   turns.className = "turns"; turns.setAttribute("role", "group"); turns.setAttribute("aria-label", t("What to change"));
-  const TURNS = [["style", t("Style")], ["parts", t("Parts")], ["bend", t("Bend")], ["play", t("Play")]];
+  const TURNS = [["style", t("Style")], ["parts", t("Parts")], ["bend", t("Bend")], ["play", t("Play along")]];
   turns.innerHTML = TURNS.map(([id, label]) => `<button type="button" data-turn="${id}">${esc(label)}</button>`).join("");
   $(".mk-rec", host).append(turns);
   const turnTo = (id) => { host.dataset.on = id; $$("button", turns).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.turn === id))); };
