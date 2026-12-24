@@ -6,6 +6,7 @@
 // what a mood, a feeling, a genre, a region or an instrument is called on the page (the names in data/music.json are the data's)
 const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), Deep: t("Deep"), Classical: t("Classical"), Ambient: t("Ambient"),
   Piano: t("Piano"), Opera: t("Opera"), Choral: t("Choral"), Electronic: t("Electronic"), "Early music": t("Early music"), World: t("World"),
+  Techno: t("Techno"), House: t("House"), "Drum & Bass": t("Drum & Bass"), Dubstep: t("Dubstep"), IDM: t("IDM"),
   Europe: t("Europe"), "Eastern Europe": t("Eastern Europe"), Caucasus: t("Caucasus"), "Middle East": t("Middle East"), "North Africa": t("North Africa"),
   "Sub-Saharan Africa": t("Sub-Saharan Africa"), "Central Asia": t("Central Asia"), "South Asia": t("South Asia"), "East Asia": t("East Asia"),
   "Southeast Asia": t("Southeast Asia"), "North America": t("North America"), "Latin America": t("Latin America"), Caribbean: t("Caribbean"), Oceania: t("Oceania"),

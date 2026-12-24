@@ -21,6 +21,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Twenty-three electronic recordings**: techno, drum and bass, dubstep, IDM,
+  house and ambient, by Boktor, Dafuqex, Drumsynth, Fanu, Photophob, Side 9000,
+  Softspace, Kevin MacLeod and others. Each is under CC0, CC BY or CC BY-SA,
+  read on its own page; the credits name every one. The genre filter has
+  Techno, House, Drum and bass, Dubstep and IDM. Nobody has listened to them
+  yet: their feelings are the usual ones for the genre. {#electronic}
 - **A keyboard or drum pads on a cable.** "Connect a keyboard or pads" under
   Play along: every key lands on the nearest note that fits the piece, and
   drum pads strike the drums. Nothing to set up. {#keyboard-on-a-cable}
