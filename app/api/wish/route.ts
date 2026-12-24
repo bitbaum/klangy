@@ -1,6 +1,6 @@
 import { clientIp } from "limitkit";
 import { z } from "zod";
-import { ask } from "@/lib/ai";
+import { replyTo, SOON } from "@/lib/ai";
 import { limits, tooMany } from "@/lib/limits";
 import { MAX_WORDS, readModelWish, Vocabulary, wishPrompt } from "@/lib/wish";
 
@@ -27,10 +27,8 @@ export async function POST(request: Request) {
   if (!parsed.success)
     return Response.json({ error: "bad_request" }, { status: 400, headers: quiet });
 
-  const outcome = await ask(wishPrompt(parsed.data.words, parsed.data.vocabulary), {
-    env: process.env,
-    signal: AbortSignal.any([request.signal, AbortSignal.timeout(12_000)]),
-  }).catch(() => null);
-  const wish = outcome?.ok ? readModelWish(outcome.text, parsed.data.vocabulary) : null;
+  const { words, vocabulary } = parsed.data;
+  const said = await replyTo(request, wishPrompt(words, vocabulary), SOON);
+  const wish = said ? readModelWish(said, vocabulary) : null;
   return Response.json({ wish }, { headers: quiet });
 }

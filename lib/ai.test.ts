@@ -48,6 +48,21 @@ describe("ask", () => {
     expect(outcome).toMatchObject({ ok: true, text: "hi", ownModel: false });
   });
 
+  it("asks the next one when the first takes too long", async () => {
+    const seen: string[] = [];
+    const slow = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      seen.push(new URL(String(input)).host);
+      if (seen.length > 1) return vendor("here")(input, init);
+      return new Promise((_, no) =>
+        init?.signal?.addEventListener("abort", () => no(init.signal?.reason)),
+      );
+    }) as typeof fetch;
+    const env = { GROQ_API_KEY: "k", GEMINI_API_KEY: "k" };
+    const outcome = await ask("hello", { env, fetchImpl: slow, each: 30 });
+    expect(outcome).toMatchObject({ ok: true, text: "here" });
+    expect(seen).toHaveLength(2);
+  });
+
   it("serves a person's own key only to their own model, at their vendor", async () => {
     const seen: string[] = [];
     const outcome = await ask("hello", {

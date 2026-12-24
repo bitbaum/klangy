@@ -158,6 +158,9 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, 
   /** What answers a wish, the best first; the first is what is put on. */
   function answer(i, wish) {
     const a = beside(i), o = options(i);
+    // "what fits?" is the list as it stands: what gives it a beat, what sounds like it, what nobody would expect
+    const { track, next } = B.side(i), there = wish.any && a ? offered(i).flatMap((k) => k.list.map((l) => l.x)).filter((x) => x.id !== track?.id && x.id !== next?.id) : [];
+    if (there.length) { Object.assign(look[i], { tab: "fit", words: "", found: null }); return there; }
     const list = sk.answerFind(wish, cat, { suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: B.side(i).track ?? a, without: [a?.id, B.side(i).track?.id].filter(Boolean), limit: 9 });
     Object.assign(look[i], { words: "", found: list.length ? { words: wish.words, list } : null });
     return [...list];

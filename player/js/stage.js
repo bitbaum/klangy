@@ -128,7 +128,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   async function ask(i, words) {
     const mine = ++askedNow, el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     B.engine().catch(() => {}); // in the press itself
-    let r = sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
+    // a button said instead of pressed: "stop", "play", "undo"
+    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing;
+    if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); el.textContent = ""; parts[i].say.value = ""; return; }
+    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
     // What was understood is done at once. Only when nothing was, or hardly anything, a model reads it on the web, in any
     // language, into the same two things; and nobody waits for it longer than a moment.
     const lost = (!r.find && !r.change) || (r.unknown.length > words.split(/\s+/).length / 2 && !r.find?.wish.like.length);
@@ -137,7 +140,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       const key = `${loaded}/${words.toLowerCase()}`;
       if (!read.has(key)) {
         const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
-        const late = new AbortController(), stop = setTimeout(() => late.abort(), 7000);
+        const late = new AbortController(), stop = setTimeout(() => late.abort(), 9500);
         const a = await fetch("/api/deck", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), loaded, vocabulary, grooves: Object.keys(sk.GROOVES) }), signal: late.signal }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
         clearTimeout(stop);
         if (a?.find || a?.change) read.set(key, a);
@@ -153,13 +156,19 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       el.textContent = told(r.change);
       parts[i].say.value = "";
     } else if (r.find) {
-      const list = pick.answer(i, r.find);
+      // While this record plays, a piece that is asked for goes on the other one; only "something else" takes this one off.
+      // Where both are on, "what goes with it?" is for the one that is heard less.
+      const o = other(i), full = !!B.side(o).track, { where } = r.find;
+      const to = !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
+      const list = pick.answer(to, r.find);
       if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return; }
-      pick.paint(i);
-      const x = list[0], why = pick.why(i, x);
-      put(i, x);
-      nextOf(i, list.slice(1));
-      el.textContent = why ? t("{title}: {why}.", { title: x.title, why }) : x.title;
+      pick.paint(to);
+      const x = list[0], why = pick.why(to, x);
+      put(to, x);
+      nextOf(to, list.slice(1));
+      parts[i].say.value = "";
+      if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
+      parts[to].did.textContent = why ? t("{title}: {why}.", { title: x.title, why }) : x.title;
     } else el.textContent = loaded ? t("Try: under water, slower, with an echo, add a house beat. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
   }
   const queue = [[], []];

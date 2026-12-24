@@ -347,7 +347,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (best) { await remix([best.id], idea.style || p?.style || o.style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); return { others, style: idea.style, missed: true }; }
     if (idea.style && !p) { await remix([o.piece || byId.keys().next().value], idea.style, anySeed(), { fresh: true }); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
-    const read = await model(words, p);
+    const read = o.read ? null : await model(words, p); // once: what a model wrote is not sent to one again
     if (read === undefined) return {}; // something else was asked for meanwhile
     if (read?.piece) return sentence([read.piece, read.style ? STYLE[read.style] : "", ...(read.changes || [])].filter(Boolean).join(", "), { ...o, read: true });
     if (read?.feeling && (!p || asks || !read.changes?.length)) { if (await invent(read.feeling, read.style || FEEL_STYLE[read.feeling], anySeed(), { fresh: true }) && read.changes?.length) await put(sk.changeByWords(now(), read.changes.join(", "), "en")); return {}; }
@@ -365,7 +365,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const me = ++asked, key = `${p ? 1 : 0}/${words.toLowerCase()}`;
     if (!read.has(key)) {
       say(t("One moment…"));
-      const late = new AbortController(), stop = setTimeout(() => late.abort(), 7000);
+      const late = new AbortController(), stop = setTimeout(() => late.abort(), 9500);
       signal.addEventListener("abort", () => late.abort(), { once: true });
       const a = await fetch("/api/idea", { method: "POST", headers: { "content-type": "application/json" }, signal: late.signal, body: JSON.stringify({ words: words.slice(0, 300), choices: { styles: sk.STYLE_NAMES, feelings: sk.FEELINGS }, ...(p ? { parts: [...new Set(p.tracks.map((x) => x.role))] } : {}) }) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       clearTimeout(stop);
