@@ -49,7 +49,8 @@ await build({
 // both the page's module and the audio worklet, so nothing is made from a string. As published
 // but for one place: where a read goes on from one part of a recording into the next, 1.3.2
 // counts from the wrong sample, throws in the audio thread, and that record stays silent. One
-// that is still being made comes in parts (player/js/booth.js).
+// that is still being made comes in parts (player/js/booth.js). Mended as in their pull request
+// 30; once a release has it, the check below fails and this can go.
 const stretcher = readFileSync(
   join(root, "node_modules/signalsmith-stretch/SignalsmithStretch.mjs"),
   "utf8",
