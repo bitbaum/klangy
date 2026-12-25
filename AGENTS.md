@@ -153,7 +153,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **The player is plain files** in `player/` (no framework, no build of its own), staged
   into `public/` by `scripts/stage.mjs`. The same files run from a computer's disk in
   Tlonix and will run in the phone apps, so nothing in `player/` may need this server:
-  what needs it (`web/`, `app/api/`) is mounted in only where `OWN_PAGES` is true.
+  what needs it (`web/`, `app/api/`) is mounted in only where `OWN_PAGES` is true. After
+  a deploy they are put up as a release, `player-<hash>` (`.github/workflows/deploy.yml`).
 - **A shared React piece in the player is an island**: a component of a `@bitbaum` package
   in `web/`, bundled into `js/vendor/islands.js`, handed its place and its words by a small
   script in `player/js/` (`account.js`, `say.js`). The plain page works without it.

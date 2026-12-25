@@ -41,7 +41,7 @@ const SIZES = (
   .split(" ")
   .map((s) => s.split("x").map(Number));
 // the other languages have longer words: at the sizes where that shows
-const TIGHT = SIZES.filter(([w]) => [1366, 390].includes(w));
+const TIGHT = SIZES.filter(([w]) => [1280, 390].includes(w));
 // pages that follow the visitor's hour are looked at by night and by day, whenever this runs
 const HOUR = { night: "2026-12-25T22:00:00Z", day: "2026-12-25T11:00:00Z" };
 
@@ -328,11 +328,39 @@ function lookAround(finger) {
     }
     return null;
   };
+  // "C# menor" that goes on below the plus sign next to it. Fine are: a control over all of the words
+  // (a slider over the name of what it moves), and one that is laid over the page (an open menu).
+  const under = (e, r) => {
+    if (e.closest("svg")) return false; // round a record, the box of a word is not where the word is
+    let [left, right] = [r.left, r.right];
+    const y = r.top + r.height / 2;
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const { display, overflowX, overflowY } = getComputedStyle(p);
+      if (display === "contents" || display === "inline") continue; // it has no box to cut with
+      if (overflowX === "visible" && overflowY === "visible") continue;
+      const box = p.getBoundingClientRect(); // what ends in …, or is scrolled away, is not there
+      if (y < box.top || y > box.bottom) return false;
+      [left, right] = [Math.max(left, box.left), Math.min(right, box.right)];
+    }
+    if (right - left < 4) return false;
+    return [left + 2, (left + right) / 2, right - 2].some((x) => {
+      const control = document.elementFromPoint(x, y)?.closest(CONTROLS);
+      if (!control || !seen(control) || control.contains(e) || e.contains(control)) return false;
+      const own = control.getBoundingClientRect();
+      if (own.left <= left && own.right >= right) return false;
+      let p = control;
+      while (!p.contains(e) && getComputedStyle(p).position === "static") p = p.parentElement;
+      return p.contains(e);
+    });
+  };
   const written = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (written.nextNode()) {
     const e = written.currentNode.parentElement;
     if (!e || !written.currentNode.data.trim() || !seen(e)) continue;
     const s = getComputedStyle(e);
+    line.selectNodeContents(written.currentNode);
+    if ([...line.getClientRects()].some((r) => under(e, r)))
+      wrong.push(`the words lie under what is beside them: ${name(e)}`);
     const tight = e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(s.overflowX);
     if (tight && s.textOverflow !== "ellipsis") wrong.push(`the words do not fit: ${name(e)}`);
     const floor = TAILS.test(written.currentNode.data) ? cutter(e) : null;
@@ -362,10 +390,13 @@ function lookAround(finger) {
       while (p !== e && getComputedStyle(p).overflowX === "visible") p = p.parentElement;
       if (p !== e) continue; // it ends in … on purpose, or was looked at above
       line.selectNodeContents(inside.currentNode);
-      const near = [...line.getClientRects()].some(
-        (r) => r.width > 2 && (r.left < frame.left + AIR || r.right > frame.right - AIR),
-      );
-      if (near) wrong.push(`the words touch the edge: ${name(e)}`);
+      const rows = [...line.getClientRects()].filter((r) => r.width > 2);
+      if (rows.some((r) => r.left < frame.left + AIR || r.right > frame.right - AIR))
+        wrong.push(`the words touch the edge: ${name(e)}`);
+      const size = parseFloat(getComputedStyle(inside.currentNode.parentElement).fontSize);
+      const letters = size * 0.2; // a row is taller than its letters by about this, above and below
+      if (rows.some((r) => r.top + letters < frame.top || r.bottom - letters > frame.bottom))
+        wrong.push(`the words are taller than their frame: ${name(e)}`);
     }
   }
   return [...new Set(wrong)];
@@ -460,7 +491,8 @@ async function hardToRead(picture, found) {
   return [...new Set(wrong)];
 }
 let looks = 0;
-async function look(tab, state, sizes) {
+/** `to`: what is brought to the top of the page before one looks. */
+async function look(tab, state, sizes, to) {
   for (const [width, height] of sizes) {
     await tab.send("Emulation.setDeviceMetricsOverride", {
       width,
@@ -470,6 +502,10 @@ async function look(tab, state, sizes) {
     });
     tab.where = `${state} at ${width}x${height}`;
     await nap(300); // the records and the sky are drawn again for the new size
+    if (to) {
+      await tab.run((s) => document.querySelector(s).scrollIntoView({ block: "start" }), to);
+      await nap(150);
+    }
     const seen = await tab.run(lookAround, width < 700 || height < 500);
     const picture = async () =>
       (await tab.send("Page.captureScreenshot", { format: "png" })).result.data;
@@ -492,11 +528,12 @@ async function visit(language, part, sizes) {
   const { press, until, write } = tab;
   const see = (state) => look(tab, `${language} ${state}`, sizes);
   // what hangs from a page that has been seen at every size
-  const seeToo = (state) =>
+  const seeToo = (state, to) =>
     look(
       tab,
       `${language} ${state}`,
       sizes.filter((s) => sizes === TIGHT || option("sizes") || TIGHT.includes(s)),
+      to,
     );
   const open = async (view, hour = HOUR.night) => {
     tab.where = `${language} ${view}`;
@@ -538,11 +575,26 @@ async function visit(language, part, sizes) {
     await press(".mtrack-src");
     await nap(900);
     await see(`${by}a piece`);
+    await until("#prof-rest .fx svg");
+    await seeToo(`${by}a piece, its formula`, "#prof-rest .fx");
     await press(".prof-by a");
     await nap(500);
     await seeToo(`${by}a person`);
+    await until("#prof-rest .fx svg");
+    await seeToo(`${by}a person, the formula`, "#prof-rest .fx");
     await press('[data-show="you"]');
     await see(`${by}you`);
+    // somebody who has listened for a while
+    await tab.run(async () => {
+      const { tracks } = await fetch("/data/music.json").then((r) => r.json());
+      const heard = tracks
+        .slice(0, 40)
+        .map((x) => [x.id, { n: 2, through: 2, chosen: 1, left: 0 }]);
+      localStorage.setItem("klangy:taste", JSON.stringify(Object.fromEntries(heard)));
+    });
+    await open("you", HOUR[part === "day" ? "day" : "night"]);
+    await until("#you-body .fx svg");
+    await seeToo(`${by}you, the formula`, "#you-body .fx");
     await press('[data-show="about"]');
     await seeToo(`${by}about`);
   }
@@ -601,6 +653,11 @@ async function visit(language, part, sizes) {
     await press('.pick[data-slot="0"] [data-tab="new"]');
     await until("[data-new]");
     await seeToo("make, something newly written");
+    await press('[data-new=""]');
+    await until(".mk-after");
+    await until(".making:not(.busy)"); // its name and its manner come with it
+    await press(".mk-from-where summary");
+    await seeToo("make, what new music learned from");
   }
   tab.close();
 }

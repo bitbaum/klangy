@@ -1,6 +1,5 @@
 # Words in scripts not yet written as t("..."): what a language other than English would still show in English.
 # tools/i18n/build.py --check fails on a sentence not in this list; the list may only shrink.
-js/library.js: btn small
 js/make.js: .mk-nums button, .mk-out button, .corner
 js/make.js: button, input
 js/make.js: dark choir

@@ -1,6 +1,6 @@
 // "You": the record of js/atlas.js once more, but only what somebody has heard is lit on it. That, a piece for every day and
-// the days in a row are the reasons to come back. Below it stands what their listening says they like, and what they loved and
-// have not heard for a while. All of it is worked out in this browser from what the player already keeps there (soundkit's
+// the days in a row are the reasons to come back. Below it stands what their listening says they like, what they loved and have
+// not heard for a while, and the formula of it all, by which new music can be written for them. All of it is worked out in this browser from what the player already keeps there (soundkit's
 // taste store, the hearts); nothing is sent.
 onPage((signal) => {
   const view = $('[data-view="you"]'), home = $("#today");
@@ -34,6 +34,25 @@ onPage((signal) => {
     }
     const part = (title, inside) => `<section class="you-part"><h3>${esc(title)}</h3>${inside}</section>`;
 
+    // ---- the formula of what they love (js/formula.js): it stays while everything around it is written anew
+    const mine = document.createElement("section");
+    mine.classList.add("you-part", "fx");
+    let mineOf = "";
+    /** The pieces somebody stays with, dearest first. Too few of them say nothing yet. */
+    function dearest(all, liked) {
+      const love = (x) => (liked.has(x.id) ? 3 : 0) + weight(all[x.id] || { through: 0, chosen: 0, left: 0 });
+      return cat.tracks.filter((x) => love(x) >= 1).sort((a, b) => love(b) - love(a) || (a.id < b.id ? -1 : 1)).slice(0, 24);
+    }
+    function formula(all, liked) {
+      const those = dearest(all, liked), counted = window.KlangyCounted, key = those.map((x) => x.id).sort().join(" ");
+      if (those.length < 4 || !counted) return;
+      $("#you-body").append(mine);
+      if (key === mineOf) return;
+      mineOf = key;
+      void counted.show(mine, { ids: those.map((x) => x.id), title: t("Your formula"), face: those[0], play: () => { const l = dearest(taste.all(), new Set(P.queue().liked || [])); if (P.playing() && l.includes(P.track())) P.toggle(); else P.setList(sk.bestOrder(l).map((x) => x.id)); },
+        note: (n) => t("Counted in the {n} pieces you stay with, against everything else here. It changes as you listen.", { n }), write: t("Write something for me") });
+    }
+
     let map = null;
     function paint() {
       if (signal.aborted) return;
@@ -56,6 +75,7 @@ onPage((signal) => {
         n ? part(t("What you seem to like"), feel.length ? `<ul class="you-rows">${feel.map(([v, w]) => bar(esc(word(v)), w / top, C.colour(v))).join("")}</ul>` : `<p>${esc(t("Play a few pieces to the end and it shows here."))}</p>`) : "",
         who.length ? part(t("Whose music you stay with"), `<ul class="you-rows">${who.map(([v, w]) => bar(byLink(v), w / topWho)).join("")}</ul>${all[most.id].n > 1 ? `<p>${t("Played most: {piece}, {n} times", { piece: link(most), n: all[most.id].n })}</p>` : ""}`) : "",
         back.length ? part(t("You loved these, and it has been a while"), `<ul class="moffers">${back.map((x) => row(x, esc(x.composer))).join("")}</ul>`) : ""].join("");
+      formula(all, liked);
     }
     $("#you-new").addEventListener("click", () => { const list = cat.tracks.filter((x) => !heardOnce(x)); if (list.length) P.setList(sk.bestOrder(list).map((x) => x.id)); }, { signal });
     new MutationObserver(paint).observe(view, { attributes: true, attributeFilter: ["hidden"] });

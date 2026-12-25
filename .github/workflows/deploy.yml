@@ -25,3 +25,37 @@ jobs:
       app: klangy
     secrets:
       HETZNER_SSH_PRIVATE_KEY: ${{ secrets.HETZNER_SSH_PRIVATE_KEY }}
+
+  # The desktop of Tlonix shows the same player from the computer's own disk (bitbaum/tlonix,
+  # music/). What went live here is put up as one file for it, `player-<hash of what is in it>`:
+  # a release only when the player changed, and never another content under the same name.
+  player:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run stage
+      - name: Put the player up, if it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tar --sort=name --mtime='UTC 2020-01-01' --owner=0 --group=0 --numeric-owner \
+            --mode='u=rwX,go=rX' -C public -cf player.tar .
+          name=player-$(sha256sum player.tar | cut -c1-12)
+          if gh release view "$name" > /dev/null 2>&1; then
+            echo "the player is as it was: $name"
+            exit 0
+          fi
+          gzip -9n player.tar
+          gh release create "$name" player.tar.gz --target "$GITHUB_SHA" --title "The player, $(date -u +%F)" \
+            --notes "Klangy's player as plain files, as it runs on the web. Any web server can show it; the recordings are not in it."

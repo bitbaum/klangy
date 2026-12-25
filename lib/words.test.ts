@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import {
+  aimOf,
   bare,
   defineCatalogue,
   isEmptyWish,
   langOf,
   lexiconFor,
   makeSet,
-  readVersion,
   readWish,
   withSound,
 } from "@bitbaum/soundkit";
@@ -29,7 +29,7 @@ const listed = (name: string, end: string) => {
 };
 const offered = listed("HOURS", "};");
 const examples = listed("EXAMPLES", "];");
-/** Shown between them: a piece in another style, which is made and not found. */
+/** Shown between them: what is made and not found, a piece in another style and new music. */
 const makes = listed("MAKES", "];");
 
 const cat = withSound(
@@ -67,10 +67,13 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
     expect(makeSet(cat, "", { wish, day: 1 }).own, say(text)).toBeGreaterThan(2);
   });
 
-  it.each(makes)("takes “%s” for a piece to be made, and nothing else for one", (text) => {
-    expect(readVersion(say(text), cat, { lang: code })?.piece, say(text)).toBeTruthy();
-    for (const other of [...offered, ...examples])
-      expect(readVersion(say(other), cat, { lang: code }), say(other)).toBeNull();
+  it.each(makes)("takes “%s” for something to be made", (text) => {
+    expect(aimOf(say(text), cat, { lang: code }), say(text)).toBe("make");
+  });
+
+  it.each([...offered, ...examples])("takes “%s” for something to be found", (text) => {
+    for (const loaded of [false, true])
+      expect(aimOf(say(text), cat, { lang: code, loaded }), say(text)).toBe("find");
   });
 
   it.each(offered)("means by “%s” what it means in English", (text) => {

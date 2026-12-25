@@ -7,7 +7,6 @@ onPage((signal) => {
   if (!stage || !window.KlangySound) return;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   // on the desktop the page comes from this computer; a link for somebody else must lead to the site
-  const SITE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? "https://klangy.orangecat.ch/" : document.baseURI;
   const app = $("#ma"), main = $("#main");
 
   // ---- where one is. Every page of the app has an address: a link opens it, and "back" goes to the page before, as far down
@@ -129,7 +128,7 @@ onPage((signal) => {
     const away = () => { P.hide(); lists.paintFor(); };
     on($("#ms-hide"), "click", away);
     on($("#ms-love"), "click", () => { P.like(); lists.paintKept(); lists.paintFor(); });
-    on($("#ms-surprise"), "click", () => { P.surprise(); if (!P.playing()) { P.next(true); } });
+    on($("#ms-surprise"), "click", () => surprise());
 
     // ---- a set: from words, from a feeling, from the list, from a link
     // Words for sound, feelings and time are soundkit's, in every language of this page (saidIn); a sentence in another one
@@ -170,7 +169,7 @@ onPage((signal) => {
       if (!heard.length && !aName) out.push(t("So it chose for the hour."));
       return out.join(" ");
     }
-    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
+    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
     // ---- all the music on one record (js/atlas.js)
     const records = [];
@@ -245,12 +244,14 @@ onPage((signal) => {
       // an answer that comes later cuts nothing off: what plays goes on, and what follows it is chosen anew
       if (help && shown.wish === own.wish && (await help) && mine === asked) lists.renew(shown, built(words, take));
     }
-    /** What somebody asks for: "Für Elise as a tango" is a piece to be made (js/make.js), everything else a set to be found. */
+    /** Whatever comes, for somebody who does not know what. */
+    function surprise() { P.surprise(); if (!P.playing()) P.next(true); }
+    /** What somebody asks for: most of it is a set to be found, "Für Elise as a tango" and "write me a song" have to be made (js/make.js). */
     function answer(words) {
-      const v = sk.readVersion(words, cat, { lang: LANG, styles: studio.styleNames });
-      // "Chopin for strings" may be either, so there it is the title that counts
-      if (v?.piece && (!v.like || sk.readWish(bare(words), cat, lexicon(words)).titles?.length)) return making.wish(words);
-      make(words);
+      const aim = sk.aimOf(words, cat, { lang: LANG, styles: studio.styleNames, lexicon: lexicon(words), loaded: P.playing() });
+      if (aim === "any") return surprise();
+      if (aim === "find") return void make(words);
+      making.wish(words, aim === "remake" ? P.track().id : undefined);
     }
     // Words to press: what people do at this hour. Each is a sentence the box understands, in every language (lib/words.test.ts).
     const HOURS = { morning: [t("waking up"), t("breakfast"), t("focus"), t("a run"), t("a walk")], day: [t("focus"), t("a long drive"), t("a walk"), t("the gym"), t("cleaning up")],
@@ -288,10 +289,10 @@ onPage((signal) => {
     $("#ask").hidden = false;
     // the empty box shows, one after the other, what can be said into it
     const EXAMPLES = [t("a rainy night, no singing"), t("something by Chopin"), t("wide and calm, for thinking"), t("dark techno, faster and faster"), t("like Satie, but stranger")];
-    const MAKES = [t("Für Elise as a tango")]; // these are made, not found (lib/words.test.ts)
+    const MAKES = [t("Für Elise as a tango"), t("write a song for my mother")]; // these are made, not found (lib/words.test.ts)
     if (!reduceMotion) {
       let shown = 0;
-      const all = [...EXAMPLES, ...MAKES], turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);
+      const all = [...EXAMPLES.slice(0, 3), MAKES[0], ...EXAMPLES.slice(3), MAKES[1]], turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);
       signal.addEventListener("abort", () => clearInterval(turn));
     }
     on($("#ask"), "submit", (e) => {
@@ -306,8 +307,12 @@ onPage((signal) => {
     on($("#mset-again"), "click", () => again());
     on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
+    // ---- the formula of a piece, a person or what somebody loves (js/formula.js), for js/library.js and js/you.js
+    const formula = window.KlangyFormula({ signal, sk, P, heardOf: (id) => studio.heard(id) });
+    window.KlangyCounted = formula;
+
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt });
+    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula });
     on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
@@ -322,7 +327,7 @@ onPage((signal) => {
       else if (b.dataset.mixit) stage2.put(byId.get(b.dataset.mixit));
       else if (b.dataset.hear) stage2.both(...b.dataset.hear.split(" ").map((id) => byId.get(id)));
       else if (b.dataset.as) making.remixOf([b.dataset.of], b.dataset.as);
-      else if (b.dataset.manner) making.wish(b.dataset.manner);
+      else if (b.dataset.write) making.write(b.dataset.write.split(" "));
       else if (b.dataset.remix) making.remixOf([b.dataset.remix]);
       else if (b.dataset.both) making.remixOf(b.dataset.both.split(" "), "deep house");
       else if (b.dataset.all != null) P.setList(library.visible());
@@ -339,7 +344,7 @@ onPage((signal) => {
 
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
     const hush = () => { if (P.playing()) P.pause(); stage2.stop(); };
-    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush });
+    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush, habits: formula.habits });
     const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another

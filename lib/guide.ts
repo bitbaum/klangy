@@ -40,7 +40,7 @@ const WHERE = {
     example: "the slider between the records, the button that drops the next piece",
   },
   make: {
-    is: "a page that turns any piece into a new one: a record in the middle whose rings are the drums, the bass, the chords and the tune, styles on its left (electronic ones, and acoustic ones that play the piece as if Satie, Bach or Chopin had written it), the parts on its right, and a box below it that does what one writes. The person asking has never made music",
+    is: "a page that turns any piece into a new one, or writes new music from a feeling, a name or a plain ‘surprise me’: a record in the middle whose rings are the drums, the bass, the chords and the tune, styles on its left (electronic ones, and acoustic ones that play the piece as if Satie, Bach or Chopin had written it), the parts on its right, and a box below it that does what one writes. The person asking has never made music",
     helps: "making music",
     example: "the wide ring on the record, the ball that bends the sound",
   },

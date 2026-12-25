@@ -27,7 +27,7 @@ button.lib-f { padding-inline: 0.95rem; }
 .lib-opt[aria-pressed="true"] .n::after { content: "✓"; font-size: var(--step--1); color: var(--color-accent-text); }
 .lib-opt i, .feels i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); }
 
-.lib-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.9rem; min-height: 2.75rem; margin-top: 0.75rem; font-size: var(--step--1); }
+.lib-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.3rem; min-height: 2.75rem; margin-top: 0.75rem; font-size: var(--step--1); }
 .lib-count { margin: 0; color: var(--color-text-muted); }
 .lib-line a, .lib-end a { display: inline-block; padding-block: 0.7rem; color: var(--color-text-muted); text-decoration-color: var(--color-line-strong); }
 .lib-line a { margin-inline-start: auto; }

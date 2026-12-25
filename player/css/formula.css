@@ -1,0 +1,35 @@
+/* The formula of a piece or a person (js/formula.js): its chords as lights on the circle of fifths, and what is unlike the
+   rest of the music. Coloured like the face of the piece: major chords in its first colour, minor ones in its second. */
+/* a little of the text's colour in them: darker by day, brighter by night, so they stand out on either ground */
+.fx { --fx-1: color-mix(in oklab, var(--c1) 74%, var(--color-text)); --fx-2: color-mix(in oklab, var(--c2) 74%, var(--color-text)); }
+.fx-web { position: relative; width: min(100%, 28rem); aspect-ratio: 1; margin: -0.5rem auto 0; }
+.fx-web svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fx-web .rec-play { width: 3.25rem; border: 1px solid rgba(255, 255, 255, 0.28); color: #ededf0; }
+.fx.on .rec-play .i-pause { display: block; }
+.fx.on .rec-play .i-play { display: none; }
+.fx-star { fill: rgba(var(--fg-rgb), 0.24); transition: r 0.5s ease-out, fill 0.5s ease-out; }
+.fx-star.on { r: 6px; fill: var(--color-text); transition-duration: 0.08s; }
+.fx-way { fill: var(--fx-1); opacity: var(--much); transition: opacity 0.9s ease-out; }
+.fx-way.r1 { fill: var(--fx-2); }
+.fx-way.on { opacity: 1; transition-duration: 0.08s; }
+.fx-core { fill: color-mix(in oklab, var(--c1) 36%, var(--color-ground)); stroke: var(--fx-1); stroke-width: 1.4; transition: fill 0.6s ease-out; }
+.fx-glow { opacity: 0.22; transition: opacity 0.7s ease-out; }
+.r1 .fx-core { fill: color-mix(in oklab, var(--c2) 36%, var(--color-ground)); stroke: var(--fx-2); }
+.r2 .fx-core { fill: var(--color-ground); stroke: var(--color-text-faint); }
+.fx-light.on .fx-core { fill: color-mix(in oklab, var(--c1) 70%, #fff); transition-duration: 0.08s; }
+.fx-light.r1.on .fx-core { fill: color-mix(in oklab, var(--c2) 70%, #fff); }
+.fx-light.on .fx-glow { opacity: 1; transition-duration: 0.08s; }
+.fx-light text { fill: var(--color-text-muted); font: 500 11.5px var(--font-sans); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--color-ground); stroke-width: 3px; stroke-linejoin: round; }
+.fx-light text.in { fill: var(--color-text); stroke: none; font-size: 13.5px; }
+.fx-light.on text.in { fill: #0b0b0e; }
+.fx-light text.fx-home { fill: var(--color-text-muted); font: italic 400 15px var(--font-serif); stroke: var(--color-ground); }
+.fx-said { display: grid; gap: 1.1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
+.fx-said li { display: grid; gap: 0.4rem; color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.45; }
+.fx-said b { color: var(--color-text); font-weight: 500; font-size: var(--step-0); }
+/* how much of it is here; the mark is how much there is elsewhere */
+.fx-bar { position: relative; height: 0.3rem; border-radius: 999px; background: var(--color-line-strong); }
+.fx-bar i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--fx-1); }
+.fx-bar u { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--color-text); }
+.you-part .fx-note { font-size: var(--step--2); }
+.fx > .btn { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .fx :is(.fx-star, .fx-way, .fx-core, .fx-glow) { transition: none; } }
