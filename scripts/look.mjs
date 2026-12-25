@@ -41,7 +41,7 @@ const SIZES = (
   .split(" ")
   .map((s) => s.split("x").map(Number));
 // the other languages have longer words: at the sizes where that shows
-const TIGHT = SIZES.filter(([w]) => [1366, 390].includes(w));
+const TIGHT = SIZES.filter(([w]) => [1280, 390].includes(w));
 // pages that follow the visitor's hour are looked at by night and by day, whenever this runs
 const HOUR = { night: "2026-12-25T22:00:00Z", day: "2026-12-25T11:00:00Z" };
 
@@ -328,11 +328,38 @@ function lookAround(finger) {
     }
     return null;
   };
+  // "C# menor" that goes on below the plus sign next to it. Fine are: a control over all of the words
+  // (a slider over the name of what it moves), and one that is laid over the page (an open menu).
+  const under = (e, r) => {
+    if (e.closest("svg")) return false; // round a record, the box of a word is not where the word is
+    let [left, right] = [r.left, r.right];
+    const y = r.top + r.height / 2;
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const { display, overflowX, overflowY } = getComputedStyle(p);
+      if (/contents|inline$/.test(display) || overflowX + overflowY === "visiblevisible") continue;
+      const box = p.getBoundingClientRect(); // what ends in …, or is scrolled away, is not there
+      if (y < box.top || y > box.bottom) return false;
+      [left, right] = [Math.max(left, box.left), Math.min(right, box.right)];
+    }
+    if (right - left < 4) return false;
+    return [left + 2, (left + right) / 2, right - 2].some((x) => {
+      const control = document.elementFromPoint(x, y)?.closest(CONTROLS);
+      if (!control || !seen(control) || control.contains(e) || e.contains(control)) return false;
+      const own = control.getBoundingClientRect();
+      if (own.left <= left && own.right >= right) return false;
+      let p = control;
+      while (!p.contains(e) && getComputedStyle(p).position === "static") p = p.parentElement;
+      return p.contains(e);
+    });
+  };
   const written = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (written.nextNode()) {
     const e = written.currentNode.parentElement;
     if (!e || !written.currentNode.data.trim() || !seen(e)) continue;
     const s = getComputedStyle(e);
+    line.selectNodeContents(written.currentNode);
+    if ([...line.getClientRects()].some((r) => under(e, r)))
+      wrong.push(`the words lie under what is beside them: ${name(e)}`);
     const tight = e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(s.overflowX);
     if (tight && s.textOverflow !== "ellipsis") wrong.push(`the words do not fit: ${name(e)}`);
     const floor = TAILS.test(written.currentNode.data) ? cutter(e) : null;
@@ -362,10 +389,13 @@ function lookAround(finger) {
       while (p !== e && getComputedStyle(p).overflowX === "visible") p = p.parentElement;
       if (p !== e) continue; // it ends in … on purpose, or was looked at above
       line.selectNodeContents(inside.currentNode);
-      const near = [...line.getClientRects()].some(
-        (r) => r.width > 2 && (r.left < frame.left + AIR || r.right > frame.right - AIR),
-      );
-      if (near) wrong.push(`the words touch the edge: ${name(e)}`);
+      const rows = [...line.getClientRects()].filter((r) => r.width > 2);
+      if (rows.some((r) => r.left < frame.left + AIR || r.right > frame.right - AIR))
+        wrong.push(`the words touch the edge: ${name(e)}`);
+      const size = parseFloat(getComputedStyle(inside.currentNode.parentElement).fontSize);
+      const letters = size * 0.2; // a row is taller than its letters by about this, above and below
+      if (rows.some((r) => r.top + letters < frame.top || r.bottom - letters > frame.bottom))
+        wrong.push(`the words are taller than their frame: ${name(e)}`);
     }
   }
   return [...new Set(wrong)];
@@ -624,6 +654,7 @@ async function visit(language, part, sizes) {
     await seeToo("make, something newly written");
     await press('[data-new=""]');
     await until(".mk-after");
+    await until(".making:not(.busy)"); // its name and its manner come with it
     await press(".mk-from-where summary");
     await seeToo("make, what new music learned from");
   }

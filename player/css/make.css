@@ -32,7 +32,7 @@
 .mk-from-where summary::-webkit-details-marker { display: none; }
 .mk-from-where p { margin: 0 0 0.4rem; line-height: 1.4; overflow-wrap: anywhere; }
 .mk-from-where .mk-after { line-height: 1.7; }
-.mk-from:has(.mk-from-where[open]) .mk-manners { grid-auto-rows: auto; overflow-y: auto; scrollbar-width: thin; } /* its words need the room */
+.mk-from:has(.mk-from-where[open]) .mk-manners { grid-auto-rows: max-content; overflow-y: auto; scrollbar-width: none; } /* its words need the room */
 .mk-style { flex: 1; min-height: 0; max-height: 42rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .making .mk-kind { flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0.2rem; }
 .mk-kind button { min-height: 2.2rem; cursor: pointer; }
@@ -55,7 +55,7 @@
 .mn-what small { font: 400 0.72rem/1.1 var(--font-mono); color: var(--color-text-faint); }
 [data-of-kind="hand"] .mn { gap: 0.4rem; padding-inline: 0.35rem; }
 [data-of-kind="hand"] .mn-disc { width: clamp(1.65rem, min(5vh, 2vw), 2.6rem); }
-[data-of-kind="hand"] .mn-what small { font-family: var(--font-sans); font-size: 0.76rem; overflow-wrap: break-word; }
+[data-of-kind="hand"] .mn-what small { font-family: var(--font-sans); letter-spacing: -0.015em; overflow-wrap: break-word; } /* "Leidenschaftlich" on a small laptop */
 .mn[aria-pressed="true"] .mn-what small { color: inherit; }
 .mn.easy .mn-what small::after { content: "★"; margin-inline-start: 0.4em; color: var(--color-accent); }
 .mn[aria-pressed="true"] { background: linear-gradient(120deg, color-mix(in srgb, var(--c1) 34%, transparent), color-mix(in srgb, var(--c2) 26%, transparent)); border-color: color-mix(in srgb, var(--c1) 70%, transparent); }
@@ -181,13 +181,14 @@
 .making[data-is="plan"] .pt.out .pt-name b { text-decoration: none; }
 [data-is="plan"] .pt-dice { visibility: hidden; }
 [data-is="plan"] .pt-bar::after { content: none; }
-.mk-nums { display: flex; justify-content: space-between; gap: 0.25rem; }
-.num { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; min-width: 0; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
+.mk-nums { container-type: inline-size; display: flex; justify-content: space-between; gap: 0.25rem; }
+.num { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
 .num .btn { min-width: 2.2rem; min-height: 2.4rem; padding: 0; border-color: transparent; background: none; font-size: 1.1rem; }
 .num .btn:hover { background: rgba(var(--fg-rgb), 0.1); }
-.num > span { min-width: 2.2rem; display: grid; justify-items: center; gap: 0.15rem; }
+.num > span { flex: none; min-width: 2.2rem; display: grid; justify-items: center; gap: 0.15rem; }
 .num output { font: 500 0.9rem/1 var(--font-sans); white-space: nowrap; }
 .num small { font: 400 0.68rem/1 var(--font-sans); color: var(--color-text-faint); white-space: nowrap; }
+@container (max-width: 17.5rem) { .num .btn { min-width: 1.75rem; } } /* the name of a key is longer than "A minor": "C# mineur" */
 .mk-out { container-type: inline-size; display: flex; gap: 0.3rem; }
 .mk-out .btn { flex: 1 1 auto; padding: 0 0.6rem; font-size: var(--step--2); }
 @container (max-width: 21.5rem) { .mk-out .btn .ic { display: none; } } /* the words are enough, and in every language they fit */

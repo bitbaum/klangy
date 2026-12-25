@@ -142,6 +142,9 @@ What changed for the people who use Klangy, newest first.
 - **Undo is on the Z.** Also on a German or French keyboard. {#undo-key}
 - **Mix fits a small tablet.** Held sideways, it cut off the lower pads and the
   sentence under each record. {#small-tablet}
+- **On a small laptop every word in Make has its place.** The tempo and the key
+  went on under their own buttons, and long names stood over the edge.
+  {#words-have-room}
 
 ## 2026-12-24
 
