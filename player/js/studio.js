@@ -36,7 +36,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     try {
       const r = indexedDB.open("klangy-studio", 1);
       r.onupgradeneeded = () => { r.result.createObjectStore("projects", { keyPath: "id" }); r.result.createObjectStore("sources", { keyPath: "id" }); };
-      r.onsuccess = () => ok(r.result); r.onerror = () => ok(null);
+      r.onsuccess = () => tracksArrive(r.result).catch(() => {}).then(() => ok(r.result)); r.onerror = () => ok(null);
     } catch { ok(null); }
   });
   const idb = async (store, mode, fn) => { const d = await db; if (!d) return undefined; return new Promise((ok) => { try { const r = fn(d.transaction(store, mode).objectStore(store)); r.onsuccess = () => ok(r.result); r.onerror = () => ok(undefined); } catch { ok(undefined); } }); };

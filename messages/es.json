@@ -24,6 +24,10 @@
     "source": "Código fuente",
     "note": "Cada grabación de aquí se puede compartir, y el código es abierto."
   },
+  "NotFound": {
+    "silent": "Aquí no suena nada.",
+    "listen": "Escuchar otra cosa"
+  },
   "Records": {
     "changelog": "Novedades",
     "roadmap": "Lo que viene",

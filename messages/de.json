@@ -24,6 +24,10 @@
     "source": "Quellcode",
     "note": "Jede Aufnahme hier darf geteilt werden, und der Code ist offen."
   },
+  "NotFound": {
+    "silent": "Hier spielt nichts.",
+    "listen": "Etwas anderes hören"
+  },
   "Records": {
     "changelog": "Was neu ist",
     "roadmap": "Was als Nächstes kommt",

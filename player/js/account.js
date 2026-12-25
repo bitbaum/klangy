@@ -17,8 +17,6 @@ onPage((signal) => {
   // on a phone the corner floats over the page: it steps aside once a person reads on
   const main = $("#main");
   main?.addEventListener("scroll", () => slot.classList.toggle("away", main.scrollTop > 24), { passive: true, signal });
-  const more = $("#ma-more");
-  if (more) { $$("[data-more]", more).forEach((x) => { x.href = `/${LANG}/${x.dataset.more}`; }); more.hidden = false; }
   const s = document.createElement("script");
   s.src = new URL("js/vendor/islands.js", document.baseURI).href; s.defer = true;
   document.head.append(s);

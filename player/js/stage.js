@@ -496,15 +496,18 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   let midi = null, learning = false;
   const wire = (words) => { $("#st-wire").textContent = words; };
   on($("#st-midi"), "click", async () => {
-    if (!navigator.requestMIDIAccess) return wire(t("This browser cannot hear a controller. Chrome, Edge and Firefox can."));
+    if (!midiAccess) return wire(t("This browser cannot hear a controller. Chrome, Edge and Firefox can."));
     try {
-      const access = await navigator.requestMIDIAccess();
+      const access = await midiAccess();
       midi ??= sk.midiMap(localStorage, "klangy:midi");
       const hear = (port) => { port.onmidimessage = (ev) => { const msg = sk.readMidi(ev.data); if (!msg) return; const was = midi.learning(), m = midi.take(msg); if (was && !midi.learning()) { teach(false); wire(t("Learned. It is kept on this device.")); } if (m) move(m); }; };
+      const tell = () => {
+        const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
+        wire(names.length ? t("Connected: {names}. Press “Teach it”, then something here, then touch the controller.", { names: names.join(", ") }) : t("No controller is plugged in yet. Plug one in: it is heard at once."));
+      };
       access.inputs.forEach(hear);
-      access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") hear(ev.port); };
-      const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
-      wire(names.length ? t("Connected: {names}. Press “Teach it”, then something here, then touch the controller.", { names: names.join(", ") }) : t("No controller is plugged in yet. Plug one in: it is heard at once."));
+      access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") { hear(ev.port); tell(); } };
+      tell();
       $("#st-learn").hidden = false;
     } catch { wire(t("The browser did not allow the controller.")); }
   });

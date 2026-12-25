@@ -96,7 +96,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     $("#ms-clear").hidden = !sk.isNarrowed(sel) && !q;
     $("#ms-none").hidden = visible.length > 0; $("#ms-playall").disabled = !visible.length;
     const vibes = sel.vibe || [];
-    $("#ms-read").hidden = !vibes.length; $("#ms-read").href = `https://tlonix.com/library.html${vibes.length ? `?vibe=${vibes.join(",")}` : ""}`;
+    $("#ms-read").hidden = !vibes.length; $("#ms-read").href = `https://tlonix.com${LANG === "en" ? "/" : HOME}library.html${vibes.length ? `?vibe=${vibes.join(",")}` : ""}`;
     $("#ms-count").textContent = visible.length === cat.tracks.length ? t("{n} recordings, free to hear", { n: visible.length }) : [t("{n} of {total} recordings", { n: visible.length, total: cat.tracks.length }), meant].filter(Boolean).join(". ");
   }
 
