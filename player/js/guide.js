@@ -1,17 +1,18 @@
-// Help in Mix. The screen says by itself what can be done next (the line at its top, js/stage.js); this is for whoever
-// wants to know more:
+// Help in Mix and in Make. The screen says by itself what can be done next (the line at its top, js/stage.js and js/make.js);
+// this is for whoever wants to know more:
 //  - what a thing does, said beside it when it is pointed at, held for a moment with a finger or reached with Tab;
 //  - a box to ask anything. On the web a model answers (/api/guide) and may point at a control; the thread and the box
 //    are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
 // Whether things are explained is kept in this browser.
 onPage((signal) => {
-  const el = $("#guide"), view = el?.closest("[data-view]"), tip = $("#tip");
-  if (!el || !view) return;
+  const el = $("#guide"), tip = $("#tip"), app = $("#ma"), views = { decks: $('[data-view="decks"]'), make: $('[data-view="make"]') };
+  if (!el || !views.decks || !views.make) return;
+  const here = () => (app.dataset.now === "make" ? "make" : "decks");
   const on = (node, type, fn, o) => node.addEventListener(type, fn, { signal, ...o });
   // ---- what each thing does: [name, where it is, what it does]. The first that fits is said.
   const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold.");
   const pad = (name, what) => [name, `[data-pad="${name}"]`, `${what} ${HOLD}`];
-  const HELP = [
+  const MIX = [
     ["stop-or-start", ".rec-play", t("Stops or starts this record.")],
     ["record-in-the-hand", ".rec-plate", t("Take the record in your hand: pull it, push it, scratch. Let go and it plays on where it would have been.")],
     ["place-in-the-piece", ".rec-rim", t("The whole piece as a circle, loud where it is wide. Press anywhere on it to go there.")],
@@ -46,7 +47,34 @@ onPage((signal) => {
     ["places", ".sd-hots", t("A place to come back to: the first press remembers it, later ones jump there. Shift and a press forgets it.")],
     ["a-controller", ".wires", t("Plug in any DJ controller or pads, and teach each knob by touching it.")],
   ];
-  const helpFor = (node) => { for (const h of HELP) { const hit = node.closest?.(h[1]); if (hit && view.contains(hit)) return [h, hit]; } return null; };
+  const MAKE = [
+    ["play", "#mk-play, #mk-label", t("Plays the piece; before there is one, it makes it first.")],
+    ["the-record", ".whl-host", t("Every ring is a part. The wide one is open: press on it and a drum or a note comes there, press again and it goes. Press another ring to open it, or the rim to go to that place.")],
+    ["undo", "#mk-undo, #mk-redo", t("Takes the last change back, and the one before it. Nothing you do here is lost.")],
+    ["stay-here", "#mk-stay", t("Repeats the four bars that are playing, so that you can work on them.")],
+    ["as-recorded", "#mk-was", t("The recording it is made from, as it was played. Press again to come back to yours.")],
+    ["another-version", "#mk-again", t("The same music in the same style, put together anew. Undo brings each one back.")],
+    ["say-what-you-want", "#mk-ask", t("Say or type what it should become, or what should change. Any language.")],
+    ["styles", ".mn", t("Another style: the same music, played another way. A star: this recording fits the style nearly as it was played.")],
+    ["change-the-piece", '[data-choose="0"]', t("Another piece, new music that Klangy writes, or a recording of your own.")],
+    ["a-second-piece", '[data-choose="1"]', t("A second piece on top, moved and stretched until its notes and its beat go with the first.")],
+    ["another-take", ".pt-dice", t("This part plays something else. Everything else stays as it is.")],
+    ["a-part", ".pt-bar", t("One part. Tap: out, and in again. Drag: how loud. Hold: this one alone.")],
+    ["one-more-part", "[data-add-part]", t("Writes this part to go with the others.")],
+    ["bend-the-sound", "#mk-bend", t("Pull the ball: left is dark, right bright, up a dream, down dirt. Twice on it, and the sound is as it was made.")],
+    ["tempo", "[data-bpm]", t("Faster or slower; it sounds no higher or lower.")],
+    ["key", "[data-key]", t("Moves the whole piece a note down or up.")],
+    ["play-along", ".mk-along .key", t("Play along: every note here fits. On a computer keyboard they are A to K, and the drums Z, X, C and V.")],
+    ["record-what-i-play", "#mk-tape", t("What you play from now on is kept in the piece, in time.")],
+    ["record-my-voice", "#mk-sing", t("Sing or speak over it, and your voice becomes a part.")],
+    ["plug-in-a-keyboard", "#mk-midi", t("A music keyboard or drum pads on a cable. Every key lands on a note that fits.")],
+    ["save", "#mk-save", t("A file in the best quality (WAV), for any player and any music program.")],
+    ["share", "#mk-share", t("A link. Whoever opens it hears this piece and can change it.")],
+    ["into-the-mix", "#mk-mix", t("Puts the finished piece on a record in Mix.")],
+    ["more-controls", "#mk-more", t("Every section, note and knob of every part. You can make music without them.")],
+  ];
+  const HELP = { decks: MIX, make: MAKE };
+  const helpFor = (node) => { const view = views[here()]; for (const h of HELP[here()]) { const hit = node.closest?.(h[1]); if (hit && view.contains(hit)) return [h, hit]; } return null; };
 
   // ---- kept in this browser
   const KEY = "klangy:guide";
@@ -74,28 +102,38 @@ onPage((signal) => {
     hideTip(); tipFor = found[1];
     wait = setTimeout(() => showTip(found[0][2], found[1], 6000), after);
   }
-  // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played
-  on(view, "pointerover", (e) => { if (e.pointerType === "mouse") explain(e.target, 700); });
-  on(view, "pointerdown", (e) => { if (e.pointerType === "mouse") return hideTip(); if (!e.target.closest(".p8, .rec-plate, input[type=range]")) explain(e.target, 650); });
-  on(view, "pointerup", (e) => { if (e.pointerType !== "mouse") clearTimeout(wait); });
-  on(view, "pointerleave", hideTip);
-  on(view, "focusin", (e) => { if (e.target.matches?.(":focus-visible")) explain(e.target, 300); });
-  on(view, "focusout", hideTip);
-  on(view, "scroll", hideTip, { passive: true, capture: true });
+  // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played.
+  // The record in Make says by itself what is under the mouse.
+  const PLAYED = ".p8, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
+  // Who has just pressed something is doing, not asking: nothing is said until the mouse has left that place.
+  let pressed = null;
+  const over = (e) => { if (e.target.closest(TELLS)) hideTip(); else explain(e.target, 700); };
+  for (const view of Object.values(views)) {
+    on(view, "pointerover", (e) => { if (e.pointerType === "mouse" && !pressed) over(e); });
+    on(view, "pointermove", (e) => { if (!pressed || e.buttons || Math.hypot(e.clientX - pressed[0], e.clientY - pressed[1]) < 14) return; pressed = null; over(e); });
+    on(view, "pointerdown", (e) => { if (e.pointerType === "mouse") { pressed = [e.clientX, e.clientY]; return hideTip(); } if (!e.target.closest(PLAYED)) explain(e.target, 650); });
+    on(view, "pointerup", (e) => { if (e.pointerType !== "mouse") clearTimeout(wait); });
+    on(view, "pointerleave", hideTip);
+    on(view, "focusin", (e) => { if (e.target.matches?.(":focus-visible")) explain(e.target, 300); });
+    on(view, "focusout", hideTip);
+    on(view, "scroll", hideTip, { passive: true, capture: true });
+  }
   on(document, "keydown", hideTip, { capture: true });
   const tipsBox = $("#guide-tips");
   tipsBox.checked = kept.tips;
   on(tipsBox, "change", () => { kept.tips = tipsBox.checked; keep(); hideTip(); });
 
-  // its button stands with the others at the top once Mix is drawn
-  new MutationObserver((_, o) => { const acts = $(".st-acts", view); if (acts) { acts.append(el); o.disconnect(); } }).observe($("#stage"), { childList: true });
+  // its button stands with the others at the top of the page that is open, as soon as that is drawn
+  const move = () => { const acts = $(".st-acts", views[here()]); if (!acts || el.parentNode === acts) return; hideTip(); show(false); acts.append(el); document.dispatchEvent(new Event("klangy:guide")); };
+  for (const [id, o] of [["#ma", { attributes: true, attributeFilter: ["data-now"] }], ["#stage", { childList: true }], ["#make", { childList: true }]]) { const w = new MutationObserver(move); w.observe($(id), o); signal.addEventListener("abort", () => w.disconnect()); }
   const body = $("#guide-body"), tab = $("#guide-tab");
   function show(open) { el.classList.toggle("open", open); body.hidden = !open; tab.setAttribute("aria-expanded", String(open)); }
+  move();
   on(tab, "click", () => show(body.hidden));
   on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); tab.focus(); } });
   /** Brings a thing into view and rings it. */
   function point(sel) {
-    const at = $$(sel, view).find((n) => n.offsetParent !== null);
+    const at = $$(sel, views[here()]).find((n) => n.offsetParent !== null);
     if (!at) return false;
     at.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
     at.classList.add("guide-ring");
@@ -113,11 +151,12 @@ onPage((signal) => {
       askUrl: "/api/guide",
       transcribeUrl: "/api/transcribe",
       language: LANG,
-      labels: { placeholder: t("Ask anything about mixing"), send: t("Ask"), failed: t("No answer came. Try again."), title: t("Or ask") },
-      starters: [t("What do I do first?"), t("How do I make two pieces fit together?"), t("What is a beat, a bar, a key?")],
+      labels: { send: t("Ask"), failed: t("No answer came. Try again."), title: t("Or ask") },
+      /** What stands in the box and what one could ask, on the page that is open; "klangy:guide" says that it is another one. */
+      asks: () => (here() === "make" ? { placeholder: t("Ask anything about making music"), starters: [t("What do I do first?"), t("How do I make it sound like a real track?"), t("What is a bass, a chord, a tune?")] } : { placeholder: t("Ask anything about mixing"), starters: [t("What do I do first?"), t("How do I make two pieces fit together?"), t("What is a beat, a bar, a key?")] }),
       /** What the model is told about the page: what is on it, and what the page itself advises next. */
-      context: () => { const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }; return { left: now.left, right: now.right, step: now.next, controls: HELP.map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) }; },
-      point: (name) => { const h = HELP.find((x) => x[0] === name); return h ? point(h[1]) : false; },
+      context: () => { const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }; return { on: here() === "make" ? "make" : "mix", left: now.left, right: now.right, step: now.next, controls: HELP[here()].map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) }; },
+      point: (name) => { const h = HELP[here()].find((x) => x[0] === name); return h ? point(h[1]) : false; },
     };
   }
 });

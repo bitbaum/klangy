@@ -5,7 +5,7 @@
 //   a record    take it in the hand and scratch; press it to stop and start; its rim is the whole piece, press there to go there
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, touchWords, asks, points, open, odds, playlists, quietOthers }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists, quietOthers }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -94,7 +94,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     document.dispatchEvent(new CustomEvent("klangy:put", { detail: { on: i } }));
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
-  async function both(a, b) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); if (await B.pick(a, 0)) put(1, b); }
+  async function both(a, b) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.warm(b); if (await B.pick(a, 0)) put(1, b); }
   /** The side under a point, lit up while something is held over it; with `end` the light goes out. */
   function dropAt(x, y, end) {
     const el = document.elementFromPoint(x, y)?.closest(".sd");
@@ -128,15 +128,21 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   async function ask(i, words) {
     const mine = ++askedNow, el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     B.engine().catch(() => {}); // in the press itself
-    let r = sk.readSay(words, cat, { loaded, lexicon, touches: touchWords, asks, points });
-    const half = r.unknown.length > 1 && !r.find?.wish.like.length; // some of it was understood, much was not
-    if (((!r.find && !r.change) || half) && OWN_PAGES) {
-      // What the player does not understand by itself, a model reads on the web, in any language, into the same two things.
+    // a button said instead of pressed: "stop", "play", "undo"
+    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing;
+    if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); el.textContent = ""; parts[i].say.value = ""; return; }
+    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
+    // What was understood is done at once. Only when nothing was, or hardly anything, a model reads it on the web, in any
+    // language, into the same two things; and nobody waits for it longer than a moment.
+    const lost = (!r.find && !r.change) || (r.unknown.length > words.split(/\s+/).length / 2 && !r.find?.wish.like.length);
+    if (lost && OWN_PAGES) {
       el.textContent = t("One moment…");
       const key = `${loaded}/${words.toLowerCase()}`;
       if (!read.has(key)) {
         const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
-        const a = await fetch("/api/deck", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), loaded, vocabulary, grooves: Object.keys(sk.GROOVES) }), signal }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+        const late = new AbortController(), stop = setTimeout(() => late.abort(), 9500);
+        const a = await fetch("/api/deck", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), loaded, vocabulary, grooves: Object.keys(sk.GROOVES) }), signal: late.signal }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+        clearTimeout(stop);
         if (a?.find || a?.change) read.set(key, a);
       }
       if (mine !== askedNow || signal.aborted) return;
@@ -150,13 +156,19 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       el.textContent = told(r.change);
       parts[i].say.value = "";
     } else if (r.find) {
-      const list = pick.answer(i, r.find);
+      // While this record plays, a piece that is asked for goes on the other one; only "something else" takes this one off.
+      // Where both are on, "what goes with it?" is for the one that is heard less.
+      const o = other(i), full = !!B.side(o).track, { where } = r.find;
+      const to = !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
+      const list = pick.answer(to, r.find);
       if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return; }
-      pick.paint(i);
-      const x = list[0], why = pick.why(i, x);
-      put(i, x);
-      nextOf(i, list.slice(1));
-      el.textContent = why ? t("{title}: {why}.", { title: x.title, why }) : x.title;
+      pick.paint(to);
+      const x = list[0], why = pick.why(to, x);
+      put(to, x);
+      nextOf(to, list.slice(1));
+      parts[i].say.value = "";
+      if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
+      parts[to].did.textContent = why ? t("{title}: {why}.", { title: x.title, why }) : x.title;
     } else el.textContent = loaded ? t("Try: under water, slower, with an echo, add a house beat. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
   }
   const queue = [[], []];
@@ -493,11 +505,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (bar.dataset.is === is) return;
     bar.dataset.is = is; $(".covers", bar).innerHTML = on2.map((x) => C.html(x)).join(""); $("p", bar).textContent = on2.map((x) => x.title).join(" + ");
   });
-  const says = () => ({ left: B.side(0).track?.title ?? "", right: B.side(1).track?.title ?? "", next: advice() });
-  window.KlangyNow = says; // js/guide.js tells the model what is on the screen
-
   return {
     booth: B,
+    /** What is on the screen, for whoever helps (js/guide.js). */
+    now: () => ({ left: B.side(0).track?.title ?? "", right: B.side(1).track?.title ?? "", next: advice() }),
     sounding: () => B.sounding(),
     stop: () => B.stop(),
     /** A piece from elsewhere in the app: beside what plays, or as the first one. */

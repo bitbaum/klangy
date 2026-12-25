@@ -9,7 +9,9 @@ Say what you feel and hear it. A music app for the web, at
 - **Mix.** Two records to touch. Put one on and it says what goes with it and
   why; the second is made to fit. Pads, a sentence under each record, a keyboard,
   a controller, or it mixes by itself.
-- **Make.** "Moonlight as deep house" is a finished track; every part can be opened.
+- **Make.** "Moonlight as deep house" is a finished track, seen as a record: press
+  a ring and a drum or a note is there, say what should change, put a second
+  recording on top.
 
 What it learns of a listener stays in their browser. The recordings are public
 domain, CC0, CC BY or CC BY-SA, each with its source: `player/audio/CREDITS.txt`.

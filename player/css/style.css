@@ -104,7 +104,7 @@
 }
 
 /* Over the records the lights are down, whatever the hour: the colours of the music are the light there. */
-.ma[data-now="decks"] {
+.ma:is([data-now="decks"], [data-now="make"]) {
   --ground: #050507; --ground-2: #08080b; --surface-1: #0d0d12; --surface-2: #13131a; --surface-3: #1a1a22; --ground-rgb: 5, 5, 7; --fg-rgb: 255, 255, 255;
   --ink-1: #ededf0; --ink-2: #c4c4cc; --ink-3: #a4a4ae; --ink-4: #8b8b95; --ink-5: #7a7a84; --accent: #e8c07a; --accent-ink: #e8c07a; --phosphor: #7fe0d0;
   --color-ground: var(--ground); --color-surface: var(--surface-1); --color-surface-raised: var(--surface-2);

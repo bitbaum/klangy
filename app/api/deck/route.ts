@@ -1,5 +1,5 @@
 import { clientIp } from "limitkit";
-import { ask } from "@/lib/ai";
+import { replyTo, SOON } from "@/lib/ai";
 import { deckPrompt, readModelDeck, Said } from "@/lib/deck";
 import { limits, tooMany } from "@/lib/limits";
 
@@ -25,11 +25,6 @@ export async function POST(request: Request) {
   if (!parsed.success)
     return Response.json({ error: "bad_request" }, { status: 400, headers: quiet });
 
-  const outcome = await ask(deckPrompt(parsed.data), {
-    env: process.env,
-    signal: AbortSignal.any([request.signal, AbortSignal.timeout(12_000)]),
-  }).catch(() => null);
-  return Response.json(outcome?.ok ? readModelDeck(outcome.text, parsed.data) : {}, {
-    headers: quiet,
-  });
+  const said = await replyTo(request, deckPrompt(parsed.data), SOON);
+  return Response.json(said ? readModelDeck(said, parsed.data) : {}, { headers: quiet });
 }

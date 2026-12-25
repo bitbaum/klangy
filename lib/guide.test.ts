@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { guidePrompt, MAX_GUIDE_PROMPT, readModelGuide, type Page } from "./guide";
 
 const page: Page = {
+  on: "mix",
   left: "Clair de lune",
   right: "",
   step: "Tap something on the right.",
@@ -45,6 +46,13 @@ describe("guidePrompt", () => {
     expect(prompt).toContain("The page itself says to them now: Tap something on the right.");
     expect(prompt).toContain("They: <<<hello>>>");
     expect(prompt.trimEnd().endsWith("The question: <<<Was ist ein Takt?>>>")).toBe(true);
+  });
+
+  it("knows whether they mix or make", () => {
+    const make = guidePrompt("What first?", { ...page, on: "make", left: "" });
+    expect(make).toContain("They are making: nothing yet.");
+    expect(make).toContain("answer only that you help with making music here");
+    expect(make).not.toContain("On the left record");
   });
 
   it("is short enough to be asked with everything the page can send", () => {

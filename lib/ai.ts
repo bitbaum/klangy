@@ -53,6 +53,8 @@ export async function ask(
     fetchImpl?: typeof fetch;
     /** Longer than usual, for a prompt that is mostly ours (the guide sends what is on the page). */
     most?: number;
+    /** How long one model may take (ms) before the next is asked. With it, each thinks as little as it can. */
+    each?: number;
   },
 ): Promise<AskOutcome> {
   const text = prompt.trim();
@@ -82,7 +84,8 @@ export async function ask(
       ],
       maxTokens: 800,
       temperature: 0.3,
-      timeoutMs: 45_000,
+      timeoutMs: options.each ?? 45_000,
+      reasoning: options.each ? "light" : undefined,
       signal: options.signal,
       fetchImpl: options.fetchImpl,
     });
@@ -91,4 +94,27 @@ export async function ask(
     if (error instanceof ChainExhaustedError) return { ok: false, error: "busy" };
     throw error;
   }
+}
+
+/** How long somebody waits (ms): for one model, and for all of them together. */
+type Patience = { each: number; all: number };
+/** The music is playing and a word was not understood. */
+export const SOON: Patience = { each: 4_000, all: 9_000 };
+/** A question, answered in sentences. */
+export const IN_A_WHILE: Patience = { each: 8_000, all: 20_000 };
+
+/** What the first model that is quick enough says to it, or null: for a route at which somebody waits. */
+export async function replyTo(
+  request: Request,
+  prompt: string,
+  { each, all }: Patience,
+  most?: number,
+): Promise<string | null> {
+  const outcome = await ask(prompt, {
+    env: process.env,
+    each,
+    most,
+    signal: AbortSignal.any([request.signal, AbortSignal.timeout(all)]),
+  }).catch(() => null);
+  return outcome?.ok ? outcome.text : null;
 }

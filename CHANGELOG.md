@@ -6,6 +6,17 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Make is new.** What you make is a record you can see and touch. Every ring
+  is a part of the music. Press a ring and it opens; press it again where you
+  want a drum or a note, and it is there, or gone. Slide a part to make it
+  louder, press its name to leave it out, roll its dice and it plays something
+  else. {#make-is-new}
+- **One press and it is another style.** Fourteen ways to play the same
+  music, each with a picture of its beat, and a star on those that fit the
+  recording nearly as it was played. "As recorded" lets you compare.
+  {#another-style}
+- **One ball bends the whole sound**: left is dark, right is bright, up is a
+  dream, down is dirt. {#bend-the-sound}
 - **Mix is new.** One screen with two records instead of a simple view and a
   desk. Take a record in your hand and pull it back, press it to stop, press
   its rim to go to another place. What you can do to a record lies under that
@@ -28,6 +39,18 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **The same sentence does the same in every language.** "zu schnell" made a
+  record faster and "Schlagzeug aus" turned the drums on. About 280 sentences
+  in German, French, Spanish and Portuguese are now held to what they do in
+  English. {#same-in-every-language}
+- When a model is slow to read a sentence, the next one is asked; before, the
+  answer often never came. {#slow-models}
+- What you ask in Help is readable: it was white on white. The box to ask in
+  stays in view while you read an answer. {#help-readable}
+- Undo is on the key with the Z, also on a German or French keyboard.
+  {#undo-key}
+- On a small tablet held sideways, the lower pads and the sentence under each
+  record in Mix were cut off. {#small-tablet}
 - Two pieces playing in Mix start on the same beat and stay on it.
   {#same-beat}
 - On a phone held sideways and on an upright tablet everything in Mix is in
@@ -51,6 +74,16 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **A second piece on top.** In Make, choose another recording from a list
+  that says why it fits, or drag it onto the record. Klangy brings both into
+  one key and one tempo. {#second-piece}
+- **Say it to what you make.** "No drums, slower", "drums like jungle", "more
+  echo on the bass", "darker, like in a cave": done at once, and one press
+  takes it back. {#say-it-in-make}
+- **Stay here** repeats the four bars that play while you work on them.
+  {#stay-here}
+- **Dubstep** in Make: half the speed in the drums, and a bass that wobbles.
+  {#dubstep}
 - **Say it to a record.** A sentence under each record, typed or spoken, in any
   language: "under water, with a little echo", "add a house beat", "something
   slower", "Satie". {#say-it-to-a-record}

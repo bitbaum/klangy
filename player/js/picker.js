@@ -2,7 +2,7 @@
 // It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
 // would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
 // has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
-window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, playlists, place, choose, both, dropAt }) {
+window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, playlists, place, choose, both, dropAt, show, more }) {
   const C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const files = []; // somebody's own, for as long as the page is open
@@ -56,8 +56,11 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, 
   }
   // The one press that shows what mixing is. Of all the pieces with a beat this one agrees with the nocturne best: its
   // bass and drums are all it has, so the tune stays Chopin's, and one note up is what it takes.
-  const SHOW = ["chopin-nocturne-op9-2", "microfluid-morning-monochrome"].map((id) => byId.get(id)).filter(Boolean);
-  const showMe = () => (SHOW.length < 2 ? "" : `<button type="button" class="pk pk-show" data-show-me><span class="covers">${SHOW.map((x) => C.html(x)).join("")}</span><span class="pk-what"><span class="pk-name"><b>${esc(t("Show me how it sounds"))}</b></span><span class="pk-why">${esc(t("Chopin, and a beat under it that was made to fit"))}</span></span><svg class="ic pk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg></button>`);
+  const TWO = ["chopin-nocturne-op9-2", "microfluid-morning-monochrome"].map((id) => byId.get(id)).filter(Boolean);
+  const SHOW = show === undefined ? (TWO.length < 2 ? null : { covers: TWO, title: t("Show me how it sounds"), words: t("Chopin, and a beat under it that was made to fit"), go: () => both(...TWO) }) : show;
+  const showMe = () => (SHOW ? `<button type="button" class="pk pk-show" data-show-me><span class="covers">${SHOW.covers.map((x) => C.html(x)).join("")}</span><span class="pk-what"><span class="pk-name"><b>${esc(SHOW.title)}</b></span><span class="pk-why">${esc(SHOW.words)}</span></span><svg class="ic pk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg></button>` : "");
+  /** What the place that shows this has beside the music: tabs of its own, and something of one's own. */
+  const extra = (i) => more?.tabs?.(i) || [];
   /** What is offered on side `i` now, as { label, list: [{ x, p }] }. */
   function offered(i) {
     const a = beside(i), l = look[i];
@@ -83,17 +86,19 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, 
       const all = listed(i), chips = [small(`data-beat="beat" aria-pressed="${l.beat === "beat"}"`, t("with a beat")), small(`data-beat="calm" aria-pressed="${l.beat === "calm"}"`, t("without")), ...(cat.vibes || []).map((v) => small(`data-feel="${esc(v)}" aria-pressed="${l.feel === v}" style="--c1:${C.colour(v)}"`, word(v)))];
       return `<div class="pk-chips">${chips.join("")}</div>` + (all.length ? `<ul class="pk-list">${all.slice(0, l.more).map(line(i)).join("")}</ul>${all.length > l.more ? `<i class="pk-more" data-more></i>` : ""}` : none(t("Nothing matches.")));
     }
+    const own = extra(i).find(([id]) => id === l.tab);
+    if (own) return own[2]();
     if (l.tab === "mine") {
       const loved = (P.queue().liked || []).map((id) => byId.get(id)).filter(Boolean), kept = playlists();
-      return `<label class="btn small pk-file">${esc(t("Add music from this device"))}<input type="file" accept="audio/*" multiple class="sr" data-files></label><p class="pk-note">${esc(t("It plays from here and is not sent anywhere. Klangy listens to it on your device, so it can say what fits."))}</p>`
-        + group(t("Your files"), files.map((x) => ({ x, p: null })).map(line(i))) + group(t("Loved"), loved.slice(0, 40).map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)))
+      return `<label class="btn small pk-file">${esc(t("Add music from this device"))}<input type="file" accept="audio/*${more?.files || ""}" multiple class="sr" data-files></label><p class="pk-note">${esc(t("It plays from here and is not sent anywhere. Klangy listens to it on your device, so it can say what fits."))}</p>`
+        + (more?.mine?.(i) || "") + group(t("Your files"), files.map((x) => ({ x, p: null })).map(line(i))) + group(t("Loved"), loved.slice(0, 40).map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)))
         + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map((x) => ({ x, p: beside(i)?.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null })).map(line(i)))).join("");
     }
     const all = offered(i);
     if (!all.length) return none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
     return (beside(i) ? "" : showMe()) + all.map((k) => group(k.label, k.list.map(line(i)))).join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
   }
-  const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
+  const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ...extra(i), ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
 
   function paint(i) {
     const el = place(i);
@@ -153,6 +158,9 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, 
   /** What answers a wish, the best first; the first is what is put on. */
   function answer(i, wish) {
     const a = beside(i), o = options(i);
+    // "what fits?" is the list as it stands: what gives it a beat, what sounds like it, what nobody would expect
+    const { track, next } = B.side(i), there = wish.any && a ? offered(i).flatMap((k) => k.list.map((l) => l.x)).filter((x) => x.id !== track?.id && x.id !== next?.id) : [];
+    if (there.length) { Object.assign(look[i], { tab: "fit", words: "", found: null }); return there; }
     const list = sk.answerFind(wish, cat, { suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: B.side(i).track ?? a, without: [a?.id, B.side(i).track?.id].filter(Boolean), limit: 9 });
     Object.assign(look[i], { words: "", found: list.length ? { words: wish.words, list } : null });
     return [...list];
@@ -174,14 +182,14 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, odds, 
     on(el, "click", (e) => {
       const at = (s) => e.target.closest(s), l = look[i], b = at("[data-pick]");
       if (b) { if (!drag) take(i, b.dataset.pick); return; }
-      if (at("[data-show-me]")) return both(...SHOW);
+      if (at("[data-show-me]")) return SHOW.go();
       if (at("[data-tab]")) Object.assign(l, { tab: at("[data-tab]").dataset.tab, words: "", found: null, more: 40 });
       else if (at("[data-feel]")) l.feel = l.feel === at("[data-feel]").dataset.feel ? "" : at("[data-feel]").dataset.feel;
       else if (at("[data-beat]")) l.beat = l.beat === at("[data-beat]").dataset.beat ? "" : at("[data-beat]").dataset.beat;
       else if (at("[data-others]")) l.take++;
       if (at("[data-tab],[data-feel],[data-beat],[data-others]")) paint(i);
     });
-    on(el, "change", (e) => { if (!e.target.matches("[data-files]")) return; const added = addFiles(e.target.files); e.target.value = ""; if (added.length === 1) choose(i, added[0]); else paint(i); });
+    on(el, "change", (e) => { if (!e.target.matches("[data-files]")) return; const added = addFiles(e.target.files); if (!added.length) more?.file?.(e.target.files[0]); e.target.value = ""; if (added.length === 1) choose(i, added[0]); else paint(i); });
     on(el, "pointerdown", (e) => {
       const b = e.target.closest("[data-pick]");
       if (!b || e.pointerType !== "mouse" || e.button) return;
