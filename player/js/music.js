@@ -22,18 +22,13 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
 
   // ---- the odds (the app's; soundkit only multiplies them)
   function context() {
-    const sky = $(".sky")?.skyState, d = siteMoment().date, h = d.getHours() + d.getMinutes() / 60;
-    const alt = sky ? sky.sunAlt : h < 6 || h > 20 ? -20 : 20;
-    const time = alt < -6 ? "night" : alt < 14 ? (h < 13 ? "morning" : "evening") : "day";
-    const wx = sky?.weather || "clear";
-    const south = (typeof guessPlace === "function" ? guessPlace().lat : 45) < 0, m = (d.getMonth() + (south ? 6 : 0)) % 12;
-    return { time, wx, season: m === 11 || m < 2 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn" };
+    const d = siteMoment().date, place = guessPlace(), alt = phaseAt(d, place).sunAlt;
+    const time = alt < -6 ? "night" : alt < 14 ? (d.getHours() < 13 ? "morning" : "evening") : "day", m = (d.getMonth() + (place.lat < 0 ? 6 : 0)) % 12;
+    return { time, season: m === 11 || m < 2 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn" };
   }
   function weigh(tk, c) {
     let w = 1;
     const mood = (m, k) => { if (tk.mood === m) w *= k; };
-    if (c.wx === "rain" || c.wx === "snow") mood("Rain", 3.5);
-    if (c.wx === "fog" || c.wx === "cloudy") { mood("Deep", 1.6); mood("Rain", 1.6); }
     if (c.time === "night") { mood("Night", 2.6); mood("Deep", 2); }
     if (c.time === "evening") { mood("Night", 1.7); mood("Deep", 1.6); }
     if (c.time === "morning") mood("Morning", 3);
@@ -45,9 +40,6 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
   }
   // the quiet reason, in a few words, naming only what tilted the odds toward this piece
   function reason(tk, c) {
-    const at = { night: t("at night"), evening: t("in the evening"), morning: t("in the morning"), day: t("by day") }[c.time];
-    if (tk.mood === "Rain" && (c.wx === "rain" || c.wx === "snow")) return c.wx === "rain" ? t("for rain {at}", { at }) : t("for snow {at}", { at });
-    if ((tk.mood === "Deep" || tk.mood === "Rain") && (c.wx === "fog" || c.wx === "cloudy")) return c.wx === "fog" ? t("for a foggy sky {at}", { at }) : t("for a grey sky {at}", { at });
     if (tk.mood === "Night" && (c.time === "night" || c.time === "evening")) return c.season === "winter" ? t("for a winter night") : c.time === "night" ? t("for the night") : t("for the evening");
     if (tk.mood === "Deep" && c.time === "night") return t("for the deep of the night");
     if (tk.mood === "Morning" && (c.time === "morning" || c.time === "day")) {

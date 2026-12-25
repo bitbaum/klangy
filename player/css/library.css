@@ -108,7 +108,8 @@ button.lib-f { padding-inline: 0.95rem; }
   .lib-f { flex: none; }
   .lib-f > summary, button.lib-f { min-height: 2.75rem; }
   .ma:has(.lib-f[open]) .ma-main { z-index: 5; } /* a sheet comes up over the bar and the tabs */
-  .lib-pop { position: fixed; z-index: 60; inset: auto 0 0; width: auto; max-width: none; max-height: 72dvh; padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55); }
+  .lib-pop { position: fixed; z-index: 60; inset: auto 0 0; width: auto; max-width: none; max-height: 72dvh; padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: none; }
+  .lib-f[open] > summary::before { content: ""; position: fixed; z-index: 59; inset: 0; background: rgba(0, 0, 0, 0.55); } /* a tap beside the sheet closes it, and nothing else */
   .lib-opt { min-height: 2.9rem; }
   .lib-line { margin-top: 0.35rem; }
   .lib-line a { order: 3; margin-inline-start: 0; }

@@ -95,7 +95,7 @@
   --ground-rgb: 238, 242, 247; --fg-rgb: 12, 20, 34;
   --atmo-top: rgba(122, 172, 232, 0.22); --atmo-low: rgba(255, 228, 196, 0.32);
   --ink-1: #0c1422; --ink-2: #263244; --ink-3: #3a4658; --ink-4: #4a5668; --ink-5: #566275;
-  --accent: #b07d2b; --accent-ink: #8c5f1a; --phosphor: #2b8c80;
+  --accent: #b07d2b; --accent-ink: #7a5113; --phosphor: #2b8c80;
   --select-bg: #8c5f1a;  /* …and by day in the darker day gold, with light text (5.6:1) */
   --select-ink: #f9fbfd;
   color-scheme: light;

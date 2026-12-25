@@ -22,7 +22,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ma-view { position: relative; min-height: 100%; margin: 0; padding: 0; border: 0; isolation: isolate; }
 .ma-in { width: min(100%, 72rem); margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; }
 .ma-listen { overflow: clip; }
-.ma-listen > .sky { position: absolute; height: 100%; }
 .ma-listen .ma-in { padding-top: clamp(2.5rem, 13vh, 8rem); }
 .ma h1 em { font-family: var(--font-serif); font-size: 1.12em; }
 .ma h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.6rem); line-height: 1.1; }
@@ -91,7 +90,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .about-parts p { color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.6; text-wrap: pretty; }
 .about-links { color: var(--color-text-muted); font-size: var(--step--1); }
 .about-links a { display: inline-block; padding-block: 0.6rem; }
-.ma-body .sky-label { z-index: 1; }
 /* what is playing */
 .ma-bar.mstage { grid-area: bar; display: grid; grid-template-columns: auto auto minmax(10rem, 1fr) minmax(12rem, 2fr) auto; align-items: center; gap: 1.25rem; padding: 0.6rem max(1.25rem, env(safe-area-inset-right, 0px)) max(0.6rem, env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px)); border: 0; border-top: 1px solid var(--color-line-strong); border-radius: 0; background: var(--color-surface); }
 .ma-keys { display: flex; align-items: center; gap: 0.35rem; }

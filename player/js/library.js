@@ -58,13 +58,17 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     about: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 11.5v4M12 8.4v.1"/></svg>`,
   };
   const act = (kind, attr, x, long, short) => `<button type="button" class="mset-x lib-${kind}" ${attr}="${esc(x.id)}" aria-label="${esc(long)}" title="${esc(short)}">${ICON[kind]}</button>`;
-  listEl.innerHTML = cat.tracks.map((x) => {
+  let rows = null; // 185 rows nobody sees yet can wait until there is nothing else to do
+  const build = () => { listEl.innerHTML = cat.tracks.map((x) => {
     const a = keyName(x.sound?.keyIn || x.key), b = keyName(x.sound?.keyOut);
     return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(a || b)}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
   }).join("");
-  const rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li]));
+  rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li])); };
   let standing = "";
   function paintList() {
+    const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
+    visible = sorted(sk.findTracks(cat, q, sel).filter((x) => !mine || mine.has(x.id)));
+    if (!rows) { if (lib.closest("[hidden]")) return; build(); }
     const counts = sk.selectionCounts(cat, sel);
     $$("[data-mf]", filtersEl).forEach((b) => {
       const { mf, mv } = b.dataset, pressed = !!sel[mf]?.includes(mv), n = mf === "instrumental" ? sk.selectTracks(cat, { ...sel, instrumental: ["1"] }).length : counts[mf]?.[mv] ?? 0;
@@ -73,8 +77,6 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     });
     // a filter that is on says what it lets through, in place of its name
     groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(", ") : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
-    const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
-    visible = sorted(sk.findTracks(cat, q, sel).filter((x) => !mine || mine.has(x.id)));
     const now = new Set(visible.map((x) => x.id)), order = visible.map((x) => x.id).join();
     rows.forEach((li, id) => { li.hidden = !now.has(id); });
     if (order !== standing) { standing = order; listEl.append(...visible.map((x) => rows.get(x.id))); }
@@ -182,6 +184,8 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   window.KlangyOrder = () => visible.map((x) => x.id); // js/music.js: what comes after a piece that was picked
   return {
     readAddress,
+    /** The table is about to be seen. */
+    ready() { if (!rows) { build(); paintList(); } },
     visible: () => visible.map((x) => x.id),
     /** A link to a piece or a person, followed without loading the page. */
     go(href) {

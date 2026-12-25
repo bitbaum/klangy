@@ -1,4 +1,4 @@
-// The site keeps the visitor's hour, like the desktop keeps the sun: dawn, day, dusk or night,
+// The page keeps the visitor's hour: dawn, day, dusk or night,
 // from the real sun over the place guessed from the time zone. ?at=<ISO time> overrides it.
 // Runs in <head>, before the first paint, so the page never flashes the wrong light.
 (function theme() {
@@ -14,5 +14,4 @@
   const fixed = apply();
   // a page left open turns with the day; checked every five minutes, which is plenty for twilight
   if (!fixed) setInterval(apply, 300000);
-  addEventListener("klangy:place", apply); // another place, another light
 })();

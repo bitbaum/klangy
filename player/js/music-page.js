@@ -1,7 +1,7 @@
-// The player (index.html), an app in one window: a set from words, the catalogue with its filters, profiles,
-// and two decks. The desktop runs this same page in its own window of Tlonix, from its own disk.
-// What is heard here is the one player of js/music.js; only the decks are their own. What to play, in which order and how one piece gives way to the next is decided in
-// @bitbaum/soundkit; the measurements it uses are data/music-sound.json (tools/music/analyse.mjs).
+// The player (index.html), an app in one window. The desktop runs this same page in its own window of Tlonix, from its own disk.
+// What is heard here is the one player of js/music.js; only the records of Mix and Make are their own. What to play, in which
+// order and how one piece gives way to the next is decided in @bitbaum/soundkit; the measurements it uses are
+// data/music-sound.json (tools/music/analyse.mjs).
 onPage((signal) => {
   const stage = $("#music-stage");
   if (!stage || !window.KlangySound) return;
@@ -18,6 +18,8 @@ onPage((signal) => {
     opened();
   }
   let opened = () => {};
+  /** What nobody sees yet is done when the page has nothing else to do. */
+  const later = (fn) => { const go = () => { if (!signal.aborted) fn(); }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 600); };
   $$("[data-show]", app).forEach((b) => on(b, "click", () => open(b.dataset.show)));
   const C = window.KlangyCover;
 
@@ -62,6 +64,7 @@ onPage((signal) => {
       return { paint: () => { if (!drag) paint(); } };
     }
 
+    let library = null; // all the music as a table (js/library.js), further down
     // ---- now playing
     const posEl = $("#ms-pos"), durEl = $("#ms-dur");
     const bar = wave($("#ms-bar"), { track: () => P.track(), position: () => P.position(), duration: () => P.duration(), seek: (s) => P.seek(s),
@@ -156,7 +159,7 @@ onPage((signal) => {
       return r;
     }
     const onRecord = () => records.forEach((paint) => paint());
-    opened = onRecord;
+    opened = () => { onRecord(); if (app.dataset.now === "all") library?.ready(); };
     const map = record($("#atlas"), { feel: (name) => { askQ.value = word(name); hear(""); make(askQ.value); } });
     window.KlangyRecord = (host, o) => { const r = record(host, o); onRecord(); return r; }; // js/you.js
     const near = (x, take = 0) => map.atlas.around(x.id, { minutes: Number($("#ask-min").value), hidden: P.queue().hidden, take, cost: match.cost }).map((y) => y.id);
@@ -241,7 +244,7 @@ onPage((signal) => {
     on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    const library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown: () => paintStage() });
+    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown: () => paintStage() });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
       if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -309,7 +312,8 @@ onPage((signal) => {
     });
 
     if (!library.readAddress() && P.list().length) show({ name: t("Your set"), ids: P.list() }, false);
-    lists.paintKept(); lists.paintFor();
+    lists.paintKept();
+    later(lists.paintFor); later(library.ready);
     waiting.forEach((a) => window.roomAsks.push(a));
     $("#ma-langs").innerHTML = LOCALES.map(([code, name]) => `<a href="/${code === "en" ? "" : code}" lang="${code}"${code === LANG ? ' aria-current="page"' : ""}>${name}</a>`).join(" · ");
   }).catch((e) => window.reportError?.(e));
