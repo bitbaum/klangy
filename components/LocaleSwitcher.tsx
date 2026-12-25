@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { SiteLocaleSwitch } from "@bitbaum/sitekit/react";
 import { usePathname } from "@/i18n/navigation";
 import { languages, toLocale } from "@/i18n/routing";
@@ -11,16 +12,18 @@ import { languages, toLocale } from "@/i18n/routing";
  * A row of codes (langkit's LanguageSwitcher) overflowed there by 21px with
  * three languages. The languages themselves (names, lang tags) are langkit's.
  * Each choice is an hreflang link to the prefixed page and opens without
- * JavaScript; the proxy remembers the choice as for any prefixed URL.
+ * JavaScript; the proxy remembers the choice as for any prefixed URL. What
+ * stands behind the `?` goes along: signing in still leads back.
  */
 export function LocaleSwitcher({ label }: { label: string }) {
   const pathname = usePathname();
+  const query = useSearchParams().toString();
   const current = toLocale(useLocale());
   return (
     <SiteLocaleSwitch
       label={label}
       locales={languages.locales.map((locale) => ({
-        href: `/${locale}${pathname === "/" ? "" : pathname}`,
+        href: `/${locale}${pathname === "/" ? "" : pathname}${query && `?${query}`}`,
         label: languages.name(locale),
         hreflang: languages.html(locale).lang,
         current: locale === current,

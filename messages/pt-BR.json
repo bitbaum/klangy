@@ -1,0 +1,103 @@
+{
+  "Meta": {
+    "description": "{site}: diga o que você sente e ouça. Gravações livres, playlists, dois discos para mixar e um estúdio."
+  },
+  "Nav": {
+    "listen": "Ouvir",
+    "all": "Música",
+    "mix": "Mixar",
+    "make": "Criar",
+    "you": "Você",
+    "menu": "Menu",
+    "skip": "Ir para o conteúdo",
+    "label": "Navegação principal",
+    "account": "Sua conta",
+    "signIn": "Entrar",
+    "language": "Idioma",
+    "beta": "Beta"
+  },
+  "Footer": {
+    "label": "Sobre este site",
+    "changelog": "Novidades",
+    "roadmap": "O que vem a seguir",
+    "journal": "Diário",
+    "source": "Código-fonte",
+    "note": "Cada gravação daqui pode ser compartilhada, e o código é aberto."
+  },
+  "Records": {
+    "changelog": "Novidades",
+    "roadmap": "O que vem a seguir",
+    "home": "A música",
+    "profile": "Novidades e o que vem a seguir",
+    "beta": "Beta: funciona e muda quase todo dia.",
+    "source": "Em inglês, com as palavras em que foi escrito.",
+    "progress": "feito",
+    "since": "Desde",
+    "partOf": "Parte de",
+    "trail": "Passos",
+    "done": "Feito",
+    "open": "Ainda não",
+    "now": "Agora",
+    "next": "Depois",
+    "later": "Mais adiante",
+    "added": "Novo",
+    "changed": "Mudou",
+    "fixed": "Corrigido"
+  },
+  "Auth": {
+    "signIn": "Entrar",
+    "signInSecond": "e suas playlists estão aqui.",
+    "signInLead": "Elas acompanham você em cada dispositivo. Tudo aqui também funciona sem conta.",
+    "signUp": "Criar uma conta",
+    "signUpSecond": "e guardar o que você ama.",
+    "signUpLead": "Não precisa do seu nome real. Suas playlists acompanham você em cada dispositivo.",
+    "unavailable": "As contas ainda não estão ativadas neste site. Tudo o que não precisa de conta continua funcionando.",
+    "backHome": "Voltar à música"
+  },
+  "Account": {
+    "title": "Sua conta"
+  },
+  "OwnModel": {
+    "title": "Seu próprio modelo",
+    "lede": "Use o modelo mais forte a que você tem acesso. Sua chave é conferida com o provedor, guardada criptografada e nunca mais mostrada.",
+    "savedAs": "{model} com sua chave {hint}.",
+    "remove": "Remover a chave",
+    "unavailable": "Guardar sua própria chave ainda não está ativado neste site.",
+    "provider": "Provedor",
+    "getKey": "Obter uma chave em {provider}",
+    "key": "Chave de API",
+    "checking": "Conferindo a chave…",
+    "couldNotCheck": "Não foi possível conferir a chave agora. Tente de novo em um momento.",
+    "model": "Modelo",
+    "save": "Salvar",
+    "errors": {
+      "model": "Com essa chave não dá para usar este modelo. Escolha um da lista.",
+      "save": "Não foi possível salvar a chave. Confira-a e tente de novo."
+    }
+  },
+  "Mail": {
+    "verify": {
+      "subject": "Confirme seu e-mail para {site}",
+      "lead": "Confirme este endereço para terminar de criar sua conta em {site}.",
+      "action": "Confirmar meu e-mail"
+    },
+    "magicLink": {
+      "subject": "Seu link para entrar em {site}",
+      "lead": "Use este link para entrar em {site}. Ele funciona uma vez, por 10 minutos.",
+      "action": "Entrar"
+    },
+    "reset": {
+      "subject": "Redefinir sua senha de {site}",
+      "lead": "Alguém pediu para redefinir a senha da sua conta em {site}.",
+      "action": "Escolher uma nova senha"
+    },
+    "ignore": "Se não foi você, ignore este e-mail: nada muda.",
+    "code": "Em outro dispositivo? Digite este código na página em que você pediu o link: {code}"
+  },
+  "Journal": {
+    "title": "Diário",
+    "lead": "Notas, decisões e novidades de quem faz este produto.",
+    "empty": "Ainda não há nada publicado.",
+    "back": "Voltar ao diário"
+  }
+}

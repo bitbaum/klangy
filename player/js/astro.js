@@ -110,11 +110,10 @@ function guessPlace() {
   return (placed = known ? { lat: known[0], lon: known[1] } : { lat: 0, lon: -std / 4 });
 }
 
-// The moment the page shows: now, or ?at=<ISO time> for pictures and tests.
-function siteMoment() {
-  const p = new URLSearchParams(location.search).get("at"), d = p ? new Date(p) : null;
-  return d && !isNaN(d) ? { date: d, fixed: true } : { date: new Date(), fixed: false };
-}
+// The moment the page shows: now, or ?at=<ISO time> for pictures and tests, read once: the address changes as one goes
+// from page to page.
+const AT = (() => { const p = new URLSearchParams(location.search).get("at"), d = p ? new Date(p) : null; return d && !isNaN(d) ? d : null; })();
+const siteMoment = () => (AT ? { date: AT, fixed: true } : { date: new Date(), fixed: false });
 
 // dawn / day / dusk / night, by the real sun over the guessed place: the same rule the desktop's colour schemes use.
 function phaseAt(date, place) {

@@ -508,7 +508,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   return {
     booth: B,
     /** What is on the screen, for whoever helps (js/guide.js). */
-    now: () => ({ left: B.side(0).track?.title ?? "", right: B.side(1).track?.title ?? "", next: advice() }),
+    // what a model is told about the two records (js/guide.js), in English whatever the page speaks
+    now: () => { const on = (i) => { const p = B.side(i).track; return p ? `${p.title} (${p.composer}), ${B.state(i).playing ? "playing" : "stopped"}`.slice(0, 200) : ""; }; return { left: on(0), right: on(1), next: advice() }; },
     sounding: () => B.sounding(),
     stop: () => B.stop(),
     /** A piece from elsewhere in the app: beside what plays, or as the first one. */

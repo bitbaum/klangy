@@ -4,8 +4,10 @@ Say what you feel and hear it. A music app for the web, at
 <https://klangy.orangecat.ch>. Beta: running, not finished.
 
 - **Listen.** Write "something melancholic for a rainy night, no singing", or
-  press a feeling, and a set is put together. Every offer says why it is there.
-- **Playlists.** Drag, rename, copy, undo, best order, pieces that would fit.
+  touch the record: every light on it is a piece, in the colour of its feeling.
+  A set is put together, and every offer says why it is there.
+- **All music.** One table to sort and filter, a page for every piece and
+  person, playlists to drag, rename, undo and bring into the best order.
 - **Mix.** Two records to touch. Put one on and it says what goes with it and
   why; the second is made to fit. Pads, a sentence under each record, a keyboard,
   a controller, or it mixes by itself.
@@ -22,7 +24,7 @@ domain, CC0, CC BY or CC BY-SA, each with its source: `player/audio/CREDITS.txt`
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | [`@bitbaum/soundkit`](https://github.com/bitbaum/kits/tree/main/packages/soundkit) | The engine: sets, likeness, taste, mixing, the studio. Improve it there |
 | `player/`                                                                          | The app a person sees: static files, five languages, no framework       |
-| `app/`, `lib/`                                                                     | The server around it: accounts, health, security headers                |
+| `app/`, `lib/`                                                                     | The server around it: accounts, what is new, health, security headers   |
 | `scripts/stage.mjs`                                                                | Puts `player/` and the two packages it uses into `public/`              |
 | `scripts/look.mjs`                                                                 | Opens the player in a real browser and says what is cut off or faint    |
 

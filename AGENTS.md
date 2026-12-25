@@ -101,8 +101,8 @@ Repo-only notes live below this line.
 role:grant` changes it. People may be pseudonymous: never require a real name.
 - Rate limits are limitkit, keyed on the proxy's hop (`lib/limits.ts`). Never
   key on the first `X-Forwarded-For` entry.
-- Every string a reader sees is in `messages/en.json`, `de.json`, `fr.json`;
-  `pnpm run check:messages` (`langkit check`, part of `verify`) fails on a
+- Every string on the pages beside the player is in `messages/`, in the player's
+  five languages (`i18n/routing.ts`); `pnpm run check:messages` (`langkit check`, part of `verify`) fails on a
   missing, extra or empty key, a dropped `{argument}` or `<tag>`, a plural
   without a form the language needs, or a ß in German. German uses Swiss spelling (ss,
   never ß). Link with `@/i18n/navigation`, never `next/link`.
@@ -111,9 +111,16 @@ role:grant` changes it. People may be pseudonymous: never require a real name.
   destructive ones.
 - The model call is `@bitbaum/ai-kit` `complete()` (`lib/ai.ts`). No vendor
   SDK, no hand-rolled fetch to a model, no pinned model id.
-- `ROADMAP.md` and `CHANGELOG.md` are the public record; Loki's fleet map
-  ingests them and `/roadmap` and `/changelog` render the map. A user-facing
-  change adds a changelog line in the same pull request.
+- `ROADMAP.md` and `CHANGELOG.md` are the public record: "What comes next" and
+  "What is new" are drawn from them (`lib/records.ts`), and Loki reads the same
+  files for the fleet's map. A user-facing change adds an entry in the same pull
+  request, under the day it ships (`## 2026-12-25`; without a date it is not
+  shown), and opens with what it is in bold.
+- **Colours, sizes and faces are `player/css/tokens.css`**, once, for the player
+  and for the pages beside it: `app/globals.css` only gives them the names the
+  shared components read, `scripts/record.mjs` draws the record with them. The
+  hour comes from `player/js/theme.js` on every page (`?at=<ISO time>` shows
+  another one).
 - Every secret the app reads is named in `.env.example`.
 
 For shared authentication behavior, fix the source in `@bitbaum/accountkit`,

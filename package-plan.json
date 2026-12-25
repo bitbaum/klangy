@@ -23,7 +23,7 @@
       ]
     },
     "publishing": {
-      "package": "bip-kit",
+      "package": "@bitbaum/bip-kit",
       "surfaces": [
         "app/[locale]/roadmap/page.tsx",
         "app/[locale]/changelog/page.tsx",

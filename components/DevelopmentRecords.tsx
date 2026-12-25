@@ -1,33 +1,15 @@
-import { DevelopmentPage } from "bip-kit/react";
+import { DevelopmentPage } from "@bitbaum/bip-kit/react";
 import { getTranslations } from "next-intl/server";
-import { link, notice, shell } from "@/components/ui";
 import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { loadDevelopment } from "@/lib/fleet";
+import { playerHome } from "@/lib/player";
+import { development } from "@/lib/records";
 import { ROUTES } from "@/lib/routes";
-import { FLEET_PROFILE_URL, SITE } from "@/lib/site";
-
-const LABELS = [
-  "roadmap",
-  "changelog",
-  "home",
-  "profile",
-  "beta",
-  "source",
-  "unavailable",
-  "emptyRoadmap",
-  "emptyChangelog",
-  "progress",
-  "target",
-] as const;
 
 /**
- * The roadmap or the changelog: bip-kit's renderer over the fleet map's copy
- * of this repository's ROADMAP.md / CHANGELOG.md (lib/fleet.ts). Labels are
- * translated; the records are the operator's own words, left as written.
- *
- * When the map has nothing for this product, the page still leads somewhere:
- * the file itself, on GitHub.
+ * What is new, or what comes next: bip-kit's renderer over this repository's own
+ * two files (lib/records.ts). The labels are translated; the records are left in
+ * the words they were written in.
  */
 export async function DevelopmentRecords({
   section,
@@ -37,34 +19,34 @@ export async function DevelopmentRecords({
   locale: Locale;
 }) {
   const t = await getTranslations("Records");
-  const found = await loadDevelopment();
-  // A product the map has heard of but not yet read has empty records. "Nothing has
-  // changed yet" would be untrue of it, so it is treated as not known, and the page
-  // points at the file.
-  const development = found && (found.roadmap.length || found.changelog.length) ? found : null;
-  const at = (href: string) => getPathname({ href, locale });
-  const file = section === "roadmap" ? "ROADMAP.md" : "CHANGELOG.md";
-
+  const day = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" });
   return (
-    <div className={`${shell} py-10 sm:py-14`}>
-      <p className="mb-6 text-sm text-fg-secondary">{t("englishOnly")}</p>
-      <DevelopmentPage
-        profile={development}
-        section={section}
-        homeHref={at(ROUTES.home)}
-        roadmapHref={at(ROUTES.roadmap)}
-        changelogHref={at(ROUTES.changelog)}
-        profileHref={FLEET_PROFILE_URL}
-        labels={Object.fromEntries(LABELS.map((key) => [key, t(key)]))}
-      />
-      {!development && (
-        <p className={`${notice} mt-8`}>
-          {t("readFile")}{" "}
-          <a href={`${SITE.repo}/blob/main/${file}`} className={link}>
-            {file}
-          </a>
-        </p>
-      )}
-    </div>
+    <DevelopmentPage
+      profile={development()}
+      section={section}
+      homeHref={playerHome(locale)}
+      roadmapHref={getPathname({ href: ROUTES.roadmap, locale })}
+      changelogHref={getPathname({ href: ROUTES.changelog, locale })}
+      formatDate={(date) => day.format(new Date(date))}
+      labels={{
+        roadmap: t("roadmap"),
+        changelog: t("changelog"),
+        home: t("home"),
+        profile: t("profile"),
+        beta: t("beta"),
+        source: t("source"),
+        progress: t("progress"),
+      }}
+      linkLabels={{
+        deliveredIn: t("since"),
+        advances: t("partOf"),
+        trail: t("trail"),
+        stepDone: t("done"),
+        stepOpen: t("open"),
+      }}
+      // the words of ROADMAP.md's and CHANGELOG.md's own headings
+      statusLabels={{ "in progress": t("now"), planned: t("next"), later: t("later") }}
+      headingLabels={{ Added: t("added"), Changed: t("changed"), Fixed: t("fixed") }}
+    />
   );
 }

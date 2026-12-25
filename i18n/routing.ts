@@ -9,7 +9,10 @@ import { defineRouting } from "next-intl/routing";
  * English is the source every translation is made from. German follows Swiss
  * spelling (ss, never ß); `langkit check` in `verify` enforces it.
  */
-export const languages = defineLanguages({ locales: ["en", "de", "fr"], defaultLocale: "en" });
+export const languages = defineLanguages({
+  locales: ["en", "de", "fr", "es", "pt-BR"],
+  defaultLocale: "en",
+});
 
 export const locales = languages.locales;
 export type Locale = (typeof locales)[number];

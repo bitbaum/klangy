@@ -8,20 +8,41 @@ onPage((signal) => {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   // on the desktop the page comes from this computer; a link for somebody else must lead to the site
   const SITE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? "https://klangy.orangecat.ch/" : document.baseURI;
-  const app = $("#ma");
-  function open(name) {
+  const app = $("#ma"), main = $("#main");
+
+  // ---- where one is. Every page of the app has an address: a link opens it, and "back" goes to the page before, as far down
+  // as one had read. A piece, a person and what is chosen in All music have theirs from js/library.js.
+  const PLACES = { listen: "", all: "#all", decks: "#mix", make: "#make", you: "#you", about: "#about" };
+  const root = OWN_PAGES ? HOME.replace(/(.)\/$/, "$1") : location.pathname;
+  const titled = (words) => { document.title = `${words} · Klangy`; };
+  function step(address) {
+    history.replaceState({ y: main.scrollTop }, "");
+    history.pushState(null, "", address);
+  }
+  /** The page that the address names. */
+  const placeAt = () => Object.keys(PLACES).find((v) => PLACES[v] && PLACES[v] === location.hash) || (new URLSearchParams(location.search).get("made") ? "make" : "listen");
+  /** `there`: the address says so already (at the start, "back", a link), so it is no new step. */
+  function open(name, there) {
     if (app.dataset.now === name) return;
+    if (!there) step(name === "all" && library ? library.address() : root + PLACES[name]);
+    titled($(`.ma-tabs [data-show="${name}"]`).textContent.trim());
     app.dataset.now = name;
     $$("[data-view]", app).forEach((v) => { v.hidden = v.dataset.view !== name; });
     $$("[data-show]", app).forEach((b) => { if (b.dataset.show === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
-    $("#main").scrollTop = 0;
+    main.scrollTop = 0;
     opened();
   }
   let opened = () => {};
   /** What nobody sees yet is done when the page has nothing else to do. */
   const later = (fn) => { const go = () => { if (!signal.aborted) fn(); }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else setTimeout(go, 600); };
-  $$("[data-show]", app).forEach((b) => on(b, "click", () => open(b.dataset.show)));
+  // the menu leads to the page itself: to the list from a piece in it, and to its beginning from further down
+  $$("[data-show]", app).forEach((b) => on(b, "click", () => {
+    const name = b.dataset.show, here = app.dataset.now === name;
+    if (name === "all" && library) library.list(); else open(name);
+    if (here) main.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }));
   const C = window.KlangyCover;
+  let library = null; // all the music as a table (js/library.js), further down
 
   window.KlangySound.ready.then(({ P, sk, cat, audio, word, licence, clock, taste, rec, moment }) => {
     if (signal.aborted) return;
@@ -64,7 +85,6 @@ onPage((signal) => {
       return { paint: () => { if (!drag) paint(); } };
     }
 
-    let library = null; // all the music as a table (js/library.js), further down
     // ---- now playing
     const posEl = $("#ms-pos"), durEl = $("#ms-dur");
     const bar = wave($("#ms-bar"), { track: () => P.track(), position: () => P.position(), duration: () => P.duration(), seek: (s) => P.seek(s),
@@ -244,7 +264,8 @@ onPage((signal) => {
     on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown: () => paintStage() });
+    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown: () => paintStage(), step, titled, root, placeAt });
+    on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
       if (a && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -311,7 +332,8 @@ onPage((signal) => {
       if (audio.readyState > 0) P.seek(at); else audio.addEventListener("loadedmetadata", () => P.seek(at), { once: true });
     });
 
-    if (!library.readAddress() && P.list().length) show({ name: t("Your set"), ids: P.list() }, false);
+    if (P.list().length) show({ name: t("Your set"), ids: P.list() }, false);
+    library.readAddress();
     lists.paintKept();
     later(lists.paintFor); later(library.ready);
     waiting.forEach((a) => window.roomAsks.push(a));

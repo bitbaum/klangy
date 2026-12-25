@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown }) {
+window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown, step, titled, root, placeAt }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -123,13 +123,14 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   // ---- the page of a piece or of a person: words on the left, on the right the record with what they are about
   const prof = $("#mprofile"), head = $("#prof-head"), rest = $("#prof-rest");
   let map = null, face = null;
-  const back = `<a class="prof-back" href="${OWN_PAGES ? HOME : "?"}" data-go="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 7-5 5 5 5"/></svg>${esc(t("All music"))}</a>`;
+  const back = `<a class="prof-back" href="${root}#all" data-go="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 7-5 5 5 5"/></svg>${esc(t("All music"))}</a>`;
   const heardOf = (x) => { const h = taste.all()[x.id]; return h?.n ? (h.n === 1 ? t("Heard once") : t("Heard {n} times", { n: h.n })) : t("Not heard yet"); };
   const facts = (list) => `<p class="prof-facts">${list.filter(Boolean).map(esc).join(" · ")}</p>`;
   function paintProfile() {
     const x = byId.get(view.piece), a = x ? null : people.get(view.artist);
     prof.hidden = !x && !a;
     lib.hidden = !!x; lib.classList.toggle("of-one", !!a);
+    if ($("#ma").dataset.now === "all") titled(x ? `${x.title} – ${x.composer}` : a ? a.name : t("All music"));
     if (prof.hidden) return;
     map ??= record($("#prof-atlas"), { stay: true, way: false, face: () => face, feel: (name) => { view = {}; sel = { vibe: [name] }; q = qEl.value = ""; writeAddress(true); paintProfile(); paintList(); } });
     if (x) {
@@ -158,42 +159,46 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   }
 
   // ---- the address: a piece and a person have their own, the filters are kept in it
-  function readAddress() {
+  /** `again`: one has gone back or forward, so the set that lies on the table stays there as it is. */
+  function readAddress(again) {
     const p = new URLSearchParams(location.search), raw = {};
     for (const f of [...FIELDS.map((x) => x[0]), "instrumental"]) { const v = p.get(f); if (v) raw[f] = v.split(","); }
     sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q;
     view = pageAt(location.href);
-    const shared = sk.setFromParams(p, cat);
+    const shared = !again && sk.setFromParams(p, cat);
     if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
-    else if (view.piece || view.artist || q || sk.isNarrowed(sel)) open("all");
+    else open(view.piece || view.artist || q || sk.isNarrowed(sel) ? "all" : placeAt(), true);
     paintList(); paintProfile(); onShown();
-    return shared;
   }
-  function writeAddress(push) {
+  function address() {
     const p = new URLSearchParams();
     for (const [f, v] of Object.entries(sel)) if (v?.length) p.set(f, v.join(","));
     if (q) p.set("q", q);
-    const own = view.piece ? pageOf("piece", view.piece) : view.artist ? pageOf("by", view.artist) : "";
+    const own = !OWN_PAGES ? "" : view.piece ? pageOf("piece", view.piece) : view.artist ? pageOf("by", view.artist) : "";
     if (!OWN_PAGES) for (const [k, v] of Object.entries(view)) if (v) p.set(k, v);
-    history[push ? "pushState" : "replaceState"](history.state, "", `${OWN_PAGES ? own || HOME.replace(/(.)\/$/, "$1") : location.pathname}${p.size ? `?${p}` : ""}`);
+    return `${own || root}${p.size ? `?${p}` : own ? "" : "#all"}`;
   }
+  const writeAddress = (push) => (push ? step(address()) : history.replaceState(history.state, "", address()));
   on(filtersEl, "click", (e) => { const b = e.target.closest("[data-mf]"); if (b) { sel = sk.toggle(sel, b.dataset.mf, b.dataset.mv); writeAddress(false); paintList(); } });
   on(qEl, "input", () => { q = qEl.value.trim(); writeAddress(false); paintList(); });
   on($("#ms-clear"), "click", () => { sel = {}; q = qEl.value = ""; writeAddress(true); paintList(); });
-  addEventListener("popstate", () => readAddress(), { signal });
+  /** A link to a piece, a person or the table, followed without loading the page. */
+  function go(href) {
+    view = pageAt(href); face = null;
+    if (view.artist) { sel = {}; q = qEl.value = ""; }
+    writeAddress(true); open("all", true); paintList(); paintProfile(); onShown();
+    $("#main").scrollTop = 0;
+    if (!prof.hidden) $("h3", prof).focus({ preventScroll: true });
+  }
   window.KlangyOrder = () => visible.map((x) => x.id); // js/music.js: what comes after a piece that was picked
   return {
     readAddress,
     /** The table is about to be seen. */
     ready() { if (!rows) { build(); paintList(); } },
     visible: () => visible.map((x) => x.id),
-    /** A link to a piece or a person, followed without loading the page. */
-    go(href) {
-      view = pageAt(href); face = null;
-      if (view.artist) { sel = {}; q = qEl.value = ""; }
-      open("all"); writeAddress(true); paintList(); paintProfile(); onShown();
-      $("#main").scrollTop = 0;
-      if (!prof.hidden) $("h3", prof).focus({ preventScroll: true });
-    },
+    address,
+    /** The table itself, also from the page of a piece or a person; what was chosen in it stays. */
+    list() { if (view.piece || view.artist) go(root); else open("all"); },
+    go,
   };
 };

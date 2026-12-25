@@ -10,6 +10,7 @@ import { isDeliverable, signInMethods } from "@/lib/auth/methods";
 import { getAuth } from "@/lib/auth/server";
 import { getSession } from "@/lib/auth/session";
 import { mailConfigured } from "@/lib/mail";
+import { playerHome } from "@/lib/player";
 import { ROUTES } from "@/lib/routes";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -45,7 +46,7 @@ export default async function AccountPage({ params }: Props) {
 
   return (
     <div className={`${shell} grid gap-8 py-12 sm:py-16`}>
-      <h1 className="text-3xl font-semibold">{t("title")}</h1>
+      <h1 className="said">{t("title")}</h1>
       <AccountPanel
         user={{
           name: user.name ?? "",
@@ -57,7 +58,7 @@ export default async function AccountPage({ params }: Props) {
         linked={accounts.map((a) => a.providerId)}
         methods={signInMethods(process.env, mailConfigured())}
         accountPath={`/${locale}${ROUTES.account}`}
-        homePath={`/${locale}`}
+        homePath={playerHome(locale)}
       />
       <OwnModelSettings />
     </div>

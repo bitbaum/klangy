@@ -2,12 +2,12 @@
    Colours, type and the parts it shares with the site come from style.css. */
 html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ma-body::before { display: none; }
-.mpill, .mlib { display: none !important; } /* the site's small player: here the bar below is the player */
 .ma { position: fixed; inset: 0; display: grid; grid-template: minmax(0, 1fr) auto / calc(13.5rem + env(safe-area-inset-left, 0px)) minmax(0, 1fr); grid-template-areas: "nav main" "bar bar"; background: var(--color-ground); }
 .ma [hidden] { display: none !important; }
 .ma-nav { grid-area: nav; min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1.5rem; padding: 1.25rem 0.75rem 1.25rem max(0.75rem, env(safe-area-inset-left, 0px)); border-inline-end: 1px solid var(--color-line); }
 .ma-home { display: flex; align-items: center; gap: 0.65rem; padding: 0 0.6rem; color: var(--color-text); text-decoration: none; font: 400 var(--step-0)/1.2 var(--font-serif); font-style: italic; }
 .ma-home img { width: 1.75rem; height: 1.75rem; }
+.ma-home small { margin-inline-start: 0.2rem; font: 400 0.75rem/1 var(--font-sans); color: var(--color-text-muted); }
 .ma-tabs { display: grid; gap: 0.15rem; }
 .ma-tabs button { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; padding: 0 0.7rem; border: 0; border-radius: var(--radius-small); background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1.2 var(--font-sans); text-align: start; cursor: pointer; }
 .ma-tabs .ic, .ma-ic .ic { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

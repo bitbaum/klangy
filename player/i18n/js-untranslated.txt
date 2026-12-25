@@ -18,7 +18,6 @@ js/music.js: low whistle
 js/music.js: string orchestra
 js/music.js: string quartet
 js/music.js: wind band
-js/sky.js: h1, p, .btn, form, .atl, ol
 js/studio.js: Cut up
 js/studio.js: Other side
 js/studio.js: ambient drift
