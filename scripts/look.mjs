@@ -336,7 +336,8 @@ function lookAround(finger) {
     const y = r.top + r.height / 2;
     for (let p = e; p && p !== document.body; p = p.parentElement) {
       const { display, overflowX, overflowY } = getComputedStyle(p);
-      if (/contents|inline$/.test(display) || overflowX + overflowY === "visiblevisible") continue;
+      if (display === "contents" || display === "inline") continue; // it has no box to cut with
+      if (overflowX === "visible" && overflowY === "visible") continue;
       const box = p.getBoundingClientRect(); // what ends in …, or is scrolled away, is not there
       if (y < box.top || y > box.bottom) return false;
       [left, right] = [Math.max(left, box.left), Math.min(right, box.right)];

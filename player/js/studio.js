@@ -457,7 +457,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     try {
       const r = await fetch(new URL("/api/made", location.origin), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ project: p }), signal });
       if (!r.ok) throw r.status === 429 ? mine(t("That is many links for one hour. Try again later.")) : new Error(`made ${r.status}`);
-      const to = `${location.origin}${HOME}?made=${(await r.json()).id}`;
+      const to = `${WEB}${HOME}?made=${(await r.json()).id}`;
       say(); return to;
     } catch (e) { fail(e); return ""; }
   }

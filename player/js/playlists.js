@@ -1,7 +1,7 @@
 // The playlists of Klangy and what it offers: made by hand or from words, put in order by dragging, kept in
 // this browser. js/music-page.js calls it with what it knows. What fits, what is close to what a person likes and which
 // order is best is decided in @bitbaum/soundkit (taste, match); here it only gets a face.
-window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint }) {
+window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint }) {
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const local = (() => { try { return localStorage; } catch { return null; } })();
   // every write is told to the page, so js/sync.js can take it to a person's other devices
@@ -141,7 +141,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   on($("#mset-delete"), "click", () => { shut(); const id = set.kept, name = set.name; change(null, t("“{name}” is deleted.", { name }), () => kept.remove(id)); });
   on($("#mset-link"), "click", async (e) => {
     // the name of a set made from words may be private, so a link carries only the pieces
-    const u = new URL(SITE);
+    const u = new URL(HOME, WEB);
     u.search = sk.setToParams({ name: "", ids: set.ids });
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(u.href); b.textContent = t("Copied"); } catch { b.textContent = t("Could not copy"); }

@@ -7,7 +7,6 @@ onPage((signal) => {
   if (!stage || !window.KlangySound) return;
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   // on the desktop the page comes from this computer; a link for somebody else must lead to the site
-  const SITE = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? "https://klangy.orangecat.ch/" : document.baseURI;
   const app = $("#ma"), main = $("#main");
 
   // ---- where one is. Every page of the app has an address: a link opens it, and "back" goes to the page before, as far down
@@ -170,7 +169,7 @@ onPage((signal) => {
       if (!heard.length && !aName) out.push(t("So it chose for the hour."));
       return out.join(" ");
     }
-    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
+    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
     // ---- all the music on one record (js/atlas.js)
     const records = [];
