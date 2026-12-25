@@ -1,5 +1,6 @@
 # Words in scripts not yet written as t("..."): what a language other than English would still show in English.
 # tools/i18n/build.py --check fails on a sentence not in this list; the list may only shrink.
+js/library.js: btn small
 js/make.js: .mk-nums button, .mk-out button, .corner
 js/make.js: button, input
 js/make.js: deep house
@@ -9,21 +10,15 @@ js/make.js: lo-fi beats
 js/make.js: melodic electronica
 js/make.js: night garage
 js/make.js: px px
-js/molecules-data.js: a turn of DNA
-js/molecules.js: main section
 js/music-page.js: deep house
-js/music.js: .ml-list section
 js/music.js: Early music
 js/music.js: bamboo flute
 js/music.js: bamboo xylophone
-js/music.js: input, select, textarea
 js/music.js: low whistle
 js/music.js: string orchestra
 js/music.js: string quartet
 js/music.js: wind band
-js/sky.js: .sky-wx canvas
-js/sky.js: a, button, input, .dock
-js/sky.js: p, h1, h2, h3, h4, h5, h6, li, dt, dd, a, button, summary, input, select, textarea, label, img, svg,
+js/sky.js: h1, p, .btn, form, .atl, ol
 js/studio.js: Cut up
 js/studio.js: Other side
 js/studio.js: ambient drift

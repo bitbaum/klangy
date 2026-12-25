@@ -4,6 +4,7 @@
 //   pnpm run stage && pnpm run look             public/, as it is on this computer
 //   pnpm run look --pictures DIR                and keeps a picture of everything it saw
 //   pnpm run look --only mix --sizes 390x844    one part of it: listen, day, mix, make
+//   pnpm run look --languages de,fr             two of the five languages
 //   pnpm run look --site https://klangy.orangecat.ch
 //
 // CHROME names the browser (google-chrome if it does not). The recordings are not in this
@@ -28,6 +29,8 @@ const option = (name) => {
 };
 const pictures = option("pictures");
 const only = option("only")?.split(",");
+const languages =
+  option("languages")?.split(",") ?? (option("sizes") ? ["en"] : ["en", "de", "fr", "es", "pt-BR"]);
 const say = (line) => process.stdout.write(`${line}\n`);
 const nap = (ms) => new Promise((done) => setTimeout(done, ms));
 
@@ -132,6 +135,7 @@ const browser = spawn(
     "--no-first-run",
     "--mute-audio",
     "--disable-gpu",
+    ...(process.env.CI ? ["--no-sandbox"] : []), // only our own page is opened there
     "--autoplay-policy=no-user-gesture-required",
     `--user-data-dir=${profile}`,
     "--remote-debugging-port=0",
@@ -234,6 +238,11 @@ async function openTab() {
     );
   tab.close = () => socket.close();
   for (const domain of ["Page", "Runtime", "Log"]) await tab.send(`${domain}.enable`);
+  // a colour that is still on its way would be measured half way there
+  const still = `const still = new CSSStyleSheet();
+    still.replaceSync("*, *::before, *::after { transition: none !important; }");
+    document.adoptedStyleSheets = [still];`;
+  await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: still });
   return tab;
 }
 
@@ -334,35 +343,31 @@ function wordsInSight() {
     if (pointerEvents === "none") document.head.append(solid); // a finger goes through, an eye not
     range.selectNodeContents(node);
     const points = [];
+    let asked = 0;
     for (const line of range.getClientRects()) {
       if (line.width < 3 || line.height < 6) continue;
       for (let i = 0; i < 48; i++) {
         const x = Math.round(line.left + ((i % 12) + 0.5) * (line.width / 12));
         const y = Math.round(line.top + (Math.floor(i / 12) + 0.5) * (line.height / 4));
         if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+        asked++;
         if (e.contains(document.elementFromPoint(x, y))) points.push([x, y]); // nothing lies over it
       }
     }
     solid.remove();
-    if (points.length < 12) continue;
+    if (points.length < 12 || points.length < asked / 2) continue; // half under something else
     const words = node.data.replace(/\s+/g, " ").trim().slice(0, 32);
     found.push({ words, color, strength, need: large ? 3 : 4.5, points });
   }
   return found;
 }
-/** Takes the words off the page. */
-function wordsOff() {
+/** Takes the words off the page, or puts them back. */
+function words(on) {
+  document.getElementById("wordless")?.remove();
+  if (on) return;
   const s = Object.assign(document.createElement("style"), { id: "wordless" });
-  s.textContent = `*, *::before, *::after { transition: none !important; }
-    *, *::before, *::after, *::placeholder { color: transparent !important; }`;
+  s.textContent = "*, *::before, *::after, *::placeholder { color: transparent !important; }";
   document.head.append(s);
-}
-/** Puts them back, at once: a colour that comes back slowly would be measured half way. */
-function wordsOn() {
-  const s = document.getElementById("wordless");
-  s.textContent = "*, *::before, *::after { transition: none !important; }";
-  document.body.getBoundingClientRect();
-  s.remove();
 }
 /** Runs in the page, with a picture of it without words: which of them hardly differ from it? */
 async function hardToRead(picture, found) {
@@ -413,7 +418,7 @@ async function look(tab, state, sizes) {
       mobile: width < 700,
     });
     tab.where = `${state} at ${width}x${height}`;
-    await nap(180); // the records are drawn again for the new size
+    await nap(300); // the records and the sky are drawn again for the new size
     const seen = await tab.run(lookAround, width < 700 || height < 500);
     const picture = async () =>
       (await tab.send("Page.captureScreenshot", { format: "png" })).result.data;
@@ -421,11 +426,11 @@ async function look(tab, state, sizes) {
       const file = `${state.replaceAll(/\W+/g, "-")}-${width}x${height}.png`;
       await writeFile(join(pictures, file), Buffer.from(await picture(), "base64"));
     }
-    const words = await tab.run(wordsInSight);
-    await tab.run(wordsOff);
+    const found = await tab.run(wordsInSight);
+    await tab.run(words, false);
     const bare = await picture();
-    await tab.run(wordsOn);
-    for (const what of [...seen, ...(await tab.run(hardToRead, bare, words))]) tab.fault(what);
+    await tab.run(words, true);
+    for (const what of [...seen, ...(await tab.run(hardToRead, bare, found))]) tab.fault(what);
     looks++;
   }
 }
@@ -435,12 +440,19 @@ async function visit(language, part, sizes) {
   const tab = await openTab();
   const { press, until, write } = tab;
   const see = (state) => look(tab, `${language} ${state}`, sizes);
+  // what hangs from a page that has been seen at every size
+  const seeToo = (state) =>
+    look(
+      tab,
+      `${language} ${state}`,
+      sizes.filter((s) => sizes === TIGHT || option("sizes") || TIGHT.includes(s)),
+    );
   const open = async (view, hour = HOUR.night) => {
     tab.where = `${language} ${view}`;
     const page = language === "en" ? "/" : `/${language}/`;
     await tab.send("Page.navigate", { url: `${site}${page}?at=${hour}` });
     await nap(300);
-    await until(`.ma[data-now] [data-row]`);
+    await until("#mfor-list > li"); // what waits for a quiet moment is there too
     await press(`[data-show="${view}"]`);
     await nap(700);
   };
@@ -452,28 +464,28 @@ async function visit(language, part, sizes) {
     await see(`${by}listen`);
     await write("#ask-q", "Chopin");
     await until("#ask-finds [data-find]");
-    await see(`${by}listen, names while one types`);
+    await seeToo(`${by}listen, names while one types`);
     await write("#ask-q", "a rainy night");
     await tab.run(() => document.querySelector("#ask").requestSubmit());
     await until("#mset:not([hidden]) .mset-item");
     await nap(1200);
     await see(`${by}listen, a set is on`);
     await press("#mset-more summary");
-    await see(`${by}listen, what one can do with a set`);
+    await seeToo(`${by}listen, what one can do with a set`);
     await press('[data-show="all"]');
     await see(`${by}all music`);
     await press("#ms-filters summary @ 2");
-    await see(`${by}all music, a filter`);
+    await seeToo(`${by}all music, a filter`);
     await press(".mtrack-src");
     await nap(900);
     await see(`${by}a piece`);
     await press(".prof-by a");
     await nap(500);
-    await see(`${by}a person`);
-    for (const view of ["you", "about"]) {
-      await press(`[data-show="${view}"]`);
-      await see(`${by}${view}`);
-    }
+    await seeToo(`${by}a person`);
+    await press('[data-show="you"]');
+    await see(`${by}you`);
+    await press('[data-show="about"]');
+    await seeToo(`${by}about`);
   }
   if (part === "mix") {
     await open("decks");
@@ -526,18 +538,20 @@ async function visit(language, part, sizes) {
 
 const started = performance.now();
 const limit = setTimeout(() => {
-  say("look: gave up after five minutes");
+  say("look: gave up after ten minutes");
   browser.kill();
   process.exit(1);
-}, 300_000);
+}, 600_000);
 if (pictures) mkdirSync(pictures, { recursive: true });
 const broken = [];
 const visits = [];
 for (const part of ["mix", "listen", "make", "day"]) {
   if (only && !only.includes(part)) continue;
-  visits.push(["en", part, part === "day" && !option("sizes") ? TIGHT : SIZES]);
-  if (option("sizes") || part === "day") continue;
-  for (const language of ["de", "fr", "es", "pt-BR"]) visits.push([language, part, TIGHT]);
+  for (const language of languages) {
+    const all = option("sizes") || (language === "en" && part !== "day");
+    if (part !== "day" || language === languages[0])
+      visits.push([language, part, all ? SIZES : TIGHT]);
+  }
 }
 // three windows, each taking the next visit when it has finished one
 await Promise.all(

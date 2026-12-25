@@ -39,7 +39,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   }
   headEl.innerHTML = `<span class="lh-piece">${["piece", "person"].map(headBtn).join("")}</span>${["feeling", "tempo", "key", "length"].map(headBtn).join("")}`;
   function headBtn(k) { return `<button type="button" data-sort="${k}" aria-label="${esc(t("Sort by {what}", { what: SORTS[k][0] }))}">${esc(SORTS[k][0])}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>`; }
-  sortEl.innerHTML = `<option value="">${esc(t("In its own order"))}</option>${Object.entries(SORTS).map(([k, [name]]) => `<option value="${k}">${esc(name)}</option>`).join("")}`;
+  sortEl.innerHTML = `<option value="">${esc(t("Our order"))}</option>${Object.entries(SORTS).map(([k, [name]]) => `<option value="${k}">${esc(name)}</option>`).join("")}`;
   const sortBy = (k) => { if (sort === k && k) { if (down) { sort = ""; down = false; } else down = true; } else { sort = k; down = false; } paintList(); };
   on(headEl, "click", (e) => { const b = e.target.closest("[data-sort]"); if (b) sortBy(b.dataset.sort); });
   on(sortEl, "change", () => { sort = sortEl.value; down = false; paintList(); });

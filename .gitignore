@@ -7,4 +7,5 @@ next-env.d.ts
 .env*.local
 coverage
 /public
+/looks
 __pycache__

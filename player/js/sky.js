@@ -144,10 +144,10 @@ const mulT = (M, v) => [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1
     // chrome over it (the header, the music bar). The Moon is never put under any of them.
     function wordBoxes() {
       const fr = far.getBoundingClientRect();
-      const els = [...host.querySelectorAll("h1, p, .btn, form, .atl, ol")];
-      return els.filter((e) => e.offsetParent || getComputedStyle(e).position === "fixed").map((e) => {
-        const r = e.getBoundingClientRect();
-        return { x0: r.left - fr.left, y0: r.top - fr.top, x1: r.right - fr.left, y1: r.bottom - fr.top };
+      return $$("h1, form, .atl, .li-now, .li-set, .li-how, .li-rest", host).filter((e) => e.offsetParent).map((e) => {
+        // the column of lists is theirs down to the bottom, also while they are still on their way
+        const r = e.getBoundingClientRect(), y1 = e.classList.contains("li-rest") ? Infinity : r.bottom - fr.top;
+        return { x0: r.left - fr.left, y0: r.top - fr.top, x1: r.right - fr.left, y1 };
       }).filter((b) => b.x1 > b.x0 && b.y1 > b.y0);
     }
     // The part of the canvas a visitor sees on arrival: the sky's own box, within the first screen.
@@ -496,7 +496,7 @@ const mulT = (M, v) => [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1
     layout();
     drawNear(0);
     let sized;
-    const ro = new ResizeObserver(() => { fit(); clearTimeout(sized); sized = setTimeout(again, 250); });
+    const ro = new ResizeObserver(() => { fit(); clearTimeout(sized); sized = setTimeout(again, 120); });
     ro.observe(screen);
     // the hour changes the whole palette: the theme flips data-phase, the sky follows
     const hour = new MutationObserver(() => { if (isDay() !== day && W) { render(); drawNear(performance.now() / 1000); } });

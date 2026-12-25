@@ -24,6 +24,7 @@ domain, CC0, CC BY or CC BY-SA, each with its source: `player/audio/CREDITS.txt`
 | `player/`                                                                          | The app a person sees: static files, five languages, no framework       |
 | `app/`, `lib/`                                                                     | The server around it: accounts, health, security headers                |
 | `scripts/stage.mjs`                                                                | Puts `player/` and the two packages it uses into `public/`              |
+| `scripts/look.mjs`                                                                 | Opens the player in a real browser and says what is cut off or faint    |
 
 ## Run it
 

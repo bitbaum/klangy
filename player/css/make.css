@@ -42,12 +42,11 @@
 .mn-what { min-width: 0; display: grid; gap: 0.1rem; }
 .mn-what b { font: 500 clamp(0.79rem, 0.42rem + 0.45vw, 0.92rem)/1.14 var(--font-sans); overflow-wrap: break-word; hyphens: auto; }
 .mn-what small { font: 400 0.72rem/1 var(--font-mono); color: var(--color-text-faint); }
-.mn[aria-pressed="true"] small { color: inherit; }
+.mn[aria-pressed="true"] .mn-what small { color: inherit; }
 .mn.easy .mn-what small::after { content: "★"; margin-inline-start: 0.4em; color: var(--color-accent); }
 .mn[aria-pressed="true"] { background: linear-gradient(120deg, color-mix(in srgb, var(--c1) 34%, transparent), color-mix(in srgb, var(--c2) 26%, transparent)); border-color: color-mix(in srgb, var(--c1) 70%, transparent); }
 .mn[aria-pressed="true"] .mn-disc { fill: var(--c1); }
 .mn[aria-pressed="true"] .mn-disc .soft { stroke: var(--c1); }
-.mn[aria-pressed="true"] .mn-what small { color: var(--color-text-muted); }
 .playing .mn[aria-pressed="true"] .mn-hand { opacity: 1; rotate: var(--turn, 0turn); }
 .mk-choose { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .mk-find { display: flex; gap: 0.3rem; }

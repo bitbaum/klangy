@@ -4,3 +4,6 @@
 .sky-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sky-moon { position: absolute; will-change: transform; }
 .sky-moon canvas { width: 100%; height: 100%; display: block; }
+/* a veil of the ground, where words stand under the record: the Milky Way may be bright just there */
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 62%, rgba(var(--ground-rgb), 0.72) 84%); }
+@media (max-width: 760px) { .sky::after { background: linear-gradient(to bottom, transparent 55%, rgba(var(--ground-rgb), 0.74) 76%); } }

@@ -224,7 +224,7 @@ select { max-width: 100%; }
 .mset-n { font: 400 var(--step--2)/1 var(--font-mono); color: var(--color-text-faint); text-align: center; }
 .mset .mtrack-title { white-space: normal; }
 .mset-item.cur .mset-n, .mset-item.cur .mtrack-title { color: var(--color-accent-text); }
-.mset-x { flex: none; width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--color-text-faint); font: 400 1.05rem/1 var(--font-sans); cursor: pointer; }
+.mset-x { flex: none; width: 2.75rem; min-height: 2.75rem; border: 0; background: none; color: var(--color-text-muted); font: 400 1.05rem/1 var(--font-sans); cursor: pointer; }
 .mset-x:hover { color: var(--color-text); }
 .mset-x:disabled { opacity: 0.3; cursor: default; }
 .mset-seam { flex-basis: 100%; padding: 0 0 0.5rem 2.5rem; font-size: var(--step--2); color: var(--color-text-faint); }
