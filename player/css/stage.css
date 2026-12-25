@@ -389,5 +389,7 @@
 .guide-tab:hover, .guide.open .guide-tab { color: var(--color-text); }
 .guide.open .guide-tab::after { content: "×"; }
 .guide-tips input { accent-color: var(--color-accent); }
-.guide-body { position: absolute; z-index: 20; top: calc(100% + 0.5rem); right: 0; width: min(24rem, calc(100vw - 1.6rem)); max-height: min(34rem, 74vh); display: grid; gap: 0.5rem; padding: 1rem; overflow: auto; border: 1px solid var(--color-line-strong); border-radius: 18px; background: var(--color-surface-raised); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
+.guide-body { position: absolute; z-index: 20; top: calc(100% + 0.5rem); right: 0; width: min(24rem, calc(100vw - 1.6rem)); max-height: min(34rem, 74svh); display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; overflow: auto; border: 1px solid var(--color-line-strong); border-radius: 18px; background: var(--color-surface-raised); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65); }
 .guide-say { margin: 0; font-size: var(--step--1); color: var(--color-text-muted); }
+/* a phone on its side: once something is asked, the panel is for the answer */
+@media (max-height: 500px) { .guide-body { max-height: calc(100svh - 4.2rem); padding: 0.75rem; } .guide-body:has(.ck-turn) > :is(.guide-say, .guide-tips) { display: none; } .guide-body:has(.ck-turn) .guide-chat { min-height: 0; border-top: 0; padding-top: 0; } }

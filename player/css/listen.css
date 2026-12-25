@@ -177,7 +177,9 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 /* the sentence boxes with a microphone (@bitbaum/chatkit's DictationField, web/say.tsx), in the player's colours */
 .say-box { flex: 1 1 20rem; min-width: 0; }
 .say-box, .guide-chat { --ck-bg: var(--color-surface); --ck-page: var(--color-ground); --ck-raised: var(--surface-2); --ck-overlay: var(--surface-2); --ck-fg: var(--color-text); --ck-fg-2: var(--ink-2); --ck-fg-3: var(--ink-3); --ck-muted: var(--color-text-faint);
-  --ck-line: var(--color-line-strong); --ck-line-2: var(--color-line-strong); --ck-focus: var(--accent); --ck-accent: var(--accent); --ck-on-accent: var(--select-ink); --ck-radius-sm: var(--radius-small); --ck-font: inherit; }
+  --ck-line: var(--color-line-strong); --ck-line-2: var(--color-line-strong); --ck-focus: var(--accent); --ck-accent: var(--accent); --ck-on-accent: var(--select-ink); --ck-radius-sm: var(--radius-small); --ck-font: inherit;
+  /* chatkit works these out of the ones above, but once for the whole page, where they are still its own */
+  --ck-bubble: rgba(var(--fg-rgb), 0.1); --ck-accent-soft: color-mix(in srgb, var(--accent) 14%, transparent); }
 .say-box .ck-field { min-height: 3.25rem; justify-content: center; }
 .say-box .ck-field-input { color: var(--color-text); background: none; border: 0; min-height: 0; padding-inline: 0.5rem; font: 400 var(--step-0)/1.3 var(--font-serif); }
 .say-box .ck-field-input::placeholder { font-style: italic; }
@@ -216,7 +218,9 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .you-dots i.now { outline: 1px solid var(--color-text-muted); outline-offset: 1px; }
 @media (max-width: 760px) { .ma-tabs [data-show="about"] { display: none; } }
 .guide-tips { display: flex; gap: 0.5rem; align-items: center; color: var(--color-text-muted); font-size: var(--step--1); min-height: 2.5rem; }
-.guide-chat { border-top: 1px solid var(--color-line); padding-top: 0.75rem; display: grid; gap: 0.5rem; font-size: var(--step--1); }
+/* the thread scrolls, the box to ask in stays in view */
+.guide-chat { border-top: 1px solid var(--color-line); padding-top: 0.75rem; flex: 0 1 auto; min-height: 15rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--step--1); }
+.guide-chat .ck-thread { scrollbar-width: thin; overscroll-behavior: contain; }
 .guide-chat[hidden] { display: none; }
 .guide-ring { outline: 2px solid var(--color-accent) !important; outline-offset: 4px; border-radius: 0.6rem; animation: guide-ring 1.2s ease-in-out 3; }
 @media (prefers-reduced-motion: reduce) { .guide-ring { animation: none; } }

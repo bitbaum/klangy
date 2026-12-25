@@ -45,6 +45,8 @@ What changed for the people who use Klangy, newest first.
   English. {#same-in-every-language}
 - When a model is slow to read a sentence, the next one is asked; before, the
   answer often never came. {#slow-models}
+- What you ask in Help is readable: it was white on white. The box to ask in
+  stays in view while you read an answer. {#help-readable}
 - Undo is on the key with the Z, also on a German or French keyboard.
   {#undo-key}
 - On a small tablet held sideways, the lower pads and the sentence under each

@@ -76,6 +76,7 @@ function Guide({ handed, voice }: { handed: HandedGuide; voice: ComposerLabelOve
         messages={messages}
         live={sending ? { text: "" } : null}
         onRetry={retry}
+        readFromQuestion
         labels={{ failed: handed.labels.failed }}
         empty={
           <ChatStarters
