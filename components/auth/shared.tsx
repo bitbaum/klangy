@@ -1,7 +1,14 @@
 "use client";
 import { useLocale } from "next-intl";
 import { authLabelsFor } from "@bitbaum/accountkit/auth";
-/** Product locale adapter; controls and their states/styles belong to accountkit. */
+import { DEFAULT_ROLE } from "@/lib/auth/roles";
+
+/**
+ * Product locale adapter; controls and their states/styles belong to accountkit.
+ * Klangy says "du" in German, and a listener's page does not say that they are a customer.
+ */
 export function useSharedAuth() {
-  return { labels: authLabelsFor(useLocale()) };
+  const labels = authLabelsFor(useLocale(), { informal: true });
+  const roles = { ...labels.account.roles, [DEFAULT_ROLE]: "" };
+  return { labels: { ...labels, account: { ...labels.account, roles } } };
 }

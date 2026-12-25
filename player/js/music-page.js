@@ -44,12 +44,15 @@ onPage((signal) => {
   const C = window.KlangyCover;
   let library = null; // all the music as a table (js/library.js), further down
 
-  window.KlangySound.ready.then(({ P, sk, cat, audio, word, licence, clock, taste, rec, moment }) => {
+  window.KlangySound.ready.then(({ P, sk, cat, audio, word, licence, clock, taste, rec, moment, hour }) => {
     if (signal.aborted) return;
     const byId = new Map(cat.tracks.map((x) => [x.id, x]));
-    const used = sk.usedValues(cat), people = new Set(sk.artistsOf(cat).map((a) => a.id));
+    const people = new Set(sk.artistsOf(cat).map((a) => a.id));
     const day = sk.dayNumber(siteMoment().date);
     const say = (f, v) => f === "instrumental" ? t("No singing") : word(v);
+    /** What the catalogue calls something, within a sentence: a German noun stays as it is, and so does IDM. How something feels is no noun. */
+    const low = (s) => s.charAt(0).toLowerCase() + s.slice(1), HOW = new Set([...(cat.vibes || []), "Deep", "Electronic", "Traditional"]);
+    const inside = (v) => { const s = word(v); return !HOW.has(v) && (LANG === "de" || /^\p{Lu}{2}/u.test(s)) ? s : low(s); };
     const match = rec.matcher, odds = () => rec.odds(taste.all(), { liked: P.queue().liked, hidden: P.queue().hidden });
     const minutes = (list) => Math.round(list.reduce((s, x) => s + x.seconds, 0) / 60);
     const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name);
@@ -108,7 +111,7 @@ onPage((signal) => {
       const set = lists.now(), onNow = !!set && at >= 0 && set.ids.includes(tk.id), toSet = $("#li-set");
       $("#mset-play").hidden = onNow;
       toSet.hidden = !onNow;
-      if (onNow) toSet.innerHTML = `<span>${esc(t("{n} pieces, {min} minutes.", { n: set.ids.length, min: minutes(tracksOf(set.ids)) }))} ${esc(t("See them"))}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>`;
+      if (onNow) toSet.innerHTML = `<span>${esc([understood(set), t("{n} pieces, {min} minutes.", { n: set.ids.length, min: minutes(tracksOf(set.ids)) }), t("See them")].filter(Boolean).join(" "))}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>`;
       $$("[data-row]").forEach((li) => {
         const me = li.dataset.row === tk.id;
         li.classList.toggle("cur", me); li.classList.toggle("on", me && play); li.classList.toggle("away", q.hidden.includes(li.dataset.row));
@@ -131,33 +134,43 @@ onPage((signal) => {
     // ---- a set: from words, from a feeling, from the list, from a link
     // Words for sound, feelings and time are soundkit's, in every language of this page (saidIn); a sentence in another one
     // of them is read in that. The catalogue's own words are added as this page says them.
-    const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     const lexicons = new Map();
     function lexicon(words) {
       const lang = sk.langOf(words, LANG);
-      if (!lexicons.has(lang)) {
-        const L = structuredClone(sk.saidIn(lang).lexicon);
-        for (const v of [...used.vibes, ...used.moods]) L.feel[plain(word(v))] ??= { [v]: 1 };
-        for (const v of [...used.genres, ...used.instruments, ...used.regions, ...used.eras]) L.must[plain(word(v))] ??= v;
-        lexicons.set(lang, L);
-      }
+      if (!lexicons.has(lang)) lexicons.set(lang, sk.lexiconFor(cat, lang, word));
       return lexicons.get(lang);
     }
     /** "Dunkle Lieder" as the word lists have it: "dunkel lied". */
     const bare = (words) => sk.bare(words, sk.langOf(words, LANG));
     const askQ = $("#ask-q");
     const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
+    const strongest = (weights, least = 0) => Object.entries(weights || {}).filter(([, n]) => n >= least).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([v]) => inside(v.replace(/ era$/, "")));
+    /** The people a sentence named, as they are written here: "satie" is Erik Satie. */
+    const named = (words) => [...new Set(words.map((w) => cat.tracks.flatMap((x) => [x.composer, x.performer || ""]).find((who) => sk.slug(who).split("-").includes(w))).filter(Boolean))];
+    /** What the sentence was taken for, as short as it can be said: whoever reads it sees at once whether it was meant so. */
     function understood(s) {
       if (!s.wish) return "";
-      const w = s.wish, out = [];
-      const heard = [...Object.keys(w.feel).map(word), ...Object.entries(w.must).flatMap(([f, vs]) => vs.map((v) => say(f, v))), ...w.not.map((v) => t("not {what}", { what: word(v) }))];
-      if (heard.length) out.push(t("Heard: {what}.", { what: heard.join(", ") }));
-      if (s.relaxed.length) out.push(t("There is no {what} here that fits, so that was left out.", { what: s.relaxed.map((v) => word(v)).join(", ") }));
-      if (w.unknown.length) out.push(t("Not understood: {what}.", { what: w.unknown.join(", ") }));
-      if (!heard.length && !w.like.length) out.push(t("So it chose for the hour."));
+      const w = s.wish, out = [], feels = strongest(w.feel), who = named(w.like), aName = (w.titles || []).length || w.like.length || w.absent?.length;
+      const heard = [...who, ...feels, ...Object.entries(w.must).flatMap(([f, vs]) => vs.map((v) => (f === "region" ? word(v) : f === "instrumental" ? low(say(f, v)) : inside(v))))];
+      if (!heard.length && !aName) heard.push(...strongest(w.kinds, 0.9));
+      if (w.bpm) heard.push(t("{n} beats a minute", { n: w.bpm })); else if (w.beat !== undefined && !s.relaxed.includes("beat")) heard.push(w.beat ? t("with a beat") : t("without a beat"));
+      const still = w.energy ?? 0.5, plain = !heard.length && !aName;
+      if (w.arc && w.arc !== "steady") heard.push({ rise: t("livelier and livelier"), fall: t("calmer and calmer"), wave: t("up and down") }[w.arc]);
+      else if (still <= 0.2 || (plain && still < 0.5)) heard.push(t("calm")); else if (still >= 0.8 || (plain && still > 0.5)) heard.push(t("lively"));
+      const felt = (v) => (cat.vibes || []).includes(v) || cat.moods.includes(v);
+      heard.push(...w.not.map((v) => (felt(v) ? t("not {what}", { what: inside(v) }) : t("without {what}", { what: inside(v) }))));
+      if (w.absent) out.push(t("There is no {what} here yet. This comes nearest.", { what: notHere(w.absent) }));
+      else if (heard.length) out.push(t("Heard: {what}.", { what: heard.join(", ") }));
+      if (w.titles?.includes(s.ids[0]) && !w.titles.includes(s.ids.at(-1))) out.push(t("First {title}, then what sounds like it.", byId.get(s.ids[0])));
+      const lost = s.relaxed.filter((v) => v !== "beat");
+      if (lost.length) out.push(t("There is no {what} here that fits, so that was left out.", { what: lost.map((v) => word(v)).join(", ") }));
+      if (s.relaxed.includes("beat")) out.push(w.beat ? t("Nothing like that here has a beat.") : t("Everything like that here has a beat."));
+      // a word it did not know matters only where it did not know most of them
+      if (w.unknown.length > heard.length && !aName) out.push(t("Not understood: {what}.", { what: w.unknown.join(", ") }));
+      if (!heard.length && !aName) out.push(t("So it chose for the hour."));
       return out.join(" ");
     }
-    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint: () => paintStage() });
+    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
     // ---- all the music on one record (js/atlas.js)
     const records = [];
@@ -182,7 +195,7 @@ onPage((signal) => {
       return r;
     }
     const onRecord = () => records.forEach((paint) => paint());
-    opened = () => { onRecord(); if (app.dataset.now === "all") library?.ready(); };
+    opened = () => { onRecord(); paintNow(); if (app.dataset.now === "all") library?.ready(); };
     const map = record($("#atlas"), { feel: (name) => { askQ.value = word(name); hear(""); make(askQ.value); } });
     window.KlangyRecord = (host, o) => { const r = record(host, o); onRecord(); return r; }; // js/you.js
     const near = (x, take = 0) => map.atlas.around(x.id, { minutes: Number($("#ask-min").value), hidden: P.queue().hidden, take, cost: match.cost }).map((y) => y.id);
@@ -197,26 +210,51 @@ onPage((signal) => {
     // words are never put into the address: what somebody feels is theirs
     let asked = 0;
     const helped = new Map(); // a sentence a model has read once is not sent again
-    function make(words, take = 0, wish = helped.get(words.trim())) {
-      const made = sk.makeSet(cat, bare(words), { minutes: Number($("#ask-min").value), day, take, lexicon: lexicon(words), wish, hidden: P.queue().hidden, cost: match.cost, odds: odds() });
-      show({ name: words.trim() || t("For this hour"), ids: made.tracks.map((x) => x.id), ask: words || " ", take, wish: made.wish, relaxed: made.relaxed }, true);
-      const mine = ++asked;
-      // What the player did not understand by itself, a model reads on the web (any language), choosing only among
-      // the catalogue's own words. The set is there at once; it is made again only if the answer adds something
-      // and nobody has asked for anything else meanwhile.
-      if (wish || !OWN_PAGES || !words.trim() || !(made.wish.unknown.length || sk.isEmptyWish(made.wish))) return;
-      const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
-      fetch("/api/wish", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.trim().slice(0, 300), vocabulary }), signal })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((a) => {
-          const read = a?.wish; if (!read || mine !== asked || askQ.value.trim() !== words.trim()) return;
-          // a limit the player heard itself stays as it heard it ("piano" is an instrument before it is a genre)
-          const own = made.wish, had = new Set(Object.values(own.must).flat()), must = { ...own.must };
-          for (const [k, v] of Object.entries(read.must || {})) { const more = v.filter((x) => !had.has(x) || k === "instrumental"); if (more.length) must[k] = [...new Set([...(must[k] || []), ...more])]; }
-          helped.set(words.trim(), { ...own, feel: { ...read.feel, ...own.feel }, must, not: [...new Set([...own.not, ...read.not])], energy: own.energy ?? read.energy, arc: own.arc ?? read.arc, unknown: [] });
-          make(words, take);
-        }).catch(() => {});
+    /** The set for a sentence. Where it says nothing that was understood, the hour decides. */
+    function built(words, take) {
+      const wish = helped.get(words.trim()) || sk.readWish(bare(words), cat, lexicon(words)), likes = odds();
+      const made = sk.makeSet(cat, "", { minutes: Number($("#ask-min").value), day, take, wish, hidden: P.queue().hidden, cost: match.cost, odds: sk.isEmptyWish(wish) ? (x) => likes(x) * moment(x) : likes });
+      return { name: words.trim() || t("For this hour"), ids: made.tracks.map((x) => x.id), ask: words || " ", take, wish, relaxed: made.relaxed };
     }
+    /** What the player did not understand by itself, a model reads on the web (any language), choosing only among the catalogue's own words. Resolves to whether it added something. */
+    async function helping(words, own) {
+      const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
+      const a = await fetch("/api/wish", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), vocabulary }), signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const read = a?.wish; if (!read) return false;
+      // a limit the player heard itself stays as it heard it ("piano" is an instrument before it is a genre)
+      const had = new Set(Object.values(own.must).flat()), must = { ...own.must };
+      for (const [k, v] of Object.entries(read.must || {})) { const more = v.filter((x) => !had.has(x) || k === "instrumental"); if (more.length) must[k] = [...new Set([...(must[k] || []), ...more])]; }
+      helped.set(words, { ...own, feel: { ...read.feel, ...own.feel }, must, not: [...new Set([...own.not, ...read.not])], energy: own.energy ?? read.energy, beat: own.beat ?? read.beat, arc: own.arc ?? read.arc, unknown: [] });
+      return true;
+    }
+    async function make(words, take = 0) {
+      const mine = ++asked, text = words.trim(), own = built(words, take), wait = $("#ask-wait"), go = $("#ask .sd-go");
+      const help = OWN_PAGES && text && !helped.has(text) && (own.wish.unknown.length || sk.isEmptyWish(own.wish)) ? helping(text, own.wish) : null;
+      wait.textContent = ""; go.removeAttribute("aria-busy");
+      if (help && sk.isEmptyWish(own.wish)) {
+        // Not one word was understood: the model has a moment, before the wrong music plays. An iPhone lets a page play
+        // later only what was loaded in the press itself.
+        if (!P.playing()) audio.load();
+        wait.textContent = t("One moment…"); go.setAttribute("aria-busy", "true");
+        await Promise.race([help, new Promise((r) => setTimeout(r, 2500))]);
+        if (mine !== asked || signal.aborted) return;
+        wait.textContent = ""; go.removeAttribute("aria-busy");
+      }
+      show(helped.has(text) ? built(words, take) : own, true, true);
+      const shown = lists.now();
+      // an answer that comes later cuts nothing off: what plays goes on, and what follows it is chosen anew
+      if (help && shown.wish === own.wish && (await help) && mine === asked) lists.renew(shown, built(words, take));
+    }
+    // Words to press: what people do at this hour. Each is a sentence the box understands, in every language (lib/words.test.ts).
+    const HOURS = { morning: [t("waking up"), t("breakfast"), t("focus"), t("a run"), t("a walk")], day: [t("focus"), t("a long drive"), t("a walk"), t("the gym"), t("cleaning up")],
+      evening: [t("cooking"), t("dinner with friends"), t("dancing"), t("winding down"), t("a rainy night")], night: [t("falling asleep"), t("a rainy night"), t("looking at the stars"), t("a night drive"), t("dancing")] };
+    const nowEl = $("#ask-now");
+    function paintNow() {
+      const h = hour(), said = lists.now()?.ask?.trim();
+      if (nowEl.dataset.hour !== h) { nowEl.dataset.hour = h; nowEl.innerHTML = HOURS[h].map((w) => `<button type="button" data-say="${esc(w)}">${esc(w)}</button>`).join(""); nowEl.hidden = false; }
+      $$("[data-say]", nowEl).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.say === said)));
+    }
+    on(nowEl, "click", (e) => { const b = e.target.closest("[data-say]"); if (!b) return; askQ.value = b.dataset.say; askQ.dispatchEvent(new Event("input", { bubbles: true })); shutFinds(); map.only(null); make(askQ.value); });
     // the words of a menu are not in the page's messages
     $$("option", $("#ask-min")).forEach((o) => { const m = Number(o.value); o.textContent = m > 90 ? t("{n} hours", { n: m / 60 }) : t("{n} minutes", { n: m }); });
     const MENU_WORDS = { Bar: t("Bar"), Beat: t("Beat"), Off: t("Off"), "a part…": t("a part…"), Drums: t("Drums"), Bass: t("Bass"), Chords: t("Chords"), Tune: t("Tune") };
@@ -224,17 +262,11 @@ onPage((signal) => {
     // ---- while one writes: what the words mean lights up on the record, and pieces with that name are offered
     const finds = $("#ask-finds");
     let meaning = 0;
-    const called = (words) => {
-      const typed = plain(words).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
-      if (!typed.length) return [];
-      const names = (x) => plain(`${x.title} ${x.composer} ${x.performer || ""}`).split(/[^a-z0-9]+/);
-      return sk.findTracks(cat, words).filter((x) => { const n = names(x); return typed.every((w) => n.some((m) => m.startsWith(w))); });
-    };
     function hear(words) {
-      const named = called(words);
+      const wish = words.trim().length > 2 ? sk.readWish(bare(words), cat, lexicon(words)) : null, typed = sk.tracksCalled(cat, words);
+      const named = typed.length ? typed : (wish?.titles || []).map((id) => byId.get(id)).filter(Boolean);
       finds.hidden = !named.length;
       finds.innerHTML = named.slice(0, 4).map((x) => `<li><button type="button" data-find="${esc(x.id)}">${C.html(x)}<span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${clock(x.seconds)}</span></span></button></li>`).join("");
-      const wish = words.trim().length > 2 ? sk.readWish(bare(words), cat, lexicon(words)) : null;
       map.only(wish && !sk.isEmptyWish(wish) ? sk.answerWish(cat, wish).tracks.slice(0, 40).map((x) => x.id) : named.length ? named.map((x) => x.id) : null);
     }
     const shutFinds = () => { clearTimeout(meaning); finds.hidden = true; };
@@ -267,7 +299,7 @@ onPage((signal) => {
     on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown: () => paintStage(), step, titled, root, placeAt });
+    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt });
     on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
@@ -300,7 +332,7 @@ onPage((signal) => {
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
     const hush = () => { if (P.playing()) P.pause(); stage2.stop(); };
     const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush });
-    const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, word, clock, keyName, odds, playlists: () => lists.kept(), open, quiet: hush,
+    const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another
       toDeck: (track) => stage2.put(track) });
@@ -337,6 +369,7 @@ onPage((signal) => {
 
     if (P.list().length) show({ name: t("Your set"), ids: P.list() }, false);
     library.readAddress();
+    paintNow();
     lists.paintKept();
     later(lists.paintFor); later(library.ready);
     waiting.forEach((a) => window.roomAsks.push(a));

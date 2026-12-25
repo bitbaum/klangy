@@ -144,7 +144,7 @@ const mulT = (M, v) => [M[0][0] * v[0] + M[1][0] * v[1] + M[2][0] * v[2], M[0][1
     // chrome over it (the header, the music bar). The Moon is never put under any of them.
     function wordBoxes() {
       const fr = far.getBoundingClientRect();
-      return $$("h1, form, .atl, .li-now, .li-set, .li-how, .li-rest", host).filter((e) => e.offsetParent).map((e) => {
+      return $$("h1, form, .ask-now, .atl, .li-now, .li-set, .li-how, .li-rest", host).filter((e) => e.offsetParent).map((e) => {
         // the column of lists is theirs down to the bottom, also while they are still on their way
         const r = e.getBoundingClientRect(), y1 = e.classList.contains("li-rest") ? Infinity : r.bottom - fr.top;
         return { x0: r.left - fr.left, y0: r.top - fr.top, x1: r.right - fr.left, y1 };

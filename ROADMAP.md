@@ -21,6 +21,7 @@ described as built unless it is.
 
 - [ ] Genre and instruments proposed by it, checked by a person
 - [x] A music model has listened to every recording, and decides what sounds alike {#ear-likeness}
+- [x] Say what you are doing, and it finds music for that, in five languages {#say-what-you-do}
 
 ### Making music without having learnt it {#make}
 

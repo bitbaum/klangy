@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown, step, titled, root, placeAt }) {
+window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -64,10 +64,21 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(a || b)}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
   }).join("");
   rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li])); };
-  let standing = "";
+  let standing = "", meant = "";
+  /** What was typed: what is called so, an instrument, a genre. Where nothing is, what the words ask for ("dinner", "dark and slow"), the best first. */
+  function searched() {
+    const found = sk.findTracks(cat, q, sel);
+    meant = "";
+    if (q.trim().length < 3 || sk.tracksCalled(cat, q).length) return found;
+    const wish = sk.readWish(bare(q), cat, lexicon(q));
+    if (sk.isEmptyWish(wish)) return found;
+    const { tracks, relaxed } = sk.answerWish(cat, wish), among = new Set(sk.selectTracks(cat, sel).map((x) => x.id)), list = tracks.filter((x) => among.has(x.id));
+    meant = understood({ wish, relaxed, ids: list.map((x) => x.id) });
+    return list;
+  }
   function paintList() {
     const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
-    visible = sorted(sk.findTracks(cat, q, sel).filter((x) => !mine || mine.has(x.id)));
+    visible = sorted(searched().filter((x) => !mine || mine.has(x.id)));
     if (!rows) { if (lib.closest("[hidden]")) return; build(); }
     const counts = sk.selectionCounts(cat, sel);
     $$("[data-mf]", filtersEl).forEach((b) => {
@@ -86,7 +97,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     $("#ms-none").hidden = visible.length > 0; $("#ms-playall").disabled = !visible.length;
     const vibes = sel.vibe || [];
     $("#ms-read").hidden = !vibes.length; $("#ms-read").href = `https://tlonix.com/library.html${vibes.length ? `?vibe=${vibes.join(",")}` : ""}`;
-    $("#ms-count").textContent = visible.length === cat.tracks.length ? t("{n} recordings, free to hear", { n: visible.length }) : t("{n} of {total} recordings", { n: visible.length, total: cat.tracks.length });
+    $("#ms-count").textContent = visible.length === cat.tracks.length ? t("{n} recordings, free to hear", { n: visible.length }) : [t("{n} of {total} recordings", { n: visible.length, total: cat.tracks.length }), meant].filter(Boolean).join(". ");
   }
 
   // ---- in numbers: what the program that heard every recording measured, said plainly. For a person it is

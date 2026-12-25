@@ -11,8 +11,6 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   const DRUM = { kick: t("Kick"), snare: t("Snare"), clap: t("Clap"), hat: t("Hat"), open: t("Open hat"), tom: t("Tom"), rim: t("Rim"), ride: t("Ride") };
   const SECTION = { Intro: t("Intro"), Tune: t("Tune"), Beat: t("Beat"), Full: t("Full"), "Other side": t("Other side"), Break: t("Break"), "Cut up": t("Cut up"), Everything: t("Everything"), Outro: t("Outro"), Build: t("Build"), Drop: t("Drop"), Rise: t("Rise"), Flip: t("Flip"), Dawn: t("Dawn"), Low: t("Low"), Wide: t("Wide"), Still: t("Still"), Dusk: t("Dusk") };
   const sectionName = (n) => SECTION[n] || (/^Part \d+$/.test(n) ? t("Part {n}", { n: n.slice(5) }) : n);
-  /** The manner that suits a feeling, when none was named. */
-  const FEEL_STYLE = { Melancholic: "faded tape", Dreamlike: "ambient drift", Dark: "dub techno", Playful: "melodic electronica", Passionate: "synthwave", Serene: "ambient drift", Sacred: "ambient drift", Vast: "night drive cinema", Tender: "lo-fi beats", Psychedelic: "broken machines" };
   const anySeed = () => 1 + Math.floor(Math.random() * 9999);
   /** Within a sentence: a German noun stays as it is. */
   const inside = (s) => (LANG === "de" ? s : s.toLowerCase());
@@ -336,6 +334,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       return idea.second ? {} : { others, style };
     }
     const anew = feel && (asks || !p); // a feeling that is asked for is a new piece; a comparison is about this one
+    const nearest = w.absent && !idea.style ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(w.absent) }) : "";
+    if (nearest && p && !asks) { await restyle(sk.styleFor(w), undefined, { said: nearest }); return {}; } // the piece that is on, in the manner of a name
     /** "Something dark with rain, no drums": what is said beside the feeling and the manner, on the piece that was written for it. */
     const beside = async () => {
       let rest = ` ${sk.bare(words, s.lang).toLowerCase()} `;
@@ -345,7 +345,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       if (also.length) { await put(c); say(doneSay(also)); }
     };
     if (c?.did.length && !anew && c.unknown.length <= 2 * c.did.length) { await carry(c, words); return {}; }
-    if (feel && (anew || !c?.did.length)) { if (await invent(feel, idea.style || FEEL_STYLE[feel], anySeed(), { fresh: true })) await beside(); return {}; }
+    if (feel && (anew || !c?.did.length)) { if (await invent(feel, idea.style || sk.styleFor(w), anySeed(), { fresh: true, said: nearest })) await beside(); return {}; }
     if (best) { await remix([best.id], idea.style || p?.style || o.style || "faded tape", anySeed(), { fresh: true, said: t("Not sure which piece you meant: this is {title}.", { title: best.title }) }); return { others, style: idea.style, missed: true }; }
     if (idea.style && !p) { await remix([o.piece || byId.keys().next().value], idea.style, anySeed(), { fresh: true }); return {}; }
     // a voice is not made here, it is yours
@@ -354,7 +354,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const read = o.read ? null : await model(words, p); // once: what a model wrote is not sent to one again
     if (read === undefined) return {}; // something else was asked for meanwhile
     if (read?.piece) return sentence([read.piece, read.style ? STYLE[read.style] : "", ...(read.changes || [])].filter(Boolean).join(", "), { ...o, read: true });
-    if (read?.feeling && (!p || asks || !read.changes?.length)) { if (await invent(read.feeling, read.style || FEEL_STYLE[read.feeling], anySeed(), { fresh: true }) && read.changes?.length) await put(sk.changeByWords(now(), read.changes.join(", "), "en")); return {}; }
+    if (read?.feeling && (!p || asks || !read.changes?.length)) { if (await invent(read.feeling, read.style || sk.styleFor({ feel: { [read.feeling]: 1 } }), anySeed(), { fresh: true }) && read.changes?.length) await put(sk.changeByWords(now(), read.changes.join(", "), "en")); return {}; }
     if (p && read) { const said2 = [read.style, ...(read.changes || [])].filter(Boolean).join(", "), then = sk.changeByWords(p, said2, "en"); if (then.did.length) { await carry(then, said2); return {}; } }
     if (!p && read?.style) { await remix([o.piece || byId.keys().next().value], read.style, anySeed(), { fresh: true }); return {}; }
     if (c?.did.length) { await carry(c, words); return {}; }
@@ -491,7 +491,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   st.subscribe(() => { const m = st.state().making; if (m && !rendering) work = 0.2 + (0.8 * m.done) / (m.of || 1); else if (!m && !tasks) work = null; tell("state"); });
   signal.addEventListener("abort", () => { mic?.stop(); clearTimeout(saveTimer); keep(); st.close(); worker?.terminate(); });
   return {
-    st, STYLE, PART, DRUM, FEEL_STYLE, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
+    st, STYLE, PART, DRUM, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
     now, commit, undo, redo, can, said: () => said, say, work: () => work, busy: () => work != null, fail, mine,
     remix, invent, restyle, another, retake, easyFor, sentence, opened, own, heard, source, titleOf, madeFrom, allIn, peaks,
     kept, openKept, save, saveParts, saveProject, openFile, link, openLink, asTrack,

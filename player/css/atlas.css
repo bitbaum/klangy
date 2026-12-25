@@ -2,7 +2,7 @@
    On a phone the record comes right under the sentence. The colours are in style.css, one for each feeling. */
 .li { display: grid; grid-template: auto 1fr / minmax(0, 1fr) var(--disc); grid-template-areas: "head disc" "rest disc"; gap: 0 clamp(1.5rem, 3.4vw, 3.5rem); --disc: min(56%, 100dvh - 9.25rem, 54rem); }
 :is(.ma-listen, [data-view="you"]) .ma-in.li { width: min(100%, 100rem); padding-top: clamp(1.5rem, 5vh, 3.5rem); }
-.li-head { grid-area: head; min-width: 0; }
+.li-head { grid-area: head; position: relative; z-index: 1; min-width: 0; }
 .li-rest { grid-area: rest; min-width: 0; }
 .ma-listen .li-rest { border-radius: 1.5rem; background: rgba(var(--ground-rgb), 0.45); box-shadow: 0 0 2rem 1.25rem rgba(var(--ground-rgb), 0.45); }
 .li-disc { grid-area: disc; position: sticky; top: 1.75rem; align-self: start; }
@@ -20,6 +20,15 @@
 .ma .ask .ck-field { min-height: 3.4rem; padding: 0 0.6rem; }
 .ma .ask .ck-field-input { min-height: 3.25rem; }
 .ma .ask .sd-go { flex: none; width: 3.4rem; height: 3.4rem; }
+/* a model is reading it: a light goes round the button */
+.ma .ask .sd-go[aria-busy="true"] { position: relative; }
+.ma .ask .sd-go[aria-busy="true"]::after { content: ""; position: absolute; inset: -0.35rem; border: 2px solid transparent; border-top-color: var(--color-accent); border-radius: 50%; animation: ask-round 0.9s linear infinite; }
+@keyframes ask-round { to { rotate: 1turn; } }
+/* what people do at this hour, as words to press */
+.ask-now { display: flex; flex-wrap: wrap; gap: 0 0.15rem; max-width: 34rem; margin: 0.45rem 0 0 0.45rem; }
+.ask-now button { min-height: 2.25rem; padding: 0 0.75rem; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text); font: 400 var(--step--1)/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.ask-now button:hover { background: rgba(var(--fg-rgb), 0.08); }
+.ask-now button[aria-pressed="true"] { color: var(--color-accent-text); }
 /* pieces with that name, while one types */
 .finds { position: absolute; z-index: 12; inset: calc(100% + 0.4rem) 0 auto; margin: 0; padding: 0.35rem; list-style: none; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32); }
 .finds button { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 3.25rem; padding: 0.3rem 0.6rem; border: 0; border-radius: var(--radius-small); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
@@ -144,11 +153,18 @@
   .ma .li h1 { font-size: clamp(1.75rem, 8.1vw, 2.4rem); letter-spacing: -0.04em; }
   .ma .li h1 em { display: inline; }
   .ma .ask { margin-top: 0.85rem; }
+  /* one line that goes on beyond the edge, as wide as the screen */
+  .ask-now { flex-wrap: nowrap; max-width: none; margin: 0.25rem -1rem 0; padding: 0 0.5rem; overflow-x: auto; scrollbar-width: none; }
+  .ask-now button { flex: none; min-height: 2.75rem; padding: 0 0.7rem; }
+  .ask-now + .li-disc, .li-head:has(.ask-now:not([hidden])) + .li-disc { margin-top: 0.35rem; }
   .li-how { margin-top: 1rem; text-align: center; font-size: var(--step--2); }
+  .li-how-more { display: none; }
   .li-now { display: flex; justify-content: center; gap: 0.4rem; margin-top: 0.9rem; }
   /* the set lies below the edge of a phone: this says that it is there and goes to it */
   .li-set { display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; min-height: 3rem; margin-top: 0.35rem; padding: 0 1rem; border: 0; background: none; color: var(--color-text); font: 400 var(--step--1)/1.35 var(--font-sans); cursor: pointer; }
   .li-set .ic { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: var(--color-accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .li-set:not([hidden]) + .li-how { display: none; }
 }
+/* on a laptop the short form of it fits under the record */
+@media (max-height: 820px) { .li-how-more { display: none; } }
 @media (max-height: 500px) { .li { --disc: min(46%, 100dvh - 6.2rem); } .li-disc { top: 0.6rem; } :is(.ma-listen, [data-view="you"]) .ma-in.li { padding-top: 0.75rem; } .li-how { display: none; } .ma .li h1 { font-size: 1.7rem; } }

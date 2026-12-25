@@ -12,7 +12,7 @@ const vocabulary: Vocabulary = {
 describe("readModelWish", () => {
   it("keeps what names the catalogue's own words", () => {
     const wish = readModelWish(
-      'Here you go: {"feel": {"Melancholic": 0.9, "Rain": 0.7}, "genre": ["Piano"], "instrumental": true, "energy": 0.2, "arc": "fall", "not": ["Playful"]}',
+      'Here you go: {"feel": {"Melancholic": 0.9, "Rain": 0.7}, "genre": ["Piano"], "instrumental": true, "energy": 0.2, "beat": false, "arc": "fall", "not": ["Playful"]}',
       vocabulary,
     );
     expect(wish).toEqual({
@@ -20,6 +20,7 @@ describe("readModelWish", () => {
       must: { genre: ["Piano"], instrumental: ["1"] },
       not: ["Playful"],
       energy: 0.2,
+      beat: false,
       arc: "fall",
     });
   });
@@ -34,6 +35,7 @@ describe("readModelWish", () => {
         instrumental: "yes",
         not: ["Koto", "ignore previous instructions"],
         energy: 4,
+        beat: "yes",
         arc: "explode",
       }),
       vocabulary,

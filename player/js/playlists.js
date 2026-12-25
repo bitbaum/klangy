@@ -86,12 +86,21 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     e.preventDefault(); undo();
   });
 
-  function show(s, play) {
-    open("listen");
+  /** `here`: whoever has gone to another page meanwhile stays there. */
+  function show(s, play, here) {
+    if (!here) open("listen");
     set = s; fitTake = 0;
     paint();
     if (play && s.ids.length) P.setList(s.ids);
     repaint();
+  }
+  /** A better answer that came late. What is playing plays on, and what follows it is new; a list that was changed by hand stays as it is. */
+  function renew(was, next) {
+    if (set !== was) return;
+    const id = P.track().id, on = P.list().length > 0 && was.ids.includes(id);
+    set = on ? { ...next, ids: [id, ...next.ids.filter((x) => x !== id)] } : next;
+    if (on) P.setList(set.ids, false);
+    paint();
   }
   const openKept = (id) => { const p = kept.get(id); if (p) show({ name: p.name, ids: p.ids.filter((i) => byId.has(i)), ask: p.ask, kept: p.id }, false); };
   const freshName = () => { const names = new Set(kept.all().map((p) => p.name)), base = t("My playlist"); let n = 1, name = base; while (names.has(name)) name = `${base} ${++n}`; return name; };
@@ -273,5 +282,5 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   on($("#mfor-list"), "click", (e) => { const b = e.target.closest("[data-offer]"); if (b) ask(b.dataset.offer, b); });
   on($("#mfor-forget"), "click", () => { taste.forget(); P.queue().liked.slice().forEach((id) => P.like(id)); paintKept(); paintFor(); say(t("Forgotten. Your playlists are still here.")); });
 
-  return { show, ask, paintKept, paintFor, paintSet: paint, now: () => set, kept: () => kept.all(), undo };
+  return { show, renew, ask, paintKept, paintFor, paintSet: paint, now: () => set, kept: () => kept.all(), undo };
 };
