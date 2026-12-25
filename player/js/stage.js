@@ -40,10 +40,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         <span class="sd-hots" role="group" aria-label="${spoken(t("Places to come back to"), i)}">${[1, 2, 3, 4].map(hotHtml).join("")}</span></div></div>`;
   const sideHtml = (i) => `
     <article class="sd" data-side="${i}" data-is="empty" aria-label="${esc(i ? t("The right record") : t("The left record"))}">
-      <i class="sd-light" aria-hidden="true"></i>
       <header class="sd-head"><p class="sd-name"><b class="sd-title"></b><span class="sd-by"></span></p><button type="button" class="btn small sd-back">${esc(t("Back to the record"))}</button></header>
       <p class="sd-wait">${esc(i ? t("Put something on the left. Then you see here what goes with it, and why.") : t("What goes with the right record comes here."))}</p>
       <div class="rec">
+        <i class="sd-light" aria-hidden="true"></i>
         <div class="rec-rim" role="slider" tabindex="0" aria-label="${spoken(t("Place in the piece"), i)}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim-all"/></svg><svg class="rim-done" viewBox="0 0 200 200" aria-hidden="true"><path/></svg></div>
         <div class="rec-plate"><span class="rec-disc"><span class="rec-label"></span></span><i class="rec-shine" aria-hidden="true"></i></div>
         <button type="button" class="rec-play" aria-pressed="false">${`<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`}</button>
