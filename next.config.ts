@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { "/*": ["./content/blog/**/*", "./CHANGELOG.md", "./ROADMAP.md"] },
   // Nothing to gain from telling the internet which framework this is.
   poweredByHeader: false,
+  // app/global-not-found.tsx: the layout belongs to a language, so no single one could frame a 404.
+  experimental: { globalNotFound: true },
   env: { BUILD_COMMIT: buildCommit() },
   async rewrites() {
     return {

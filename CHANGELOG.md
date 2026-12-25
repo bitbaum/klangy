@@ -2,6 +2,27 @@
 
 What changed for the people who use Klangy, newest first.
 
+## 2026-12-26
+
+### Added
+
+- **Ready for the window on the Tlonix desktop.** There Klangy runs from the
+  computer's own disk. It takes along the playlists, the taste and the tracks
+  from the window that was there before, and it hears a keyboard or a DJ
+  controller you plug in. {#tlonix-window}
+
+### Changed
+
+- **It says at once when you plug something in.** And the keys you play on a
+  plugged-in keyboard light up on the screen. {#plugged-in}
+
+### Fixed
+
+- **The name at the top leads home in your language, and the music goes on.**
+  Before, it opened the English page, and the music stopped. {#name-leads-home}
+- **A wrong address leads back to the music.** It was a blank white page.
+  {#nothing-here}
+
 ## 2026-12-25
 
 ### Changed

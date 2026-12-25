@@ -23,7 +23,7 @@ const OWN_PAGES = /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localh
 if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: "/" }));
 // where a link that somebody else opens leads to: from the desktop and the phone apps too, the web
 const WEB = OWN_PAGES ? location.origin : "https://klangy.orangecat.ch";
-const pageOf = (kind, id) => OWN_PAGES ? `${HOME}${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`;
+const pageOf = (kind, id) => HOME + (OWN_PAGES ? `${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`);
 function pageAt(href) {
   const u = new URL(href, location.href), m = /\/(piece|by)\/([a-z0-9-]+)\/?$/.exec(u.pathname), at = (kind, name) => m?.[1] === kind ? m[2] : u.searchParams.get(name);
   return { piece: at("piece", "piece"), artist: at("by", "artist") };
@@ -34,6 +34,19 @@ function pageAt(href) {
     are music too. While this is on the phone refuses the microphone, so it is taken back before somebody speaks. */
 const outLoud = (yes = true) => { try { if (navigator.audioSession) navigator.audioSession.type = yes ? "playback" : "auto"; } catch { /* an older browser */ } };
 document.addEventListener("pointerdown", (e) => { if (e.target.closest?.('[class*="ck-"]')) outLoud(false); }, true);
+/** Keyboards and controllers, as a browser hands them out (requestMIDIAccess), or null where none does. The desktop's window
+    gives its page none; its own server hears them (bitbaum/tlonix, music/shell/music_keys.py) and says each message here. */
+const midiAccess = OWN_PAGES ? navigator.requestMIDIAccess && (() => navigator.requestMIDIAccess()) : () => new Promise((ok, no) => {
+  const wire = new EventSource("/midi"), access = { inputs: new Map(), onstatechange: null };
+  wire.addEventListener("ports", (e) => {
+    const was = access.inputs;
+    access.inputs = new Map(JSON.parse(e.data).map((name) => [name, was.get(name) || { name, type: "input", state: "connected", onmidimessage: null }]));
+    for (const [name, port] of access.inputs) if (!was.has(name)) access.onstatechange?.({ port });
+    ok(access);
+  });
+  wire.onmessage = (e) => { const [name, ...data] = JSON.parse(e.data); access.inputs.get(name)?.onmidimessage?.({ data }); };
+  wire.onerror = () => { if (wire.readyState === EventSource.CLOSED) navigator.requestMIDIAccess ? navigator.requestMIDIAccess().then(ok, no) : no(); };
+});
 const page = { ctl: new AbortController() };
 function onPage(fn) {
   try { fn(page.ctl.signal); } catch (e) { window.reportError?.(e); }

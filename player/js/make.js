@@ -315,18 +315,21 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     if (msg.value <= 0) return liftNote(from);
     if (msg.channel === 10 && GM[msg.number]) return strikeDrum(GM[msg.number], msg.value);
     if (!lead || down.has(from)) return;
-    const n = fits(msg.number);
-    down.set(from, [lead.id, n, -1]); alone(); st.press(lead.id, n, msg.value);
+    const n = fits(msg.number), i = fitting().findIndex((x) => (x - n) % 12 === 0); // the same note on the screen lights up
+    down.set(from, [lead.id, n, i]); alone(); st.press(lead.id, n, msg.value); $(`[data-note="${i}"]`, along)?.classList.add("down");
   }
   window.KlangyCable = fromCable; // the browser test plays through this, as a cable would
   on(el("midi"), "click", async () => {
-    if (!navigator.requestMIDIAccess) return S.say(t("This browser cannot hear a keyboard. Chrome, Edge and Firefox can."));
+    if (!midiAccess) return S.say(t("This browser cannot hear a keyboard. Chrome, Edge and Firefox can."));
     try {
-      const access = await navigator.requestMIDIAccess(), hear = (port) => { port.onmidimessage = (ev) => fromCable(sk.readMidi(ev.data)); };
+      const access = await midiAccess(), hear = (port) => { port.onmidimessage = (ev) => fromCable(sk.readMidi(ev.data)); };
+      const tell = () => {
+        const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
+        S.say(names.length ? t("Connected: {names}. Play: every key lands on a note that fits.", { names: names.join(", ") }) : t("Nothing is plugged in yet. Plug it in: it is heard at once."));
+      };
       access.inputs.forEach(hear);
-      access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") hear(ev.port); };
-      const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
-      S.say(names.length ? t("Connected: {names}. Play: every key lands on a note that fits.", { names: names.join(", ") }) : t("Nothing is plugged in yet. Plug it in: it is heard at once."));
+      access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") { hear(ev.port); tell(); } };
+      tell();
     } catch { S.say(t("The browser did not allow it.")); }
   });
 

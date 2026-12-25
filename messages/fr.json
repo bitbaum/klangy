@@ -24,6 +24,10 @@
     "source": "Code source",
     "note": "Chaque enregistrement ici peut être partagé, et le code est ouvert."
   },
+  "NotFound": {
+    "silent": "Rien ne joue ici.",
+    "listen": "Écouter autre chose"
+  },
   "Records": {
     "changelog": "Ce qui est nouveau",
     "roadmap": "Ce qui vient ensuite",
