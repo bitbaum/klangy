@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="css/listen.css">
 <link rel="stylesheet" href="css/stage.css">
 <link rel="stylesheet" href="css/make.css">
+<link rel="stylesheet" href="css/atlas.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -48,6 +49,7 @@
 <script src="js/molecules.js" defer></script>
 <script src="js/sky-data.js" defer></script>
 <script src="js/sky.js" defer></script>
+<script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
@@ -84,53 +86,61 @@
 <section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
   <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
   <div class="sky" data-sky="band" data-mood="clear" aria-hidden="true"></div>
-  <div class="ma-in">
-    <h1 id="page-title">Say what you feel. <em>Hear it.</em></h1>
-    <form class="ask" id="ask" hidden>
-      <label class="sr" for="ask-q">What should the music feel like?</label>
-      <input id="ask-q" type="text" autocomplete="off" maxlength="200" placeholder="something melancholic for a rainy night, no singing">
-      <label class="sr" for="ask-min">How long</label>
-      <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select>
-      <button type="submit" class="btn primary">Play it</button>
-    </form>
-    <div class="today" id="today"></div>
-    <div class="ask-vibes" id="ask-vibes" role="group" aria-label="Pick a feeling" hidden></div>
-    <section class="mset" id="mset" aria-label="Playlist" hidden>
-      <div class="mset-head">
-        <label class="sr" for="mset-name">Name of the playlist</label>
-        <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
-        <p class="mset-note" id="mset-note" aria-live="polite"></p>
-        <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
-        <div class="mstage-actions">
-          <button type="button" class="btn small primary" id="mset-play">Play</button>
-          <button type="button" class="btn small" id="mset-mix">Mix it</button>
-          <button type="button" class="btn small" id="mset-save">Save</button>
-          <button type="button" class="btn small quiet" id="mset-again">Another one</button>
-          <details class="mset-more" id="mset-more"><summary class="btn small quiet">More</summary><div class="mmenu">
+  <div class="ma-in li">
+    <div class="li-head">
+      <h1 id="page-title">Say what you feel. <em>Hear it.</em></h1>
+      <form class="ask" id="ask" hidden>
+        <label class="sr" for="ask-q">What should the music feel like?</label>
+        <input id="ask-q" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="a rainy night, no singing">
+        <button type="submit" class="sd-go" aria-label="Play it"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></button>
+        <ul class="finds" id="ask-finds" hidden></ul>
+      </form>
+    </div>
+    <div class="li-disc">
+      <div id="atlas"></div>
+      <div class="li-now"><button type="button" class="btn small" data-now="mix">Mix it</button><button type="button" class="btn small" data-now="remix">Remix it</button><button type="button" class="btn small quiet" data-now="hide">Not for me</button></div>
+      <button type="button" class="li-set" id="li-set" hidden></button>
+      <p class="li-how">Or touch the record where it feels right. Every light is a piece: calm ones in the middle, lively ones at the rim. Hold one and slide over the others to listen in.</p>
+    </div>
+    <div class="li-rest">
+      <section class="mset" id="mset" aria-label="Playlist" hidden>
+        <div class="mset-head">
+          <label class="sr" for="mset-name">Name of the playlist</label>
+          <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+          <details class="mset-more" id="mset-more"><summary class="ma-ic" aria-label="More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></summary><div class="mmenu">
+            <label><span>How long</span> <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select></label>
             <button type="button" id="mset-order">Best order</button>
             <button type="button" id="mset-copy">Make a copy</button>
             <button type="button" id="mset-link">Copy link</button>
             <button type="button" id="mset-keep" hidden>Keep on this device</button>
             <button type="button" id="mset-delete">Delete</button>
           </div></details>
-          <button type="button" class="btn small quiet" id="mset-close">Close</button>
+          <button type="button" id="mset-close" aria-label="Close">×</button>
+          <p class="mset-note" id="mset-note" aria-live="polite"></p>
+          <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
+          <div class="mstage-actions">
+            <button type="button" class="btn small primary" id="mset-play">Play</button>
+            <button type="button" class="btn small" id="mset-again">Another one</button>
+            <button type="button" class="btn small" id="mset-save">Save</button>
+            <button type="button" class="btn small" id="mset-mix">Mix it</button>
+          </div>
         </div>
-      </div>
-      <p class="mset-empty" id="mset-empty" hidden>Empty so far. Press + beside any piece, or drag it onto the name of a playlist.</p>
-      <ol class="mset-list" id="mset-list"></ol>
-      <div class="mset-fit" id="mset-fit" hidden>
-        <div class="mfor-head"><span class="mf-label">Would fit here</span><button type="button" class="btn small quiet" id="mset-fit-more">Others</button></div>
-        <ul class="moffers" id="mset-fit-list"></ul>
-      </div>
-    </section>
-    <div class="mkept mkept-here"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
-    <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
-      <div class="mfor-head"><h2 class="mset-title" id="mfor-title">For you</h2><button type="button" class="btn small" id="mfor-play">Play these</button><button type="button" class="btn small quiet" id="mfor-more">Others</button></div>
-      <label class="mfor-adv"><span>What I know I like</span><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="From what I know I like to surprise me"><span>Surprise me</span></label>
-      <ul class="moffers" id="mfor-list"></ul>
-      <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Forget it</button></p>
-    </section>
-    <div class="ma-like"><span class="mf-label">Goes with what is playing</span><div class="mf-chips" id="ms-like"></div></div>
+        <p class="mset-empty" id="mset-empty" hidden>Empty so far. Press + beside any piece, or drag it onto the name of a playlist.</p>
+        <ol class="mset-list" id="mset-list"></ol>
+        <div class="mset-fit" id="mset-fit" hidden>
+          <div class="mfor-head"><span class="mf-label">Would fit here</span><button type="button" class="btn small quiet" id="mset-fit-more">Others</button></div>
+          <ul class="moffers" id="mset-fit-list"></ul>
+        </div>
+      </section>
+      <ul class="moffers li-row" id="today"></ul>
+      <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
+        <div class="mfor-head"><h2 class="mset-title" id="mfor-title">For you</h2><button type="button" class="btn small" id="mfor-play">Play these</button><button type="button" class="btn small quiet" id="mfor-more">Others</button></div>
+        <label class="mfor-adv" id="mfor-dare"><span>What I know I like</span><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="From what I know I like to surprise me"><span>Surprise me</span></label>
+        <ul class="moffers" id="mfor-list"></ul>
+        <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Forget it</button></p>
+      </section>
+      <div class="mkept mkept-here"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
+    </div>
   </div>
 </section>
 
@@ -215,11 +225,18 @@
 </section>
 
 <section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
-  <div class="ma-in you">
-    <h2 class="mset-title" id="you-title">You and the music</h2>
-    <div class="you-body" id="you-body"></div>
-    <p class="you-note">All of this is worked out in this browser from what you played. Nothing of it is sent.</p>
-    <p><button type="button" class="btn small quiet" data-show="about">About Klangy</button></p>
+  <div class="ma-in li you">
+    <div class="li-head">
+      <h2 class="you-title" id="you-title">You and the music</h2>
+      <p class="you-lead" id="you-lead"></p>
+      <button type="button" class="btn small" id="you-new" hidden>Play what I have not heard</button>
+    </div>
+    <div class="li-disc"><div id="you-atlas"></div></div>
+    <div class="li-rest">
+      <div id="you-body"></div>
+      <p class="you-note">All of this is worked out in this browser from what you played. Nothing of it is sent.</p>
+      <p><button type="button" class="btn small quiet" data-show="about">About Klangy</button></p>
+    </div>
   </div>
 </section>
 

@@ -15,11 +15,12 @@ onPage((signal) => {
     $$("[data-view]", app).forEach((v) => { v.hidden = v.dataset.view !== name; });
     $$("[data-show]", app).forEach((b) => { if (b.dataset.show === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     $("#main").scrollTop = 0;
+    opened();
   }
+  let opened = () => {};
   $$("[data-show]", app).forEach((b) => on(b, "click", () => open(b.dataset.show)));
   const feelClass = " feel";
-  const C = window.KlangyCover, mixIcon = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>`;
-  const icon = `<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`;
+  const C = window.KlangyCover, { icon } = C, mixIcon = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>`;
 
   window.KlangySound.ready.then(({ P, sk, cat, audio, word, rightsLabel, licence, clock, taste, rec, moment }) => {
     if (signal.aborted) return;
@@ -86,11 +87,13 @@ onPage((signal) => {
       $("#ms-love").setAttribute("aria-pressed", String(q.liked.includes(tk.id)));
       $("#ms-sub").innerHTML = [artistLink(tk.composer), tk.performer && tk.performer !== tk.composer ? artistLink(tk.performer) : ""].filter(Boolean).join(" · ");
       $("#ms-why").textContent = at >= 0 ? t("{n} of {all} in this set", { n: at + 1, all: list.length }) : q.manual ? "" : q.why ? t("Chosen {why}", { why: q.why }) : "";
-      if (stage.dataset.like !== tk.id) {
-        stage.dataset.like = tk.id;
-        $("#ms-like").innerHTML = goes(tk, 5).map(({ track: x, why: w }) => `<button type="button" class="chip" data-mpick="${esc(x.id)}" title="${esc(w)}">${esc(x.title)}</button>`).join("");
-      }
+      onRecord();
       bar.paint();
+      // what is playing needs no second button that plays it
+      const set = lists.now(), onNow = !!set && at >= 0 && set.ids.includes(tk.id), toSet = $("#li-set");
+      $("#mset-play").hidden = onNow;
+      toSet.hidden = !onNow;
+      if (onNow) toSet.innerHTML = `<span>${esc(t("{n} pieces, {min} minutes.", { n: set.ids.length, min: minutes(tracksOf(set.ids)) }))} ${esc(t("See them"))}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>`;
       $$("[data-row]").forEach((li) => {
         const me = li.dataset.row === tk.id;
         li.classList.toggle("cur", me); li.classList.toggle("on", me && play); li.classList.toggle("away", q.hidden.includes(li.dataset.row));
@@ -105,7 +108,8 @@ onPage((signal) => {
     on($("#ms-play"), "click", () => P.toggle());
     on($("#ms-prev"), "click", () => P.previous());
     on($("#ms-next"), "click", () => P.next());
-    on($("#ms-hide"), "click", () => { P.hide(); lists.paintFor(); });
+    const away = () => { P.hide(); lists.paintFor(); };
+    on($("#ms-hide"), "click", away);
     on($("#ms-love"), "click", () => { P.like(); lists.paintKept(); lists.paintFor(); });
     on($("#ms-surprise"), "click", () => { P.surprise(); if (!P.playing()) { P.next(true); } });
 
@@ -138,8 +142,37 @@ onPage((signal) => {
       if (!heard.length && !w.like.length) out.push(t("So it chose for the hour."));
       return out.join(" ");
     }
-    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, word, open, minutes, understood, icon, repaint: () => paintStage() });
+    const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint: () => paintStage() });
     const { show } = lists;
+    // ---- all the music on one record (js/atlas.js)
+    const records = [];
+    /** `stay`: what is touched is played, and the page stays as it is. */
+    function record(host, { stay, feel }) {
+      const r = window.KlangyAtlas({ signal, sk, cat, host, word, feel, src: (x) => `audio/${x.id}.mp3`, toggle: () => P.toggle(),
+        play: (x, at) => {
+          if (x.id === P.track().id && P.started()) return P.toggle();
+          // a light of the set that is on: the set stays and goes on from there
+          if (P.list().includes(x.id) && (stay || lists.now()?.ids.includes(x.id))) P.pick(x.id); else if (stay) P.setList(near(x)); else around(x);
+          // it was being listened in to: it goes on where it was
+          if (at) { const go = () => P.seek(at()); if (audio.readyState > 0) go(); else audio.addEventListener("loadedmetadata", go, { once: true }); }
+        },
+        quiet: () => { const was = P.playing(), mixing = stage2.sounding(); if (was) P.pause(); if (mixing) stage2.stop(); studio.pause(); return was ? () => P.play() : () => {}; } });
+      records.push(() => { if (host.clientWidth) { const all = P.duration(); r.now(P.track(), { playing: P.playing(), share: all ? Math.min(1, P.position() / all) : 0, ids: P.list() }); } });
+      return r;
+    }
+    const onRecord = () => records.forEach((paint) => paint());
+    opened = onRecord;
+    const map = record($("#atlas"), { feel: (name) => { askQ.value = word(name); hear(""); make(askQ.value); } });
+    window.KlangyRecord = (host, o) => { const r = record(host, o); onRecord(); return r; }; // js/you.js
+    const near = (x, take = 0) => map.atlas.around(x.id, { minutes: Number($("#ask-min").value), hidden: P.queue().hidden, take, cost: match.cost }).map((y) => y.id);
+    /** A piece and what lies around it on the record. */
+    function around(x, take = 0) {
+      show({ name: t("Like {title}", x), ids: near(x, take), near: x.id, take }, true);
+    }
+    // what is pointed at in a list is pointed at on the record too
+    on($(".li-rest"), "pointerover", (e) => { if (e.pointerType === "mouse") map.point(e.target.closest("[data-row]")?.dataset.row ?? $("[data-mpick]", e.target.closest(".moffer") || document.createElement("i"))?.dataset.mpick); });
+    on($(".li-rest"), "pointerleave", () => map.point(null));
+
     // words are never put into the address: what somebody feels is theirs
     let asked = 0;
     const helped = new Map(); // a sentence a model has read once is not sent again
@@ -167,18 +200,50 @@ onPage((signal) => {
     $$("option", $("#ask-min")).forEach((o) => { const m = Number(o.value); o.textContent = m > 90 ? t("{n} hours", { n: m / 60 }) : t("{n} minutes", { n: m }); });
     const MENU_WORDS = { Bar: t("Bar"), Beat: t("Beat"), Off: t("Off"), "a part…": t("a part…"), Drums: t("Drums"), Bass: t("Bass"), Chords: t("Chords"), Tune: t("Tune") };
     [$("#pr-snap"), $("#pr-grid-q"), $("#pr-add")].flatMap((el) => [...el.options]).forEach((o) => { const w = MENU_WORDS[o.textContent]; if (w) o.textContent = w; });
+    // ---- while one writes: what the words mean lights up on the record, and pieces with that name are offered
+    const finds = $("#ask-finds");
+    let meaning = 0;
+    const called = (words) => {
+      const typed = plain(words).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+      if (!typed.length) return [];
+      const names = (x) => plain(`${x.title} ${x.composer} ${x.performer || ""}`).split(/[^a-z0-9]+/);
+      return sk.findTracks(cat, words).filter((x) => { const n = names(x); return typed.every((w) => n.some((m) => m.startsWith(w))); });
+    };
+    function hear(words) {
+      const named = called(words);
+      finds.hidden = !named.length;
+      finds.innerHTML = named.slice(0, 4).map((x) => `<li><button type="button" data-find="${esc(x.id)}">${C.html(x)}<span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${clock(x.seconds)}</span></span></button></li>`).join("");
+      const wish = words.trim().length > 2 ? sk.readWish(bare(words), cat, lexicon(words)) : null;
+      map.only(wish && !sk.isEmptyWish(wish) ? sk.answerWish(cat, wish).tracks.slice(0, 40).map((x) => x.id) : named.length ? named.map((x) => x.id) : null);
+    }
+    const shutFinds = () => { clearTimeout(meaning); finds.hidden = true; };
+    on(askQ, "input", () => { clearTimeout(meaning); meaning = setTimeout(() => hear(askQ.value), 140); });
+    on($("#ask"), "keydown", (e) => {
+      const rows = $$("[data-find]", finds), at = rows.indexOf(document.activeElement);
+      if (e.key === "Escape") { shutFinds(); if (at >= 0) askQ.focus(); }
+      else if (!finds.hidden && (e.key === "ArrowDown" || (e.key === "ArrowUp" && at >= 0))) { e.preventDefault(); const to = at + (e.key === "ArrowDown" ? 1 : -1); if (to < 0) askQ.focus(); else rows[Math.min(rows.length - 1, to)].focus(); }
+    });
+    on(finds, "click", (e) => { const b = e.target.closest("[data-find]"); if (!b) return; shutFinds(); map.only(null); around(byId.get(b.dataset.find)); });
+    on(document, "pointerdown", (e) => { if (!finds.hidden && !$("#ask").contains(e.target)) shutFinds(); });
     $("#ask").hidden = false;
-    $("#ask-vibes").hidden = false;
-    $("#ask-vibes").innerHTML = used.vibes.map((v) => `<button type="button" class="chip${feelClass}" data-vibe="${esc(v)}" style="--c1:${C.colour(v)}">${esc(word(v))}</button>`).join("");
+    // the empty box shows, one after the other, what can be said into it
+    const EXAMPLES = [t("a rainy night, no singing"), t("something by Chopin"), t("wide and calm, for thinking"), t("dark techno, faster and faster"), t("like Satie, but stranger")];
+    if (!reduceMotion) {
+      let shown = 0;
+      const turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = EXAMPLES[(shown = (shown + 1) % EXAMPLES.length)]; }, 4500);
+      signal.addEventListener("abort", () => clearInterval(turn));
+    }
     on($("#ask"), "submit", (e) => {
       e.preventDefault();
+      shutFinds(); map.only(null);
       // "add house beats" while something plays is about what plays
       const { touch, unknown } = sk.readTouch(bare(askQ.value), sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
       if (touch.beat && !unknown.length && (P.playing() || stage2.sounding())) return stage2.say(askQ.value);
       make(askQ.value);
     });
-    on($("#ask-vibes"), "click", (e) => { const b = e.target.closest("[data-vibe]"); if (b) { askQ.value = word(b.dataset.vibe); make(askQ.value); } });
-    on($("#mset-again"), "click", () => { const set = lists.now(); make(set.ask, (set.take || 0) + 1); });
+    const again = (more = 1) => { const set = lists.now(), take = (set.take || 0) + more; if (set.near) around(byId.get(set.near), take); else make(set.ask, take); };
+    on($("#mset-again"), "click", () => again());
+    on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
     // ---- the catalogue: its filters narrow this list, not what is playing; they are kept in the address
     const filtersEl = $("#ms-filters"), qEl = $("#ms-q"), listEl = $("#ms-list");
@@ -341,8 +406,11 @@ onPage((signal) => {
       // a finished piece goes on a record like any other, so it can be mixed into another
       toDeck: (track) => stage2.put(track) });
     window.KlangyNow = () => (app.dataset.now === "make" ? making.now() : stage2.now()); // js/guide.js tells the model what is on the screen
-    on($("#ms-remix"), "click", () => making.remixOf([P.track().id]));
-    on($("#ms-mix"), "click", () => open("decks")); // what plays goes on there by itself
+    const NOW = { remix: () => making.remixOf([P.track().id]), mix: () => open("decks") /* what plays goes on there by itself */, hide: away };
+    on($("#ms-remix"), "click", NOW.remix);
+    on($("#ms-mix"), "click", NOW.mix);
+    on($("#li-set"), "click", () => $("#mset").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }));
+    on($(".li-now"), "click", (e) => NOW[e.target.closest("[data-now]")?.dataset.now]?.());
 
     // ---- asked from outside the page: the desktop's command and Virgil (bitbaum/tlonix, music/shell)
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
@@ -352,7 +420,7 @@ onPage((signal) => {
 
     const unsub = P.subscribe((ev) => {
       if (signal.aborted) return;
-      if (ev === "time") return bar.paint();
+      if (ev === "time") { bar.paint(); return onRecord(); }
       if (P.playing()) studio.pause();
       // only one thing is heard at a time: the player or the records
       if (P.playing() && stage2.sounding()) stage2.stop();

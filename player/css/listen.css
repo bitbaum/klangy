@@ -81,8 +81,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ms-love .ic { fill: none; }
 .ms-love[aria-pressed="true"] { color: var(--color-accent-text); }
 .ms-love[aria-pressed="true"] .ic { fill: currentColor; }
-.ma-like { display: grid; gap: 0.5rem; margin-top: 2rem; max-width: 54rem; }
-.ma-like .chip { min-height: 2.35rem; padding: 0 0.8rem; font-size: var(--step--2); background: rgba(var(--ground-rgb), 0.7); }
 .ma .music-layout { margin-top: 0; }
 .mgoes { list-style: none; margin: 0; padding: 0; }
 .mgoes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.75rem; padding: 0.5rem 0; min-height: 2.75rem; border-top: 1px solid var(--color-line); }
@@ -192,26 +190,12 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mnum-bar i { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%; background: var(--color-accent); }
 .mnum-ends { display: flex; justify-content: space-between; font-size: var(--step--2); color: var(--color-text-muted); }
 .mnum-line { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
-/* ---- You, and today's piece */
-.today { margin-top: 1.5rem; }
-.today-card { display: grid; gap: 0.35rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); }
-.today-card .mstage-eyebrow { margin: 0; }
-.today-title { margin: 0; font: 400 var(--step-1)/1.2 var(--font-serif); }
-.today-by, .today-note, .today-days, .you-note { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
-.today-card .mstage-actions { align-items: center; margin-top: 0.4rem; }
-.today-days { color: var(--color-accent-text, var(--color-accent)); }
-.you-body { display: grid; gap: 1rem; margin: 1rem 0; }
-@media (min-width: 60rem) { .you-body { grid-template-columns: 1fr 1fr; align-items: start; } .you-body > .today-card { grid-column: 1 / -1; } }
-.you-card { display: grid; gap: 0.6rem; padding: 1.25rem; border: 1px solid var(--color-line); border-radius: var(--radius-card, 0.9rem); background: var(--color-surface); }
-.you-card h3 { margin: 0; font: 400 var(--step-1)/1.2 var(--font-serif); font-style: italic; }
-.you-card p { margin: 0; }
-.you-big { font: 400 var(--step-2)/1.1 var(--font-serif); }
+/* ---- You */
+.you-note { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
 .you-bar { display: block; height: 0.4rem; border-radius: 999px; background: var(--color-line); overflow: hidden; }
 .you-bar i { display: block; height: 100%; border-radius: 999px; background: var(--color-accent); }
-.you-rows, .you-back { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.you-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
 .you-rows li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.75rem; align-items: center; font-size: var(--step--1); }
-.you-back li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-.you-back small { display: block; color: var(--color-text-muted); }
 .you-dots { display: grid; grid-template-columns: repeat(28, minmax(0, 1fr)); gap: 0.2rem; max-width: 26rem; margin-top: 0.4rem; }
 .you-dots i { aspect-ratio: 1; border-radius: 50%; background: var(--color-line); }
 .you-dots i.on { background: var(--color-accent); }
@@ -252,18 +236,8 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .cover.big path { fill: rgba(255, 255, 255, 0.3); }
 .cover.big { position: relative; }
 .cover.big::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: var(--color-ground); }
-.today-card { position: relative; }
-.today-card:has(> .cover) { padding-inline-start: calc(clamp(5rem, 14vw, 7.5rem) + 2.5rem); min-height: calc(clamp(5rem, 14vw, 7.5rem) + 2.5rem); align-content: center; }
-.today-card > .cover { position: absolute; left: 1.25rem; top: 50%; translate: 0 -50%; width: clamp(5rem, 14vw, 7.5rem); }
 .mgoes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
 .mgoes .mtrack-body { flex: 1 1 12rem; }
 .ma-bar .cover { width: 3rem; }
 @media (max-width: 760px) { .mtrack-btn { grid-template-columns: 2.75rem minmax(0, 1fr); } .mtrack-mix { display: none; } .ma-bar .cover { width: 2.5rem; } .mset-btn { grid-template-columns: 1.2rem 2.5rem minmax(0, 1fr); } }
-/* on a phone the picture stands beside the title, and the rest has the whole width */
-@media (max-width: 40rem) {
-  .today-card:has(> .cover) { grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1rem; padding-inline-start: 1.25rem; min-height: 0; }
-  .today-card > .cover { position: relative; left: auto; top: auto; translate: none; width: 5rem; grid-row: 1 / span 3; align-self: center; }
-  .today-card > :is(.mstage-eyebrow, .today-title, .today-by) { grid-column: 2; }
-  .today-card > :is(.mstage-actions, .today-days, .you-dots) { grid-column: 1 / -1; }
-}
 @media (max-width: 1150px) { #ms-remix { display: none; } }

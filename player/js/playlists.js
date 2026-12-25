@@ -1,7 +1,7 @@
 // The playlists of Klangy and what it offers: made by hand or from words, put in order by dragging, kept in
 // this browser. js/music-page.js calls it with what it knows. What fits, what is close to what a person likes and which
 // order is best is decided in @bitbaum/soundkit (taste, match); here it only gets a face.
-window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, word, open, minutes, understood, repaint, icon }) {
+window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, SITE, byId, clock, open, minutes, understood, repaint }) {
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const local = (() => { try { return localStorage; } catch { return null; } })();
   // every write is told to the page, so js/sync.js can take it to a person's other devices
@@ -10,7 +10,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   const C = window.KlangyCover;
   const setEl = $("#mset"), listEl = $("#mset-list"), nameEl = $("#mset-name"), sayEl = $("#mset-say"), scroller = $("#main");
   const tracksOf = (ids) => ids.map((id) => byId.get(id)).filter(Boolean);
-  let set = null; // { name, ids, ask?, take?, wish?, relaxed?, kept? }
+  let set = null; // { name, ids, ask? or near?, take?, wish?, relaxed?, kept? }
   let fitTake = 0, forTake = 0;
   const back = []; // what "Undo" returns to: the list as it was, and whether the kept lists changed with it
 
@@ -28,14 +28,14 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     const list = tracksOf(set.ids);
     if (document.activeElement !== nameEl) nameEl.value = set.name || t("Your set");
     $("#mset-note").textContent = [t("{n} pieces, {min} minutes.", { n: list.length, min: minutes(list) }), understood(set)].filter(Boolean).join(" ");
-    $("#mset-again").hidden = !set.ask;
+    $("#mset-again").hidden = !set.ask && !set.near;
     $("#mset-save").hidden = !!set.kept; $("#mset-delete").hidden = !set.kept;
     $("#mset-play").disabled = $("#mset-mix").disabled = !list.length;
     $("#mset-order").disabled = list.length < 3;
     $("#mset-empty").hidden = !!list.length;
     listEl.innerHTML = list.map((x, i) => {
       const seam = seamOf(x, list[i + 1]);
-      return `<li class="mset-item" data-row="${esc(x.id)}"><button type="button" class="mset-grip" data-grip aria-label="${esc(t("Move {title}: drag, or press the up and down keys", x))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5h8M8 14.5h8"/></svg></button><button type="button" class="mset-btn" data-setpick="${esc(x.id)}" data-mpick="${esc(x.id)}"><span class="mset-n" aria-hidden="true">${i + 1}</span>${C.html(x)}<span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${(x.vibes || []).map((v) => esc(word(v))).join(", ")}</span></span></button><button type="button" class="mset-x" data-setdrop="${i}" aria-label="${esc(t("Take {title} out", x))}">×</button>${seam ? `<span class="mset-seam">${esc(seam)}</span>` : ""}</li>`;
+      return `<li class="mset-item" data-row="${esc(x.id)}"><button type="button" class="mset-grip" data-grip aria-label="${esc(t("Move {title}: drag, or press the up and down keys", x))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9.5h8M8 14.5h8"/></svg></button><button type="button" class="mset-btn" data-setpick="${esc(x.id)}" data-mpick="${esc(x.id)}"><span class="mset-n" aria-hidden="true">${i + 1}</span>${C.html(x)}<span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)} · ${clock(x.seconds)}</span></span></button><button type="button" class="mset-x" data-setdrop="${i}" aria-label="${esc(t("Take {title} out", x))}">×</button>${seam ? `<span class="mset-seam">${esc(seam)}</span>` : ""}</li>`;
     }).join("");
     paintFit();
     repaint();
@@ -47,7 +47,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     const offers = rec.offers({ taste: taste.all(), ...verdicts(), with: list, limit: 4, adventure: adventure(), day, take: fitTake });
     $("#mset-fit-list").innerHTML = offers.map(row).join("");
   }
-  const row = (o) => `<li class="moffer"><button type="button" class="moffer-play" data-mpick="${esc(o.track.id)}" aria-label="${esc(t("Play {title}", o.track))}">${C.html(o.track)}${icon}</button><span class="mtrack-body"><strong class="mtrack-title">${esc(o.track.title)}</strong><span class="mtrack-meta">${esc(o.track.composer)} · ${esc(because(o))}</span></span><button type="button" class="mset-x" data-offer="${esc(o.track.id)}" aria-label="${esc(t("Add {title}", o.track))}">+</button></li>`;
+  const row = (o) => `<li class="moffer"><button type="button" class="moffer-play" data-mpick="${esc(o.track.id)}" aria-label="${esc(t("Play {title}", o.track))}">${C.html(o.track)}${C.icon}</button><span class="mtrack-body"><strong class="mtrack-title">${esc(o.track.title)}</strong><span class="mtrack-meta">${esc(o.track.composer)} · ${esc(because(o))}</span></span><button type="button" class="mset-x" data-offer="${esc(o.track.id)}" aria-label="${esc(t("Add {title}", o.track))}">+</button></li>`;
 
   // ---- every change goes through here, so every change can be taken back
   function change(next, words, touch) {
@@ -257,7 +257,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   adv.value = String(adventure());
   function paintFor() {
     const known = Object.keys(taste.all()).length || P.queue().liked.length;
-    offered = rec.offers({ taste: taste.all(), ...verdicts(), moment, limit: 6, adventure: adventure(), day, take: forTake });
+    offered = rec.offers({ taste: taste.all(), ...verdicts(), moment, limit: 5, adventure: adventure(), day, take: forTake });
     forEl.hidden = !offered.length;
     $("#mfor-list").innerHTML = offered.map(row).join("");
     $("#mfor-note").textContent = known ? t("From what you play to the end, leave early, save and love. It stays in this browser.") : t("Chosen for this hour. It learns from what you play, and that stays in this browser.");
