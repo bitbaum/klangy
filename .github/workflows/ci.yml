@@ -76,6 +76,31 @@ jobs:
       - name: Verify
         run: pnpm run verify
 
+  # What no unit test sees: a word that is cut off, too faint or too small to
+  # touch, in five languages, by night and by day, from a phone to a big screen.
+  # The runner has google-chrome; when something is wrong, the pictures of every
+  # page as it was seen hang on the run.
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Look at the player as a person would
+        run: pnpm run stage && pnpm run look --pictures looks
+      - name: Keep the pictures
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: looks
+          path: looks
+          retention-days: 3
+
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 15

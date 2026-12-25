@@ -1,16 +1,19 @@
 import { SiteMasthead, SiteFooter } from "@bitbaum/sitekit/react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { NavLink } from "@/components/NavLink";
+import { SiteLink } from "@/components/SiteLink";
 import { link } from "@/components/ui";
-import { Link } from "@/i18n/navigation";
 import { routing, toLocale } from "@/i18n/routing";
 import { getSession } from "@/lib/auth/session";
+import { publishedPosts } from "@/lib/content";
+import { playerHome } from "@/lib/player";
 import { ROUTES } from "@/lib/routes";
 import { LOKI_ORIGIN } from "@/lib/security";
 import { SITE } from "@/lib/site";
@@ -35,9 +38,20 @@ export async function generateMetadata({
   };
 }
 
-/** Sets the tokens' `.dark` class before the first paint, so there is no flash. */
-const THEME_SCRIPT =
-  "try{if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}";
+/** The hour's colours before the first script has run; js/theme.js then keeps both in step. */
+export const viewport: Viewport = { themeColor: "#040405", colorScheme: "dark" };
+
+/** The visitor's hour, as in the player: the same three files it uses. */
+const HOUR = ["/js/tz-places.js", "/js/astro.js", "/js/theme.js"];
+
+/** The player's pages by name, and where each one is (player/js/music-page.js). */
+const PLACES = [
+  ["listen", ""],
+  ["all", "#all"],
+  ["mix", "#mix"],
+  ["make", "#make"],
+  ["you", "#you"],
+] as const;
 
 /**
  * Deliberately bare: no analytics, no third-party script, no structured data
@@ -61,25 +75,37 @@ export default async function LocaleLayout({
   const footer = await getTranslations("Footer");
   const session = await getSession();
 
+  const home = playerHome(locale);
+  const chrome = { name: SITE.title, tagline: footer("note"), footerNote: footer("note") };
+
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className="dark" data-phase="night" suppressHydrationWarning>
       <head>
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* in order and before the first paint, or the page would flash the wrong light */}
+        {HOUR.map((src) => (
+          // eslint-disable-next-line @next/next/no-sync-scripts
+          <script key={src} src={src} nonce={nonce} />
+        ))}
       </head>
       <body className="flex min-h-screen flex-col bg-surface-page text-fg-primary">
         <NextIntlClientProvider>
           <SiteMasthead
             appearance="application"
-            chrome={{ name: SITE.title, tagline: nav("beta"), footerNote: footer("note") }}
-            navItems={[{ path: ROUTES.home, label: nav("music") }]}
+            chrome={chrome}
+            navItems={PLACES.map(([place, hash]) => ({ path: home + hash, label: nav(place) }))}
             currentPath=""
             mainId="main"
             skipLabel={nav("skip")}
-            Link={Link}
+            navLabel={nav("label")}
+            menuLabel={nav("menu")}
+            Link={SiteLink}
+            brandHref={home}
             brand={
               <>
-                {SITE.title}
-                <span className="text-xs font-normal text-fg-secondary">{nav("beta")}</span>
+                <Image src="/img/icon.svg" alt="" width={28} height={28} unoptimized />
+                <span>
+                  {SITE.title} <small className="beta">{nav("beta")}</small>
+                </span>
               </>
             }
             actions={
@@ -98,13 +124,15 @@ export default async function LocaleLayout({
 
           <SiteFooter
             appearance="application"
-            chrome={{ name: SITE.title, tagline: nav("beta"), footerNote: footer("note") }}
-            Link={Link}
+            chrome={chrome}
+            Link={SiteLink}
+            brandHref={home}
             label={footer("label")}
             links={[
-              { href: ROUTES.blog, label: footer("journal") },
-              { href: ROUTES.roadmap, label: footer("roadmap") },
               { href: ROUTES.changelog, label: footer("changelog") },
+              { href: ROUTES.roadmap, label: footer("roadmap") },
+              // a journal nobody has written in yet is no place to send anybody
+              ...(publishedPosts().length ? [{ href: ROUTES.blog, label: footer("journal") }] : []),
               { href: SITE.repo, label: footer("source") },
             ]}
           />

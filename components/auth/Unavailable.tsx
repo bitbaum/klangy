@@ -1,7 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { buttonQuiet, notice } from "@/components/ui";
-import { Link } from "@/i18n/navigation";
-import { ROUTES } from "@/lib/routes";
+import { playerHome } from "@/lib/player";
 
 /** Accounts are not switched on for this deployment. Says so, and leads somewhere. */
 export async function AccountsUnavailable() {
@@ -11,9 +10,9 @@ export async function AccountsUnavailable() {
       <p className={notice} role="status">
         {t("unavailable")}
       </p>
-      <Link href={ROUTES.home} className={buttonQuiet}>
+      <a href={playerHome(await getLocale())} className={buttonQuiet}>
         {t("backHome")}
-      </Link>
+      </a>
     </div>
   );
 }

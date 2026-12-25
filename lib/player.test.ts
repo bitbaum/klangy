@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { locales } from "@/i18n/routing";
 import { isPlayer, PLAYER_LANGUAGES } from "./player";
 
 const read = (file: string) => readFileSync(new URL(`../player/${file}`, import.meta.url), "utf8");
@@ -16,6 +17,8 @@ describe("the player's addresses", () => {
   it("are the languages the player is written in", () => {
     const listed = JSON.parse(read("i18n/locales.json")) as { code: string }[];
     expect(listed.map((l) => l.code)).toEqual(["en", ...PLAYER_LANGUAGES]);
+    // and the pages beside it speak the same ones
+    expect([...locales].sort()).toEqual(["en", ...PLAYER_LANGUAGES].sort());
   });
 });
 

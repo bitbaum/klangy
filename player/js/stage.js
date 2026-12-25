@@ -40,10 +40,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         <span class="sd-hots" role="group" aria-label="${spoken(t("Places to come back to"), i)}">${[1, 2, 3, 4].map(hotHtml).join("")}</span></div></div>`;
   const sideHtml = (i) => `
     <article class="sd" data-side="${i}" data-is="empty" aria-label="${esc(i ? t("The right record") : t("The left record"))}">
-      <i class="sd-light" aria-hidden="true"></i>
       <header class="sd-head"><p class="sd-name"><b class="sd-title"></b><span class="sd-by"></span></p><button type="button" class="btn small sd-back">${esc(t("Back to the record"))}</button></header>
       <p class="sd-wait">${esc(i ? t("Put something on the left. Then you see here what goes with it, and why.") : t("What goes with the right record comes here."))}</p>
       <div class="rec">
+        <i class="sd-light" aria-hidden="true"></i>
         <div class="rec-rim" role="slider" tabindex="0" aria-label="${spoken(t("Place in the piece"), i)}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim-all"/></svg><svg class="rim-done" viewBox="0 0 200 200" aria-hidden="true"><path/></svg></div>
         <div class="rec-plate"><span class="rec-disc"><span class="rec-label"></span></span><i class="rec-shine" aria-hidden="true"></i></div>
         <button type="button" class="rec-play" aria-pressed="false">${`<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`}</button>
@@ -480,7 +480,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   // ---- coming in: what was playing goes on on the left record
   new MutationObserver(() => {
     if (app.dataset.now !== view.dataset.view) return;
-    if (P.playing() && !B.sounding()) { active = 1; B.takeOver().then(() => later()); }
+    if (P.playing() && !B.sounding()) { active = 1; B.takeOver().then(() => { if (!B.side(0).track) active = 0; shownFor = ""; later(); requestAnimationFrame(lists); }); }
     shownFor = ""; paint(); requestAnimationFrame(lists);
   }).observe(app, { attributes: true, attributeFilter: ["data-now"] });
   on(window, "resize", () => { shownFor = ""; later(); requestAnimationFrame(lists); });
@@ -508,7 +508,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   return {
     booth: B,
     /** What is on the screen, for whoever helps (js/guide.js). */
-    now: () => ({ left: B.side(0).track?.title ?? "", right: B.side(1).track?.title ?? "", next: advice() }),
+    // what a model is told about the two records (js/guide.js), in English whatever the page speaks
+    now: () => { const on = (i) => { const p = B.side(i).track; return p ? `${p.title} (${p.composer}), ${B.state(i).playing ? "playing" : "stopped"}`.slice(0, 200) : ""; }; return { left: on(0), right: on(1), next: advice() }; },
     sounding: () => B.sounding(),
     stop: () => B.stop(),
     /** A piece from elsewhere in the app: beside what plays, or as the first one. */

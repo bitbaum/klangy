@@ -27,6 +27,7 @@
 <meta property="og:image:alt" content="Klangy: say what you feel, hear it">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/sky.css">
 <link rel="stylesheet" href="css/vendor/account.css">
@@ -34,6 +35,8 @@
 <link rel="stylesheet" href="css/listen.css">
 <link rel="stylesheet" href="css/stage.css">
 <link rel="stylesheet" href="css/make.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/library.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -43,11 +46,9 @@
 <script src="js/base.js" defer></script>
 <script src="js/music.js" defer></script>
 <script src="js/cover.js" defer></script>
-<script src="js/sky-spec.js" defer></script>
-<script src="js/molecules-data.js" defer></script>
-<script src="js/molecules.js" defer></script>
 <script src="js/sky-data.js" defer></script>
 <script src="js/sky.js" defer></script>
+<script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
@@ -61,13 +62,14 @@
 <script src="js/wheel.js" defer></script>
 <script src="js/timeline.js" defer></script>
 <script src="js/make.js" defer></script>
+<script src="js/library.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/you.js" defer></script>
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
 <nav class="ma-nav" aria-label="Klangy">
-  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy</span></a>
+  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy <small>Beta</small></span></a>
   <div class="ma-tabs">
     <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>Listen</span></button>
     <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>All music</span></button>
@@ -83,81 +85,88 @@
 <main id="main" class="ma-main">
 <section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
   <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
-  <div class="sky" data-sky="band" data-mood="clear" aria-hidden="true"></div>
-  <div class="ma-in">
-    <h1 id="page-title">Say what you feel. <em>Hear it.</em></h1>
-    <form class="ask" id="ask" hidden>
-      <label class="sr" for="ask-q">What should the music feel like?</label>
-      <input id="ask-q" type="text" autocomplete="off" maxlength="200" placeholder="something melancholic for a rainy night, no singing">
-      <label class="sr" for="ask-min">How long</label>
-      <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select>
-      <button type="submit" class="btn primary">Play it</button>
-    </form>
-    <div class="today" id="today"></div>
-    <div class="ask-vibes" id="ask-vibes" role="group" aria-label="Pick a feeling" hidden></div>
-    <section class="mset" id="mset" aria-label="Playlist" hidden>
-      <div class="mset-head">
-        <label class="sr" for="mset-name">Name of the playlist</label>
-        <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
-        <p class="mset-note" id="mset-note" aria-live="polite"></p>
-        <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
-        <div class="mstage-actions">
-          <button type="button" class="btn small primary" id="mset-play">Play</button>
-          <button type="button" class="btn small" id="mset-mix">Mix it</button>
-          <button type="button" class="btn small" id="mset-save">Save</button>
-          <button type="button" class="btn small quiet" id="mset-again">Another one</button>
-          <details class="mset-more" id="mset-more"><summary class="btn small quiet">More</summary><div class="mmenu">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ma-in li">
+    <div class="li-head">
+      <h1 id="page-title">Say what you feel. <em>Hear it.</em></h1>
+      <form class="ask" id="ask" hidden>
+        <label class="sr" for="ask-q">What should the music feel like?</label>
+        <input id="ask-q" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="a rainy night, no singing">
+        <button type="submit" class="sd-go" aria-label="Play it"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></button>
+        <ul class="finds" id="ask-finds" hidden></ul>
+      </form>
+    </div>
+    <div class="li-disc">
+      <div id="atlas"></div>
+      <div class="li-now"><button type="button" class="btn small" data-now="mix">Mix it</button><button type="button" class="btn small" data-now="remix">Remix it</button><button type="button" class="btn small quiet" data-now="hide">Not for me</button></div>
+      <button type="button" class="li-set" id="li-set" hidden></button>
+      <p class="li-how">Or touch the record where it feels right. Every light is a piece: calm ones in the middle, lively ones at the rim. Hold one and slide over the others to listen in.</p>
+    </div>
+    <div class="li-rest">
+      <section class="mset" id="mset" aria-label="Playlist" hidden>
+        <div class="mset-head">
+          <label class="sr" for="mset-name">Name of the playlist</label>
+          <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+          <details class="mset-more" id="mset-more"><summary class="ma-ic" aria-label="More"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></summary><div class="mmenu">
+            <label><span>How long</span> <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select></label>
             <button type="button" id="mset-order">Best order</button>
             <button type="button" id="mset-copy">Make a copy</button>
             <button type="button" id="mset-link">Copy link</button>
             <button type="button" id="mset-keep" hidden>Keep on this device</button>
             <button type="button" id="mset-delete">Delete</button>
           </div></details>
-          <button type="button" class="btn small quiet" id="mset-close">Close</button>
+          <button type="button" id="mset-close" aria-label="Close">×</button>
+          <p class="mset-note" id="mset-note" aria-live="polite"></p>
+          <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
+          <div class="mstage-actions">
+            <button type="button" class="btn small primary" id="mset-play">Play</button>
+            <button type="button" class="btn small" id="mset-again">Another one</button>
+            <button type="button" class="btn small" id="mset-save">Save</button>
+            <button type="button" class="btn small" id="mset-mix">Mix it</button>
+          </div>
         </div>
-      </div>
-      <p class="mset-empty" id="mset-empty" hidden>Empty so far. Press + beside any piece, or drag it onto the name of a playlist.</p>
-      <ol class="mset-list" id="mset-list"></ol>
-      <div class="mset-fit" id="mset-fit" hidden>
-        <div class="mfor-head"><span class="mf-label">Would fit here</span><button type="button" class="btn small quiet" id="mset-fit-more">Others</button></div>
-        <ul class="moffers" id="mset-fit-list"></ul>
-      </div>
-    </section>
-    <div class="mkept mkept-here"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
-    <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
-      <div class="mfor-head"><h2 class="mset-title" id="mfor-title">For you</h2><button type="button" class="btn small" id="mfor-play">Play these</button><button type="button" class="btn small quiet" id="mfor-more">Others</button></div>
-      <label class="mfor-adv"><span>What I know I like</span><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="From what I know I like to surprise me"><span>Surprise me</span></label>
-      <ul class="moffers" id="mfor-list"></ul>
-      <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Forget it</button></p>
-    </section>
-    <div class="ma-like"><span class="mf-label">Goes with what is playing</span><div class="mf-chips" id="ms-like"></div></div>
+        <p class="mset-empty" id="mset-empty" hidden>Empty so far. Press + beside any piece, or drag it onto the name of a playlist.</p>
+        <ol class="mset-list" id="mset-list"></ol>
+        <div class="mset-fit" id="mset-fit" hidden>
+          <div class="mfor-head"><span class="mf-label">Would fit here</span><button type="button" class="btn small quiet" id="mset-fit-more">Others</button></div>
+          <ul class="moffers" id="mset-fit-list"></ul>
+        </div>
+      </section>
+      <ul class="moffers li-row" id="today"></ul>
+      <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
+        <div class="mfor-head"><h2 class="mset-title" id="mfor-title">For you</h2><button type="button" class="btn small" id="mfor-play">Play these</button><button type="button" class="btn small quiet" id="mfor-more">Others</button></div>
+        <label class="mfor-adv" id="mfor-dare"><span>What I know I like</span><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="From what I know I like to surprise me"><span>Surprise me</span></label>
+        <ul class="moffers" id="mfor-list"></ul>
+        <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Forget it</button></p>
+      </section>
+      <div class="mkept mkept-here"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
+    </div>
   </div>
 </section>
 
 <section class="ma-view" data-view="all" aria-labelledby="all-title" hidden>
-  <div class="ma-in">
-    <h2 class="sr" id="all-title">All music</h2>
-    <div class="music-layout" id="all">
-      <aside class="music-rail" aria-label="Filter music">
-        <div class="music-search">
-          <label for="ms-q">Search</label>
-          <input id="ms-q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, instrument">
-        </div>
-        <div id="ms-filters" class="music-filters"></div>
-        <button type="button" class="btn small quiet" id="ms-clear" hidden>Clear all</button>
-      </aside>
-      <div class="music-catalog">
-        <div class="mprofile" id="mprofile" hidden></div>
-        <div class="music-catalog-head">
-          <p class="music-count" id="ms-count" aria-live="polite"></p>
-          <button type="button" class="btn small" id="ms-playall">Play these</button>
-          <a class="music-credits-link" id="ms-read" href="https://tlonix.com/library.html" hidden>Books and films that feel like this</a>
-          <a class="music-credits-link" href="audio/CREDITS.txt">All credits</a>
-        </div>
-        <ol class="music-list" id="ms-list"></ol>
-        <p class="mtrack-empty" id="ms-none" hidden>Nothing matches. Clear a filter or try other words.</p>
-      </div>
+  <div class="ma-in li prof" id="mprofile" hidden>
+    <div class="li-head" id="prof-head"></div>
+    <div class="li-disc"><div id="prof-atlas"></div></div>
+    <div class="li-rest" id="prof-rest"></div>
+  </div>
+  <div class="ma-in lib" id="lib">
+    <div class="lib-head">
+      <h2 class="you-title" id="all-title">All music</h2>
+      <button type="button" class="btn small" id="ms-playall">Play these</button>
+      <label class="lib-search"><span class="sr">Search</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, instrument"></label>
     </div>
+    <div class="lib-filters" id="ms-filters" role="group" aria-label="Filter music"></div>
+    <div class="lib-line">
+      <p class="lib-count" id="ms-count" aria-live="polite"></p>
+      <button type="button" class="btn small quiet" id="ms-clear" hidden>Clear all</button>
+      <a id="ms-read" href="https://tlonix.com/library.html" hidden>Books and films that feel like this</a>
+      <label class="lib-sort"><span>Sort by</span> <select id="ms-sort"></select></label>
+    </div>
+    <div class="lib-cols" id="ms-head" role="group" aria-label="Sort by"></div>
+    <ol class="lib-list" id="ms-list"></ol>
+    <p class="mtrack-empty" id="ms-none" hidden>Nothing matches. Clear a filter or try other words.</p>
+    <p class="lib-end"><a href="audio/CREDITS.txt">All credits</a></p>
   </div>
 </section>
 
@@ -215,26 +224,33 @@
 </section>
 
 <section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
-  <div class="ma-in you">
-    <h2 class="mset-title" id="you-title">You and the music</h2>
-    <div class="you-body" id="you-body"></div>
-    <p class="you-note">All of this is worked out in this browser from what you played. Nothing of it is sent.</p>
-    <p><button type="button" class="btn small quiet" data-show="about">About Klangy</button></p>
+  <div class="ma-in li you">
+    <div class="li-head">
+      <h2 class="you-title" id="you-title">You and the music</h2>
+      <p class="you-lead" id="you-lead"></p>
+      <button type="button" class="btn small" id="you-new" hidden>Play what I have not heard</button>
+    </div>
+    <div class="li-disc"><div id="you-atlas"></div></div>
+    <div class="li-rest">
+      <div id="you-body"></div>
+      <p class="you-note">All of this is worked out in this browser from what you played. Nothing of it is sent.</p>
+      <p><button type="button" class="btn small quiet" data-show="about">About Klangy</button></p>
+    </div>
   </div>
 </section>
 
 <section class="ma-view" data-view="about" aria-labelledby="how-title" hidden>
-  <div class="ma-in ma-text">
-    <h2 class="mset-title" id="how-title">It knows the music. What it learns of you stays with you.</h2>
-    <div class="mission-lines">
-      <article><span class="k">Heard by a program</span><p class="small">Every recording was measured once: how much happens in it, how bright and how wide it is, its colour, the keys it begins and ends in, a beat when there is one. That is how it finds what goes together, and says why.</p></article>
-      <article><span class="k">Described by hand</span><p class="small">The feelings were set piece by piece from what is known of each work. If one is wrong, <a href="https://github.com/bitbaum/klangy/issues">tell us</a>. Your words are read by a plain word list on this page; on the web, a sentence it does not know, or one you speak, is read by a model and not kept. What you play teaches it what to offer; that is kept in this browser, is sent nowhere, and one press on “Forget it” empties it.</p></article>
-      <article><span class="k">Free to use again</span><p class="small">Everything is in the public domain or under a licence that lets you share and remix it, with its source beside it. The player, the sets and the decks are open source: <a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>.</p></article>
-      <article><span class="k">Next</span><p class="small">More recordings, the drums or the voice of a piece by themselves, and an app for the phone.</p></article>
+  <div class="ma-in about">
+    <h2 class="you-title" id="how-title">It knows the music. What it learns of you stays with you.</h2>
+    <div class="about-parts">
+      <section><h3>Heard by a program</h3><p>Every recording was measured once: how much happens in it, how bright and how wide it is, its colour, the keys it begins and ends in, a beat when there is one. That is how it finds what goes together, and says why.</p></section>
+      <section><h3>Described by hand</h3><p>The feelings were set piece by piece from what is known of each work. If one is wrong, <a href="https://github.com/bitbaum/klangy/issues">tell us</a>. Your words are read by a plain word list on this page; on the web, a sentence it does not know, or one you speak, is read by a model and not kept. What you play teaches it what to offer; that is kept in this browser, is sent nowhere, and one press on “Forget it” empties it.</p></section>
+      <section><h3>Free to use again</h3><p>Everything is in the public domain or under a licence that lets you share and remix it, with its source beside it. The player, the sets and the decks are open source: <a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>.</p></section>
+      <section><h3>Beta</h3><p>Klangy runs, and it changes nearly every day. Next: more recordings, the drums or the voice of a piece by themselves, and an app for the phone.</p></section>
     </div>
-    <p class="small" id="ma-langs"></p>
-    <p class="small" id="ma-more" hidden><a data-more="changelog" href="/en/changelog">What is new</a> · <a data-more="roadmap" href="/en/roadmap">What comes next</a></p>
-    <p class="small"><a href="https://github.com/bitbaum/klangy">Source</a> · <a href="audio/CREDITS.txt">All credits</a> · Keys: <kbd>M</kbd> play or pause, <kbd>N</kbd> next, <kbd>←</kbd> <kbd>→</kbd> ten seconds.</p>
+    <p class="about-links" id="ma-langs"></p>
+    <p class="about-links" id="ma-more" hidden><a data-more="changelog" href="/en/changelog">What is new</a> · <a data-more="roadmap" href="/en/roadmap">What comes next</a></p>
+    <p class="about-links"><a href="https://github.com/bitbaum/klangy">Source</a> · <a href="audio/CREDITS.txt">All credits</a> · Keys: <kbd>M</kbd> play or pause, <kbd>N</kbd> next, <kbd>←</kbd> <kbd>→</kbd> ten seconds.</p>
   </div>
 </section>
 <p class="tip" id="tip" role="tooltip" hidden></p>
@@ -253,6 +269,7 @@
     <p class="mstage-sub" id="ms-sub"></p>
   </div>
   <div class="mstage-scrub">
+    <p class="mstage-lost" id="ms-status" role="status"></p>
     <span class="mstage-time" id="ms-pos">0:00</span>
     <div class="wave" id="ms-bar" role="slider" tabindex="0" aria-label="Position in the piece" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
     <span class="mstage-time" id="ms-dur">0:00</span>
@@ -267,6 +284,6 @@
 </section>
 </div>
 <div class="mmenu madd" id="madd" role="group" aria-label="Put into a playlist" hidden></div>
-<div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-undo">Undo</button></div>
+<div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-open" hidden>See it</button><button type="button" class="btn small quiet" id="mset-undo">Undo</button></div>
 </body>
 </html>

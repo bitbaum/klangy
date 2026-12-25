@@ -15,6 +15,12 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#040405",
     theme_color: "#040405",
     categories: ["music"],
+    // holding the icon on a phone, or a right click on a computer, opens these
+    shortcuts: [
+      { name: "Mix", url: "/#mix" },
+      { name: "Make", url: "/#make" },
+      { name: "All music", url: "/#all" },
+    ],
     icons: [
       { src: "/img/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/img/icon-180.png", sizes: "180x180", type: "image/png" },

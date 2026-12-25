@@ -3,7 +3,7 @@ import { guidePrompt, MAX_GUIDE_PROMPT, readModelGuide, type Page } from "./guid
 
 const page: Page = {
   on: "mix",
-  left: "Clair de lune",
+  left: "Clair de lune (Claude Debussy), playing",
   right: "",
   step: "Tap something on the right.",
   controls: [
@@ -42,17 +42,27 @@ describe("guidePrompt", () => {
       { role: "assistant", text: "Hello." },
     ]);
     expect(prompt).toContain("- slider: On the left you hear A, on the right B.");
-    expect(prompt).toContain("On the left record: Clair de lune. On the right record: nothing.");
+    expect(prompt).toContain(
+      "Only the LEFT record has a piece on it: Clair de lune (Claude Debussy), playing.",
+    );
     expect(prompt).toContain("The page itself says to them now: Tap something on the right.");
     expect(prompt).toContain("They: <<<hello>>>");
     expect(prompt.trimEnd().endsWith("The question: <<<Was ist ein Takt?>>>")).toBe(true);
+  });
+
+  it("says of each record what is on it", () => {
+    const said = (left: string, right: string) =>
+      guidePrompt("What now?", { ...page, left, right });
+    expect(said("", "Gymnopédie, stopped")).toContain("Only the RIGHT record has a piece on it");
+    expect(said("a", "b")).toContain("Two records: on the left a; on the right b.");
+    expect(said("", "")).toContain("Both records are still empty.");
   });
 
   it("knows whether they mix or make", () => {
     const make = guidePrompt("What first?", { ...page, on: "make", left: "" });
     expect(make).toContain("They are making: nothing yet.");
     expect(make).toContain("answer only that you help with making music here");
-    expect(make).not.toContain("On the left record");
+    expect(make).not.toContain("records are");
   });
 
   it("is short enough to be asked with everything the page can send", () => {

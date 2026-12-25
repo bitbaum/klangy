@@ -1,7 +1,7 @@
 /**
  * The player is the static app in player/ (scripts/stage.mjs copies it into
  * public/). These are its addresses: the English one at the root, one for each
- * other language. Pages with accounts live beside it under /en, /de and /fr.
+ * other language. Pages with accounts live beside it, in the same five languages.
  */
 export const PLAYER_LANGUAGES = ["de", "fr", "es", "pt-BR"] as const;
 
@@ -9,6 +9,9 @@ const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${co
 
 /** /piece/<id> and /by/<name>, and the same under a language (lib/player-page.ts). */
 const OWN_PAGE = new RegExp(`^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:piece|by)/[a-z0-9-]+/?$`);
+
+/** Its first page in a language. */
+export const playerHome = (language: string) => (language === "en" ? "/" : `/${language}`);
 
 export function isPlayer(pathname: string): boolean {
   return (

@@ -33,5 +33,7 @@ window.KlangyCover = (() => {
   /** `big`: the label of a record, with more in it. */
   const art = (x, big) => { const d = line(x); return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}"/>${big ? `<path d="${d}" transform="rotate(120 50 50) translate(17 17) scale(.66)"/><path d="${d}" transform="rotate(240 50 50) translate(31 31) scale(.38)"/>` : ""}</svg>`; };
   const html = (x, more = "") => `<span class="cover${more ? ` ${more}` : ""}" style="${vars(x)}" aria-hidden="true">${art(x, /big/.test(more))}</span>`;
-  return { html, art, vars, feels, colour };
+  /** Play and pause, one of them shown at a time. */
+  const icon = `<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`;
+  return { html, art, vars, feels, colour, icon };
 })();

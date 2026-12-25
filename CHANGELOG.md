@@ -2,10 +2,21 @@
 
 What changed for the people who use Klangy, newest first.
 
-## Unreleased
+## 2026-12-25
 
 ### Changed
 
+- **Listen is a record you can touch.** Every piece is a light on it: calm ones
+  in the middle, lively ones at the rim, each in the colour of its feeling.
+  Touch one and it plays, then goes on with its neighbours. Hold one and slide
+  over the others to listen in. {#listen-is-new}
+- **"All music" is one table.** Sort it by feeling, tempo or key, and see at
+  once which filters are on. A piece and a person have a page with the record
+  beside it, where everything that goes with them is lit. {#all-music-is-new}
+- **"You" is the same record.** Only what you have heard is lit. {#you-is-new}
+- **The pages around the music look like the music.** Signing in, what is new
+  and what comes next, in the colours of your hour, and also in Spanish and
+  Portuguese. {#side-pages}
 - **Make is new.** What you make is a record you can see and touch. Every ring
   is a part of the music. Press a ring and it opens; press it again where you
   want a drum or a note, and it is there, or gone. Slide a part to make it
@@ -15,8 +26,63 @@ What changed for the people who use Klangy, newest first.
   music, each with a picture of its beat, and a star on those that fit the
   recording nearly as it was played. "As recorded" lets you compare.
   {#another-style}
-- **One ball bends the whole sound**: left is dark, right is bright, up is a
+- **One ball bends the whole sound.** Left is dark, right is bright, up is a
   dream, down is dirt. {#bend-the-sound}
+
+### Added
+
+- **Back goes back.** Every page has its address, and the back button of the
+  browser or the phone leads to where you were, at the same place on the page.
+  {#back-goes-back}
+- **Straight from the icon.** An installed Klangy opens Mix, Make or All music
+  from its icon: hold it, or press it with the right mouse button. {#shortcuts}
+- **A second piece on top.** In Make, choose another recording from a list
+  that says why it fits, or drag it onto the record. Klangy brings both into
+  one key and one tempo. {#second-piece}
+- **Say it to what you make.** "No drums, slower", "drums like jungle", "more
+  echo on the bass", "darker, like in a cave": done at once, and one press
+  takes it back. {#say-it-in-make}
+- **Stay here.** Repeats the four bars that play while you work on them.
+  {#stay-here}
+- **Dubstep in Make.** Half the speed in the drums, and a bass that wobbles.
+  {#dubstep}
+
+### Fixed
+
+- **After signing in you are back where you were.** From a German or French
+  page, or from the page of a piece, it led to an address that does not exist.
+  {#sign-in-return}
+- **"What is new" and "What comes next" say something again.** Both were empty.
+  {#records-read}
+- **"Without a piano" means without a piano.** In German, French, Spanish and
+  Portuguese it was heard as its opposite. {#without}
+- **Pause and play at once.** The button changed only when the sound had faded,
+  and a second press meanwhile was lost. {#play-at-once}
+- **A recording that does not load says so.** It went on saying that it plays.
+  In a set, the next one plays instead. {#says-so}
+- **Help knows which record is on.** Asked about a piece, it sometimes answered
+  about the empty side. {#help-knows}
+- **Nothing cut off, nothing too faint.** Names, buttons and small words were,
+  on some screens. Every change is now looked at on nine sizes of screen before
+  it goes out. {#readable}
+- **It starts sooner and asks less of a phone.** The sky behind the music costs
+  half, and what was left of an older site is gone. {#lighter}
+- **The same sentence does the same in every language.** "zu schnell" made a
+  record faster and "Schlagzeug aus" turned the drums on. About 280 sentences
+  in German, French, Spanish and Portuguese are now held to what they do in
+  English. {#same-in-every-language}
+- **No waiting for a slow model.** When one is slow to read a sentence, the next
+  one is asked. Before, the answer often never came. {#slow-models}
+- **Help can be read.** What you ask was white on white. The box to ask in now
+  stays in view while you read an answer. {#help-readable}
+- **Undo is on the Z.** Also on a German or French keyboard. {#undo-key}
+- **Mix fits a small tablet.** Held sideways, it cut off the lower pads and the
+  sentence under each record. {#small-tablet}
+
+## 2026-12-24
+
+### Changed
+
 - **Mix is new.** One screen with two records instead of a simple view and a
   desk. Take a record in your hand and pull it back, press it to stop, press
   its rim to go to another place. What you can do to a record lies under that
@@ -37,78 +103,33 @@ What changed for the people who use Klangy, newest first.
   thought a nocturne had a steady beat and heard some techno at half its
   speed, so what it called fitting often did not. {#beat-heard}
 
-### Fixed
-
-- **The same sentence does the same in every language.** "zu schnell" made a
-  record faster and "Schlagzeug aus" turned the drums on. About 280 sentences
-  in German, French, Spanish and Portuguese are now held to what they do in
-  English. {#same-in-every-language}
-- When a model is slow to read a sentence, the next one is asked; before, the
-  answer often never came. {#slow-models}
-- What you ask in Help is readable: it was white on white. The box to ask in
-  stays in view while you read an answer. {#help-readable}
-- Undo is on the key with the Z, also on a German or French keyboard.
-  {#undo-key}
-- On a small tablet held sideways, the lower pads and the sentence under each
-  record in Mix were cut off. {#small-tablet}
-- Two pieces playing in Mix start on the same beat and stay on it.
-  {#same-beat}
-- On a phone held sideways and on an upright tablet everything in Mix is in
-  view and big enough for a finger. {#sideways}
-- On an iPhone switched to silent, Mix and Make are heard like any other music.
-  {#silent-switch}
-- The desk and a piece playing in Make could sound at the same time.
-  {#desk-and-make}
-- "About" says again what is true: which sentences a model reads, and what
-  comes next. {#about-is-true}
-- After opening a piece's page, the decks could not find the recordings and
-  stayed silent. {#decks-after-piece}
-- **Only one thing sounds.** The player, the simple decks and the desk could
-  play at the same time, up to three pieces at once. Starting one now silences
-  the others, and decks you cannot see no longer play. {#one-sounds}
-- **"Make" says what is sent.** The page said nothing is sent. That was true
-  until sentences could be read by a model; it now says so: the music is made
-  on your computer, and only a sentence Klangy does not understand, or one you
-  speak, goes to a model and is not kept. {#honest-make}
-- On a phone, "Sign in" steps aside when you scroll. {#corner-away}
-
 ### Added
 
-- **A second piece on top.** In Make, choose another recording from a list
-  that says why it fits, or drag it onto the record. Klangy brings both into
-  one key and one tempo. {#second-piece}
-- **Say it to what you make.** "No drums, slower", "drums like jungle", "more
-  echo on the bass", "darker, like in a cave": done at once, and one press
-  takes it back. {#say-it-in-make}
-- **Stay here** repeats the four bars that play while you work on them.
-  {#stay-here}
-- **Dubstep** in Make: half the speed in the drums, and a bass that wobbles.
-  {#dubstep}
 - **Say it to a record.** A sentence under each record, typed or spoken, in any
   language: "under water, with a little echo", "add a house beat", "something
   slower", "Satie". {#say-it-to-a-record}
 - **Eight pads.** Echo, distort, under water, big room, old radio, chop,
   stutter, slow down. Tap and it stays, hold and it lasts as long as your
   finger. {#eight-pads}
-- **Five ways to go over**, on the bar and in time: blend, drop, echo out,
+- **Five ways to go over.** On the bar and in time: blend, drop, echo out,
   sweep, spin back. {#five-ways}
-- **"Show me how it sounds"**: one press, and Chopin gets a beat that was made
+- **"Show me how it sounds".** One press, and Chopin gets a beat that was made
   to fit. {#show-me}
-- **It mixes by itself** for as long as you like: it chooses, makes it fit and
+- **It mixes by itself.** For as long as you like: it chooses, makes it fit and
   goes over. Touch anything and it is yours again. {#mixes-by-itself}
-- **Every piece has a face**: a picture drawn from its own sound, in the
-  colours of its two feelings. {#faces}
+- **Every piece has a face.** A picture drawn from its own sound, in the colours
+  of its two feelings. {#faces}
 - **The mix goes on while you look around.** A bar at the bottom brings you
   back to it. {#mix-goes-on}
-- **Twenty-four more electronic recordings**: IDM, drum and bass, dubstep,
+- **Twenty-four more electronic recordings.** IDM, drum and bass, dubstep,
   techno and ambient, by Massju, cdk, Monoculture, Fature, Ibunshi, Microfluid
   and others. There are 185 now. {#electronic-2}
-- **Twenty-three electronic recordings**: techno, drum and bass, dubstep, IDM,
+- **Twenty-three electronic recordings.** Techno, drum and bass, dubstep, IDM,
   house and ambient, by Boktor, Dafuqex, Drumsynth, Fanu, Photophob, Side 9000,
   Softspace, Kevin MacLeod and others. Each is under CC0, CC BY or CC BY-SA,
-  read on its own page; the credits name every one. The genre filter has
-  Techno, House, Drum and bass, Dubstep and IDM. Nobody has listened to them
-  yet: their feelings are the usual ones for the genre. {#electronic}
+  read on its own page; the credits name every one. The genre filter has Techno,
+  House, Drum and bass, Dubstep and IDM. Nobody has listened to them yet: their
+  feelings are the usual ones for the genre. {#electronic}
 - **A keyboard or drum pads on a cable.** "Connect a keyboard or pads" under
   Play along: every key lands on the nearest note that fits the piece, and
   drum pads strike the drums. Nothing to set up. {#keyboard-on-a-cable}
@@ -126,8 +147,8 @@ What changed for the people who use Klangy, newest first.
 - **Change a made piece with one press.** Under a piece in Make: Darker,
   Brighter, More drums, No drums, More bass, More melody, More echo, Dreamier,
   Dirtier, Cleaner. {#one-press}
-- On the desk, "Connect a controller" and "Record the set" are always in
-  view. {#controller-in-view}
+- **Controller and recording in view.** On the desk, "Connect a controller" and
+  "Record the set" are always there. {#controller-in-view}
 - **Hear it as.** Every piece's page has thirteen buttons: faded tape, trip
   hop, drum and bass, deep house, ambient and more. One press and the studio
   makes that version of the piece. {#hear-it-as}
@@ -142,8 +163,8 @@ What changed for the people who use Klangy, newest first.
   how much of the music you have heard and a button for the rest, the feelings
   and composers your listening says you like, and what you loved and have not
   heard for a while. It is worked out in your browser; nothing is sent. {#you}
-- A piece's page says how often you have heard it and has "Mix it", which
-  puts it on the decks with a piece that fits. {#mix-it}
+- **"Mix it" on a piece's page.** It puts the piece on the decks with one that
+  fits. The page also says how often you have heard it. {#mix-it}
 - **Mix: pick a piece and drag it onto a deck.** Under the decks is the whole
   list of pieces, with what fits the sounding one on top and a word on how
   well it fits. Drag a piece onto deck A or B with the mouse, drag it by its
@@ -152,6 +173,29 @@ What changed for the people who use Klangy, newest first.
   distortion or space, left is darker, right is brighter. Let go and the sound
   is as before. With keyboard and mouse together: hold 1, 2 or 3 and move the
   mouse. {#sound-field}
+
+### Fixed
+
+- **On the beat together.** Two pieces playing in Mix start on the same beat and
+  stay on it. {#same-beat}
+- **Room for fingers.** On a phone held sideways and on an upright tablet
+  everything in Mix is in view and big enough. {#sideways}
+- **Heard on a silent iPhone.** With the phone switched to silent, Mix and Make
+  sound like any other music. {#silent-switch}
+- **Not both at once.** The desk and a piece playing in Make could sound at the
+  same time. {#desk-and-make}
+- **"About" says again what is true.** Which sentences a model reads, and what
+  comes next. {#about-is-true}
+- **The decks find the recordings.** After opening a piece's page they stayed
+  silent. {#decks-after-piece}
+- **Only one thing sounds.** The player, the simple decks and the desk could
+  play at the same time, up to three pieces at once. Starting one now silences
+  the others, and decks you cannot see no longer play. {#one-sounds}
+
+## 2026-12-23
+
+### Added
+
 - **Mixing for somebody who never has.** Mix now opens on one button, "Start a
   mix": Klangy puts two pieces that go together on the decks and plays the
   first, and you slide from one to the other. A guide beside the decks walks
@@ -206,7 +250,16 @@ What changed for the people who use Klangy, newest first.
 - **It hears what goes together.** A music model has listened to every
   recording. After Gesualdo come Monteverdi and Lobo, no longer Bach and
   a Chopin prelude, and offers and playlists follow the same ear. {#ear}
-- **Every piece, composer and player has its own address** to share, such as
-  `/piece/satie-gymnopedie-1`, with a preview where the link is posted. {#addresses}
-- Regions, licences and a few buttons speak German, French, Spanish and
-  Portuguese too.
+- **Every piece, composer and player has its own address.** Share
+  `/piece/satie-gymnopedie-1`, and where the link is posted it shows a preview.
+  {#addresses}
+- **More in your language.** Regions, licences and a few buttons speak German,
+  French, Spanish and Portuguese too.
+
+### Fixed
+
+- **"Make" says what is sent.** The page said nothing is sent. That was true
+  until sentences could be read by a model; it now says so: the music is made
+  on your computer, and only a sentence Klangy does not understand, or one you
+  speak, goes to a model and is not kept. {#honest-make}
+- **"Sign in" steps aside.** On a phone, when you scroll. {#corner-away}

@@ -17,7 +17,11 @@ export function SignInForm(props: {
       {...props}
       {...shared}
       client={authClient}
-      signUpLink={<Link href={ROUTES.signUp}>{shared.labels.createAccount}</Link>}
+      signUpLink={
+        <Link href={{ pathname: ROUTES.signUp, query: { next: props.next } }}>
+          {shared.labels.createAccount}
+        </Link>
+      }
     />
   );
 }

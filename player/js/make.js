@@ -435,7 +435,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   window.KlangySay?.add(box); // on the web a sentence can be spoken
 
   const shared = new URLSearchParams(location.search).get("made");
-  if (OWN_PAGES && /^[a-z0-9]{10}$/.test(shared || "")) { open("make"); touched = true; S.say(t("Opening the piece somebody sent you…")); void S.openLink(shared); }
+  if (OWN_PAGES && /^[a-z0-9]{10}$/.test(shared || "")) { open("make", true); touched = true; S.say(t("Opening the piece somebody sent you…")); void S.openLink(shared); }
   return {
     now: () => ({ left: S.now()?.name ?? "", right: "", next: advice() }),
     wish(words) { open("make"); box.value = words; touched = true; return S.sentence(words, { style: plan.style, piece: plan.ids[0], anew: true }).then((r) => suggest(r?.others || [], r?.style)); },

@@ -12,7 +12,11 @@ export function SignUpForm(props: { methods: SignInMethods; next: string; signUp
       {...props}
       {...shared}
       client={authClient}
-      signInLink={<Link href={ROUTES.signIn}>{shared.labels.signIn}</Link>}
+      signInLink={
+        <Link href={{ pathname: ROUTES.signIn, query: { next: props.next } }}>
+          {shared.labels.signIn}
+        </Link>
+      }
     />
   );
 }

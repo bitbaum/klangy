@@ -7,11 +7,13 @@
 //   public/css/vendor/chat.css         chatkit's look, as published
 //   public/css/vendor/account.css      its look, as published
 //   public/js/vendor/stretch.js        signalsmith-stretch, as published
+//   public/img/record.svg              the record with all the music on it (scripts/record.mjs)
 // Runs before `dev` and `build`. public/ is made here and never committed.
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { drawRecord } from "./record.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const from = join(root, "player");
@@ -58,3 +60,10 @@ cpSync(join(root, "node_modules/@bitbaum/chatkit/styles.css"), join(to, "css/ven
 const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
 if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
 cpSync(formatter, join(to, "js/vendor/langkit-format.js"));
+writeFileSync(
+  join(to, "img/record.svg"),
+  drawRecord(
+    JSON.parse(readFileSync(join(from, "data/music.json"), "utf8")),
+    readFileSync(join(from, "css/tokens.css"), "utf8"),
+  ),
+);

@@ -2,7 +2,9 @@ import { createAuthMailer, spacedCode } from "@bitbaum/accountkit/auth/mail";
 import { createTranslator } from "next-intl";
 import de from "@/messages/de.json";
 import en from "@/messages/en.json";
+import es from "@/messages/es.json";
 import fr from "@/messages/fr.json";
+import ptBR from "@/messages/pt-BR.json";
 import { withFallback } from "@bitbaum/langkit";
 import { defaultLocale, toLocale, type Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
@@ -20,6 +22,8 @@ const MESSAGES: Record<Locale, Messages> = {
   en,
   de: withFallback(en, de) as Messages,
   fr: withFallback(en, fr) as Messages,
+  es: withFallback(en, es) as Messages,
+  "pt-BR": withFallback(en, ptBR) as Messages,
 };
 
 /**

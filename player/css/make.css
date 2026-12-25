@@ -28,7 +28,7 @@
 .mu-add:hover { color: var(--color-text); }
 .mu-add:hover i { border-color: var(--color-text-muted); }
 .mk-from-where { font-size: var(--step--2); color: var(--color-text-muted); }
-.mk-from-where summary { min-height: 1.9rem; display: flex; align-items: center; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.25em; }
+.mk-from-where summary { min-height: 2.25rem; display: flex; align-items: center; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.25em; }
 .mk-from-where summary::-webkit-details-marker { display: none; }
 .mk-from-where p { margin: 0 0 0.4rem; line-height: 1.4; overflow-wrap: anywhere; }
 .mk-manners { flex: 1; min-height: 0; max-height: 40rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 0.35rem; }
@@ -42,11 +42,11 @@
 .mn-what { min-width: 0; display: grid; gap: 0.1rem; }
 .mn-what b { font: 500 clamp(0.79rem, 0.42rem + 0.45vw, 0.92rem)/1.14 var(--font-sans); overflow-wrap: break-word; hyphens: auto; }
 .mn-what small { font: 400 0.72rem/1 var(--font-mono); color: var(--color-text-faint); }
+.mn[aria-pressed="true"] .mn-what small { color: inherit; }
 .mn.easy .mn-what small::after { content: "★"; margin-inline-start: 0.4em; color: var(--color-accent); }
 .mn[aria-pressed="true"] { background: linear-gradient(120deg, color-mix(in srgb, var(--c1) 34%, transparent), color-mix(in srgb, var(--c2) 26%, transparent)); border-color: color-mix(in srgb, var(--c1) 70%, transparent); }
 .mn[aria-pressed="true"] .mn-disc { fill: var(--c1); }
 .mn[aria-pressed="true"] .mn-disc .soft { stroke: var(--c1); }
-.mn[aria-pressed="true"] .mn-what small { color: var(--color-text-muted); }
 .playing .mn[aria-pressed="true"] .mn-hand { opacity: 1; rotate: var(--turn, 0turn); }
 .mk-choose { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.35rem; }
 .mk-find { display: flex; gap: 0.3rem; }
@@ -66,7 +66,7 @@
 /* ---- the record */
 .mk-rec { container-type: inline-size; align-items: stretch; justify-content: space-between; }
 .whl { --edge: max(50% - 50cqw, -4.5rem); --whl-line: rgba(var(--fg-rgb), 0.5); --whl-hand: var(--color-text); position: relative; isolation: isolate; flex: 1000 1 0; align-self: center; aspect-ratio: 1; min-height: 15rem; max-height: min(47rem, 100cqw); }
-.whl .sd-light { top: 50%; width: 138%; }
+.whl .sd-light { width: 138%; }
 /* a piece is held over it */
 .whl.drop { border-radius: 50%; box-shadow: 0 0 0 0.35rem color-mix(in srgb, var(--color-accent) 80%, transparent), 0 0 5rem color-mix(in srgb, var(--color-accent) 45%, transparent); }
 .whl-host, .whl-rim, .whl-go { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -105,7 +105,7 @@
 
 /* playing along */
 .mk-along { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.45rem 0.8rem; }
-.keys { display: grid; margin: 0; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.3rem; touch-action: none; }
+.keys { display: grid; margin: 0; font-size: 0.95rem; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.3rem; touch-action: none; }
 .key { min-width: 0; min-height: 3.1rem; display: grid; justify-items: center; align-content: center; gap: 0.2rem; padding: 0; border: 1px solid var(--color-line-strong); border-radius: 10px; background: rgba(var(--fg-rgb), 0.045); color: var(--color-text); cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: none; transition: background 0.18s, border-color 0.18s; }
 .key kbd { padding: 0; border: 0; background: none; font: 500 0.95rem/1 var(--font-sans); color: inherit; }
 .key span { max-width: 100%; overflow: hidden; font: 400 0.68rem/1.1 var(--font-sans); letter-spacing: -0.01em; color: var(--color-text-faint); text-overflow: ellipsis; white-space: nowrap; }
@@ -126,13 +126,14 @@
 .pt { --loud: 0.62; --lit: 0; display: grid; grid-template-columns: minmax(0, 1fr) 2.75rem; gap: 0.15rem; }
 .pt-bar { position: relative; overflow: hidden; border: 1px solid var(--color-line-strong); border-radius: 11px; background: rgba(var(--fg-rgb), 0.03); touch-action: pan-y; cursor: ew-resize; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .pt-fill, .pt-lit { position: absolute; inset: 0 auto 0 0; width: calc(var(--loud) * 100%); background: color-mix(in srgb, var(--part) 30%, transparent); border-inline-end: 2px solid var(--part); pointer-events: none; }
-.pt-lit { width: calc(var(--loud) * var(--lit) * 100%); border: 0; background: color-mix(in srgb, var(--part) 55%, transparent); }
+/* how loud it is right now, along the lower edge: over the whole height it would swallow the name */
+.pt-lit { inset-block: auto 0; height: 5px; width: calc(var(--loud) * var(--lit) * 100%); border: 0; background: var(--part); }
 /* where it was when it was made */
 .pt-bar::after { content: ""; position: absolute; inset: auto auto 0 62%; width: 1px; height: 22%; background: rgba(var(--fg-rgb), 0.4); pointer-events: none; }
 .pt.open .pt-bar { border-color: var(--part); box-shadow: 0 0 0 1px var(--part); }
 .pt-name { position: relative; width: 100%; height: 100%; display: flex; align-items: center; gap: 0.6rem; padding: 0 0.7rem; border: 0; background: none; color: var(--color-text); font: 500 var(--step--1)/1.15 var(--font-sans); text-align: start; cursor: pointer; }
 .pt-name b { font-weight: 500; }
-.pt-name kbd { flex: none; width: 1ch; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--color-text-faint); }
+.pt-name kbd { flex: none; width: 1ch; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--color-text); }
 .pt-name > span { margin-inline-start: auto; min-width: 0; font: 400 0.74rem/1.1 var(--font-sans); color: var(--color-text-muted); text-align: end; }
 .pt.out .pt-name { color: var(--color-text-faint); }
 .pt.out .pt-name b { text-decoration: line-through; text-decoration-color: var(--color-text-ghost); }
@@ -150,7 +151,7 @@
 /* the dirt lies at the bottom, the dream in circles above */
 .bend::before { content: ""; position: absolute; z-index: -1; inset: 50% 0 0; background: repeating-linear-gradient(83deg, transparent 0 5px, color-mix(in srgb, var(--c2) 42%, transparent) 5px 6px, transparent 6px 13px), repeating-linear-gradient(101deg, transparent 0 9px, color-mix(in srgb, var(--c2) 30%, transparent) 9px 10px); -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
 .bend::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 0.4rem; height: 0.4rem; translate: -50% -50%; border-radius: 50%; background: rgba(var(--fg-rgb), 0.35); }
-.bend b { position: absolute; padding: 0.5rem 0.7rem; font: 500 0.8rem/1 var(--font-sans); color: var(--color-text-muted); pointer-events: none; }
+.bend b { position: absolute; padding: 0.5rem 0.7rem; font: 500 0.8rem/1 var(--font-sans); color: var(--color-text); pointer-events: none; }
 .bend .up { top: 0; left: 50%; translate: -50% 0; }
 .bend .down { bottom: 0; left: 50%; translate: -50% 0; }
 .bend .left { left: 0; top: 50%; translate: 0 -50%; }
