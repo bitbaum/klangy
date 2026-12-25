@@ -290,7 +290,7 @@ onPage((signal) => {
     $("#ask").hidden = false;
     // the empty box shows, one after the other, what can be said into it
     const EXAMPLES = [t("a rainy night, no singing"), t("something by Chopin"), t("wide and calm, for thinking"), t("dark techno, faster and faster"), t("like Satie, but stranger")];
-    const MAKES = [t("Für Elise as a tango"), t("write me something new")]; // these are made, not found (lib/words.test.ts)
+    const MAKES = [t("Für Elise as a tango"), t("write a song for my mother")]; // these are made, not found (lib/words.test.ts)
     if (!reduceMotion) {
       let shown = 0;
       const all = [...EXAMPLES.slice(0, 3), MAKES[0], ...EXAMPLES.slice(3), MAKES[1]], turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);

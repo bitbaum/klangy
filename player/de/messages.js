@@ -827,7 +827,7 @@ self.MSG = {
 "without {what}": "ohne {what}",
 "wobble bass": "Wobble-Bass",
 "wobbling": "leiernd",
-"write me something new": "schreib mir etwas Neues",
+"write a song for my mother": "schreib ein Lied für meine Mutter",
 "you have heard {n} of them": "{n} davon hast du gehört",
 "you know and like it": "du kennst und magst es",
 "your file": "deine Datei",
