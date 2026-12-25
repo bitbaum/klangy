@@ -8,7 +8,7 @@
 .cover path { fill: rgba(255, 255, 255, 0.72); }
 
 .stage-view { height: 100%; }
-.stage { --gap: clamp(0.8rem, 1.5vw, 1.6rem); position: relative; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(16rem, 19rem) minmax(0, 1fr); gap: 0.85rem var(--gap); width: min(100%, 104rem); height: 100%; min-height: 40rem; margin: 0 auto; padding: 0.9rem max(var(--gap), env(safe-area-inset-right)) 1rem max(var(--gap), env(safe-area-inset-left)); }
+.stage { --gap: clamp(0.8rem, 1.5vw, 1.6rem); position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(16rem, 19rem) minmax(0, 1fr); gap: 0.85rem var(--gap); width: min(100%, 104rem); height: 100%; min-height: 40rem; margin: 0 auto; padding: 0.9rem max(var(--gap), env(safe-area-inset-right)) 1rem max(var(--gap), env(safe-area-inset-left)); }
 .st-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem 1.25rem; min-height: 3.4rem; }
 .st-coach { flex: 1; min-width: 0; margin: 0; font: 400 clamp(1.35rem, 0.7rem + 1.35vw, 2rem)/1.15 var(--font-serif); font-style: italic; text-wrap: balance; }
 .st-acts { display: flex; gap: 0.4rem; }

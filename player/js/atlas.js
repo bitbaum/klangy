@@ -15,7 +15,7 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
   const cone = [[last[0], last[1] - 100], ...mids, [mids[0][0], mids[0][1] + 100]].map(([c, at]) => `${c} ${at.toFixed(1)}%`).join(",");
   host.innerHTML = `<div class="atl fresh">
     <i class="atl-disc" aria-hidden="true"></i><i class="atl-sheen" aria-hidden="true" style="background-image:conic-gradient(${cone})"></i>
-    <svg class="atl-svg" viewBox="0 0 200 200" aria-hidden="true"><defs>${[...new Set(places.map(pair))].map(glow).join("")}</defs><g class="atl-way"></g>
+    <svg class="atl-svg" viewBox="0 0 200 200" aria-hidden="true"><defs>${[...new Set(places.map(pair))].map(glow).join("")}</defs><g class="atl-star"></g><g class="atl-way"></g>
       <g class="atl-lights">${places.map((p, i) => `<circle class="light" data-i="${i}" cx="${px(p.x)}" cy="${px(p.y)}" r="${(4.1 + 1.5 * sk.energyOf(p.track)).toFixed(2)}" fill="url(#${id}-${pair(p)})" style="--turn:${(((Math.atan2(p.x, -p.y) / TAU) % 1 + 1) % 1).toFixed(3)}"/>`).join("")}</g>
       <g class="atl-now" hidden><circle class="halo" r="5.4"/><circle class="halo two" r="5.4"/><circle class="core" r="2.3"/></g></svg>
     <svg class="atl-names" viewBox="0 0 200 200" role="group" aria-label="${esc(t("Pick a feeling"))}"></svg>
@@ -169,6 +169,15 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
   if (toggle) on(button, "click", toggle); else { button.hidden = true; label.hidden = true; }
 
   // ---- what plays, where it goes from there, and what is meant by words
+  /** From one light to another along the grooves, so that no line runs under the label. */
+  function groove(a, b) {
+    const ra = Math.hypot(a.x, a.y), rb = Math.hypot(b.x, b.y), from = Math.atan2(a.y, a.x);
+    let turn = Math.atan2(b.y, b.x) - from; turn -= TAU * Math.round(turn / TAU);
+    const n = Math.max(1, Math.round(Math.abs(turn) / 0.2)), at = (k) => { const r = ra + (rb - ra) * k, w = from + turn * k; return [r * Math.cos(w), r * Math.sin(w)]; };
+    const dots = Array.from({ length: n + 1 }, (_, i) => at(i / n)), say = ([x, y]) => `${px(x)} ${px(y)}`;
+    // through the middle of every two points, bending towards the points: round, however few there are
+    return `M${say(dots[0])}${dots.slice(1, -1).map((p, i) => `Q${say(p)} ${say([(p[0] + dots[i + 2][0]) / 2, (p[1] + dots[i + 2][1]) / 2])}`).join("")}L${say(dots[n])}`;
+  }
   let now = null, way = "", wayOf = "";
   function drawWay(ids) {
     const at = now ? ids.indexOf(now.id) : -1, set = ids.join(), key = `${at} ${set}`;
@@ -177,7 +186,7 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
     way = key; wayOf = set;
     // of a long list only the next hour or so: more lines than that are a tangle
     const from = ids.length > 16 ? Math.max(0, at - 2) : 0, dots = ids.slice(from, from + 16).map((x) => places[index.get(x)]).filter(Boolean);
-    wayEl.innerHTML = dots.slice(1).map((p, i) => { const q = dots[i]; return `<line class="${from + i < at ? "past" : ""}${same ? "" : " new"}" style="--n:${i}" pathLength="1" x1="${px(q.x)}" y1="${px(q.y)}" x2="${px(p.x)}" y2="${px(p.y)}"/>`; }).join("");
+    wayEl.innerHTML = dots.slice(1).map((p, i) => { const q = dots[i]; return `<path class="${from + i < at ? "past" : ""}${same ? "" : " new"}" style="--n:${i}" pathLength="1" d="${groove(q, p)}"/>`; }).join("");
     const inSet = new Set(ids);
     lights.forEach((l, i) => l.classList.toggle("inset", inSet.has(places[i].track.id)));
     el.classList.toggle("set", ids.length > 1 && ids.length < places.length / 2);
@@ -207,6 +216,11 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
     only(ids) { const yes = ids && new Set(ids); el.classList.toggle("some", !!yes); lights.forEach((l, i) => l.classList.toggle("lit", !!yes?.has(places[i].track.id))); },
     /** One that is meant elsewhere on the page. */
     point(x) { if (!held) { const i = index.get(x); if (i === undefined) unmean(); else mean(i); } },
+    /** Lines from one piece to those that go with it. */
+    star(x, ids) {
+      const a = places[index.get(x)];
+      $(".atl-star", el).innerHTML = a ? ids.map((y) => places[index.get(y)]).filter(Boolean).map((b, i) => `<path class="new" style="--n:${i}" pathLength="1" d="${groove(a, b)}"/>`).join("") : "";
+    },
     mark(name, ids) { const yes = new Set(ids); lights.forEach((l, i) => l.classList.toggle(name, yes.has(places[i].track.id))); },
   };
 };

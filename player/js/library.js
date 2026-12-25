@@ -1,0 +1,195 @@
+// All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
+// a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
+// search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
+window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, onShown }) {
+  const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
+  const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
+  const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
+  const LENGTH = { short: t("under 3 minutes"), medium: t("3 to 6 minutes"), long: t("over 6 minutes") };
+  const FIELDS = [["vibe", t("Feeling"), used.vibes], ["genre", t("Genre"), used.genres], ["instrument", t("Instrument"), used.instruments], ["region", t("Region"), used.regions],
+    ["era", t("Era"), used.eras], ["mood", t("Mood"), used.moods], ["length", t("Length"), sk.LENGTHS.slice()]];
+  const say = (f, v) => f === "length" ? LENGTH[v] : word(v);
+  const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name);
+  /** The feelings of a piece with their colours, as on the record. */
+  const feels = (list, n = 9) => `<span class="feels">${(list || []).slice(0, n).map((v) => `<span><i style="--c:${C.colour(v)}"></i>${esc(word(v))}</span>`).join("")}</span>`;
+  const keyOf = (x) => x.key || x.sound?.keyIn || x.sound?.keyOut || "";
+  const wheel = (x) => { const k = sk.parseKey(keyOf(x)); return k ? sk.camelot(k) : ""; };
+  const bpm = (x) => (x.sound?.bpm ? Math.round(x.sound.bpm) : 0);
+
+  // ---- the table
+  const lib = $("#lib"), filtersEl = $("#ms-filters"), qEl = $("#ms-q"), listEl = $("#ms-list"), headEl = $("#ms-head"), sortEl = $("#ms-sort");
+  let sel = {}, q = "", visible = cat.tracks, view = {}, sort = "", down = false;
+  // where a piece lies on the record is the order of the feelings
+  const ring = () => new Map(sk.atlasOf(cat).places.map((p) => [p.track.id, ((Math.atan2(p.x, -p.y) / (2 * Math.PI)) + 1) % 1]));
+  let turns = null;
+  const text = (a, b) => a.localeCompare(b, LANG, { sensitivity: "base", numeric: true });
+  const SORTS = {
+    piece: [t("Piece"), (x, y) => text(x.title, y.title)],
+    person: [t("Person"), (x, y) => text(x.composer.split(" ").at(-1), y.composer.split(" ").at(-1)) || text(x.title, y.title)],
+    feeling: [t("Feeling"), (x, y) => { turns ??= ring(); return turns.get(x.id) - turns.get(y.id); }],
+    tempo: [t("Tempo"), (x, y) => bpm(x) - bpm(y), bpm],
+    key: [t("Key"), (x, y) => parseInt(wheel(x)) - parseInt(wheel(y)) || text(wheel(x), wheel(y)), wheel],
+    length: [t("Length"), (x, y) => x.seconds - y.seconds],
+  };
+  function sorted(list) {
+    const by = SORTS[sort];
+    if (!by) return list;
+    const has = by[2] || (() => true), known = list.filter(has).sort(by[1]);
+    return [...(down ? known.reverse() : known), ...list.filter((x) => !has(x))]; // what has none stands at the end either way
+  }
+  headEl.innerHTML = `<span class="lh-piece">${["piece", "person"].map(headBtn).join("")}</span>${["feeling", "tempo", "key", "length"].map(headBtn).join("")}`;
+  function headBtn(k) { return `<button type="button" data-sort="${k}" aria-label="${esc(t("Sort by {what}", { what: SORTS[k][0] }))}">${esc(SORTS[k][0])}<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></button>`; }
+  sortEl.innerHTML = `<option value="">${esc(t("In its own order"))}</option>${Object.entries(SORTS).map(([k, [name]]) => `<option value="${k}">${esc(name)}</option>`).join("")}`;
+  const sortBy = (k) => { if (sort === k && k) { if (down) { sort = ""; down = false; } else down = true; } else { sort = k; down = false; } paintList(); };
+  on(headEl, "click", (e) => { const b = e.target.closest("[data-sort]"); if (b) sortBy(b.dataset.sort); });
+  on(sortEl, "change", () => { sort = sortEl.value; down = false; paintList(); });
+
+  filtersEl.innerHTML = FIELDS.map(([f, label, values]) => values.length < 2 ? "" : `<details class="lib-f" data-field="${f}"><summary><span class="lib-f-is">${esc(label)}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary><div class="lib-pop" role="group" aria-label="${esc(label)}">${values.map((v) => `<button type="button" class="lib-opt" data-mf="${f}" data-mv="${esc(v)}" aria-pressed="false">${f === "vibe" ? `<i style="--c:${C.colour(v)}"></i>` : ""}<span>${esc(say(f, v))}</span><span class="n"></span></button>`).join("")}</div></details>`).join("")
+    + `<button type="button" class="lib-f" data-mf="instrumental" data-mv="1" aria-pressed="false">${esc(t("No singing"))}</button>`;
+  const groups = $$("details", filtersEl), shut = (but) => groups.forEach((d) => { if (d !== but) d.open = false; });
+  groups.forEach((d) => on(d, "toggle", () => { if (d.open) shut(d); }));
+  on(document, "pointerdown", (e) => { if (!e.target.closest?.(".lib-f")) shut(); });
+  on(filtersEl, "keydown", (e) => { const d = e.key === "Escape" && e.target.closest("details[open]"); if (d) { e.stopPropagation(); d.open = false; $("summary", d).focus(); } });
+
+  const ICON = {
+    mix: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>`,
+    remix: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c.7 4.3 3.2 6.8 7.5 7.5-4.3.7-6.8 3.2-7.5 7.5-.7-4.3-3.2-6.8-7.5-7.5 4.3-.7 6.8-3.2 7.5-7.5z"/></svg>`,
+    add: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>`,
+    about: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 11.5v4M12 8.4v.1"/></svg>`,
+  };
+  const act = (kind, attr, x, long, short) => `<button type="button" class="mset-x lib-${kind}" ${attr}="${esc(x.id)}" aria-label="${esc(long)}" title="${esc(short)}">${ICON[kind]}</button>`;
+  listEl.innerHTML = cat.tracks.map((x) => {
+    const a = keyName(x.sound?.keyIn || x.key), b = keyName(x.sound?.keyOut);
+    return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(a || b)}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
+  }).join("");
+  const rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li]));
+  let standing = "";
+  function paintList() {
+    const counts = sk.selectionCounts(cat, sel);
+    $$("[data-mf]", filtersEl).forEach((b) => {
+      const { mf, mv } = b.dataset, pressed = !!sel[mf]?.includes(mv), n = mf === "instrumental" ? sk.selectTracks(cat, { ...sel, instrumental: ["1"] }).length : counts[mf]?.[mv] ?? 0;
+      b.setAttribute("aria-pressed", String(pressed)); b.hidden = !pressed && !n;
+      const nEl = $(".n", b); if (nEl) nEl.textContent = String(n);
+    });
+    // a filter that is on says what it lets through, in place of its name
+    groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(", ") : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
+    const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
+    visible = sorted(sk.findTracks(cat, q, sel).filter((x) => !mine || mine.has(x.id)));
+    const now = new Set(visible.map((x) => x.id)), order = visible.map((x) => x.id).join();
+    rows.forEach((li, id) => { li.hidden = !now.has(id); });
+    if (order !== standing) { standing = order; listEl.append(...visible.map((x) => rows.get(x.id))); }
+    $$("[data-sort]", headEl).forEach((b) => { const me = b.dataset.sort === sort; b.classList.toggle("by", me); b.classList.toggle("down", me && down); b.setAttribute("aria-pressed", String(me)); });
+    sortEl.value = sort;
+    $("#ms-clear").hidden = !sk.isNarrowed(sel) && !q;
+    $("#ms-none").hidden = visible.length > 0; $("#ms-playall").disabled = !visible.length;
+    const vibes = sel.vibe || [];
+    $("#ms-read").hidden = !vibes.length; $("#ms-read").href = `https://tlonix.com/library.html${vibes.length ? `?vibe=${vibes.join(",")}` : ""}`;
+    $("#ms-count").textContent = visible.length === cat.tracks.length ? t("{n} recordings, free to hear", { n: visible.length }) : t("{n} of {total} recordings", { n: visible.length, total: cat.tracks.length });
+  }
+
+  // ---- in numbers: what the program that heard every recording measured, said plainly. For a person it is
+  // the middle of their recordings here. The same numbers choose the manner for "something new like this".
+  const meter = (label, low, high, v) => `<div class="mnum"><span class="mnum-k">${esc(label)}</span><span class="mnum-bar"><i style="left:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></i></span><span class="mnum-ends"><small>${esc(low)}</small><small>${esc(high)}</small></span></div>`;
+  function measured(list) {
+    const heard = list.map((y) => y.sound).filter((y) => y && y.motion != null);
+    if (!heard.length) return null;
+    const mid = (k) => heard.reduce((sum, y) => sum + (y[k] ?? 0), 0) / heard.length, keys = new Map();
+    for (const y of list) { const k = keyName(keyOf(y)); if (k) keys.set(k, (keys.get(k) || 0) + 1); }
+    return { n: heard.length, motion: mid("motion"), bright: mid("bright"), range: mid("range"), beats: list.map(bpm).filter(Boolean), keys: [...keys].sort((m, k) => k[1] - m[1]).slice(0, 3).map((k) => k[0]) };
+  }
+  function inWords(m) {
+    const said = [m.motion < 0.25 ? t("still") : m.motion > 0.54 ? t("full of movement") : "", m.bright < 0.4 ? t("dark") : m.bright > 0.83 ? t("bright") : "", m.range < 0.22 ? t("even in loudness") : m.range > 0.56 ? t("from very quiet to very loud") : ""].filter(Boolean);
+    return said.length ? said.join(", ") : t("in the middle of everything here");
+  }
+  /** The studio's manner nearest to these numbers: its tempo for the movement, its tone for the brightness. */
+  function mannerFor(m) {
+    const tempo = 60 + m.motion * 115, tone = (m.bright - 0.5) * 0.3;
+    return Object.entries(sk.STYLES).map(([name, st]) => [Math.abs((st.bpm[0] + st.bpm[1]) / 2 - tempo) / 115 + Math.abs(st.master.tone - tone) * 2 + Math.abs(st.master.space - (1 - m.motion)) * 0.3, name]).sort((p, r) => p[0] - r[0])[0][1];
+  }
+  const part = (title, inside, id = "") => inside ? `<section class="you-part"${id ? ` id="${id}"` : ""}><h3>${esc(title)}</h3>${inside}</section>` : "";
+  function numbers(m, one) {
+    if (!m) return "";
+    const [low, high] = [Math.min(...m.beats), Math.max(...m.beats)];
+    const tempo = m.beats.length && !one ? (low === high ? t("{n} beats a minute", { n: low }) : t("{low} to {high} beats a minute", { low, high })) : "";
+    return part(t("In numbers"), `<div class="mnums">${meter(t("Movement"), t("still"), t("always moving"), m.motion)}${meter(t("Colour"), t("dark"), t("bright"), m.bright)}${meter(t("Loudness"), t("even"), t("quiet to loud"), m.range)}</div>
+      <p>${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(", ") }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`);
+  }
+  // what goes on top of a piece, or under it, by what each would bring: the same offers as on the empty side in Mix
+  const BRINGS = { beat: t("gives it a beat"), tune: t("puts a tune on top"), step: t("stays in step"), alike: t("sounds like it"), turn: t("nobody would expect it") };
+  const besideRow = (x, y, why) => `<li data-piece="${esc(y.id)}"><button type="button" class="moffer-play" data-mpick="${esc(y.id)}" aria-label="${esc(t("Play {title}", y))}">${C.html(y)}${C.icon}</button><span class="mtrack-body"><a class="mtrack-title" href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a><span class="mtrack-meta">${esc(why)} · ${esc(y.composer)}</span></span><button type="button" class="btn small" data-hear="${esc(x.id)} ${esc(y.id)}">${esc(t("Hear both"))}</button><button type="button" class="mset-x" data-both="${esc(x.id)} ${esc(y.id)}" aria-label="${esc(t("Make one track of them"))}" title="${esc(t("Make one track of them"))}">${ICON.remix}</button></li>`;
+
+  // ---- the page of a piece or of a person: words on the left, on the right the record with what they are about
+  const prof = $("#mprofile"), head = $("#prof-head"), rest = $("#prof-rest");
+  let map = null, face = null;
+  const back = `<a class="prof-back" href="${OWN_PAGES ? HOME : "?"}" data-go="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 7-5 5 5 5"/></svg>${esc(t("All music"))}</a>`;
+  const heardOf = (x) => { const h = taste.all()[x.id]; return h?.n ? (h.n === 1 ? t("Heard once") : t("Heard {n} times", { n: h.n })) : t("Not heard yet"); };
+  const facts = (list) => `<p class="prof-facts">${list.filter(Boolean).map(esc).join(" · ")}</p>`;
+  function paintProfile() {
+    const x = byId.get(view.piece), a = x ? null : people.get(view.artist);
+    prof.hidden = !x && !a;
+    lib.hidden = !!x; lib.classList.toggle("of-one", !!a);
+    if (prof.hidden) return;
+    map ??= record($("#prof-atlas"), { stay: true, way: false, face: () => face, feel: (name) => { view = {}; sel = { vibe: [name] }; q = qEl.value = ""; writeAddress(true); paintProfile(); paintList(); } });
+    if (x) {
+      const partners = sk.partnersFor(x, cat.tracks, { cost: match.cost, odds: odds(), each: 2 }).flatMap((k) => k.list), known = keyName(keyOf(x)), more = [["Work", x.work && `<span lang="mul">${esc(x.work)}</span>`, t("Work")], ["You", esc(heardOf(x)), t("You")], ["Licence", `${licence(x)} · <a href="${esc(x.source)}">${esc(t("Source record"))}</a>`, t("Licence")]];
+      face = x;
+      head.innerHTML = `${back}<h3 class="prof-title" tabindex="-1">${esc(x.title)}</h3><p class="prof-by">${artistLink(x.composer)}${x.performer && x.performer !== x.composer ? `, ${t("played by {name}", { name: artistLink(x.performer) })}` : ""}</p>
+        ${feels(x.vibes)}${facts([...(x.instruments || []).map(word), word(x.era || ""), word(x.region || ""), known, bpm(x) && t("{n} beats a minute", { n: bpm(x) }), clock(x.seconds)])}
+        <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}" title="${esc(t("Put into"))}">${ICON.add}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button></div>`;
+      rest.innerHTML = part(t("Goes with it"), partners.length ? `<ul class="mgoes">${partners.map((p) => besideRow(x, p.track, BRINGS[p.kind])).join("")}</ul>` : "")
+        + part(t("Hear it as"), `<p class="prof-words">${sk.STYLE_NAMES.map((st) => `<button type="button" data-as="${esc(st)}" data-of="${esc(x.id)}">${esc(t(st))}</button>`).join(" ")}</p>`)
+        + numbers(measured([x]), true) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
+      map.only([x.id, ...partners.map((p) => p.track.id)]); map.star(x.id, partners.map((p) => p.track.id));
+    } else {
+      const all = [...a.wrote, ...a.plays], m = measured(all), near = new Map(), heard = all.filter((y) => taste.all()[y.id]?.n > 0).length;
+      const tally = (f, n = 4) => { const c = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((p, r) => r[1] - p[1]).slice(0, n).map((e) => e[0]); };
+      for (const y of all) for (const z of sk.similarTracks(cat.tracks, y, 6)) if (z.composer !== a.name && people.has(sk.slug(z.composer))) near.set(z.composer, (near.get(z.composer) || 0) + 1);
+      const feeling = tally("vibes").find((v) => sk.FEELINGS.includes(v)) || "Dreamlike", manner = m && mannerFor(m);
+      face = all.includes(face) ? face : all[0];
+      head.innerHTML = `${back}<h3 class="prof-title" tabindex="-1">${esc(a.name)}</h3><p class="prof-by">${esc(a.wrote.length ? t("Composer") : t("Performer"))} · ${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))} · ${esc(t("you have heard {n} of them", { n: heard }))}</p>
+        ${feels(tally("vibes"))}${facts([...tally("instruments").map(word), ...new Set(all.map((y) => word(y.era || "")))])}
+        <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button>${manner ? `<button type="button" class="btn small" data-manner="${esc(`${feeling} ${manner}`)}" title="${esc(t("{feeling}, {style}", { feeling: word(feeling), style: t(manner) }))}">${esc(t("Make something new from these numbers"))}</button>` : ""}</div>`;
+      rest.innerHTML = numbers(m, false) + part(t("Close to"), near.size ? `<p class="prof-words">${[...near].sort((p, r) => r[1] - p[1]).slice(0, 6).map(([n]) => `<a href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join(" ")}</p>` : "");
+      map.only(all.map((y) => y.id)); map.star(null, []);
+    }
+    onShown();
+  }
+
+  // ---- the address: a piece and a person have their own, the filters are kept in it
+  function readAddress() {
+    const p = new URLSearchParams(location.search), raw = {};
+    for (const f of [...FIELDS.map((x) => x[0]), "instrumental"]) { const v = p.get(f); if (v) raw[f] = v.split(","); }
+    sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q;
+    view = pageAt(location.href);
+    const shared = sk.setFromParams(p, cat);
+    if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
+    else if (view.piece || view.artist || q || sk.isNarrowed(sel)) open("all");
+    paintList(); paintProfile(); onShown();
+    return shared;
+  }
+  function writeAddress(push) {
+    const p = new URLSearchParams();
+    for (const [f, v] of Object.entries(sel)) if (v?.length) p.set(f, v.join(","));
+    if (q) p.set("q", q);
+    const own = view.piece ? pageOf("piece", view.piece) : view.artist ? pageOf("by", view.artist) : "";
+    if (!OWN_PAGES) for (const [k, v] of Object.entries(view)) if (v) p.set(k, v);
+    history[push ? "pushState" : "replaceState"](history.state, "", `${OWN_PAGES ? own || HOME.replace(/(.)\/$/, "$1") : location.pathname}${p.size ? `?${p}` : ""}`);
+  }
+  on(filtersEl, "click", (e) => { const b = e.target.closest("[data-mf]"); if (b) { sel = sk.toggle(sel, b.dataset.mf, b.dataset.mv); writeAddress(false); paintList(); } });
+  on(qEl, "input", () => { q = qEl.value.trim(); writeAddress(false); paintList(); });
+  on($("#ms-clear"), "click", () => { sel = {}; q = qEl.value = ""; writeAddress(true); paintList(); });
+  addEventListener("popstate", () => readAddress(), { signal });
+  window.KlangyOrder = () => visible.map((x) => x.id); // js/music.js: what comes after a piece that was picked
+  return {
+    readAddress,
+    visible: () => visible.map((x) => x.id),
+    /** A link to a piece or a person, followed without loading the page. */
+    go(href) {
+      view = pageAt(href); face = null;
+      if (view.artist) { sel = {}; q = qEl.value = ""; }
+      open("all"); writeAddress(true); paintList(); paintProfile(); onShown();
+      $("#main").scrollTop = 0;
+      if (!prof.hidden) $("h3", prof).focus({ preventScroll: true });
+    },
+  };
+};

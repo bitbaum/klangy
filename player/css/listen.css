@@ -60,6 +60,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mmenu button:disabled { opacity: 0.4; cursor: default; }
 .madd { position: fixed; z-index: 50; max-width: min(18rem, calc(100vw - 1rem)); max-height: 60vh; overflow-y: auto; }
 .madd[hidden], .msay[hidden] { display: none; }
+.madd button:focus-visible { outline-offset: -2px; border-radius: var(--radius-small); }
 .madd .mf-label { margin: 0; padding: 0.4rem 0.8rem; }
 .msay { position: fixed; z-index: 55; left: 50%; bottom: 6.5rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.5rem; max-width: calc(100vw - 2rem); min-height: 2.75rem; padding: 0 0.5rem 0 1.1rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); background: var(--color-surface); color: var(--color-text); font-size: var(--step--1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); }
 .msay span { padding: 0.6rem 0.6rem 0.6rem 0; }
@@ -81,15 +82,15 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ms-love .ic { fill: none; }
 .ms-love[aria-pressed="true"] { color: var(--color-accent-text); }
 .ms-love[aria-pressed="true"] .ic { fill: currentColor; }
-.ma .music-layout { margin-top: 0; }
 .mgoes { list-style: none; margin: 0; padding: 0; }
-.mgoes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 0.75rem; padding: 0.5rem 0; min-height: 2.75rem; border-top: 1px solid var(--color-line); }
-.mgoes a { justify-self: start; }
-.mgoes span { grid-row: 2; font-size: var(--step--2); color: var(--color-text-muted); }
-.mgoes .btn { grid-column: 2; grid-row: 1 / span 2; }
-@media (max-width: 40rem) { .mgoes li { grid-template-columns: minmax(0, 1fr); } .mgoes .btn { grid-column: 1; grid-row: 3; justify-self: start; margin-left: -1rem; } }
-.ma-text { max-width: 60rem; }
-.ma-text .mission-lines { margin: 1.5rem 0; }
+/* About: four short parts in the words of the page, then where to go from here */
+.ma-in.about { width: min(100%, 66rem); padding-top: clamp(1.5rem, 5vh, 3.5rem); }
+.about .you-title { max-width: 18em; }
+.about-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem clamp(1.5rem, 5vw, 4rem); margin: 2.25rem 0 1.75rem; }
+.about-parts h3 { margin: 0 0 0.5rem; font: italic 400 var(--step-1)/1.2 var(--font-serif); }
+.about-parts p { color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.6; text-wrap: pretty; }
+.about-links { color: var(--color-text-muted); font-size: var(--step--1); }
+.about-links a { display: inline-block; padding-block: 0.6rem; }
 .ma-body .sky-label { z-index: 1; }
 /* what is playing */
 .ma-bar.mstage { grid-area: bar; display: grid; grid-template-columns: auto auto minmax(10rem, 1fr) minmax(12rem, 2fr) auto; align-items: center; gap: 1.25rem; padding: 0.6rem max(1.25rem, env(safe-area-inset-right, 0px)) max(0.6rem, env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px)); border: 0; border-top: 1px solid var(--color-line-strong); border-radius: 0; background: var(--color-surface); }
@@ -138,17 +139,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   .ma-tabs [aria-current] { background: none; }
   .ma-in { padding: 1.25rem 1rem 2rem; }
   .ma-listen .ma-in { padding-top: 3.5rem; }
-  /* the filters are one row of words, so the music is near */
-  .ma .music-layout { gap: 1rem; }
-  .ma .music-rail { padding: 0; border: 0; background: none; gap: 0.6rem; }
-  .ma .music-search label { display: none; }
-  .ma .music-filters { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .ma .mf-group { width: auto; }
-  .ma .mf-group[open] { width: 100%; }
-  .ma summary.mf-label { gap: 0.4rem; width: fit-content; min-height: 2.35rem; padding: 0 0.7rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); font: 400 var(--step--2)/1 var(--font-sans); letter-spacing: 0; text-transform: none; }
-  .ma .mf-group[open] summary { margin-bottom: 0.45rem; color: var(--color-text); }
-  .ma .mf-n { margin: 0; }
-  .ma .music-filters > .chip { min-height: 2.35rem; padding: 0 0.7rem; font-size: var(--step--2); }
   .ma-bar.mstage { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.4rem 0.75rem; padding: 0.55rem 0.75rem; }
   .ma-bar .mstage-info { order: 1; }
   .ma-bar .ma-keys { order: 2; gap: 0; }
@@ -164,14 +154,10 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 @media (max-width: 760px) {
   /* a label stays on one line in every language ("Toda a música") */
   .ma-tabs button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -0.01em; }
-  /* "Sign in" stands there, and "Se connecter" is longer */
-  .ma-view:is([data-view="about"], [data-view="you"]) .mset-title { padding-inline-end: 6.75rem; }
-  .ma-view:is([data-view="about"], [data-view="you"]) .mset-title:is(:lang(fr), :lang(es)) { padding-inline-end: 8.25rem; }
+  .ma-in.about { padding-top: 3.35rem; }
   .ma-acct { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 0.4rem); right: calc(env(safe-area-inset-right, 0px) + 0.6rem); margin: 0; padding: 0; }
 }
 
-/* a link that stands alone is big enough for a thumb; one inside a sentence stays as it is */
-.music-credits-link, #ma-more a, .ma-view[data-view="about"] p.small > a { display: inline-block; padding-block: 0.7rem; }
 /* the sentence boxes with a microphone (@bitbaum/chatkit's DictationField, web/say.tsx), in the player's colours */
 .say-box { flex: 1 1 20rem; min-width: 0; }
 .say-box, .guide-chat { --ck-bg: var(--color-surface); --ck-page: var(--color-ground); --ck-raised: var(--surface-2); --ck-overlay: var(--surface-2); --ck-fg: var(--color-text); --ck-fg-2: var(--ink-2); --ck-fg-3: var(--ink-3); --ck-muted: var(--color-text-faint);
@@ -189,7 +175,6 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mnum-bar { position: relative; height: 0.3rem; border-radius: 999px; background: var(--color-line-strong); }
 .mnum-bar i { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%; background: var(--color-accent); }
 .mnum-ends { display: flex; justify-content: space-between; font-size: var(--step--2); color: var(--color-text-muted); }
-.mnum-line { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
 /* ---- You */
 .you-note { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }
 .you-bar { display: block; height: 0.4rem; border-radius: 999px; background: var(--color-line); overflow: hidden; }
@@ -219,25 +204,14 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 }
 
 /* ---- every piece has its face (js/cover.js), and a feeling its colour */
-.chip.feel::before { content: ""; display: inline-block; flex: none; width: 0.6rem; height: 0.6rem; margin-inline-end: 0.5rem; border-radius: 50%; background: var(--c1); }
 .mtrack-state, .moffer-play { position: relative; }
 .mtrack-state .ic, .moffer-play .ic { position: absolute; inset: 0; margin: auto; width: 1.35rem; height: 1.35rem; padding: 0; color: #fff; opacity: 0; transition: opacity 0.12s; }
 .mtrack-state::before, .moffer-play::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(5, 5, 7, 0.5); opacity: 0; transition: opacity 0.12s; }
 .mtrack-state .cover, .moffer-play .cover { width: 100%; }
 :is(.mtrack-btn:hover, .mtrack-btn:focus-visible, .mtrack.cur) :is(.mtrack-state .ic, .mtrack-state::before), .mtrack-btn:hover .mtrack-state::before, .mtrack.cur .mtrack-state::before, .moffer-play:is(:hover, :focus-visible) .ic, .moffer-play:is(:hover, :focus-visible)::before { opacity: 1; }
 .mtrack-state .i-pause { display: none; }
-.mtrack-btn { grid-template-columns: 2.75rem minmax(0, 1.6fr) minmax(0, 1fr) auto; }
-.mtrack-mix .ic { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
 .mset-btn { grid-template-columns: 1.6rem 2.5rem minmax(0, 1fr) auto; }
 .mset-btn .cover { width: 2.5rem; }
-.mp-head { display: flex; align-items: center; gap: 1.25rem; }
-.mp-head .cover { width: clamp(5.5rem, 16vw, 9rem); }
-.mp-head p { margin: 0; }
-.cover.big path { fill: rgba(255, 255, 255, 0.3); }
-.cover.big { position: relative; }
-.cover.big::after { content: ""; position: absolute; inset: 44%; border-radius: 50%; background: var(--color-ground); }
-.mgoes li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
-.mgoes .mtrack-body { flex: 1 1 12rem; }
 .ma-bar .cover { width: 3rem; }
-@media (max-width: 760px) { .mtrack-btn { grid-template-columns: 2.75rem minmax(0, 1fr); } .mtrack-mix { display: none; } .ma-bar .cover { width: 2.5rem; } .mset-btn { grid-template-columns: 1.2rem 2.5rem minmax(0, 1fr); } }
+@media (max-width: 760px) { .ma-bar .cover { width: 2.5rem; } .mset-btn { grid-template-columns: 1.2rem 2.5rem minmax(0, 1fr); } }
 @media (max-width: 1150px) { #ms-remix { display: none; } }

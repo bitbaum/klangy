@@ -1,0 +1,124 @@
+/* All music: a table to search, narrow and sort (js/library.js), and the page of a piece or of a person beside the record.
+   The rows are the same everywhere; what does not fit is left out from the right, and on a phone a filter is a sheet. */
+.lib { --cols: minmax(0, 1fr) 13.5rem 3.5rem 7.5rem 3.25rem; --acts: 10rem; --gap: 0.75rem; padding-top: clamp(1.5rem, 5vh, 3.5rem); }
+.lib-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 2rem; }
+.lib-head > .btn { margin-inline-end: auto; }
+.lib-search { position: relative; flex: 1 1 18rem; max-width: 26rem; }
+.lib-search .ic { position: absolute; inset: 0 auto 0 1rem; width: 1.25rem; height: 100%; fill: none; stroke: var(--color-text-muted); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+.lib-search input { width: 100%; min-height: 3rem; padding: 0 1.1rem 0 2.75rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: rgba(var(--fg-rgb), 0.04); color: var(--color-text); font: inherit; }
+.lib-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+.lib-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+details.lib-f { position: relative; }
+.lib-f > summary, button.lib-f { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 15rem; min-height: 2.5rem; padding: 0 0.7rem 0 0.95rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
+button.lib-f { padding-inline: 0.95rem; }
+.lib-f > summary::-webkit-details-marker { display: none; }
+.lib-f-is { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+.lib-f > summary .ic { flex: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.2s var(--ease); }
+.lib-f[open] > summary .ic { rotate: 180deg; }
+:is(.lib-f > summary, button.lib-f):hover, .lib-f[open] > summary { color: var(--color-text); border-color: var(--color-text-muted); }
+.lib-f.has > summary, button.lib-f[aria-pressed="true"] { color: var(--color-accent-text); border-color: var(--color-accent); }
+.lib-pop { position: absolute; z-index: 20; inset: calc(100% + 0.4rem) auto auto 0; display: grid; width: max-content; min-width: 13rem; max-width: min(24rem, 86vw); max-height: min(26rem, 60vh); overflow-y: auto; padding: 0.35rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32); }
+.lib-opt { display: flex; align-items: center; gap: 0.6rem; min-height: 2.5rem; padding: 0 0.7rem; border: 0; border-radius: var(--radius-small); background: none; color: var(--color-text); font: 400 var(--step--1)/1.2 var(--font-sans); text-align: start; cursor: pointer; }
+.lib-opt:is(:hover, :focus-visible) { background: rgba(var(--fg-rgb), 0.07); }
+.lib-opt .n { margin-inline-start: auto; padding-inline-start: 1.5rem; color: var(--color-text-faint); font-size: var(--step--2); font-variant-numeric: tabular-nums; }
+.lib-opt[aria-pressed="true"] { color: var(--color-accent-text); }
+.lib-opt[aria-pressed="true"] .n { font-size: 0; }
+.lib-opt[aria-pressed="true"] .n::after { content: "✓"; font-size: var(--step--1); color: var(--color-accent-text); }
+.lib-opt i, .feels i { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); }
+
+.lib-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.9rem; min-height: 2.75rem; margin-top: 0.75rem; font-size: var(--step--1); }
+.lib-count { margin: 0; color: var(--color-text-muted); }
+.lib-line a, .lib-end a { display: inline-block; padding-block: 0.7rem; color: var(--color-text-muted); text-decoration-color: var(--color-line-strong); }
+.lib-line a { margin-inline-start: auto; }
+.lib-sort { display: none; align-items: center; gap: 0.5rem; margin-inline-start: auto; color: var(--color-text-muted); }
+.lib-sort select { min-height: 2.75rem; padding: 0 0.5rem; border: 0; background: none; color: var(--color-text); font: inherit; }
+.lib-sort option { background: var(--color-ground); color: var(--color-text); }
+
+.lib-cols { display: grid; grid-template-columns: var(--cols); gap: var(--gap); margin-top: 0.35rem; padding-inline: 0.5rem calc(var(--acts) + 0.75rem); border-bottom: 1px solid var(--color-line-strong); }
+.lib-cols button { display: inline-flex; align-items: center; gap: 0.1rem; min-height: 2.5rem; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: 400 var(--step--2)/1 var(--font-sans); cursor: pointer; }
+/* numbers stand on the right, and so do their names: the arrow is before them */
+.lib-cols > :is([data-sort="tempo"], [data-sort="length"]) { flex-direction: row-reverse; justify-content: flex-start; }
+.lib-cols .ic { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.lib-cols button:hover { color: var(--color-text); }
+.lib-cols button:hover .ic { opacity: 0.5; }
+.lib-cols .by { color: var(--color-accent-text); }
+.lib-cols .by .ic { opacity: 1; }
+.lib-cols button:not(.down) .ic { rotate: 180deg; }
+.lh-piece { display: flex; gap: 1rem; padding-inline-start: 3.5rem; }
+
+.lib-list { list-style: none; margin: 0; padding: 0; }
+.mtrack { display: flex; align-items: center; padding-inline-end: 0.25rem; border-bottom: 1px solid var(--color-line); content-visibility: auto; contain-intrinsic-size: auto 3.75rem; }
+.mtrack[hidden] { display: none; }
+.mtrack:is(:hover, :focus-within) { background: rgba(var(--fg-rgb), 0.045); }
+.mtrack.cur { background: rgba(var(--fg-rgb), 0.075); }
+.mtrack.cur .mtrack-title { color: var(--color-accent-text); }
+.mtrack.away { opacity: 0.45; }
+.mtrack-btn { flex: 1; min-width: 0; min-height: 3.75rem; display: grid; grid-template-columns: 2.75rem var(--cols); align-items: center; gap: 0 var(--gap); padding: 0.4rem 0.5rem; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.mtrack-n { overflow: hidden; color: var(--color-text-muted); font-size: var(--step--2); font-variant-numeric: tabular-nums; text-align: end; text-overflow: ellipsis; white-space: nowrap; }
+.mtrack-key { text-align: start; }
+.mtrack-key small { margin-inline-start: 0.45em; color: var(--color-text-faint); font-size: 1em; }
+.mtrack > .mset-x { display: grid; place-items: center; width: 2.5rem; min-height: 2.75rem; color: var(--color-text-muted); }
+.mtrack > .mset-x:hover { color: var(--color-text); }
+:is(.mtrack, .mgoes, .prof) .mset-x .ic { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.lib-end { margin: 1.25rem 0 0; font-size: var(--step--1); }
+
+/* the feelings of a piece, each with its colour */
+.feels { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; color: var(--color-text); font-size: var(--step--1); }
+.feels span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.mtrack .feels { flex-wrap: nowrap; gap: 0.75rem; overflow: hidden; color: var(--color-text-muted); font-size: var(--step--2); white-space: nowrap; }
+.mtrack .feels i { width: 0.5rem; height: 0.5rem; }
+
+/* ---- a piece, a person: what is known on the left, on the right the record with what they are about */
+[data-view="all"] .ma-in.prof { width: min(100%, 100rem); padding-top: clamp(1rem, 3vh, 2.25rem); }
+.prof-back { display: inline-flex; align-items: center; gap: 0.15rem; min-height: 2.75rem; margin-inline-start: -0.4rem; color: var(--color-text-muted); font-size: var(--step--1); text-decoration: none; }
+.prof-back:hover { color: var(--color-text); }
+.prof-back .ic { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.prof-title { margin: 0.6rem 0 0; max-width: 16em; font: italic 400 clamp(2rem, 1.3rem + 2vw, 3.6rem)/1.06 var(--font-serif); letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
+.prof-title:focus { outline: none; }
+.prof-by { margin: 0.6rem 0 0; color: var(--color-text-muted); font-size: var(--step-0); line-height: 1.5; }
+.prof-by a { color: var(--color-text); text-decoration-color: var(--color-line-strong); }
+.prof .li-head > .feels { margin-top: 1.1rem; }
+.prof-facts { margin: 0.45rem 0 0; color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.5; }
+.prof .li-head .mstage-actions { align-items: center; margin-top: 1.25rem; }
+.prof-words { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+.prof-words :is(a, button) { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0; border: 0; background: none; color: var(--color-text); font: 400 var(--step--1)/1.2 var(--font-sans); text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.3em; cursor: pointer; }
+.prof-words :is(a, button):hover { text-decoration-color: currentColor; }
+.prof .mgoes { margin: -0.35rem 0 0; }
+.mgoes li { display: flex; align-items: center; gap: 0.6rem; min-height: 3.5rem; padding: 0.4rem 0; border-top: 1px solid var(--color-line); }
+.mgoes li:first-child { border-top: 0; }
+.mgoes .mtrack-body { flex: 1; min-width: 0; }
+.mgoes .mtrack-title { width: fit-content; max-width: 100%; text-decoration: none; }
+.mgoes .mtrack-title:hover { text-decoration: underline; }
+.mgoes .mset-x { display: grid; place-items: center; color: var(--color-text-muted); }
+.mgoes .mset-x:hover { color: var(--color-text); }
+.atl-star path { stroke: rgba(255, 255, 255, 0.4); }
+.atl-star .new { animation: way-on 0.45s linear both; animation-delay: calc(0.35s + var(--n) * 0.07s); }
+/* the recordings of a person stand under what is known of them, without the ways to search everything */
+.lib.of-one { padding-top: 1.5rem; }
+.lib.of-one > :is(.lib-head, .lib-filters) { display: none; }
+
+@media (max-width: 1240px) { .lib { --cols: minmax(0, 1fr) 3rem 3.25rem 7rem 3.25rem; --acts: 5rem; } .mtrack > :is(.lib-mix, .lib-remix) { display: none; } .mtrack .feels { gap: 0.3rem; } .mtrack .feels span { font-size: 0; gap: 0; } .lib-cols > [data-sort="feeling"] { visibility: hidden; } }
+@media (max-width: 760px) {
+  .lib { padding-top: 0.35rem; }
+  .lib-head > h2 { font-size: clamp(1.75rem, 8.1vw, 2.4rem); line-height: 2.75rem; }
+  .lib-search { flex-basis: 100%; max-width: none; }
+  .lib-filters { flex-wrap: nowrap; margin-top: 0.75rem; margin-inline: calc(-1 * var(--edge, 1rem)); padding-inline: var(--edge, 1rem); overflow-x: auto; scrollbar-width: none; }
+  .lib-filters::-webkit-scrollbar { display: none; }
+  .lib-f { flex: none; }
+  .lib-f > summary, button.lib-f { min-height: 2.75rem; }
+  .ma:has(.lib-f[open]) .ma-main { z-index: 5; } /* a sheet comes up over the bar and the tabs */
+  .lib-pop { position: fixed; z-index: 60; inset: auto 0 0; width: auto; max-width: none; max-height: 72dvh; padding: 0.75rem 0.75rem calc(0.75rem + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.55); }
+  .lib-opt { min-height: 2.9rem; }
+  .lib-line { margin-top: 0.35rem; }
+  .lib-line a { order: 3; margin-inline-start: 0; }
+  .lib-sort { display: inline-flex; }
+  .lib-sort > span { display: none; }
+  .lib-cols { display: none; }
+  .lib-list { border-top: 1px solid var(--color-line-strong); }
+  .mtrack-btn { grid-template-columns: 2.75rem minmax(0, 1fr); grid-template-rows: auto; padding-inline-start: 0; }
+  .mtrack-btn > :is(.mtrack-n, .feels) { display: none; }
+  .mtrack > .mset-x { width: 2.75rem; }
+  .prof-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  [data-view="all"] .ma-in.prof { padding-top: 0.35rem; }
+}

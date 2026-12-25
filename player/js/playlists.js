@@ -73,12 +73,14 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     paint(); paintKept(); say(t("Taken back."));
   }
   let quiet = 0;
-  function say(words, undoable) {
+  function say(words, undoable, list) {
     clearTimeout(quiet);
     $("#mset-said").textContent = words; $("#mset-undo").hidden = !undoable; sayEl.hidden = false;
+    $("#mset-open").hidden = !list; $("#mset-open").dataset.kept = list || "";
     quiet = setTimeout(() => { sayEl.hidden = true; }, 9000);
   }
   on($("#mset-undo"), "click", undo);
+  on($("#mset-open"), "click", (e) => { sayEl.hidden = true; openKept(e.currentTarget.dataset.kept); paintKept(); });
   on(document, "keydown", (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.key.toLowerCase() !== "z" || ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName) || $("#ma").dataset.now === "make" || !back.length) return;
     e.preventDefault(); undo();
@@ -97,8 +99,10 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     const name = freshName();
     let p;
     change(set, "", () => { p = kept.save({ name, ids }); });
-    openKept(p.id);
-    if (!ids.length) { nameEl.focus({ preventScroll: true }); nameEl.select(); } else say(t("Put into “{name}”.", { name }), true);
+    // whoever puts a piece away while looking through the music goes on looking
+    const stay = ids.length && $("#ma").dataset.now !== "listen";
+    if (!stay) openKept(p.id);
+    if (!ids.length) { nameEl.focus({ preventScroll: true }); nameEl.select(); } else say(t("Put into “{name}”.", { name }), true, stay && p.id);
   }
   // put pieces into a kept list (or the one on the table), where they disturb least
   function put(ids, id) {
@@ -106,7 +110,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     const add = ids.filter((x) => !now.includes(x));
     if (!add.length) return say(t("It is already in “{name}”.", { name }));
     if (here) change({ ...set, ids: add.reduce((l, x) => { const at = sk.placeFor(tracksOf(l), byId.get(x), match.cost); return [...l.slice(0, at), x, ...l.slice(at)]; }, now) }, t("Put into “{name}”.", { name }));
-    else change(set, t("Put into “{name}”.", { name }), () => kept.add(id, add));
+    else { change(set, "", () => kept.add(id, add)); say(t("Put into “{name}”.", { name }), true, id); }
   }
   function move(from, to) {
     if (from === to || to < 0 || to >= set.ids.length) return;

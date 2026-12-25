@@ -49,7 +49,7 @@
 /* they light up once, the way a hand goes round */
 .atl.fresh .light { animation: light-up 0.7s var(--ease) both; animation-delay: calc(var(--turn) * 0.9s); }
 @keyframes light-up { from { opacity: 0; scale: 0.2; } }
-.atl-way line { stroke: rgba(255, 255, 255, 0.62); stroke-width: 0.42; stroke-dasharray: 1; }
+:is(.atl-way, .atl-star) path { fill: none; stroke: rgba(255, 255, 255, 0.62); stroke-width: 0.42; stroke-dasharray: 1; }
 .atl-way .past { stroke: rgba(255, 255, 255, 0.2); }
 .atl-way .new { animation: way-on 0.32s linear both; animation-delay: calc(0.25s + var(--n) * 0.12s); }
 @keyframes way-on { from { stroke-dashoffset: 1; } }
