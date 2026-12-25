@@ -157,6 +157,8 @@
 .pk-show .covers { display: flex; }
 .pk-show .cover + .cover { margin-inline-start: -1.1rem; box-shadow: 0 0 0 3px var(--color-surface); }
 .pk-show .pk-go { opacity: 1; }
+.pk-as { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0 0.5rem; }
+.stage .pk-as .chip { color: var(--color-text); }
 .pk-foot { padding: 0.5rem 0 0.2rem; }
 .pk-none, .pk-note { margin: 0.6rem 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .pk-note { font-size: var(--step--2); }

@@ -3,12 +3,17 @@
 js/library.js: btn small
 js/make.js: .mk-nums button, .mk-out button, .corner
 js/make.js: button, input
+js/make.js: dark choir
 js/make.js: deep house
+js/make.js: evening guitar
 js/make.js: faded tape
+js/make.js: great bells
+js/make.js: jazz trio
 js/make.js: liquid drum and bass
 js/make.js: lo-fi beats
 js/make.js: melodic electronica
 js/make.js: night garage
+js/make.js: night piano
 js/make.js: px px
 js/music-page.js: deep house
 js/music.js: Early music
@@ -22,9 +27,16 @@ js/studio.js: Cut up
 js/studio.js: Other side
 js/studio.js: ambient drift
 js/studio.js: broken machines
+js/studio.js: church organ
+js/studio.js: dark choir
 js/studio.js: deep house
+js/studio.js: double bass
 js/studio.js: dub techno
+js/studio.js: evening guitar
+js/studio.js: evening strings
 js/studio.js: faded tape
+js/studio.js: great bells
+js/studio.js: jazz trio
 js/studio.js: less backwards
 js/studio.js: less brighter
 js/studio.js: less cleaner
@@ -40,14 +52,24 @@ js/studio.js: less wobble
 js/studio.js: liquid drum and bass
 js/studio.js: lo-fi beats
 js/studio.js: melodic electronica
+js/studio.js: music box
 js/studio.js: night drive cinema
 js/studio.js: night garage
+js/studio.js: night piano
+js/studio.js: round bass
+js/studio.js: running lines
+js/studio.js: saw bass
+js/studio.js: slow triplets
+js/studio.js: slow waltz
+js/studio.js: still choir
+js/studio.js: storm of strings
+js/studio.js: tape pad
 js/studio.js: trip hop
+js/studio.js: warm pad
+js/studio.js: water and light
 js/timeline.js: Held sound
 js/timeline.js: Recording, far away
 js/timeline.js: Second recording
 js/timeline.js: Tape hiss
 js/timeline.js: round bass
-js/timeline.js: saw bass
-js/timeline.js: tape pad
 js/timeline.js: warm pad

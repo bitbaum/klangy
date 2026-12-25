@@ -14,17 +14,28 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const { st, STYLE, PART, DRUM } = S;
   const middle = (s) => (sk.STYLES[s].bpm[0] + sk.STYLES[s].bpm[1]) / 2;
-  const MANNERS = [...sk.STYLE_NAMES].sort((a, b) => middle(a) - middle(b));
+  // two kinds: a machine's, by tempo, and what hands play, by whose manner it is
+  const BEAT = sk.STYLE_NAMES.filter((s) => !sk.byHand(s)).sort((a, b) => middle(a) - middle(b)), HAND = sk.STYLE_NAMES.filter(sk.byHand);
   const ROLES = ["original", "lead", "chords", "bass", "drums", "cloud", "noise", "mine"], CAN_ADD = ["lead", "chords", "bass", "drums", "noise"];
   const NOTE_KEYS = ["KeyA", "KeyS", "KeyD", "KeyF", "KeyG", "KeyH", "KeyJ", "KeyK"], DRUM_KEYS = { KeyZ: "kick", KeyX: "snare", KeyC: "clap", KeyV: "hat" };
   const DICE = "M6 3.5h12A2.5 2.5 0 0 1 20.5 6v12a2.5 2.5 0 0 1-2.5 2.5H6A2.5 2.5 0 0 1 3.5 18V6A2.5 2.5 0 0 1 6 3.5zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01";
 
   // ---- the screen
+  const disc = (inside) => `<svg class="mn-disc" viewBox="0 0 40 40" aria-hidden="true">${inside}<path class="mn-hand" d="M20 20V3"/></svg>`;
+  const spot = (r, turn) => { const a = 2 * Math.PI * turn - Math.PI / 2; return `${(20 + r * Math.cos(a)).toFixed(1)} ${(20 + r * Math.sin(a)).toFixed(1)}`; };
   /** The drums of a manner as a small record: two bars, kicks inside, hats outside. */
   function pattern(style) {
-    const g = sk.GROOVES[sk.STYLES[style].grooves[0]], ring = (r, size, drums) => Array.from({ length: sk.STEPS }, (_, s) => { const v = Math.max(...drums.map((d) => sk.grooveHit(g, d, s))), a = (2 * Math.PI * s) / sk.STEPS - Math.PI / 2; return v > 0.25 ? `<circle cx="${(20 + r * Math.cos(a)).toFixed(1)}" cy="${(20 + r * Math.sin(a)).toFixed(1)}" r="${(size * (0.6 + 0.4 * v)).toFixed(2)}"/>` : ""; }).join("");
-    return `<svg class="mn-disc" viewBox="0 0 40 40" aria-hidden="true">${g ? ring(17, 0.95, ["hat", "open", "ride"]) + ring(12, 1.7, ["snare", "clap", "rim"]) + ring(6.6, 2.1, ["kick", "tom"]) : `<circle class="soft" cx="20" cy="20" r="15"/><circle class="soft" cx="20" cy="20" r="9"/>`}<path class="mn-hand" d="M20 20V3"/></svg>`;
+    const g = sk.GROOVES[sk.STYLES[style].grooves[0]], ring = (r, size, drums) => Array.from({ length: sk.STEPS }, (_, s) => { const v = Math.max(...drums.map((d) => sk.grooveHit(g, d, s))), [x, y] = spot(r, s / sk.STEPS).split(" "); return v > 0.25 ? `<circle cx="${x}" cy="${y}" r="${(size * (0.6 + 0.4 * v)).toFixed(2)}"/>` : ""; }).join("");
+    return disc(g ? ring(17, 0.95, ["hat", "open", "ride"]) + ring(12, 1.7, ["snare", "clap", "rim"]) + ring(6.6, 2.1, ["kick", "tom"]) : `<circle class="soft" cx="20" cy="20" r="15"/><circle class="soft" cx="20" cy="20" r="9"/>`);
   }
+  /** What the hands do, drawn the same way: a bar of it for each half, low notes inside. */
+  function fingers(style) {
+    const { beats, bass, chords } = sk.handsOf(style), all = [...bass, ...chords].map((n) => n.note), lo = Math.min(...all), hi = Math.max(...all);
+    const arcs = (l) => l.map((n) => { const r = 5 + (12.6 * (n.note - lo)) / (hi - lo || 1), long = Math.min(n.beats, beats - n.at) * 0.86; return `M${spot(r, n.at / beats)}A${r.toFixed(1)} ${r.toFixed(1)} 0 ${long / beats > 0.5 ? 1 : 0} 1 ${spot(r, (n.at + Math.max(0.03, long)) / beats)}`; }).join("");
+    return disc(`<path class="low" d="${arcs(bass)}"/><path class="high" d="${arcs(chords)}"/>`);
+  }
+  const tile = (s, picture, name, more) => `<button type="button" class="mn" data-manner-is="${esc(s)}" aria-pressed="false">${picture(s)}<span class="mn-what"><b>${esc(name)}</b><small>${esc(more)}</small></span></button>`;
+  const KINDS = [["beat", t("Electronic"), BEAT.map((s) => tile(s, pattern, STYLE[s], Math.round(middle(s))))], ["hand", t("Acoustic"), HAND.map((s) => (sk.STYLES[s].after ? tile(s, fingers, sk.STYLES[s].after, STYLE[s]) : tile(s, fingers, STYLE[s], S.inside(word(sk.STYLES[s].mood)))))]];
   const corner = (id, label, d, more = "") => `<button type="button" class="corner" id="${id}"${more}>${icon(d)}<span>${esc(label)}</span></button>`;
   host.innerHTML = `
     <header class="st-top"><p class="st-coach" id="mk-coach" aria-live="polite"></p>
@@ -33,7 +44,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     <section class="mk-from" aria-label="${esc(t("What it is made of"))}">
       <div class="mk-music" id="mk-music"></div>
       <div class="mk-choose" id="mk-choose" hidden><div class="mk-find"><input type="search" id="mk-q" autocomplete="off" spellcheck="false" maxlength="80" aria-label="${esc(t("Find a piece"))}" placeholder="${esc(t("A title, a name, a feeling"))}"><button type="button" class="btn small quiet" id="mk-back">${esc(t("Close"))}</button></div><div class="pick" data-slot="0"></div><div class="pick" data-slot="1"></div></div>
-      <div class="mk-manners" id="mk-manners" role="group" aria-label="${esc(t("In the manner of"))}">${MANNERS.map((s) => `<button type="button" class="mn" data-manner-is="${esc(s)}" aria-pressed="false">${pattern(s)}<span class="mn-what"><b>${esc(STYLE[s])}</b><small>${Math.round(middle(s))}</small></span></button>`).join("")}</div>
+      <div class="mk-style" id="mk-manners" role="group" aria-label="${esc(t("In the manner of"))}"><div class="turns mk-kind">${KINDS.map(([id, label]) => `<button type="button" data-kind="${id}">${esc(label)}</button>`).join("")}</div>${KINDS.map(([id, , tiles]) => `<div class="mk-manners" data-of-kind="${id}" hidden>${tiles.join("")}</div>`).join("")}</div>
     </section>
 
     <section class="mk-rec" aria-label="${esc(t("The record"))}">
@@ -63,7 +74,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   const coach = el("coach"), wheelEl = el("wheel"), light = $(".sd-light", wheelEl), box = el("say"), pts = el("pts"), field = el("bend"), ball = $(".ball", field), along = el("along"), tip = el("tip"), acts = $(".st-acts", host);
 
   // ---- before anything is made: a piece and a manner that suit each other, another pair every day
-  const PAIRS = [["satie-gymnopedie-1", "faded tape"], ["bach-wtc-prelude-1", "liquid drum and bass"], ["chopin-nocturne-c-sharp-minor", "night garage"], ["debussy-arabesque-1", "melodic electronica"], ["saint-saens-swan", "deep house"], ["chopin-nocturne-op9-2", "lo-fi beats"], ["beethoven-moonlight-1", "dubstep"]].filter(([id]) => byId.has(id));
+  const PAIRS = [["beethoven-fur-elise", "jazz trio"], ["satie-gymnopedie-1", "faded tape"], ["beethoven-ode-to-joy", "great bells"], ["bach-wtc-prelude-1", "liquid drum and bass"], ["saint-saens-swan", "evening guitar"], ["chopin-nocturne-c-sharp-minor", "night garage"], ["grieg-mountain-king", "ragtime"], ["debussy-arabesque-1", "melodic electronica"], ["beethoven-moonlight-adagio", "dark choir"], ["chopin-nocturne-op9-2", "lo-fi beats"], ["mozart-rondo-alla-turca", "tango"], ["saint-saens-swan", "deep house"], ["vivaldi-winter-largo", "night piano"], ["beethoven-moonlight-adagio", "dubstep"]].filter(([id]) => byId.has(id));
   const plan = (() => { const [id, style] = PAIRS[sk.dayNumber(siteMoment().date) % PAIRS.length] || [cat.tracks[0].id, "faded tape"]; return { ids: [id], style }; })();
   let touched = false; // somebody chose something: the day's proposal is not put over it any more
   /** What there is, as something with a face: the piece it is made from, or for new music a face of its own. */
@@ -79,6 +90,9 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   // ---- making it: a piece, a manner, or both
   const fresh = { fresh: true };
   function begin() { touched = true; return S.remix(plan.ids, plan.style, S.anySeed(), fresh); }
+  /** Which kind of manner the tiles show: that of the one that is on, until somebody looks at the other. */
+  let kindFor = "";
+  function kindTo(id) { for (const b of $$("[data-kind]", host)) b.setAttribute("aria-pressed", String(b.dataset.kind === id)); for (const d of $$("[data-of-kind]", host)) d.hidden = d.dataset.ofKind !== id; }
   function manner(style) { touched = true; if (S.now()) return S.restyle(style); plan.style = style; return begin(); }
   function put(slot, x) {
     touched = true; choosing = -1; paintLeft();
@@ -131,6 +145,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     const at = (s) => e.target.closest(s);
     if (at("[data-choose]")) return choose(Number(at("[data-choose]").dataset.choose));
     if (at("[data-off]")) { const p = S.now(), a = p ? S.madeFrom(p)?.[0] : plan.ids[0]; if (!p) { plan.ids = [a]; return paintLeft(); } return S.remix([a], p.style, p.seed, fresh); }
+    if (at("[data-kind]")) return kindTo(at("[data-kind]").dataset.kind);
     if (at("[data-manner-is]")) return manner(at("[data-manner-is]").dataset.mannerIs);
     if (at("[data-new]")) { const f = at("[data-new]").dataset.new; choosing = -1; touched = true; paintLeft(); return S.invent(f, sk.styleFor({ feel: { [f]: 1 } }), S.anySeed(), fresh); }
     if (at("[data-kept-p]")) { choosing = -1; touched = true; paintLeft(); return S.openKept(at("[data-kept-p]").dataset.keptP); }
@@ -315,13 +330,18 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
 
   // ---- one sentence that always says what can be done next: the whole tutorial
   let saidAt = 0, since = 0;
-  const HINTS = [t("Press another style: the same music becomes something else."), "ring", t("Tap a part, and it is out. Tap it again, and it is back."), t("Pull the ball. Up it dreams, down it gets dirty."), t("Say it: “no drums, slower”, “drums like jungle”."), t("Roll the dice beside a part: it plays something else."), t("Play along on A S D F: no note there can sound wrong.")];
+  const HINTS = [t("Press another style: the same music becomes something else."), "ring", t("Tap a part, and it is out. Tap it again, and it is back."), t("Pull the ball. Up it dreams, down it gets dirty."), t("Say it: “no drums, slower”, “as if Bach had written it”."), t("Roll the dice beside a part: it plays something else."), t("Play along on A S D F: no note there can sound wrong.")];
+  /** What one press would make of the piece that lies there. */
+  function becomes() {
+    const title = cut(first().title), { after } = sk.STYLES[plan.style];
+    return after ? t("Press play: {title}, as if {name} had written it.", { title, name: after }) : t("Press play: {title} becomes {style}.", { title, style: STYLE[plan.style] });
+  }
   function advice() {
     const p = S.now(), s = st.state(), words = S.said();
     if (words && (S.busy() || performance.now() - saidAt < 9000)) return words;
     if (s.recording) return t("Recording: play the pads or keys, turn the knobs. Press again to stop.");
     if (S.busy()) return t("Making its sounds…");
-    if (!p) return t("Press play: {title} becomes {style}.", { title: cut(first().title), style: STYLE[plan.style] });
+    if (!p) return becomes();
     if (!s.playing) return t("Press the record to play it.");
     const hint = HINTS[Math.floor((performance.now() - since) / 11000) % HINTS.length];
     if (hint !== "ring") return hint;
@@ -337,7 +357,8 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     paintLeft();
     const a = first();
     if (el("label").dataset.of !== a.id) { el("label").dataset.of = a.id; el("label").innerHTML = C.art(a, true); }
-    for (const b of $$("[data-manner-is]", host)) { const is = b.dataset.mannerIs === style; b.setAttribute("aria-pressed", String(is)); if (is && p) $("small", b).textContent = String(Math.round(p.bpm)); else $("small", b).textContent = String(Math.round(middle(b.dataset.mannerIs))); }
+    if (kindFor !== style) { kindFor = style; kindTo(sk.byHand(style) ? "hand" : "beat"); }
+    for (const b of $$("[data-manner-is]", host)) { const s = b.dataset.mannerIs, is = s === style; b.setAttribute("aria-pressed", String(is)); if (!sk.byHand(s)) $("small", b).textContent = String(Math.round(is && p ? p.bpm : middle(s))); }
     if (p) { if (p !== shown) { if (!p.tracks.some((x) => x.role === openRole && x.clips.length)) openRole = ["drums", "lead", "chords", "bass", "original"].find((r) => tracksOf(r).length) || "original"; if (!shown) wheel.openTo(); wheel.set(p); shown = p; } }
     else { const wave = [...(a.sound?.wave || "")].map((c) => (c.charCodeAt(0) - 97) / 25); if (wave.length) wheel.promise(wave); }
     paintParts(); paintAlong();
@@ -357,7 +378,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     el("stay").setAttribute("aria-pressed", String(!!s.loop)); el("tape").setAttribute("aria-pressed", String(s.recording)); el("sing").setAttribute("aria-pressed", String(S.singing())); $("span", el("tape")).textContent = s.recording ? t("Stop and keep it") : t("Record what I play");
     el("tape").disabled = el("sing").disabled = !p;
     el("was").setAttribute("aria-pressed", String(!!p?.from && P.playing() && P.track().id === p.from));
-    wheelEl.style.setProperty("--work", String(S.work() ?? 0)); box.placeholder = p ? t("no drums, slower, drums like jungle…") : t("Moonlight as deep house, something dark…");
+    wheelEl.style.setProperty("--work", String(S.work() ?? 0)); box.placeholder = p ? t("slower, for strings, drums like jungle…") : t("Für Elise like Satie, something dark…");
     const line = advice(); if (coach.textContent !== line) coach.textContent = line;
   }
   let painted = false;

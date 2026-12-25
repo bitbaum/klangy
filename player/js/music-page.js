@@ -160,7 +160,7 @@ onPage((signal) => {
       const felt = (v) => (cat.vibes || []).includes(v) || cat.moods.includes(v);
       heard.push(...w.not.map((v) => (felt(v) ? t("not {what}", { what: inside(v) }) : t("without {what}", { what: inside(v) }))));
       if (w.absent) out.push(t("There is no {what} here yet. This comes nearest.", { what: notHere(w.absent) }));
-      else if (heard.length) out.push(t("Heard: {what}.", { what: heard.join(", ") }));
+      else if (heard.length) out.push(t("Heard: {what}.", { what: [...new Set(heard)].join(", ") }));
       if (w.titles?.includes(s.ids[0]) && !w.titles.includes(s.ids.at(-1))) out.push(t("First {title}, then what sounds like it.", byId.get(s.ids[0])));
       const lost = s.relaxed.filter((v) => v !== "beat");
       if (lost.length) out.push(t("There is no {what} here that fits, so that was left out.", { what: lost.map((v) => word(v)).join(", ") }));
@@ -325,7 +325,7 @@ onPage((signal) => {
     });
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists: () => lists.kept(),
+    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists: () => lists.kept(), studio: () => studio,
       quietOthers: () => { if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 

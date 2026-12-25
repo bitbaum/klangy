@@ -5,7 +5,7 @@
 //   a record    take it in the hand and scratch; press it to stop and start; its rim is the whole piece, press there to go there
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists, quietOthers }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -85,7 +85,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
 
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt });
+  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
   function put(i, x) {
     choosing[i] = false; parts[i].did.textContent = ""; if (B.pilot()) B.setPilot(false);
     parts[i].say.value = "";
@@ -124,6 +124,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (touch.level) out.push(touch.level > 0 ? t("louder") : t("quieter"));
     return out.length ? t("Done: {what}.", { what: out.join(", ") }) : "";
   }
+  /**
+   * "Make it a tango", "as if Satie had written it", "Für Elise as techno": a piece in another manner, or null. On an empty
+   * side it is the one beside it; "like Satie" is something to look for there.
+   */
+  function versionIn(words, i, loaded) {
+    const x = B.side(loaded ? i : other(i)).track, S = studio(), v = sk.readVersion(words, cat, { lang: LANG, styles: S.styleNames, loaded: !!x });
+    return v && (v.piece || loaded || !v.like) ? S.version(v.piece ?? x, v.style, v.also) : null;
+  }
   const read = new Map(); // what a model has read once is not sent again
   let askedNow = 0;
   async function ask(i, words) {
@@ -133,6 +141,15 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing;
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); el.textContent = ""; parts[i].say.value = ""; return; }
     let r = button === "undo" ? { change: { reset: true }, unknown: [] } : sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
+    // the same piece once more, in another manner: beside itself while it plays, and in its own place where there is no other
+    const anew = button ? null : versionIn(words, i, loaded);
+    if (anew) {
+      const o = other(i), to = loaded && B.state(i).playing && !B.state(o).playing ? o : i;
+      put(to, anew);
+      parts[i].say.value = "";
+      if (to !== i) el.textContent = to ? t("On the right: {title}.", { title: `${anew.title}, ${anew.performer}` }) : t("On the left: {title}.", { title: `${anew.title}, ${anew.performer}` });
+      return;
+    }
     // What was understood is done at once. Only when nothing was, or hardly anything, a model reads it on the web, in any
     // language, into the same two things; and nobody waits for it longer than a moment.
     const lost = (!r.find && !r.change) || (r.unknown.length > words.split(/\s+/).length / 2 && !r.find?.wish.like.length);
@@ -260,7 +277,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
 
   // ---- drawing: what changes seldom when it changes, what moves on every frame while anything moves
   let active = 0; // on a phone, the side whose pads and list are shown
-  const rims = [null, null];
+  const rims = [0, 0]; // the outline that is drawn: none yet
   function drawRim(i) {
     const s = B.side(i); if (rims[i] === s.peaks) return; rims[i] = s.peaks;
     const n = 168, pk = s.peaks; let d = "";
@@ -279,6 +296,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (!B.able) return t("This browser cannot mix. Chrome, Edge, Firefox and Safari can, in a recent version.");
     if (said) return said;
     const coming = [a, b].findIndex((s) => s.next);
+    if (coming >= 0 && B.side(coming).part != null) return t("One moment: {style}. {n}%", { style: B.side(coming).next.performer, n: Math.round(100 * B.side(coming).part) });
     if (coming >= 0) return at >= 0 ? t("{title} is on its way, made to fit.", { title: cut(B.side(coming).next.title) }) : t("{title} is on its way.", { title: cut(B.side(coming).next.title) });
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
     if (going) return t("Going over to {title}.", { title: cut(B.side(going.to).track?.title || "") });
@@ -324,6 +342,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         $(".rec-label", el).innerHTML = show ? C.art(show, true) : ""; queue[i] = queue[i].filter((y) => y !== show);
       }
       drawRim(i);
+      if (is === "coming") p.done.style.setProperty("--p", String(s.part ?? 0)); // what is still being made: its rim fills
       const btn = $(".rec-play", el); btn.setAttribute("aria-pressed", String(st.playing)); btn.disabled = !x; btn.setAttribute("aria-label", st.playing ? (i ? t("Stop the right record") : t("Stop the left record")) : i ? t("Play the right record") : t("Play the left record"));
       p.rim.setAttribute("aria-valuemax", String(Math.round(st.seconds)));
       const pads = B.pads(i);

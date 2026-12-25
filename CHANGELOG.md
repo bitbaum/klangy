@@ -37,6 +37,16 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **As if Satie had written it.** Klangy reads the tune and the chords in a
+  recording and plays them anew, the way Satie, Bach, Mozart, Beethoven,
+  Chopin, Debussy or Gesualdo wrote. Or for a jazz trio, a guitar, a choir, a
+  music box: eighteen ways without a machine. In Make, press a name under
+  "Acoustic", or say it: "Für Elise like Satie", "for strings", "make a tango
+  out of it". The piece stays, only how it is played changes. It works with a
+  recording of your own as well. {#as-if-satie}
+- **Every piece and every composer offers it.** The page of a piece has all the
+  ways to hear it, and the page of a composer has pieces everybody knows, as if
+  they were by that composer. {#hear-it-as}
 - **Five words for this hour.** Waking up, focus, cooking, a night drive: press
   one under the box and it plays. {#words-for-this-hour}
 - **Ask the same way everywhere.** In All music, in Mix and in Make the list
@@ -63,6 +73,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **"Add a guitar" adds a guitar.** It was a pad, whatever instrument you asked
+  for. Strings, a choir, a harp, an organ, a guitar, an accordion, a violin and
+  a double bass now sound like what they are. {#real-instruments}
 - **"Something like Satie" goes on.** It gave Satie's few pieces and stopped.
   Now what sounds like them follows, for as long as you asked.
   {#like-satie-goes-on}

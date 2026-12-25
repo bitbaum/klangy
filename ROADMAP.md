@@ -25,7 +25,8 @@ described as built unless it is.
 
 ### Making music without having learnt it {#make}
 
-- [ ] In the manner of somebody you name, from what was measured in their recordings
+- [ ] What makes a composer sound like that, measured in their recordings and told on their page
+- [x] As if Satie, Bach or Chopin had written it: a piece in the manner of somebody you name {#as-if-satie}
 - [x] What you make is a record: press a ring, and a drum or a note is there {#make-is-new}
 - [x] Two recordings in one piece {#second-piece}
 - [x] Say what should change, in five languages {#say-it-in-make}

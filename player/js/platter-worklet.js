@@ -3,6 +3,7 @@
 // samples, read at whatever speed the record is moved, forwards or backwards, and as high or low as that makes it.
 //
 //   { load: Int16Array, rate }   the copy, and how many samples it has to a second
+//   { more: Int16Array, at }     a further part of it, for a recording that is still being made
 //   { hold: seconds }            a hand is on it, at this second of the recording
 //   { to: seconds }              the hand has moved it there; the record follows as a heavy thing does
 //   { go: speed, until }         let go: it runs at this speed until a moment of the clock, then the stretcher has it again
@@ -16,6 +17,7 @@ class Platter extends AudioWorkletProcessor {
     Object.assign(this, { data: null, rate: 22050, mode: "", at: 0, to: 0, speed: 0, gain: 0, t0: 0, long: 1, from: 1, until: 0, told: 0 });
     this.port.onmessage = ({ data: m }) => {
       if (m.load) { this.data = m.load; this.rate = m.rate; this.mode = ""; }
+      else if (m.more) this.data?.set(m.more, m.at);
       else if ("hold" in m) { this.at = this.to = m.hold; this.speed = 0; this.mode = "hold"; }
       else if ("to" in m) this.to = m.to;
       else if ("go" in m) { this.from = m.go; this.until = m.until; this.mode = "go"; }

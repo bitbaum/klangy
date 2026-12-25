@@ -55,7 +55,7 @@ onPage((signal) => {
     ["as-recorded", "#mk-was", t("The recording it is made from, as it was played. Press again to come back to yours.")],
     ["another-version", "#mk-again", t("The same music in the same style, put together anew. Undo brings each one back.")],
     ["say-what-you-want", "#mk-ask", t("Say or type what it should become, or what should change. Any language.")],
-    ["styles", ".mn", t("Another style: the same music, played another way. A star: this recording fits the style nearly as it was played.")],
+    ["styles", ".mn", t("Another style: the same music, played another way. Under “Acoustic” it is played as if Satie, Bach or Chopin had written it. A star: this recording fits the style nearly as it was played.")],
     ["change-the-piece", '[data-choose="0"]', t("Another piece, new music that Klangy writes, or a recording of your own.")],
     ["a-second-piece", '[data-choose="1"]', t("A second piece on top, moved and stretched until its notes and its beat go with the first.")],
     ["another-take", ".pt-dice", t("This part plays something else. Everything else stays as it is.")],

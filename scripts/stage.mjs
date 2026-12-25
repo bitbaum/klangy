@@ -6,7 +6,7 @@
 //                                      accountkit's account corner, chatkit's box with a microphone
 //   public/css/vendor/chat.css         chatkit's look, as published
 //   public/css/vendor/account.css      its look, as published
-//   public/js/vendor/stretch.js        signalsmith-stretch, as published
+//   public/js/vendor/stretch.js        signalsmith-stretch, with one place mended
 //   public/img/record.svg              the record with all the music on it (scripts/record.mjs)
 // Runs before `dev` and `build`. public/ is made here and never committed.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -46,10 +46,25 @@ await build({
   logLevel: "warning",
 });
 // the stretcher the desk's decks play through (Signalsmith Stretch, MIT): one file that is
-// both the page's module and the audio worklet, so nothing is made from a string
-cpSync(
+// both the page's module and the audio worklet, so nothing is made from a string. As published
+// but for one place: where a read goes on from one part of a recording into the next, 1.3.2
+// counts from the wrong sample, throws in the audio thread, and that record stays silent. One
+// that is still being made comes in parts (player/js/booth.js).
+const stretcher = readFileSync(
   join(root, "node_modules/signalsmith-stretch/SignalsmithStretch.mjs"),
+  "utf8",
+);
+const astray = /audioSamples \+= count;(\s+)blockSamples \+= count;/;
+if (!astray.test(stretcher))
+  throw new Error(
+    "signalsmith-stretch reads its parts differently now: does it still need mending?",
+  );
+writeFileSync(
   join(to, "js/vendor/stretch.js"),
+  stretcher.replace(
+    astray,
+    "audioSamples += audioBuffer[0].length;$1inputSamples += count;$1blockSamples += count;",
+  ),
 );
 mkdirSync(join(to, "css/vendor"), { recursive: true });
 cpSync(

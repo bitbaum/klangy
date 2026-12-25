@@ -3,9 +3,8 @@
 // roll, a part has its nine knobs, and pads or a keyboard to play it by hand. It changes the same project as the record does.
 window.KlangyTimeline = function timeline({ signal, sk, cat, S, quiet }) {
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
-  const { st, now, commit, PART, DRUM, sectionName, peaks } = S, app = $("#ma"), pro = $("#st-pro");
+  const { st, now, commit, PART, PLAY, DRUM, sectionName, peaks } = S, app = $("#ma"), pro = $("#st-pro");
   const KNOB = { cut: t("Thin out"), tone: t("Tone"), drive: t("Distort"), crush: t("Crush"), wow: t("Wobble"), chorus: t("Widen"), echo: t("Echo"), space: t("Space"), duck: t("Bow to the kick") };
-  const PLAY = { felt: t("felt piano"), keys: t("electric piano"), bell: t("bells"), glass: t("glass"), pluck: t("plucked strings"), reed: t("bowed strings"), "tape pad": t("tape strings"), "warm pad": t("warm pad"), choir: t("choir"), strings: t("strings"), stab: t("stab"), lead: t("synth lead"), sub: t("deep bass"), "round bass": t("round bass"), "saw bass": t("sharp bass"), growl: t("growl"), wobble: t("wobble bass") };
   const NAMED = { Recording: t("Recording"), "Recording, far away": t("Recording, far away"), "Second recording": t("Second recording"), "Held sound": t("Held sound"), Chords: t("Chords"), Tune: t("Tune"), Bass: t("Bass"), Drums: t("Drums"), Crackle: t("Crackle"), "Tape hiss": t("Tape hiss"), Rain: t("Rain") };
   const trackName = (x) => NAMED[x.name] || x.name;
   const beatAt = (el, e) => { const r = el.getBoundingClientRect(); return (Math.min(r.width, Math.max(0, e.clientX - r.left)) / (r.width || 1)) * now().beats; };

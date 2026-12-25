@@ -19,6 +19,15 @@ describe("readModelIdea", () => {
     });
   });
 
+  it("is told whose manner one is, and takes it back with that or without", () => {
+    const mine = { ...choices, styles: ["slow waltz", "deep house"] };
+    expect(ideaPrompt("so wie Satie", mine)).toContain(
+      "style: slow waltz (like Satie), deep house",
+    );
+    for (const style of ["slow waltz (like Satie)", "slow waltz"])
+      expect(readModelIdea(JSON.stringify({ style }), mine)).toEqual({ style: "slow waltz" });
+  });
+
   it("is null when it names nothing here", () => {
     expect(readModelIdea('{"style": "polka", "feeling": "Furious"}', choices)).toBeNull();
     expect(readModelIdea('{"style": ["deep house"]}', choices)).toBeNull();
