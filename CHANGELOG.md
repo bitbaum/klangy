@@ -56,6 +56,10 @@ What changed for the people who use Klangy, newest first.
 - **Your own formula.** Once you have stayed with a few pieces, "You" shows what
   they have in common, and one press writes something for you. It is worked out
   in your browser. {#your-formula}
+- **Ask for a song as you would ask a friend.** "A lullaby for my daughter", "a
+  waltz in A minor", "a song for my mother", "something sad in the style of
+  Chopin, for strings": write it, in Listen or in Make, and seconds later it
+  plays. {#ask-for-a-song}
 - **No idea? Say so.** "Surprise me", "write me a song", "whatever": you always
   get something, in Listen and in Make. With a recording open in Make, "surprise
   me" plays it the way nobody would expect. {#surprise-me}

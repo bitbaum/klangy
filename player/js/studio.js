@@ -203,18 +203,18 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   /**
    * New music. It moves as the recordings `after` do (`all`: the habits of every recording, js/formula.js): which chord follows
    * which, how far a tune steps. The same numbers write the same piece again; one from before there were any has none, and is
-   * written as it was. `tune`: another tune over the same chords.
+   * written as it was. `tune`: another tune over the same chords; `minor`: in such a key, where one was asked for.
    */
-  function written(all, feel, style, seed, after, tune) {
+  function written(all, feel, style, seed, after, { tune, minor } = {}) {
     const g = sk.STYLES[style]?.grooves || [], theirs = (after || []).map((id) => all[id]);
     if (!theirs.length) return sk.compose(feel, { seed, seconds: 150, ...(g.length ? { groove: g[seed % g.length] } : {}) });
     if (!theirs.every(Boolean)) throw new Error(`data/habits.json: ${after.find((id) => !all[id])}?`); // without it another piece would come out
-    return sk.compose(feel, { seed, seconds: 150, style, after: theirs, tune });
+    return sk.compose(feel, { seed, seconds: 150, style, after: theirs, tune, minor });
   }
   /** How a piece was made, to make it again with some of its parts in another take. */
   async function maker(p) {
     const style = p.style || "faded tape", from = madeFrom(p);
-    if (!from) { const all = p.after?.length ? await habits() : {}; return (again) => sk.projectFrom(written(all, p.feeling || "Dreamlike", style, p.seed, p.after, again.turns?.lead), style, p.name, again); }
+    if (!from) { const all = p.after?.length ? await habits() : {}; return (again) => sk.projectFrom(written(all, p.feeling || "Dreamlike", style, p.seed, p.after, { tune: again.turns?.lead, minor: sk.parseKey(p.key)?.minor }), style, p.name, again); }
     const [h, over] = await Promise.all(from.map(heard));
     return (again) => sk.remix({ heard: h, style, seed: p.seed, source: sourceOf(from[0]), ...(over ? { over: { heard: over, source: sourceOf(from[1]) } } : {}), ...again });
   }
@@ -233,7 +233,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const whom = theirs(o.after), title = whom && whom.era !== "Contemporary" ? t("After {name} no. {n}", { name: whom.composer, n: seed }) : t("{feeling} no. {n}", { feeling: word(feel), n: seed });
     return made(t("Writing {title}…", { title }), async () => {
       const all = await habits(), ids = o.after?.length ? o.after : sk.learnFrom(cat.tracks, { feeling: feel, style, seed }).map((x) => x.id), after = ids.filter((id) => all[id]).slice(0, 32);
-      const p = sk.projectFrom(written(all, feel, style, seed, after), style, title);
+      const p = sk.projectFrom(written(all, feel, style, seed, after, { minor: o.minor }), style, title);
       return bentAs(named(after.length ? { ...p, after } : p, title), o.fresh ? null : now());
     }, o);
   };
@@ -241,9 +241,9 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   const write = (ids) => { const { feeling, style } = sk.mannerAfter(ids.map((id) => byId.get(id)).filter(Boolean)); return invent(feeling, style, anySeed(), { fresh: true, after: ids }); };
   const any = (l) => l[Math.floor(Math.random() * l.length)];
   /** For somebody who wants something and does not know what: any feeling, in one of the manners that have it. */
-  const surprise = () => {
+  const surprise = (o = {}) => {
     const feel = any(sk.FEELINGS), fitting = sk.STYLE_NAMES.filter((s) => sk.STYLES[s].mood === feel);
-    return invent(feel, any(fitting.length ? fitting : [sk.styleFor({ feel: { [feel]: 1 } })]), anySeed(), { fresh: true });
+    return invent(feel, any(fitting.length ? fitting : [sk.styleFor({ feel: { [feel]: 1 } })]), anySeed(), { fresh: true, ...o });
   };
   /** The same music in another manner, or with another seed in another version. */
   function restyle(style, seed = now().seed, o = {}) { const from = madeFrom(); return from ? remix(from, style, seed, o) : invent(now().feeling || "Dreamlike", style, seed, { after: now().after, ...o }); }
@@ -354,9 +354,15 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       if (await remix(b.over ? [p.from, b.piece.id] : [b.piece.id, b.second?.id].filter(Boolean), style, anySeed(), { fresh: !b.over, said })) await beside();
       return b.second ? {} : { others: b.others, style: b.style || (b.sure ? style : ""), missed: !b.sure };
     }
-    if (b.do === "new") { if (await invent(b.feeling, b.style, anySeed(), { fresh: true, said: nearest, after: b.after?.map((x) => x.id) })) await beside(); return {}; }
+    if (b.do === "new") { if (await invent(b.feeling, b.style, anySeed(), { fresh: true, said: nearest, after: b.after?.map((x) => x.id), minor: b.minor })) await beside(); return {}; }
     if (b.do === "any") {
-      if (!b.surprise || !p?.from) { await surprise(); return {}; }
+      if (!b.surprise || !p?.from) {
+        // "for my uncle Bob" says nothing here: a model may know how that should feel. There is a song either way
+        const about = b.unknown && !o.read ? await model(words, null) : null;
+        if (about === undefined) return {};
+        if (await (about?.feeling ? invent(about.feeling, about.style || sk.styleFor({ feel: { [about.feeling]: 1 } }), anySeed(), { fresh: true, minor: b.minor }) : surprise({ minor: b.minor }))) await beside();
+        return {};
+      }
       const to = any(sk.STYLE_NAMES.filter((x) => x !== p.style)); // the recording that is on, as nobody would expect it
       if (await restyle(to, anySeed())) say(doneSay([{ what: "style", style: to }]));
       return {};
