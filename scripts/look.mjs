@@ -248,6 +248,8 @@ async function openTab() {
     still.replaceSync("*, *::before, *::after { transition: none !important; } .playing .sd-light { opacity: 1 !important; }");
     document.adoptedStyleSheets = [still];`;
   await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: still });
+  // the page guesses from the clock's zone where the visitor is, and so how blue the sky is: the same everywhere
+  await tab.send("Emulation.setTimezoneOverride", { timezoneId: "UTC" });
   return tab;
 }
 
