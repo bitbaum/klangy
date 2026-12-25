@@ -114,7 +114,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     S.heard(id).then((h) => { if (listened !== id) return; heardNow[0] = h; if (choosing === 1) pick.paint(1); return S.easyFor(id).then(star); }).catch(() => star(new Set()));
   }
   const slots = { side: (i) => ({ track: i ? second() : first()?.sound?.notes ? first() : null, heard: heardNow[i] }), state: () => ({ transpose: 0, rate: 1, position: 0 }), gone: () => [], sounding: () => false, warm() {}, heardOf: (x) => S.heard(x.id).catch(() => null) };
-  const newHtml = () => `<p class="pk-note">${esc(t("Klangy writes it on this computer, by rules and chance: no AI model makes it, and it is yours, for anything."))}</p><div class="mk-feels">${sk.FEELINGS.map((f) => `<button type="button" class="pk" data-new="${esc(f)}" style="--c1:${C.colour(f)};--c2:${C.colour(f)}"><i class="feel" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(word(f))}</b></span><span class="pk-why">${esc(STYLE[sk.styleFor({ feel: { [f]: 1 } })])}</span></span></button>`).join("")}</div>`;
+  const newHtml = () => `<p class="pk-note">${esc(t("Klangy writes it on this computer, by rules and chance: no AI model makes it, and it is yours, for anything."))}</p><div class="mk-feels"><button type="button" class="pk" data-new=""><i class="feel any" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(t("Surprise me"))}</b></span><span class="pk-why">${esc(t("any feeling, any manner"))}</span></span></button>${sk.FEELINGS.map((f) => `<button type="button" class="pk" data-new="${esc(f)}" style="--c1:${C.colour(f)};--c2:${C.colour(f)}"><i class="feel" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(word(f))}</b></span><span class="pk-why">${esc(STYLE[sk.styleFor({ feel: { [f]: 1 } })])}</span></span></button>`).join("")}</div>`;
   let before = [];
   const beforeHtml = () => (before.length ? `<h4 class="pk-kind">${esc(t("Made before"))}</h4><ul class="pk-list">${before.map((x) => `<li><button type="button" class="pk" data-kept-p="${esc(x.id)}">${C.html(face(x.project.feeling || !x.feeling ? x.project : { ...x.project, feeling: x.feeling }))}<span class="pk-what"><span class="pk-name"><b>${esc(x.name)}</b></span><span class="pk-why">${esc([STYLE[x.project.style], clock(sk.projectSeconds(x.project))].filter(Boolean).join(" · "))}</span></span></button></li>`).join("")}</ul>` : "");
   const SHOW = byId.has("chopin-nocturne-op9-2") ? { covers: [byId.get("chopin-nocturne-op9-2")], title: t("Show me how it sounds"), words: t("Chopin's nocturne, as liquid drum and bass"), go: () => { choosing = -1; paintLeft(); touched = true; return S.remix(["chopin-nocturne-op9-2"], "liquid drum and bass", S.anySeed(), fresh); } } : null;
@@ -123,6 +123,8 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     dropAt: (x, y, let_) => { const r = wheelEl.getBoundingClientRect(), over = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) < r.width / 2; wheelEl.classList.toggle("drop", over && !let_); return over ? Math.max(0, choosing) : -1; },
     more: { tabs: (i) => (i ? [] : [["new", t("Invent"), newHtml]]), mine: (i) => (i ? "" : beforeHtml()), files: ",.json", file: (f) => { if (f && /\.json$/i.test(f.name)) { choosing = -1; touched = true; paintLeft(); void S.openFile(f); } } } });
   const pieceRow = (x, slot, more = "") => `<div class="mu">${C.html(x)}<p class="mu-what">${byId.has(x.id) ? `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(cut(x.title, 60))}</a>` : `<b>${esc(x.title)}</b>`}<span>${esc(x.composer)}</span></p>${more}</div>`;
+  /** What a new piece was written after: the recordings whose habits it has. */
+  const learned = (p) => { const l = (p.after || []).map((id) => byId.get(id)).filter(Boolean); return l.length ? `<p>${esc(t("It learned from these which chord follows which and how far a tune steps. No note of theirs is in it:"))}</p><p class="mk-after">${l.map((x) => `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(cut(x.title, 40))}</a>`).join(", ")}</p>` : ""; };
   let shownLeft = "";
   function paintLeft() {
     const p = S.now(), a = first(), b = second(), key = `${a?.id}/${b?.id}/${p?.name}/${choosing}/${!!p}`;
@@ -132,7 +134,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
       const from = p ? S.allIn(p) : plan.ids, can = !p || p.from;
       el("music").innerHTML = pieceRow(a, 0, `<button type="button" class="btn small" data-choose="0" aria-expanded="${choosing === 0}">${esc(t("Change"))}</button>`)
         + (b ? pieceRow(b, 1, `<button type="button" class="ma-ic" data-off aria-label="${esc(t("Take it off again"))}">${icon("M6 6l12 12M18 6 6 18")}</button>`) : can ? `<button type="button" class="mu mu-add" data-choose="1" aria-expanded="${choosing === 1}"><i aria-hidden="true">+</i><span>${esc(t("Put a second piece on top"))}</span></button>` : "")
-        + (p ? `<details class="mk-from-where"><summary>${esc(p.credits.length ? t("Source and licence") : t("It is yours, for anything"))}</summary><p>${from.length ? t("Made from {pieces}.", { pieces: from.map((x) => esc(S.titleOf(x))).join(", ") }) + (p.credits.length ? ` ${esc(p.credits.join(" "))}` : "") : esc(t("Written here: no recording in it. It is yours, for anything."))}</p></details>` : "");
+        + (p ? `<details class="mk-from-where"><summary>${esc(p.credits.length ? t("Source and licence") : t("It is yours, for anything"))}</summary><p>${from.length ? t("Made from {pieces}.", { pieces: from.map((x) => esc(S.titleOf(x))).join(", ") }) + (p.credits.length ? ` ${esc(p.credits.join(" "))}` : "") : esc(t("Written here: no recording in it. It is yours, for anything."))}</p>${learned(p)}</details>` : "");
     }
     for (const i of [0, 1]) { const at = $(`.pick[data-slot="${i}"]`, host), was = at.hidden; at.hidden = choosing !== i; if (was && !at.hidden) pick.paint(i); }
     view.style.cssText = C.vars(a);
@@ -147,7 +149,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
     if (at("[data-off]")) { const p = S.now(), a = p ? S.madeFrom(p)?.[0] : plan.ids[0]; if (!p) { plan.ids = [a]; return paintLeft(); } return S.remix([a], p.style, p.seed, fresh); }
     if (at("[data-kind]")) return kindTo(at("[data-kind]").dataset.kind);
     if (at("[data-manner-is]")) return manner(at("[data-manner-is]").dataset.mannerIs);
-    if (at("[data-new]")) { const f = at("[data-new]").dataset.new; choosing = -1; touched = true; paintLeft(); return S.invent(f, sk.styleFor({ feel: { [f]: 1 } }), S.anySeed(), fresh); }
+    if (at("[data-new]")) { const f = at("[data-new]").dataset.new; choosing = -1; touched = true; paintLeft(); return f ? S.invent(f, sk.styleFor({ feel: { [f]: 1 } }), S.anySeed(), fresh) : S.surprise(); }
     if (at("[data-kept-p]")) { choosing = -1; touched = true; paintLeft(); return S.openKept(at("[data-kept-p]").dataset.keptP); }
   });
   on(el("back"), "click", () => choose(choosing));
@@ -459,8 +461,11 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   if (OWN_PAGES && /^[a-z0-9]{10}$/.test(shared || "")) { open("make", true); touched = true; S.say(t("Opening the piece somebody sent you…")); void S.openLink(shared); }
   return {
     now: () => ({ left: S.now()?.name ?? "", right: "", next: advice() }),
-    wish(words) { open("make"); box.value = words; touched = true; return S.sentence(words, { style: plan.style, piece: plan.ids[0], anew: true }).then((r) => suggest(r?.others || [], r?.style)); },
+    /** A sentence said elsewhere. `id`: the piece it is about where it names none. */
+    wish(words, id = plan.ids[0]) { open("make"); box.value = words; touched = true; return S.sentence(words, { style: plan.style, piece: id, anew: true }).then((r) => suggest(r?.others || [], r?.style)); },
     change: (words) => S.sentence(words, { style: plan.style, piece: plan.ids[0] }),
+    /** New music by the formula of some recordings (js/formula.js). */
+    write(ids) { open("make"); touched = true; el("mean").hidden = true; return S.write(ids); },
     remixOf(ids, style) { open("make"); touched = true; el("mean").hidden = true; return S.remix(ids, style || S.now()?.style || plan.style, S.anySeed(), fresh); },
     wheel,
   };

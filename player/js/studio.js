@@ -3,7 +3,7 @@
 // timeline js/timeline.js; both ask `now()` what there is and hear from `on()` when it changed. Everything happens on this
 // computer: the sounds are made in js/studio-worker.js, projects and recordings of one's own are kept in this browser's
 // IndexedDB, and nothing is sent.
-window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName, quiet }) {
+window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName, quiet, habits }) {
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const STYLE = { "faded tape": t("faded tape"), "trip hop": t("trip hop"), "lo-fi beats": t("lo-fi beats"), "night garage": t("night garage"), dubstep: t("dubstep"), "liquid drum and bass": t("liquid drum and bass"), jungle: t("jungle"), "deep house": t("deep house"),
     "dub techno": t("dub techno"), "melodic electronica": t("melodic electronica"), "broken machines": t("broken machines"), synthwave: t("synthwave"), "night drive cinema": t("night drive cinema"), "ambient drift": t("ambient drift"),
@@ -200,11 +200,21 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   const madeFrom = (p = now()) => (p?.from ? [p.from, p.sounds.second?.source].filter(Boolean) : null);
   const allIn = (p) => [...new Set([p.from, ...p.tracks.flatMap((x) => x.clips.map((c) => p.sounds[c.sound]?.source))].filter(Boolean))];
   const mineIn = (p) => Object.values(p.sounds).some((r) => String(r.source).startsWith("own:"));
-  const written = (feel, style, seed) => { const g = sk.STYLES[style]?.grooves || []; return sk.compose(feel, { seed, seconds: 150, ...(g.length ? { groove: g[seed % g.length] } : {}) }); };
+  /**
+   * New music. It moves as the recordings `after` do (`all`: the habits of every recording, js/formula.js): which chord follows
+   * which, how far a tune steps. The same numbers write the same piece again; one from before there were any has none, and is
+   * written as it was. `tune`: another tune over the same chords.
+   */
+  function written(all, feel, style, seed, after, tune) {
+    const g = sk.STYLES[style]?.grooves || [], theirs = (after || []).map((id) => all[id]);
+    if (!theirs.length) return sk.compose(feel, { seed, seconds: 150, ...(g.length ? { groove: g[seed % g.length] } : {}) });
+    if (!theirs.every(Boolean)) throw new Error(`data/habits.json: ${after.find((id) => !all[id])}?`); // without it another piece would come out
+    return sk.compose(feel, { seed, seconds: 150, style, after: theirs, tune });
+  }
   /** How a piece was made, to make it again with some of its parts in another take. */
   async function maker(p) {
     const style = p.style || "faded tape", from = madeFrom(p);
-    if (!from) { const score = written(p.feeling || "Dreamlike", style, p.seed); return (again) => sk.projectFrom(score, style, p.name, again); }
+    if (!from) { const all = p.after?.length ? await habits() : {}; return (again) => sk.projectFrom(written(all, p.feeling || "Dreamlike", style, p.seed, p.after, again.turns?.lead), style, p.name, again); }
     const [h, over] = await Promise.all(from.map(heard));
     return (again) => sk.remix({ heard: h, style, seed: p.seed, source: sourceOf(from[0]), ...(over ? { over: { heard: over, source: sourceOf(from[1]) } } : {}), ...again });
   }
@@ -215,12 +225,28 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const p = sk.remix({ heard: h, style, seed, source: sourceOf(a), ...(b ? { over: { heard: over, source: sourceOf(b) } } : {}) });
     return bentAs(named(p, b ? `${titleOf(a)} × ${titleOf(b)}` : titleOf(a)), o.fresh ? null : now());
   }, o);
+  /** Whose recordings these are, where all of them are one person's. */
+  const theirs = (ids) => { const l = (ids || []).map((id) => byId.get(id)); return l.length && l.every((x) => x && x.composer === l[0].composer) ? l[0] : null; };
+  /** `o.after`: the recordings it is to move like. Where nobody named any it is a handful that feel so, another one for every number. */
   const invent = (feel, style, seed = anySeed(), o = {}) => {
-    const title = t("{feeling} no. {n}", { feeling: word(feel), n: seed });
-    return made(t("Writing {title}…", { title }), async () => bentAs(named(sk.projectFrom(written(feel, style, seed), style, title), title), o.fresh ? null : now()), o);
+    // somebody who is long dead can be written after; who is alive is named where it says what a piece was learned from
+    const whom = theirs(o.after), title = whom && whom.era !== "Contemporary" ? t("After {name} no. {n}", { name: whom.composer, n: seed }) : t("{feeling} no. {n}", { feeling: word(feel), n: seed });
+    return made(t("Writing {title}…", { title }), async () => {
+      const all = await habits(), ids = o.after?.length ? o.after : sk.learnFrom(cat.tracks, { feeling: feel, style, seed }).map((x) => x.id), after = ids.filter((id) => all[id]).slice(0, 32);
+      const p = sk.projectFrom(written(all, feel, style, seed, after), style, title);
+      return bentAs(named(after.length ? { ...p, after } : p, title), o.fresh ? null : now());
+    }, o);
+  };
+  /** New music by the formula of some recordings, in the manner that is theirs or comes nearest. */
+  const write = (ids) => { const { feeling, style } = sk.mannerAfter(ids.map((id) => byId.get(id)).filter(Boolean)); return invent(feeling, style, anySeed(), { fresh: true, after: ids }); };
+  const any = (l) => l[Math.floor(Math.random() * l.length)];
+  /** For somebody who wants something and does not know what: any feeling, in one of the manners that have it. */
+  const surprise = () => {
+    const feel = any(sk.FEELINGS), fitting = sk.STYLE_NAMES.filter((s) => sk.STYLES[s].mood === feel);
+    return invent(feel, any(fitting.length ? fitting : [sk.styleFor({ feel: { [feel]: 1 } })]), anySeed(), { fresh: true });
   };
   /** The same music in another manner, or with another seed in another version. */
-  function restyle(style, seed = now().seed, o = {}) { const from = madeFrom(); return from ? remix(from, style, seed, o) : invent(now().feeling || "Dreamlike", style, seed, o); }
+  function restyle(style, seed = now().seed, o = {}) { const from = madeFrom(); return from ? remix(from, style, seed, o) : invent(now().feeling || "Dreamlike", style, seed, { after: now().after, ...o }); }
   const another = () => (now() ? restyle(now().style || "faded tape", anySeed()) : undefined);
   /** One part in another take; a part that is not there yet comes in. Everything else stays as it is. */
   async function retake(role) {
@@ -291,9 +317,9 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   /** "Something else": another piece of the same feeling, in the manner that is on; new music where new music was. */
   function somethingElse(style = now().style || "faded tape") {
     const [from] = madeFrom() || [], x = byId.get(from), feel = now().feeling;
-    if (!from) return invent(feel || "Dreamlike", style, anySeed(), { fresh: true });
+    if (!from) return invent(feel || "Dreamlike", style, anySeed(), { fresh: true, after: theirs(now().after) ? now().after : null });
     const near = cat.tracks.filter((y) => y.id !== from && y.vibes.some((v) => x?.vibes.includes(v))), l = near.length ? near : cat.tracks;
-    return remix([l[Math.floor(Math.random() * l.length)].id], style, anySeed(), { fresh: true });
+    return remix([any(l).id], style, anySeed(), { fresh: true });
   }
   /** What is no wish but a button: "undo that", "stop". */
   function pressed(which) {
@@ -328,7 +354,13 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       if (await remix(b.over ? [p.from, b.piece.id] : [b.piece.id, b.second?.id].filter(Boolean), style, anySeed(), { fresh: !b.over, said })) await beside();
       return b.second ? {} : { others: b.others, style: b.style || (b.sure ? style : ""), missed: !b.sure };
     }
-    if (b.do === "new") { if (await invent(b.feeling, b.style, anySeed(), { fresh: true, said: nearest })) await beside(); return {}; }
+    if (b.do === "new") { if (await invent(b.feeling, b.style, anySeed(), { fresh: true, said: nearest, after: b.after?.map((x) => x.id) })) await beside(); return {}; }
+    if (b.do === "any") {
+      if (!b.surprise || !p?.from) { await surprise(); return {}; }
+      const to = any(sk.STYLE_NAMES.filter((x) => x !== p.style)); // the recording that is on, as nobody would expect it
+      if (await restyle(to, anySeed())) say(doneSay([{ what: "style", style: to }]));
+      return {};
+    }
     if (b.do === "manner") { await remix([o.piece || byId.keys().next().value], b.style, anySeed(), { fresh: true }); return {}; }
     if (b.do === "change") { await carry(b.changed, words, nearest); return {}; }
     // a voice is not made here, it is yours
@@ -524,7 +556,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   return {
     st, STYLE, PART, PLAY, DRUM, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
     now, commit, undo, redo, can, said: () => said, say, work: () => work, busy: () => work != null, fail, mine,
-    remix, invent, restyle, another, retake, easyFor, sentence, opened, own, heard, source, titleOf, madeFrom, allIn, peaks,
+    remix, invent, write, surprise, restyle, another, retake, easyFor, sentence, opened, own, heard, source, titleOf, madeFrom, allIn, peaks,
     kept, openKept, save, saveParts, saveProject, openFile, link, openLink, asTrack, version, manners, styleNames,
     record, sing, singing: () => !!mic, tidy: (v) => { tidy = v; }, anySeed,
     has: () => !!now(), playing: () => st.state().playing, pause: () => { if (st.state().playing) st.pause(); },

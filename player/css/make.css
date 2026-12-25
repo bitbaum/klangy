@@ -31,6 +31,8 @@
 .mk-from-where summary { min-height: 2.25rem; display: flex; align-items: center; cursor: pointer; list-style: none; text-decoration: underline; text-decoration-color: var(--color-line-strong); text-underline-offset: 0.25em; }
 .mk-from-where summary::-webkit-details-marker { display: none; }
 .mk-from-where p { margin: 0 0 0.4rem; line-height: 1.4; overflow-wrap: anywhere; }
+.mk-from-where .mk-after { line-height: 1.7; }
+.mk-from:has(.mk-from-where[open]) .mk-manners { grid-auto-rows: auto; overflow-y: auto; scrollbar-width: thin; } /* its words need the room */
 .mk-style { flex: 1; min-height: 0; max-height: 42rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .making .mk-kind { flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0.2rem; }
 .mk-kind button { min-height: 2.2rem; cursor: pointer; }
@@ -75,6 +77,7 @@
 [data-choosing="0"] .mu-add, .making:not([data-choosing="-1"]) .mk-from-where { display: none; }
 .mk-feels { display: grid; }
 .pk .feel { flex: none; width: 2.1rem; aspect-ratio: 1; margin-inline: 0.3rem; border-radius: 50%; background: radial-gradient(circle at 32% 28%, var(--c1), color-mix(in srgb, var(--c1) 35%, var(--color-ground))); }
+.pk .feel.any { background: conic-gradient(var(--feel-passionate), var(--feel-tender), var(--feel-sacred), var(--feel-playful), var(--feel-serene), var(--feel-vast), var(--feel-dreamlike), var(--feel-psychedelic), var(--feel-melancholic), var(--feel-dark), var(--feel-passionate)); }
 
 /* ---- the record */
 .mk-rec { container-type: inline-size; align-items: stretch; justify-content: space-between; }

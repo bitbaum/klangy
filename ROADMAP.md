@@ -25,7 +25,7 @@ described as built unless it is.
 
 ### Making music without having learnt it {#make}
 
-- [ ] What makes a composer sound like that, measured in their recordings and told on their page
+- [x] What makes a composer sound like that: a picture of their chords, what is unlike everybody else, and new music with the same habits {#the-formula}
 - [x] As if Satie, Bach or Chopin had written it: a piece in the manner of somebody you name {#as-if-satie}
 - [x] What you make is a record: press a ring, and a drum or a note is there {#make-is-new}
 - [x] Two recordings in one piece {#second-piece}

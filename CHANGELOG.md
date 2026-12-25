@@ -34,9 +34,31 @@ What changed for the people who use Klangy, newest first.
   {#another-style}
 - **One ball bends the whole sound.** Left is dark, right is bright, up is a
   dream, down is dirt. {#bend-the-sound}
+- **New music has a beginning, a middle and an end.** What Klangy writes itself
+  went through the same few chords from the first bar to the last. Now it begins
+  quietly, comes to a tune, goes somewhere else, comes back and ends, and its
+  chords and tunes move the way they do in real recordings. {#written-music}
+- **"Make it a tango" in Listen** means the piece that plays. {#make-it-in-listen}
 
 ### Added
 
+- **What makes Satie sound like Satie.** Every composer, every artist and every
+  piece shows its formula. Its chords are lights on a circle with home at the
+  top, and the lines are the ways it goes from one to the next: Scott Buckley
+  stays close to home, Gesualdo wanders to the far side. Press play and they
+  light up as they sound. Below stands what is unlike the rest of the music
+  here, counted: few notes and much air, chords that never rest, a tune that
+  walks. {#the-formula}
+- **New music by that formula.** One press under the picture, and Klangy writes
+  a piece nobody has heard, with those habits: which chord follows which, how far
+  a tune steps, how often it rests. No note is taken from anybody, and in Make
+  you see what the piece learned from. {#by-the-formula}
+- **Your own formula.** Once you have stayed with a few pieces, "You" shows what
+  they have in common, and one press writes something for you. It is worked out
+  in your browser. {#your-formula}
+- **No idea? Say so.** "Surprise me", "write me a song", "whatever": you always
+  get something, in Listen and in Make. With a recording open in Make, "surprise
+  me" plays it the way nobody would expect. {#surprise-me}
 - **As if Satie had written it.** Klangy reads the tune and the chords in a
   recording and plays them anew, the way Satie, Bach, Mozart, Beethoven,
   Chopin, Debussy or Gesualdo wrote. Or for a jazz trio, a guitar, a choir, a

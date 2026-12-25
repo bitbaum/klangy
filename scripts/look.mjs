@@ -460,7 +460,8 @@ async function hardToRead(picture, found) {
   return [...new Set(wrong)];
 }
 let looks = 0;
-async function look(tab, state, sizes) {
+/** `to`: what is brought to the top of the page before one looks. */
+async function look(tab, state, sizes, to) {
   for (const [width, height] of sizes) {
     await tab.send("Emulation.setDeviceMetricsOverride", {
       width,
@@ -470,6 +471,10 @@ async function look(tab, state, sizes) {
     });
     tab.where = `${state} at ${width}x${height}`;
     await nap(300); // the records and the sky are drawn again for the new size
+    if (to) {
+      await tab.run((s) => document.querySelector(s).scrollIntoView({ block: "start" }), to);
+      await nap(150);
+    }
     const seen = await tab.run(lookAround, width < 700 || height < 500);
     const picture = async () =>
       (await tab.send("Page.captureScreenshot", { format: "png" })).result.data;
@@ -492,11 +497,12 @@ async function visit(language, part, sizes) {
   const { press, until, write } = tab;
   const see = (state) => look(tab, `${language} ${state}`, sizes);
   // what hangs from a page that has been seen at every size
-  const seeToo = (state) =>
+  const seeToo = (state, to) =>
     look(
       tab,
       `${language} ${state}`,
       sizes.filter((s) => sizes === TIGHT || option("sizes") || TIGHT.includes(s)),
+      to,
     );
   const open = async (view, hour = HOUR.night) => {
     tab.where = `${language} ${view}`;
@@ -538,11 +544,26 @@ async function visit(language, part, sizes) {
     await press(".mtrack-src");
     await nap(900);
     await see(`${by}a piece`);
+    await until("#prof-rest .fx svg");
+    await seeToo(`${by}a piece, its formula`, "#prof-rest .fx");
     await press(".prof-by a");
     await nap(500);
     await seeToo(`${by}a person`);
+    await until("#prof-rest .fx svg");
+    await seeToo(`${by}a person, the formula`, "#prof-rest .fx");
     await press('[data-show="you"]');
     await see(`${by}you`);
+    // somebody who has listened for a while
+    await tab.run(async () => {
+      const { tracks } = await fetch("/data/music.json").then((r) => r.json());
+      const heard = tracks
+        .slice(0, 40)
+        .map((x) => [x.id, { n: 2, through: 2, chosen: 1, left: 0 }]);
+      localStorage.setItem("klangy:taste", JSON.stringify(Object.fromEntries(heard)));
+    });
+    await open("you", HOUR[part === "day" ? "day" : "night"]);
+    await until("#you-body .fx svg");
+    await seeToo(`${by}you, the formula`, "#you-body .fx");
     await press('[data-show="about"]');
     await seeToo(`${by}about`);
   }
@@ -601,6 +622,10 @@ async function visit(language, part, sizes) {
     await press('.pick[data-slot="0"] [data-tab="new"]');
     await until("[data-new]");
     await seeToo("make, something newly written");
+    await press('[data-new=""]');
+    await until(".mk-after");
+    await press(".mk-from-where summary");
+    await seeToo("make, what new music learned from");
   }
   tab.close();
 }

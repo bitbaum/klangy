@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt }) {
+window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -101,7 +101,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   }
 
   // ---- in numbers: what the program that heard every recording measured, said plainly. For a person it is
-  // the middle of their recordings here. The same numbers choose the manner for "something new like this".
+  // the middle of their recordings here.
   const meter = (label, low, high, v) => `<div class="mnum"><span class="mnum-k">${esc(label)}</span><span class="mnum-bar"><i style="left:${Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></i></span><span class="mnum-ends"><small>${esc(low)}</small><small>${esc(high)}</small></span></div>`;
   function measured(list) {
     const heard = list.map((y) => y.sound).filter((y) => y && y.motion != null);
@@ -113,11 +113,6 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   function inWords(m) {
     const said = [m.motion < 0.25 ? t("still") : m.motion > 0.54 ? t("full of movement") : "", m.bright < 0.4 ? t("dark") : m.bright > 0.83 ? t("bright") : "", m.range < 0.22 ? t("even in loudness") : m.range > 0.56 ? t("from very quiet to very loud") : ""].filter(Boolean);
     return said.length ? said.join(", ") : t("in the middle of everything here");
-  }
-  /** The machine's manner nearest to these numbers: its tempo for the movement, its tone for the brightness. */
-  function mannerFor(m) {
-    const tempo = 60 + m.motion * 115, tone = (m.bright - 0.5) * 0.3;
-    return Object.entries(sk.STYLES).filter(([name]) => !sk.byHand(name)).map(([name, st]) => [Math.abs((st.bpm[0] + st.bpm[1]) / 2 - tempo) / 115 + Math.abs(st.master.tone - tone) * 2 + Math.abs(st.master.space - (1 - m.motion)) * 0.3, name]).sort((p, r) => p[0] - r[0])[0][1];
   }
   /** How the studio would play like somebody: "like Satie" as anybody could say it; null where it cannot. */
   const mannerOf = (name) => sk.readIdea(`like ${name}`, cat.tracks).style;
@@ -136,6 +131,8 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   // what goes on top of a piece, or under it, by what each would bring: the same offers as on the empty side in Mix
   const BRINGS = { beat: t("gives it a beat"), tune: t("puts a tune on top"), step: t("stays in step"), alike: t("sounds like it"), turn: t("nobody would expect it") };
   const besideRow = (x, y, why) => `<li data-piece="${esc(y.id)}"><button type="button" class="moffer-play" data-mpick="${esc(y.id)}" aria-label="${esc(t("Play {title}", y))}">${C.html(y)}${C.icon}</button><span class="mtrack-body"><a class="mtrack-title" href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a><span class="mtrack-meta">${esc(why)} · ${esc(y.composer)}</span></span><button type="button" class="btn small" data-hear="${esc(x.id)} ${esc(y.id)}">${esc(t("Hear both"))}</button><button type="button" class="mset-x" data-both="${esc(x.id)} ${esc(y.id)}" aria-label="${esc(t("Make one track of them"))}" title="${esc(t("Make one track of them"))}">${ICON.remix}</button></li>`;
+
+  const FORMULA = `<section class="you-part fx" hidden></section>`; // js/formula.js fills it
 
   // ---- the page of a piece or of a person: words on the left, on the right the record with what they are about
   const prof = $("#mprofile"), head = $("#prof-head"), rest = $("#prof-rest");
@@ -157,20 +154,22 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
         ${feels(x.vibes)}${facts([...(x.instruments || []).map(word), word(x.era || ""), word(x.region || ""), known, bpm(x) && t("{n} beats a minute", { n: bpm(x) }), clock(x.seconds)])}
         <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}" title="${esc(t("Put into"))}">${ICON.add}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button></div>`;
       rest.innerHTML = part(t("Goes with it"), partners.length ? `<ul class="mgoes">${partners.map((p) => besideRow(x, p.track, BRINGS[p.kind])).join("")}</ul>` : "")
-        + part(t("Hear it as"), inManners(x))
+        + part(t("Hear it as"), inManners(x)) + FORMULA
         + numbers(measured([x]), true) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
       map.only([x.id, ...partners.map((p) => p.track.id)]); map.star(x.id, partners.map((p) => p.track.id));
+      void formula.show($(".fx", rest), { ids: [x.id], title: t("The formula"), face: x, play: () => (P.track()?.id === x.id ? P.toggle() : P.pick(x.id)) });
     } else {
       const all = [...a.wrote, ...a.plays], m = measured(all), near = new Map(), heard = all.filter((y) => taste.all()[y.id]?.n > 0).length;
       const tally = (f, n = 4) => { const c = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((p, r) => r[1] - p[1]).slice(0, n).map((e) => e[0]); };
       for (const y of all) for (const z of sk.similarTracks(cat.tracks, y, 6)) if (z.composer !== a.name && people.has(sk.slug(z.composer))) near.set(z.composer, (near.get(z.composer) || 0) + 1);
-      const feeling = tally("vibes").find((v) => sk.FEELINGS.includes(v)) || "Dreamlike", own = mannerOf(a.name), manner = own || (m && mannerFor(m));
+      const own = mannerOf(a.name);
       face = all.includes(face) ? face : all[0];
       head.innerHTML = `${back}<h3 class="prof-title" tabindex="-1">${esc(a.name)}</h3><p class="prof-by">${esc(a.wrote.length ? t("Composer") : t("Performer"))} · ${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))} · ${esc(t("you have heard {n} of them", { n: heard }))}</p>
         ${feels(tally("vibes"))}${facts([...tally("instruments").map(word), ...new Set(all.map((y) => word(y.era || "")))])}
-        <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button>${manner ? `<button type="button" class="btn small" data-manner="${esc(`${feeling} ${manner}`)}" title="${esc(t("{feeling}, {style}", { feeling: word(feeling), style: t(manner) }))}">${esc(t("Make something new from these numbers"))}</button>` : ""}</div>`;
-      rest.innerHTML = numbers(m, false) + (own && all.every((y) => y.era !== "Contemporary") ? part(t("As if {name} had written it", { name: a.name }), `<p class="prof-words">${KNOWN.filter((y) => y.composer !== a.name).slice(0, 6).map((y) => asButton(y.id, own, y.title.replace("The Four Seasons, ", "").replace(/( \(.*|: .*|, .*)$/, ""))).join(" ")}</p>`) : "") + part(t("Close to"), near.size ? `<p class="prof-words">${[...near].sort((p, r) => r[1] - p[1]).slice(0, 6).map(([n]) => `<a href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join(" ")}</p>` : "");
+        <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button></div>`;
+      rest.innerHTML = FORMULA + numbers(m, false) + (own && all.every((y) => y.era !== "Contemporary") ? part(t("As if {name} had written it", { name: a.name }), `<p class="prof-words">${KNOWN.filter((y) => y.composer !== a.name).slice(0, 6).map((y) => asButton(y.id, own, y.title.replace("The Four Seasons, ", "").replace(/( \(.*|: .*|, .*)$/, ""))).join(" ")}</p>`) : "") + part(t("Close to"), near.size ? `<p class="prof-words">${[...near].sort((p, r) => r[1] - p[1]).slice(0, 6).map(([n]) => `<a href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join(" ")}</p>` : "");
       map.only(all.map((y) => y.id)); map.star(null, []);
+      void formula.show($(".fx", rest), { ids: all.map((y) => y.id), title: t("The formula"), face, play: () => (P.playing() && all.includes(P.track()) ? P.toggle() : P.setList(visible.map((y) => y.id))) });
     }
     onShown();
   }

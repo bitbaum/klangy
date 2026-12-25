@@ -8,10 +8,21 @@
 //   public/css/vendor/account.css      its look, as published
 //   public/js/vendor/stretch.js        signalsmith-stretch, with one place mended
 //   public/img/record.svg              the record with all the music on it (scripts/record.mjs)
+//   public/data/habits.json            what can be counted in every recording: for the formula of a
+//                                      piece or a person, and for new music after them
 // Runs before `dev` and `build`. public/ is made here and never committed.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { habitsOf, unpackHeard } from "@bitbaum/soundkit";
 import { build } from "esbuild";
 import { drawRecord } from "./record.mjs";
 
@@ -83,3 +94,9 @@ writeFileSync(
     readFileSync(join(from, "css/tokens.css"), "utf8"),
   ),
 );
+const habits = {};
+for (const file of readdirSync(join(from, "data/heard"))) {
+  const counted = habitsOf(unpackHeard(JSON.parse(readFileSync(join(from, "data/heard", file)))));
+  if (counted) habits[basename(file, ".json")] = counted; // none where it is over in a few bars
+}
+writeFileSync(join(to, "data/habits.json"), JSON.stringify(habits));
