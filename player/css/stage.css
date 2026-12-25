@@ -157,6 +157,7 @@
 .pk-show .covers { display: flex; }
 .pk-show .cover + .cover { margin-inline-start: -1.1rem; box-shadow: 0 0 0 3px var(--color-surface); }
 .pk-show .pk-go { opacity: 1; }
+.pk-show .pk-name { white-space: normal; } /* the first thing to press is read to its end */
 .pk-as { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0 0.5rem; }
 .stage .pk-as .chip { color: var(--color-text); }
 .pk-foot { padding: 0.5rem 0 0.2rem; }
@@ -205,7 +206,7 @@
 .ways-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; }
 .way { position: relative; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 0.3rem; min-height: 3.9rem; padding: 0.3rem 0.1rem; border: 1px solid var(--color-line-strong); border-radius: 12px; background: rgba(var(--fg-rgb), 0.045); color: var(--color-text); font: 400 0.74rem/1.1 var(--font-sans); text-align: center; cursor: pointer; touch-action: manipulation; transition: scale 0.12s var(--ease), background 0.12s; }
 .way .ic { width: 1.5rem; height: 1.5rem; }
-@container (max-width: 20.5rem) { .ways-row { gap: 0.2rem; } .way { padding-inline: 0; font-size: 0.7rem; } }
+@container (max-width: 20.5rem) { .ways-row { gap: 0.2rem; } .way { padding-inline: 0; font-size: 0.7rem; letter-spacing: -0.02em; } }
 .ways[data-to="0"] .way .ic { scale: -1 1; }
 .way:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.1); }
 .way:active:not(:disabled) { scale: 0.95; }

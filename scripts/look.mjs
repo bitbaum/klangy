@@ -325,6 +325,30 @@ function lookAround(finger) {
     const tight = e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(s.overflowX);
     if (tight && s.textOverflow !== "ellipsis") wrong.push(`the words do not fit: ${name(e)}`);
   }
+
+  // words that run into the frame of what one presses: "Leidenschaftlich" is longer than "Passionate"
+  const AIR = 3; // px
+  const bare = (color) => /[,/] ?0\)$/.test(color);
+  const line = document.createRange();
+  for (const e of document.querySelectorAll("button, a[href], summary")) {
+    if (!seen(e)) continue;
+    const s = getComputedStyle(e);
+    const lined = parseFloat(s.borderLeftWidth) > 0 && !bare(s.borderLeftColor);
+    if (!lined && bare(s.backgroundColor) && s.backgroundImage === "none") continue; // no frame
+    const frame = e.getBoundingClientRect();
+    const inside = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (inside.nextNode()) {
+      let p = inside.currentNode.parentElement;
+      if (!inside.currentNode.data.trim() || !seen(p)) continue;
+      while (p !== e && getComputedStyle(p).overflowX === "visible") p = p.parentElement;
+      if (p !== e) continue; // it ends in … on purpose, or was looked at above
+      line.selectNodeContents(inside.currentNode);
+      const near = [...line.getClientRects()].some(
+        (r) => r.width > 2 && (r.left < frame.left + AIR || r.right > frame.right - AIR),
+      );
+      if (near) wrong.push(`the words touch the edge: ${name(e)}`);
+    }
+  }
   return [...new Set(wrong)];
 }
 /** Runs in the page: all words in sight, their colour, and points that lie on them. */
@@ -362,7 +386,8 @@ function wordsInSight() {
       }
     }
     solid.remove();
-    if (points.length < 12 || points.length < asked / 2) continue; // half under something else
+    // partly under something else, and so in its shadow
+    if (points.length < 12 || points.length < asked * 0.75) continue;
     const words = node.data.replace(/\s+/g, " ").trim().slice(0, 32);
     found.push({ words, color, strength, need: large ? 3 : 4.5, points });
   }
