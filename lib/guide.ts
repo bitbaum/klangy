@@ -35,12 +35,12 @@ export type GuideAnswer = { answer: string; point?: string };
 
 const WHERE = {
   mix: {
-    is: "two records for mixing. The person asking has never been a DJ",
+    is: "two records for mixing. The box under each does what one writes: it changes the sound, puts something on, or plays the same piece in another style (a tango, techno, like Satie) on the other record. The person asking has never been a DJ",
     helps: "mixing",
     example: "the slider between the records, the button that drops the next piece",
   },
   make: {
-    is: "a page that turns any piece into a new one: a record in the middle whose rings are the drums, the bass, the chords and the tune, styles on its left, the parts on its right, and a box below it that does what one writes. The person asking has never made music",
+    is: "a page that turns any piece into a new one: a record in the middle whose rings are the drums, the bass, the chords and the tune, styles on its left (electronic ones, and acoustic ones that play the piece as if Satie, Bach or Chopin had written it), the parts on its right, and a box below it that does what one writes. The person asking has never made music",
     helps: "making music",
     example: "the wide ring on the record, the ball that bends the sound",
   },

@@ -2,7 +2,7 @@
 // It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
 // would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
 // has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
-window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more }) {
+window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions }) {
   const C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const files = []; // somebody's own, for as long as the page is open
@@ -69,6 +69,11 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     const low = innerHeight < 820 && innerWidth > 900;
     return sk.partnersFor(a, cat.tracks, { ...options(i), each: 3, take: l.take }).map((k, n) => ({ label: KIND[k.kind], list: k.list.slice(0, n && low ? 2 : 3).map((p) => ({ x: p.track, p })) }));
   }
+  /** The piece beside this place itself, in another manner: made from the same notes, so it always fits. */
+  function anew(i) {
+    const list = versions && beside(i) ? versions.list(beside(i), look[i].take) : [];
+    return list.length ? `<h4 class="pk-kind">${esc(t("The same piece, made anew"))}</h4><div class="pk-as">${list.map(([style, label]) => small(`data-anew="${esc(style)}"`, label)).join("")}</div>` : "";
+  }
   function listed(i) {
     const l = look[i], a = beside(i), o = options(i);
     let list = cat.tracks.filter((x) => (!l.feel || x.vibes?.includes(l.feel)) && (!l.beat || ((x.sound?.steady ?? 0) >= sk.LOCKS) === (l.beat === "beat")) && x.id !== a?.id);
@@ -109,8 +114,9 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
         + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map(withPartner(i)).map(line(i)))).join("");
     }
     const all = offered(i);
-    if (!all.length) return none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
-    return (beside(i) ? "" : showMe()) + all.map((k) => group(k.label, k.list.map(line(i)))).join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
+    if (!all.length) return anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
+    const [first, ...rest] = all.map((k) => group(k.label, k.list.map(line(i))));
+    return (beside(i) ? "" : showMe()) + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
   }
   const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ...extra(i), ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
 
@@ -197,6 +203,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
       const at = (s) => e.target.closest(s), l = look[i], b = at("[data-pick]");
       if (b) { if (!drag) take(i, b.dataset.pick); return; }
       if (at("[data-show-me]")) return SHOW.go();
+      if (at("[data-anew]")) { const x = versions.make(beside(i), at("[data-anew]").dataset.anew); if (x) choose(i, x); return; }
       if (at("[data-tab]")) Object.assign(l, { tab: at("[data-tab]").dataset.tab, words: "", found: null, more: 40 });
       else if (at("[data-feel]")) l.feel = l.feel === at("[data-feel]").dataset.feel ? "" : at("[data-feel]").dataset.feel;
       else if (at("[data-beat]")) l.beat = l.beat === at("[data-beat]").dataset.beat ? "" : at("[data-beat]").dataset.beat;

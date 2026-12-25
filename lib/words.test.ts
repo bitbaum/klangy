@@ -6,6 +6,7 @@ import {
   langOf,
   lexiconFor,
   makeSet,
+  readVersion,
   readWish,
   withSound,
 } from "@bitbaum/soundkit";
@@ -28,6 +29,8 @@ const listed = (name: string, end: string) => {
 };
 const offered = listed("HOURS", "};");
 const examples = listed("EXAMPLES", "];");
+/** Shown between them: a piece in another style, which is made and not found. */
+const makes = listed("MAKES", "];");
 
 const cat = withSound(
   defineCatalogue(json("data/music.json")),
@@ -46,6 +49,7 @@ function translator(code: string): (text: string) => string {
 it("the page has words to press and examples", () => {
   expect(offered.length).toBeGreaterThan(12);
   expect(examples.length).toBeGreaterThan(3);
+  expect(makes.length).toBeGreaterThan(0);
 });
 
 describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
@@ -61,6 +65,12 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
     expect(wish.unknown, say(text)).toEqual([]);
     expect(isEmptyWish(wish), say(text)).toBe(false);
     expect(makeSet(cat, "", { wish, day: 1 }).own, say(text)).toBeGreaterThan(2);
+  });
+
+  it.each(makes)("takes “%s” for a piece to be made, and nothing else for one", (text) => {
+    expect(readVersion(say(text), cat, { lang: code })?.piece, say(text)).toBeTruthy();
+    for (const other of [...offered, ...examples])
+      expect(readVersion(say(other), cat, { lang: code }), say(other)).toBeNull();
   });
 
   it.each(offered)("means by “%s” what it means in English", (text) => {

@@ -83,67 +83,108 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     }
     return p;
   }
-  const urlOf = (x) => new URL(x.src || `audio/${x.id}.mp3`, document.baseURI);
+  const urlOf = (x) => new URL(`audio/${x.id}.mp3`, document.baseURI);
   const bytesOf = (x) => (x.file ? x.file.arrayBuffer() : fetch(urlOf(x)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }));
   /** Fetched before it is asked for, so that a press is answered at once. Not on a connection somebody pays for by the byte. */
   const fetched = new Set();
   function warm(x) {
-    if (!x || x.file || fetched.has(x.id) || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")) return;
+    if (!x || x.file || x.parts || fetched.has(x.id) || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")) return;
     fetched.add(x.id);
     fetch(urlOf(x), { priority: "low", signal }).then((r) => r.blob()).catch(() => fetched.delete(x.id));
   }
   // somebody's own file is measured on their own device, away from the page so that nothing stutters
   let ear = null, asks = 0;
   const asked = new Map();
-  function listen(mono, rate) {
+  function listen(mono, rate, told) {
     if (!ear) {
       ear = new Worker(new URL("js/studio-worker.js", document.baseURI), { type: "module" });
       ear.onmessage = ({ data }) => { asked.get(data.n)?.(data.error ? null : data.out ?? true); asked.delete(data.n); };
       signal.addEventListener("abort", () => ear.terminate());
     }
     const ask = (m, move = []) => new Promise((ok) => { const n = ++asks; asked.set(n, ok); ear.postMessage({ n, id: "mine", ...m }, move); });
-    return ask({ job: "source", channels: [mono], rate }, [mono.buffer]).then(() => ask({ job: "hear" })).then((h) => { ask({ job: "forget" }); return h; });
+    return ask({ job: "source", channels: [mono], rate }, [mono.buffer]).then(() => ask({ job: "hear", beside: true, told })).then((h) => { ask({ job: "forget" }); return h; });
   }
   /** What the catalogue says of its own pieces, for a file it does not know. */
   function soundOf(h, wave) {
     return { motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
   }
 
+  /** A recording as it comes: at once from a file, or part by part while it is still being made (js/studio.js). */
+  async function* partsOf(x, e, told) {
+    if (x.parts) return void (yield* x.parts(told));
+    const buf = await e.ctx.decodeAudioData(await bytesOf(x)), L = new Float32Array(buf.getChannelData(0));
+    yield { channels: [L, buf.numberOfChannels > 1 ? new Float32Array(buf.getChannelData(1)) : L.slice()], rate: buf.sampleRate, from: 0, seconds: buf.duration };
+  }
+  /** What is kept of a recording beside its sound: its outline, a small copy for the hand, and what the ear needs. Filled as far as the recording is there. */
+  function sketchOf(rate, seconds, hears, told) {
+    const all = Math.ceil(rate * seconds), per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 11025)), loud = new Float32Array(Math.ceil(all / per)), ears = hears ? new Float32Array(Math.floor(all / by)) : null;
+    let there = 0, top = 0.05;
+    return {
+      /** One more part. Gives the small copy of it (js/platter-worklet.js): one channel, half the samples. */
+      take([L, R]) {
+        const n = L.length, at = there, first = (step) => Math.ceil(at / step), last = (step) => Math.floor((at + n) / step);
+        // the outline: the loudest moment of every fiftieth of a second
+        for (let k = first(per); k * per < at + n && k < loud.length; k++) { let m = 0; for (let j = k * per - at; j < Math.min(n, (k + 1) * per - at); j += 6) { const v = Math.abs(L[j]); if (v > m) m = v; } loud[k] = m; if (m > top) top = m; }
+        const from = first(2), small = new Int16Array(last(2) - from);
+        for (let k = 0; k < small.length; k++) { const j = 2 * (from + k) - at; small[k] = Math.max(-32767, Math.min(32767, (L[j] + L[j + 1] + R[j] + R[j + 1]) * 8191)); }
+        if (ears) for (let k = first(by); k < Math.min(ears.length, last(by)); k++) { let q = 0; for (let j = k * by - at; j < (k + 1) * by - at; j++) q += L[j] + R[j]; ears[k] = q / (2 * by); }
+        there += n;
+        return { small, from };
+      },
+      peaks: () => loud.map((v) => v / top),
+      whole: () => there >= all - rate / 5,
+      half: all >> 1,
+      hear: () => listen(ears.slice(0, Math.floor(there / by)), rate / by, told),
+    };
+  }
+
   /** Puts a piece onto a side, stopped at its beginning. False when it would not load, or something else was asked for meanwhile. */
   async function load(i, x) {
     const s = side[i], mine = ++s.turn;
-    Object.assign(s, { next: x, error: "" }); mind = null;
+    Object.assign(s, { next: x, part: null, error: "" }); mind = null;
     tell("load");
     try {
       const e = await engine();
-      const [bytes, heard] = await Promise.all([bytesOf(x), heardOf(x)]);
-      const buf = await e.ctx.decodeAudioData(bytes);
+      const parts = partsOf(x, e, (part) => { if (mine === s.turn) { s.part = part; tell("part"); } });
+      const [{ value: first }, known] = await Promise.all([parts.next(), heardOf(x)]);
       if (mine !== s.turn) return false;
-      const rate = buf.sampleRate, L = new Float32Array(buf.getChannelData(0)), R = buf.numberOfChannels > 1 ? new Float32Array(buf.getChannelData(1)) : L.slice();
-      // the outline: the loudest moment of every fiftieth of a second
-      const per = Math.round(rate / 50), peaks = new Float32Array(Math.ceil(L.length / per));
-      let top = 0.05;
-      for (let k = 0, at = 0; k < peaks.length; k++) { let m = 0; for (const end = Math.min(L.length, at + per); at < end; at += 6) { const v = Math.abs(L[at]); if (v > m) m = v; } peaks[k] = m; if (m > top) top = m; }
-      for (let k = 0; k < peaks.length; k++) peaks[k] /= top;
-      // a small copy for the hand (js/platter-worklet.js): one channel, half the samples
-      const n = L.length >> 1, small = new Int16Array(n);
-      for (let k = 0; k < n; k++) small[k] = Math.max(-32767, Math.min(32767, (L[2 * k] + L[2 * k + 1] + R[2 * k] + R[2 * k + 1]) * 8191));
-      let ears = null;
-      if (!heard) { const by = Math.max(1, Math.round(rate / 11025)), m = Math.floor(L.length / by); ears = new Float32Array(m); for (let k = 0; k < m; k++) { let q = 0; for (let j = 0; j < by; j++) q += L[k * by + j] + R[k * by + j]; ears[k] = q / (2 * by); } }
-
+      // what was made here knows its own tempo (`told`)
+      const { rate, seconds } = first, sketch = sketchOf(rate, seconds, !known, x.told), { small } = sketch.take(first.channels), hand2 = new Int16Array(sketch.half);
+      hand2.set(small);
+      const learnt = (h) => {
+        if (!h || signal.aborted) return null;
+        const pk = sketch.peaks(), w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * pk.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * pk.length / 96)); let q = 0; for (let j = a; j < z; j++) q += pk[j]; return q / (z - a); }), most = Math.max(...w) || 1;
+        return Object.assign(x, { heard: h, seconds: h.seconds, sound: soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join("")) }).heard;
+      };
+      const grows = !sketch.whole(), listening = known ? null : sketch.hear();
+      // beside one that plays it is to come in on the beat, so it is listened to first
+      const heard = known ?? (grows || st(other(i)).playing ? await listening : null);
+      if (listening && heard && !grows) learnt(heard);
+      if (mine !== s.turn) return false;
       e.decks[i].unload(); hand[i].on = null;
+      s.holds = mine; // from here on nothing more of the one before comes in
       await e.nodes[i].dropBuffers();
-      await e.nodes[i].addBuffers([L, R], [L.buffer, R.buffer]);
-      e.platters[i].port.postMessage({ load: small, rate: rate / 2 }, [small.buffer]);
+      await e.nodes[i].addBuffers(first.channels, first.channels.map((c) => c.buffer));
+      e.platters[i].port.postMessage({ load: hand2, rate: rate / 2 }, [hand2.buffer]);
       if (mine !== s.turn) return false;
-      Object.assign(s, { track: x, next: null, heard, peaks, since: 0 });
-      e.decks[i].loaded(buf.duration, heard && heard.beats.length > 8 ? sk.gridOf(heard) : null, { cue: 0 });
+      Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), since: 0 });
+      e.decks[i].loaded(seconds, heard && heard.beats.length > 8 ? sk.gridOf(heard) : null, { cue: 0 });
       e.desk.loaded(i, x.id);
-      if (ears) listen(ears, rate / Math.max(1, Math.round(rate / 11025))).then((h) => {
-        if (!h || signal.aborted) return;
-        const w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * peaks.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * peaks.length / 96)); let q = 0; for (let j = a; j < z; j++) q += peaks[j]; return q / (z - a); }), most = Math.max(...w) || 1;
-        x.heard = h; x.seconds = h.seconds; x.sound = soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join(""));
-        if (s.track === x) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); refit(); }
+      if (grows) (async () => {
+        // it is on and may be heard while the rest of it is made, also while the next one is on its way: it must not run dry
+        for await (const part of parts) {
+          if (s.holds !== mine) return;
+          const more = sketch.take(part.channels);
+          await e.nodes[i].addBuffers(part.channels, part.channels.map((c) => c.buffer));
+          e.platters[i].port.postMessage({ more: more.small, at: more.from }, [more.small.buffer]);
+          s.peaks = sketch.peaks(); tell("part");
+        }
+        const h = s.holds === mine && learnt(await sketch.hear());
+        // where it stands was decided when it came in: only its beats and its harmony are known better now
+        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); tell("load"); }
+      })().catch((err) => window.reportError?.(err));
+      else if (listening && !heard) listening.then(learnt).then((h) => {
+        if (h && s.track === x) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); refit(); }
         tell("load");
       });
       tell("load");
@@ -157,7 +198,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   function clear(i) {
     const s = side[i];
-    s.turn++;
+    s.turn++; s.holds = 0;
     if (s.track) { gone.unshift(s.track); gone.splice(40); }
     Object.assign(s, { track: null, next: null, heard: null, peaks: null, error: "" });
     if (fit) fit = null;
@@ -170,6 +211,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   function lay(i, o = {}) {
     const a = side[other(i)], b = side[i], s = st(other(i));
     if (!a.heard || !b.heard || !E) { fit = null; return null; }
+    // a piece and a version of it are the same notes already
+    if ((a.track.of ?? a.track).id === (b.track.of ?? b.track).id) o = { ...o, most: 0 };
     const now = sk.fitOver(
       { heard: a.heard, at: E.decks[other(i)].positionAt(E.now() + 0.4), rate: s.rate, shift: s.transpose, sings: a.track.vocals === true },
       { heard: b.heard, sings: b.track.vocals === true }, o);

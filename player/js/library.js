@@ -114,11 +114,17 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     const said = [m.motion < 0.25 ? t("still") : m.motion > 0.54 ? t("full of movement") : "", m.bright < 0.4 ? t("dark") : m.bright > 0.83 ? t("bright") : "", m.range < 0.22 ? t("even in loudness") : m.range > 0.56 ? t("from very quiet to very loud") : ""].filter(Boolean);
     return said.length ? said.join(", ") : t("in the middle of everything here");
   }
-  /** The studio's manner nearest to these numbers: its tempo for the movement, its tone for the brightness. */
+  /** The machine's manner nearest to these numbers: its tempo for the movement, its tone for the brightness. */
   function mannerFor(m) {
     const tempo = 60 + m.motion * 115, tone = (m.bright - 0.5) * 0.3;
-    return Object.entries(sk.STYLES).map(([name, st]) => [Math.abs((st.bpm[0] + st.bpm[1]) / 2 - tempo) / 115 + Math.abs(st.master.tone - tone) * 2 + Math.abs(st.master.space - (1 - m.motion)) * 0.3, name]).sort((p, r) => p[0] - r[0])[0][1];
+    return Object.entries(sk.STYLES).filter(([name]) => !sk.byHand(name)).map(([name, st]) => [Math.abs((st.bpm[0] + st.bpm[1]) / 2 - tempo) / 115 + Math.abs(st.master.tone - tone) * 2 + Math.abs(st.master.space - (1 - m.motion)) * 0.3, name]).sort((p, r) => p[0] - r[0])[0][1];
   }
+  /** How the studio would play like somebody: "like Satie" as anybody could say it; null where it cannot. */
+  const mannerOf = (name) => sk.readIdea(`like ${name}`, cat.tracks).style;
+  const asButton = (id, style, words) => `<button type="button" data-as="${esc(style)}" data-of="${esc(id)}">${esc(words)}</button>`;
+  const inManners = (x) => [sk.STYLE_NAMES.filter(sk.byHand), sk.STYLE_NAMES.filter((st) => !sk.byHand(st))].map((l) => `<p class="prof-words">${l.map((st) => asButton(x.id, st, sk.STYLES[st].after || t(st))).join(" ")}</p>`).join("");
+  /** Pieces that everybody knows, for "as if somebody else had written it". */
+  const KNOWN = ["beethoven-fur-elise", "beethoven-ode-to-joy", "saint-saens-swan", "grieg-mountain-king", "vivaldi-winter-allegro", "satie-gymnopedie-1", "mozart-rondo-alla-turca", "bach-air-usaf", "beethoven-moonlight-adagio", "pachelbel-canon"].map((id) => byId.get(id)).filter(Boolean);
   const part = (title, inside, id = "") => inside ? `<section class="you-part"${id ? ` id="${id}"` : ""}><h3>${esc(title)}</h3>${inside}</section>` : "";
   function numbers(m, one) {
     if (!m) return "";
@@ -151,19 +157,19 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
         ${feels(x.vibes)}${facts([...(x.instruments || []).map(word), word(x.era || ""), word(x.region || ""), known, bpm(x) && t("{n} beats a minute", { n: bpm(x) }), clock(x.seconds)])}
         <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}" title="${esc(t("Put into"))}">${ICON.add}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button></div>`;
       rest.innerHTML = part(t("Goes with it"), partners.length ? `<ul class="mgoes">${partners.map((p) => besideRow(x, p.track, BRINGS[p.kind])).join("")}</ul>` : "")
-        + part(t("Hear it as"), `<p class="prof-words">${sk.STYLE_NAMES.map((st) => `<button type="button" data-as="${esc(st)}" data-of="${esc(x.id)}">${esc(t(st))}</button>`).join(" ")}</p>`)
+        + part(t("Hear it as"), inManners(x))
         + numbers(measured([x]), true) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
       map.only([x.id, ...partners.map((p) => p.track.id)]); map.star(x.id, partners.map((p) => p.track.id));
     } else {
       const all = [...a.wrote, ...a.plays], m = measured(all), near = new Map(), heard = all.filter((y) => taste.all()[y.id]?.n > 0).length;
       const tally = (f, n = 4) => { const c = new Map(); all.forEach((y) => (y[f] || []).forEach((v) => c.set(v, (c.get(v) || 0) + 1))); return [...c].sort((p, r) => r[1] - p[1]).slice(0, n).map((e) => e[0]); };
       for (const y of all) for (const z of sk.similarTracks(cat.tracks, y, 6)) if (z.composer !== a.name && people.has(sk.slug(z.composer))) near.set(z.composer, (near.get(z.composer) || 0) + 1);
-      const feeling = tally("vibes").find((v) => sk.FEELINGS.includes(v)) || "Dreamlike", manner = m && mannerFor(m);
+      const feeling = tally("vibes").find((v) => sk.FEELINGS.includes(v)) || "Dreamlike", own = mannerOf(a.name), manner = own || (m && mannerFor(m));
       face = all.includes(face) ? face : all[0];
       head.innerHTML = `${back}<h3 class="prof-title" tabindex="-1">${esc(a.name)}</h3><p class="prof-by">${esc(a.wrote.length ? t("Composer") : t("Performer"))} · ${esc(t("{n} recordings here, {min} minutes", { n: all.length, min: minutes(all) }))} · ${esc(t("you have heard {n} of them", { n: heard }))}</p>
         ${feels(tally("vibes"))}${facts([...tally("instruments").map(word), ...new Set(all.map((y) => word(y.era || "")))])}
         <div class="mstage-actions"><button type="button" class="btn small primary" data-all>${esc(t("Play"))}</button>${manner ? `<button type="button" class="btn small" data-manner="${esc(`${feeling} ${manner}`)}" title="${esc(t("{feeling}, {style}", { feeling: word(feeling), style: t(manner) }))}">${esc(t("Make something new from these numbers"))}</button>` : ""}</div>`;
-      rest.innerHTML = numbers(m, false) + part(t("Close to"), near.size ? `<p class="prof-words">${[...near].sort((p, r) => r[1] - p[1]).slice(0, 6).map(([n]) => `<a href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join(" ")}</p>` : "");
+      rest.innerHTML = numbers(m, false) + (own && all.every((y) => y.era !== "Contemporary") ? part(t("As if {name} had written it", { name: a.name }), `<p class="prof-words">${KNOWN.filter((y) => y.composer !== a.name).slice(0, 6).map((y) => asButton(y.id, own, y.title.replace("The Four Seasons, ", "").replace(/( \(.*|: .*|, .*)$/, ""))).join(" ")}</p>`) : "") + part(t("Close to"), near.size ? `<p class="prof-words">${[...near].sort((p, r) => r[1] - p[1]).slice(0, 6).map(([n]) => `<a href="${pageOf("by", sk.slug(n))}" data-go>${esc(n)}</a>`).join(" ")}</p>` : "");
       map.only(all.map((y) => y.id)); map.star(null, []);
     }
     onShown();
