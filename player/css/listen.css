@@ -102,6 +102,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ma-bar .mstage-title a:hover, .ma-bar .mstage-sub a:hover { text-decoration: underline; }
 .ma-bar .mstage-sub { font-size: var(--step--2); }
 .ma-bar .wave { height: 2.5rem; }
+.ma-bar .mstage-scrub { min-height: 2.5rem; }
 .ma-more { display: flex; align-items: center; gap: 0.25rem; }
 .ma-more .btn { white-space: nowrap; }
 .ma-more .mstage-eyebrow { color: var(--color-text-faint); text-transform: none; letter-spacing: 0; max-width: 12rem; margin-inline-end: 0.5rem; }
@@ -140,7 +141,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
   .ma-bar.mstage { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.4rem 0.75rem; padding: 0.55rem 0.75rem; }
   .ma-bar .mstage-info { order: 1; }
   .ma-bar .ma-keys { order: 2; gap: 0; }
-  .ma-bar .mstage-scrub { order: 3; grid-column: 1 / -1; }
+  .ma-bar .mstage-scrub { order: 3; grid-column: 1 / -1; min-height: 1.75rem; }
   .ma-bar .wave { height: 1.75rem; }
   .ma-bar .ma-more { display: none; }
 }

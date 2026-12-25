@@ -149,7 +149,7 @@ body::before {
   letter-spacing: 0;
 }
 .beta {
-  margin-inline-start: -0.35rem;
+  margin-inline-start: 0.1rem;
   font: 400 0.75rem/1 var(--font-sans);
   color: hsl(var(--text-tertiary));
 }

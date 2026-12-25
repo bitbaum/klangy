@@ -103,8 +103,9 @@ export default async function LocaleLayout({
             brand={
               <>
                 <Image src="/img/icon.svg" alt="" width={28} height={28} unoptimized />
-                {SITE.title}
-                <span className="beta">{nav("beta")}</span>
+                <span>
+                  {SITE.title} <small className="beta">{nav("beta")}</small>
+                </span>
               </>
             }
             actions={

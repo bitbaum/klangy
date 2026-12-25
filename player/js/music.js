@@ -80,6 +80,7 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
     const likes = (tk) => { const n = performance.now(); if (!odds || n - oddsAt > 1000) { const q = P?.queue(); odds = rec.odds(taste.all(), { liked: q?.liked, hidden: q?.hidden }); oddsAt = n; } return odds(tk); };
     P = sk.createPlayer({
       catalogue: cat, audio, key: "klangy", session, local,
+      fadeMs: 250, // a press is heard at once; each recording has its own way in and out
       src: (tk) => `audio/${tk.id}.mp3`,
       now: () => siteMoment().date,
       weight: (tk) => weigh(tk, now()) * likes(tk),

@@ -194,7 +194,7 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
   return {
     atlas: A,
     /** What is on: `share` of it has been heard, `ids` is the set it is in. */
-    now(track, { playing = false, share = 0, ids = [] } = {}) {
+    now(track, { playing = false, waiting = false, share = 0, ids = [] } = {}) {
       const p = places[index.get(track?.id)];
       if (now?.id !== track?.id) {
         now = track;
@@ -206,7 +206,7 @@ window.KlangyAtlas = function atlas({ signal, sk, cat, host, word, src, play, fe
         el.style.setProperty("--beat", `${(beat * 2).toFixed(3)}s`);
         if (track) { label.innerHTML = C.art(track, true); el.style.cssText = `${el.style.cssText};${C.vars(track)}`; }
       }
-      el.classList.toggle("on", playing);
+      el.classList.toggle("on", playing); el.classList.toggle("waiting", waiting);
       button.setAttribute("aria-pressed", String(playing));
       if (track) button.setAttribute("aria-label", playing ? t("Pause (M): {title}", track) : t("Play (M): {title}", track));
       el.style.setProperty("--p", share.toFixed(4));

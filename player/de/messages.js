@@ -165,6 +165,7 @@ self.MSG = {
 "Into the mix": "In den Mix",
 "Intro": "Intro",
 "Invent": "Erfinden",
+"It did not load. Press play to try again.": "Nicht geladen. Abspielen versucht es noch einmal.",
 "It is already in “{name}”.": "Es ist schon in „{name}“.",
 "It is yours, for anything": "Es gehört dir, für alles",
 "It plays from here and is not sent anywhere. Klangy listens to it on your device, so it can say what fits.": "Sie spielt von hier und wird nirgendwohin gesendet. Klangy hört sie auf deinem Gerät an, damit es sagen kann, was passt.",

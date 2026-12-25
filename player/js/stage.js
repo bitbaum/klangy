@@ -480,7 +480,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   // ---- coming in: what was playing goes on on the left record
   new MutationObserver(() => {
     if (app.dataset.now !== view.dataset.view) return;
-    if (P.playing() && !B.sounding()) { active = 1; B.takeOver().then(() => later()); }
+    if (P.playing() && !B.sounding()) { active = 1; B.takeOver().then(() => { if (!B.side(0).track) active = 0; shownFor = ""; later(); requestAnimationFrame(lists); }); }
     shownFor = ""; paint(); requestAnimationFrame(lists);
   }).observe(app, { attributes: true, attributeFilter: ["data-now"] });
   on(window, "resize", () => { shownFor = ""; later(); requestAnimationFrame(lists); });

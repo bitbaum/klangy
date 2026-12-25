@@ -91,7 +91,10 @@ onPage((signal) => {
       time: (at, dur) => { posEl.textContent = clock(at); durEl.textContent = clock(dur); } });
     function paintStage() {
       const tk = P.track(), play = P.playing(), q = P.queue(), list = P.list(), at = list.indexOf(tk.id);
-      stage.classList.toggle("playing", play);
+      stage.classList.toggle("playing", play); stage.classList.toggle("waiting", P.waiting());
+      const lost = P.failed() ? t("It did not load. Press play to try again.") : "";
+      stage.classList.toggle("lost", !!lost);
+      if ($("#ms-status").textContent !== lost) $("#ms-status").textContent = lost;
       $("#ms-play").setAttribute("aria-pressed", String(play));
       $("#ms-play").setAttribute("aria-label", play ? t("Pause (M): {title}", tk) : t("Play (M): {title}", tk));
       $("#ms-title").innerHTML = pieceLink(tk);
@@ -174,7 +177,7 @@ onPage((signal) => {
       records.push(() => {
         if (!host.clientWidth) return;
         const x = about(), on = x.id === P.track().id, all = P.duration();
-        r.now(x, { playing: on && P.playing(), share: on && all ? Math.min(1, P.position() / all) : 0, ids: way ? P.list() : [] });
+        r.now(x, { playing: on && P.playing(), waiting: on && P.waiting(), share: on && all ? Math.min(1, P.position() / all) : 0, ids: way ? P.list() : [] });
       });
       return r;
     }

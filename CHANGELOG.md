@@ -56,9 +56,15 @@ What changed for the people who use Klangy, newest first.
   {#records-read}
 - **"Without a piano" means without a piano.** In German, French, Spanish and
   Portuguese it was heard as its opposite. {#without}
+- **Pause and play at once.** The button changed only when the sound had faded,
+  and a second press meanwhile was lost. {#play-at-once}
+- **A recording that does not load says so.** It went on saying that it plays.
+  In a set, the next one plays instead. {#says-so}
+- **Help knows which record is on.** Asked about a piece, it sometimes answered
+  about the empty side. {#help-knows}
 - **Nothing cut off, nothing too faint.** Names, buttons and small words were,
-  on some screens. Every change is now looked at on nine sizes, by day and by
-  night, before it goes out. {#readable}
+  on some screens. Every change is now looked at on nine sizes of screen before
+  it goes out. {#readable}
 - **It starts sooner and asks less of a phone.** The sky behind the music costs
   half, and what was left of an older site is gone. {#lighter}
 - **The same sentence does the same in every language.** "zu schnell" made a

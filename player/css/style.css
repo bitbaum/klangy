@@ -92,12 +92,17 @@ select { max-width: 100%; }
 .mstage-play .i-pause { display: none; stroke: currentColor; stroke-width: 2; }
 .mstage.playing .mstage-play .i-play { display: none; }
 .mstage.playing .mstage-play .i-pause { display: block; }
+.mstage.waiting .mstage-play { animation: play-wait 0.9s 0.35s ease-in-out infinite alternate; }
+@keyframes play-wait { to { border-color: transparent; color: var(--color-text-faint); } }
 .mstage-info { flex: 1 1 15rem; min-width: 0; }
 .mstage-eyebrow { margin: 0; font-size: var(--step--2); line-height: 1.2; color: var(--color-text-muted); }
 .mstage-title { margin: 0.15rem 0 0; font: 400 var(--step-2)/1.2 var(--font-serif); color: var(--color-text); }
 .mstage-sub { margin: 0.25rem 0 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .mstage-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .mstage-scrub { display: flex; align-items: center; gap: 0.75rem; }
+.mstage-lost { flex: 1; margin: 0; font-size: var(--step--1); line-height: 1.3; text-wrap: balance; }
+.mstage-lost:empty { position: absolute; }
+.mstage.lost .mstage-scrub > :not(.mstage-lost) { display: none; } /* nothing has a length yet: the words stand where the outline was */
 .mstage-time { font: 400 var(--step--2)/1 var(--font-mono); color: var(--color-text-muted); font-variant-numeric: tabular-nums; min-width: 2.8rem; }
 /* the outline of a whole piece, filled as far as it has played */
 .wave { --p: 0; position: relative; flex: 1; min-width: 0; height: 3rem; cursor: pointer; touch-action: none; border-radius: var(--radius-small); }
