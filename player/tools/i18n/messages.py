@@ -188,6 +188,16 @@ class Unit:
         return re.sub(r"<(\d+)>(.*?)</\1>|<(\d+)/>", back, translated, flags=re.S)
 
 
+def buried(node):
+    """What somebody reads in an attribute (a placeholder, a label) of something that lies inside a unit: it is part of the
+    unit's markup, so no translation would ever reach it."""
+    for c in node.children:
+        if is_text(c) or c.tag in SKIP or kept(c):
+            continue
+        yield from (norm(html.unescape(v)) for a, v in c.attrs if a in ATTRS and v and WORD.search(v))
+        yield from buried(c)
+
+
 def units(src):
     """Every translatable unit of a page, in source order, and every stray word outside one (which the check refuses)."""
     tree = Tree(src)
@@ -213,6 +223,7 @@ def units(src):
             # the innermost element that holds words and no block: a paragraph, or a link or label standing among blocks
             if has_words(src, c) and not has_block(c):
                 found.append(Unit(src, c, "inner"))
+                stray.extend(w[:80] for w in buried(c))
                 continue
             # words loose in a container, beside blocks, belong to no unit: the check refuses them
             for t in c.children:

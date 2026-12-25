@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Say what you are doing.** "Dinner with friends", "for the gym", "I can't
+  sleep", "a long drive", "it is raining": Klangy knows what that sounds like,
+  in five languages. Before, a word it did not know simply played the first
+  pieces it had. And it says how it understood you. {#say-what-you-do}
+- **Not here? It says so, and plays what comes nearest.** Ask for jazz, or
+  something like Aphex Twin. {#comes-nearest}
 - **Listen is a record you can touch.** Every piece is a light on it: calm ones
   in the middle, lively ones at the rim, each in the colour of its feeling.
   Touch one and it plays, then goes on with its neighbours. Hold one and slide
@@ -31,6 +37,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Five words for this hour.** Waking up, focus, cooking, a night drive: press
+  one under the box and it plays. {#words-for-this-hour}
+- **Ask the same way everywhere.** In All music, in Mix and in Make the list
+  finds "dark and slow" or "a rainy night" while you type, not only titles. In
+  Mix every line still says what makes it fit. {#ask-everywhere}
+- **Titles in your language.** "Mondscheinsonate", "les quatre saisons" and
+  "Beethoven's fifth" find the piece, and what sounds like it follows.
+  {#titles-your-language}
 - **Back goes back.** Every page has its address, and the back button of the
   browser or the phone leads to where you were, at the same place on the page.
   {#back-goes-back}
@@ -49,6 +63,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **"Something like Satie" goes on.** It gave Satie's few pieces and stopped.
+  Now what sounds like them follows, for as long as you asked.
+  {#like-satie-goes-on}
+- **A better answer does not cut you off.** When a sentence needs a second look,
+  what plays goes on, and what follows it is chosen anew. {#second-look}
+- **The hints in the search boxes** are in your language too. {#hints}
 - **After signing in you are back where you were.** From a German or French
   page, or from the page of a piece, it led to an address that does not exist.
   {#sign-in-return}

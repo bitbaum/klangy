@@ -13,6 +13,8 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
   Passionate: t("Passionate"), Psychedelic: t("Psychedelic"), Dreamlike: t("Dreamlike"), Melancholic: t("Melancholic"), Tender: t("Tender"), Serene: t("Serene"), Sacred: t("Sacred"), Vast: t("Vast"), Dark: t("Dark"), Playful: t("Playful"),
   Medieval: t("Medieval"), Renaissance: t("Renaissance"), Baroque: t("Baroque"), Romantic: t("Romantic"), Modern: t("Modern"), Contemporary: t("Contemporary"), Traditional: t("Traditional"),
   piano: t("piano"), synthesizer: t("synthesizer"), orchestra: t("orchestra"), choir: t("choir"), "string orchestra": t("string orchestra"), "string quartet": t("string quartet"), cello: t("cello"), voice: t("voice"), harp: t("harp"), organ: t("organ"), harpsichord: t("harpsichord"), celesta: t("celesta"), "wind band": t("wind band"), guqin: t("guqin"), erhu: t("erhu"), duduk: t("duduk"), viola: t("viola"), "bamboo flute": t("bamboo flute"), violin: t("violin"), sarod: t("sarod"), sitar: t("sitar"), veena: t("veena"), gamelan: t("gamelan"), "bamboo xylophone": t("bamboo xylophone"), setar: t("setar"), "low whistle": t("low whistle"), qin: t("qin"), shakuhachi: t("shakuhachi"), koto: t("koto"), kora: t("kora") };
+/** What somebody named and is not here ("jazz", "Burial"), within a sentence: a German noun has its capital. */
+const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpperCase() + n.slice(1) : n)).join(", ");
 
 // The next piece is drawn by weighted chance with a seed of the day, so the draw is the same for everyone today; nothing
 // repeats until everything has played. A piece chosen by hand sticks (then the list goes on in order) until "Surprise me".
@@ -90,7 +92,7 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
     });
     // a narrowing kept from the time when the site's small player had filters: nothing here could show it or lift it
     if (sk.isNarrowed(P.selection())) P.setSelection({});
-    resolveReady({ P, sk, cat, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()) });
+    resolveReady({ P, sk, cat, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()), hour: () => now().time });
     // a piece counts when it is left: how much of it was really heard, jumps not included
     let on = null;
     const listen = (e) => {

@@ -160,6 +160,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **Words in the player are translated five times.** After changing a sentence in
   `player/index.html` or a `t("…")` in `player/js/`: `python3 -I player/tools/i18n/build.py`,
   translate the new keys in `player/i18n/{de,fr,es,pt-BR}.json`, then `--build` and `--check`.
+  Words offered to press or shown as an example of what to say (`HOURS`, `EXAMPLES` in
+  `player/js/music-page.js`) have to be understood in every one: `vitest run lib/words.test.ts`.
 - **Before a push**, since the full check runs only at GitHub: prettier on the files you
   changed, and `vitest run lib/player.test.ts lib/security.test.ts`. They guard what
   `player/index.html` loads and the player's content policy, and both have failed a

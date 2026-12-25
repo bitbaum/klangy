@@ -22,8 +22,8 @@ importers:
         specifier: ^1.7.31
         version: 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.6))(jose@6.2.12)(kysely@0.29.6)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.6))(nanostores@1.5.5)
       '@bitbaum/accountkit':
-        specifier: ^0.39.0
-        version: 0.39.0(18e157d83f71a362509daefeccfc6aca)
+        specifier: ^0.40.0
+        version: 0.40.0(18e157d83f71a362509daefeccfc6aca)
       '@bitbaum/ai-kit':
         specifier: ^1.41.0
         version: 1.41.0(react@19.3.0)
@@ -46,8 +46,8 @@ importers:
         specifier: ^0.13.6
         version: 0.13.6(react@19.3.0)
       '@bitbaum/soundkit':
-        specifier: ^0.13.0
-        version: 0.13.0(react@19.3.0)
+        specifier: ^0.14.0
+        version: 0.14.0(react@19.3.0)
       better-auth:
         specifier: ^1.7.16
         version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)))
@@ -278,8 +278,8 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@bitbaum/accountkit@0.39.0':
-    resolution: {integrity: sha512-TeG02SgTs5queiVch1R900G/n7KJV4CoTnBg/mCoGNBBYndrIHmlfQmjpZnyRMONSplLlTRaZ9qm+wpKCC5mEQ==}
+  '@bitbaum/accountkit@0.40.0':
+    resolution: {integrity: sha512-bvE8RroO4tYOB3DWl3PG88x6HSBH62crdH+GRKaZNf7dRMXGxdm28iz8n3SJ+HWK2q03QPVA5qgTAWAnPWNnoA==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -376,8 +376,8 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/soundkit@0.13.0':
-    resolution: {integrity: sha512-vBMoEksqYa9uyRWQEUOyqyNkB7xlEdZ6sEJny4+GT/Bhp/QLreqC/Z5vNW2utkDpKuJNni8pUBHGCPn/qprzsQ==}
+  '@bitbaum/soundkit@0.14.0':
+    resolution: {integrity: sha512-6MY2bcKtlrhBcnHrSwzwgy6U4CiAFT9kwL+kqQDBRJwuYe8WgA4r9eekLfOLw3m8RJaJ9Qn/EaAQCxqOc1cZQg==}
     engines: {node: '>=20'}
 
   '@bitbaum/threadkit@0.1.3':
@@ -3985,7 +3985,7 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@bitbaum/accountkit@0.39.0(18e157d83f71a362509daefeccfc6aca)':
+  '@bitbaum/accountkit@0.40.0(18e157d83f71a362509daefeccfc6aca)':
     dependencies:
       '@noble/curves': 2.4.0
       '@scure/base': 2.4.0
@@ -4044,7 +4044,7 @@ snapshots:
       react: 19.3.0
       zod: 4.6.7
 
-  '@bitbaum/soundkit@0.13.0(react@19.3.0)':
+  '@bitbaum/soundkit@0.14.0(react@19.3.0)':
     dependencies:
       '@bitbaum/listkit': 0.2.3
       '@bitbaum/searchkit': 0.2.4(react@19.3.0)

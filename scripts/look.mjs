@@ -470,15 +470,23 @@ async function visit(language, part, sizes) {
     await write("#ask-q", "Chopin");
     await until("#ask-finds [data-find]");
     await seeToo(`${by}listen, names while one types`);
-    await write("#ask-q", "a rainy night");
+    await write("#ask-q", "like Satie, but stranger");
     await tab.run(() => document.querySelector("#ask").requestSubmit());
     await until("#mset:not([hidden]) .mset-item");
     await nap(1200);
+    await seeToo(`${by}listen, a set for a sentence`);
+    await press("#ask-now [data-say]");
+    await until('#ask-now [data-say][aria-pressed="true"]');
+    await nap(700);
     await see(`${by}listen, a set is on`);
     await press("#mset-more summary");
     await seeToo(`${by}listen, what one can do with a set`);
     await press('[data-show="all"]');
     await see(`${by}all music`);
+    await write("#ms-q", "like Aphex Twin"); // nobody here is called so: what comes nearest
+    await nap(500);
+    await seeToo(`${by}all music, for a sentence`);
+    await press("#ms-clear");
     await press("#ms-filters summary @ 2");
     await seeToo(`${by}all music, a filter`);
     await press(".mtrack-src");
@@ -501,6 +509,11 @@ async function visit(language, part, sizes) {
     await until('.sd[data-side="1"] [data-pick]');
     await nap(1200);
     await see("mix, one record on");
+    await write("#say-1", "like Aphex Twin");
+    await nap(500);
+    await seeToo("mix, a sentence while one types");
+    await write("#say-1", "");
+    await until('.sd[data-side="1"] [data-pick]');
     await press('.sd[data-side="1"] [data-pick] @ 1');
     await until('.sd[data-side="1"].playing');
     await nap(800);
@@ -537,6 +550,11 @@ async function visit(language, part, sizes) {
     await until('.pick[data-slot="1"] [data-pick]');
     await nap(1200);
     await see("make, choosing a second");
+    await press('[data-view="make"] [data-turn="style"]');
+    await press('[data-choose="0"]');
+    await press('.pick[data-slot="0"] [data-tab="new"]');
+    await until("[data-new]");
+    await seeToo("make, something newly written");
   }
   tab.close();
 }

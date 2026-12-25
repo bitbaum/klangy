@@ -85,7 +85,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
 
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt });
+  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt });
   function put(i, x) {
     choosing[i] = false; parts[i].did.textContent = ""; if (B.pilot()) B.setPilot(false);
     parts[i].say.value = "";
@@ -115,7 +115,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (touch.bpm) out.push(t("{n} beats a minute", { n: touch.bpm }));
     if (touch.tone <= -0.55) out.push(t("under water")); else if (touch.tone >= 0.45 && touch.effects?.drive) out.push(t("an old radio")); else if (touch.tone) out.push(touch.tone < 0 ? t("darker") : t("brighter"));
     for (const [e, v] of Object.entries(touch.effects || {})) if (!(e === "space" && touch.tone <= -0.55) && !(e === "drive" && touch.tone >= 0.45)) out.push(v ? EFFECT[e] : t("no {what}", { what: EFFECT[e] }));
-    const inside = (p) => (LANG === "de" ? PAD[p][0] : PAD[p][0].toLowerCase()); // within a sentence; a German noun stays as it is
+    // within a sentence; a German noun stays as it is, and what stands before one is small ("altes Radio")
+    const inside = (p) => { const s = PAD[p][0]; return LANG !== "de" ? s.toLowerCase() : s.includes(" ") ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
     for (const [p, v] of Object.entries(touch.pads || {})) out.push(v ? inside(p) : t("no {what}", { what: inside(p) }));
     if (touch.rate) out.push(touch.rate < 1 ? t("slower") : t("faster"));
     if (touch.semitones) out.push(touch.semitones > 0 ? t("higher") : t("lower"));
@@ -168,7 +169,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       nextOf(to, list.slice(1));
       parts[i].say.value = "";
       if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
-      parts[to].did.textContent = why ? t("{title}: {why}.", { title: x.title, why }) : x.title;
+      const { absent } = r.find.wish || {}; // "jazz": what is put on is only the nearest to it
+      parts[to].did.textContent = [absent ? t("There is no {what} here yet. This comes nearest.", { what: notHere(absent) }) : "", why ? t("{title}: {why}.", { title: x.title, why }) : absent ? "" : x.title].filter(Boolean).join(" ");
     } else el.textContent = loaded ? t("Try: under water, slower, with an echo, add a house beat. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
   }
   const queue = [[], []];

@@ -96,13 +96,15 @@
         <input id="ask-q" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="una noche de lluvia, sin canto">
         <button type="submit" class="sd-go" aria-label="Que suene"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></button>
         <ul class="finds" id="ask-finds" hidden></ul>
+        <p class="sr" id="ask-wait" aria-live="polite"></p>
       </form>
+      <div class="ask-now" id="ask-now" role="group" aria-label="Para esta hora" hidden></div>
     </div>
     <div class="li-disc">
       <div id="atlas"></div>
       <div class="li-now"><button type="button" class="btn small" data-now="mix">Mezclar</button><button type="button" class="btn small" data-now="remix">Remezclar</button><button type="button" class="btn small quiet" data-now="hide">No es para mí</button></div>
       <button type="button" class="li-set" id="li-set" hidden></button>
-      <p class="li-how">O toca el disco donde te apetezca. Cada luz es una pieza: las tranquilas en el centro, las animadas en el borde. Mantén una pulsada y deslízate sobre las demás para escucharlas un momento.</p>
+      <p class="li-how"><span>O toca el disco donde te apetezca.</span> <span class="li-how-more">Cada luz es una pieza: las tranquilas en el centro, las animadas en el borde.</span> <span>Mantén pulsada una luz y deslízate sobre las demás para escucharlas un momento.</span></p>
     </div>
     <div class="li-rest">
       <section class="mset" id="mset" aria-label="Lista" hidden>
@@ -137,7 +139,7 @@
       <ul class="moffers li-row" id="today"></ul>
       <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
         <div class="mfor-head"><h2 class="mset-title" id="mfor-title">Para ti</h2><button type="button" class="btn small" id="mfor-play">Reproducir estas</button><button type="button" class="btn small quiet" id="mfor-more">Otras</button></div>
-        <label class="mfor-adv" id="mfor-dare"><span>Lo que sé que me gusta</span><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="From what I know I like to surprise me"><span>Sorpréndeme</span></label>
+        <div class="mfor-adv" id="mfor-dare"><label for="mfor-adv">Lo que sé que me gusta</label><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="De lo que ya me gusta a las sorpresas"><label for="mfor-adv">Sorpréndeme</label></div>
         <ul class="moffers" id="mfor-list"></ul>
         <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Olvidarlo</button></p>
       </section>
@@ -156,7 +158,7 @@
     <div class="lib-head">
       <h2 class="you-title" id="all-title">Toda la música</h2>
       <button type="button" class="btn small" id="ms-playall">Reproducir estas</button>
-      <label class="lib-search"><span class="sr">Buscar</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" placeholder="Name, instrument"></label>
+      <label class="lib-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar" placeholder="Chopin, harp, a rainy night"></label>
     </div>
     <div class="lib-filters" id="ms-filters" role="group" aria-label="Filtrar la música"></div>
     <div class="lib-line">
@@ -214,7 +216,7 @@
     <div class="pr-hands" id="pr-hands"></div>
     <div class="beats-row">
       <label class="beats-level"><span>Añadir</span> <select id="pr-add"><option value="">a part…</option><option value="drums">Drums</option><option value="bass">Bass</option><option value="chords">Chords</option><option value="lead">Tune</option></select></label>
-      <label class="beats-level">o una grabación <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="Title, composer"></label><datalist id="pr-pieces"></datalist>
+      <div class="beats-level"><label for="pr-piece">o una grabación</label> <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="Título, compositor"></div><datalist id="pr-pieces"></datalist>
       <button type="button" class="btn small" id="pr-mic">Grabar el micrófono</button>
     </div>
     <div class="beats-row">
