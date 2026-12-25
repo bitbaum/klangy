@@ -134,20 +134,38 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   }
   const read = new Map(); // what a model has read once is not sent again
   let askedNow = 0;
+  // "undo": first what was done to the record since, then the piece itself that was asked for
+  const touched = [false, false], undone = [null, null];
+  /** Puts on what was asked for under side `i`, and knows how to take it off again. */
+  function bring(i, to, x) {
+    const was = B.side(to).track;
+    put(to, x);
+    touched[to] = false;
+    undone[i] = undone[to] = () => { if ((B.side(to).next ?? B.side(to).track) !== x) return false; if (was) put(to, was); else { B.clear(to); B.glide(other(to)); } return true; };
+  }
   async function ask(i, words) {
     const mine = ++askedNow, el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     B.engine().catch(() => {}); // in the press itself
     // a button said instead of pressed: "stop", "play", "undo"
     const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing;
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); el.textContent = ""; parts[i].say.value = ""; return; }
+    if (button === "undo" && !touched[i] && undone[i]?.()) { undone[0] = undone[1] = null; el.textContent = ""; parts[i].say.value = ""; return; }
     let r = button === "undo" ? { change: { reset: true }, unknown: [] } : sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
     // the same piece once more, in another manner: beside itself while it plays, and in its own place where there is no other
     const anew = button ? null : versionIn(words, i, loaded);
     if (anew) {
       const o = other(i), to = loaded && B.state(i).playing && !B.state(o).playing ? o : i;
-      put(to, anew);
+      bring(i, to, anew);
       parts[i].say.value = "";
-      if (to !== i) el.textContent = to ? t("On the right: {title}.", { title: `${anew.title}, ${anew.performer}` }) : t("On the left: {title}.", { title: `${anew.title}, ${anew.performer}` });
+      const title = `${cut(anew.title)}, ${anew.performer}`;
+      if (to !== i) el.textContent = to ? t("On the right: {title}.", { title }) : t("On the left: {title}.", { title });
+      return;
+    }
+    // "the original", said of a version: the recording it was made from, which may still be on the other side
+    const of = loaded ? B.side(i).track.of : null;
+    if (of && r.change?.reset && /origin/i.test(words)) {
+      parts[i].say.value = "";
+      if (B.side(other(i)).track?.id === of.id) B.go("blend", other(i)); else bring(i, i, of);
       return;
     }
     // What was understood is done at once. Only when nothing was, or hardly anything, a model reads it on the web, in any
@@ -171,6 +189,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (r.change) {
       if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return; }
       await B.change(i, r.change);
+      touched[i] = !r.change.reset;
       el.textContent = told(r.change);
       parts[i].say.value = "";
     } else if (r.find) {
@@ -182,13 +201,13 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return; }
       pick.paint(to);
       const x = list[0], why = pick.why(to, x);
-      put(to, x);
+      bring(i, to, x);
       nextOf(to, list.slice(1));
       parts[i].say.value = "";
       if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
       const { absent } = r.find.wish || {}; // "jazz": what is put on is only the nearest to it
       parts[to].did.textContent = [absent ? t("There is no {what} here yet. This comes nearest.", { what: notHere(absent) }) : "", why ? t("{title}: {why}.", { title: x.title, why }) : absent ? "" : x.title].filter(Boolean).join(" ");
-    } else el.textContent = loaded ? t("Try: under water, slower, with an echo, add a house beat. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
+    } else el.textContent = loaded ? t("Try: under water, slower, add a house beat, as a tango. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
   }
   const queue = [[], []];
   function nextOf(i, list) { queue[i] = list; }
@@ -304,7 +323,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
     const free = other(at), x = B.side(at).track;
     if (!B.side(free).track) return B.gone().length ? t("{title} has the floor. What comes next?", { title: cut(x.title) }) : free ? t("Now tap something on the right, and hear both.") : t("Now tap something on the left, and hear both.");
-    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), t("Take a record in your hand and pull it back."), t("Or say it: “under water”, “add a beat”.")][Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14) % 3];
+    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), t("Take a record in your hand and pull it back."), t("Or say it: “add a beat”, “as a tango”.")][Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14) % 3];
     return free ? t("The right record is ready. Slide over, or choose a way to go.") : t("The left record is ready. Slide over, or choose a way to go.");
   }
   function paintFit() {
@@ -338,7 +357,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       const show = x || s.next;
       if (el.dataset.piece !== (show?.id || "")) {
         el.dataset.piece = show?.id || ""; el.style.cssText = show ? C.vars(show) : "";
-        $(".sd-title", el).textContent = show?.title || ""; $(".sd-by", el).textContent = show ? [show.composer, show.performer && show.performer !== show.composer ? show.performer : ""].filter(Boolean).join(" · ") : "";
+        $(".sd-title", el).textContent = show?.title || "";
+        // of a version its manner comes first: that is what tells it from the other record
+        const by = show ? [show.composer, show.performer && show.performer !== show.composer ? show.performer : ""] : [];
+        $(".sd-by", el).textContent = (show?.of ? by.reverse() : by).filter(Boolean).join(" · ");
         $(".rec-label", el).innerHTML = show ? C.art(show, true) : ""; queue[i] = queue[i].filter((y) => y !== show);
       }
       drawRim(i);
@@ -355,7 +377,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       el.classList.toggle("waits", waits);
       p.pick.hidden = (is !== "empty" && !choosing[i]) || waits;
       if (is === "empty" && was !== "empty") pick.fresh(i);
-      p.say.placeholder = is === "on" ? t("under water, slower, add a beat…") : B.side(other(i)).track ? t("a slow beat, Satie…") : t("something dreamy, Satie…");
+      p.say.placeholder = is === "on" ? t("slower, add a beat, as a tango…") : B.side(other(i)).track ? t("a slow beat, Satie…") : t("something dreamy, Satie…");
       if (host.classList.contains("all")) {
         const v = B.desk(), d = i ? "b" : "a";
         for (const k of ["low", "mid", "high", "level"]) { const inp = $(`[data-knob="${k}"]`, el); if (v && document.activeElement !== inp) inp.value = String(v.value(`${d}.${k}`)); }

@@ -41,12 +41,17 @@ What changed for the people who use Klangy, newest first.
   recording and plays them anew, the way Satie, Bach, Mozart, Beethoven,
   Chopin, Debussy or Gesualdo wrote. Or for a jazz trio, a guitar, a choir, a
   music box: eighteen ways without a machine. In Make, press a name under
-  "Acoustic", or say it: "Für Elise like Satie", "for strings", "make a tango
-  out of it". The piece stays, only how it is played changes. It works with a
+  "Acoustic", or say it, there or in Listen: "Für Elise like Satie", "the Swan as
+  a tango". The piece stays, only how it is played changes. It works with a
   recording of your own as well. {#as-if-satie}
 - **Every piece and every composer offers it.** The page of a piece has all the
   ways to hear it, and the page of a composer has pieces everybody knows, as if
   they were by that composer. {#hear-it-as}
+- **A second record of the same piece.** Not sure what goes with Chopin? In Mix,
+  press "night garage" or "like Beethoven", or write "make it a tango" under the
+  record. A few seconds later the same piece plays that way on the other record, in
+  the same key, so the two go together. It works with a recording of your own too,
+  and "undo" takes it off again. {#same-piece-anew}
 - **Five words for this hour.** Waking up, focus, cooking, a night drive: press
   one under the box and it plays. {#words-for-this-hour}
 - **Ask the same way everywhere.** In All music, in Mix and in Make the list

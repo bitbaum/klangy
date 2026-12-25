@@ -245,6 +245,13 @@ onPage((signal) => {
       // an answer that comes later cuts nothing off: what plays goes on, and what follows it is chosen anew
       if (help && shown.wish === own.wish && (await help) && mine === asked) lists.renew(shown, built(words, take));
     }
+    /** What somebody asks for: "Für Elise as a tango" is a piece to be made (js/make.js), everything else a set to be found. */
+    function answer(words) {
+      const v = sk.readVersion(words, cat, { lang: LANG, styles: studio.styleNames });
+      // "Chopin for strings" may be either, so there it is the title that counts
+      if (v?.piece && (!v.like || sk.readWish(bare(words), cat, lexicon(words)).titles?.length)) return making.wish(words);
+      make(words);
+    }
     // Words to press: what people do at this hour. Each is a sentence the box understands, in every language (lib/words.test.ts).
     const HOURS = { morning: [t("waking up"), t("breakfast"), t("focus"), t("a run"), t("a walk")], day: [t("focus"), t("a long drive"), t("a walk"), t("the gym"), t("cleaning up")],
       evening: [t("cooking"), t("dinner with friends"), t("dancing"), t("winding down"), t("a rainy night")], night: [t("falling asleep"), t("a rainy night"), t("looking at the stars"), t("a night drive"), t("dancing")] };
@@ -281,9 +288,10 @@ onPage((signal) => {
     $("#ask").hidden = false;
     // the empty box shows, one after the other, what can be said into it
     const EXAMPLES = [t("a rainy night, no singing"), t("something by Chopin"), t("wide and calm, for thinking"), t("dark techno, faster and faster"), t("like Satie, but stranger")];
+    const MAKES = [t("Für Elise as a tango")]; // these are made, not found (lib/words.test.ts)
     if (!reduceMotion) {
       let shown = 0;
-      const turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = EXAMPLES[(shown = (shown + 1) % EXAMPLES.length)]; }, 4500);
+      const all = [...EXAMPLES, ...MAKES], turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);
       signal.addEventListener("abort", () => clearInterval(turn));
     }
     on($("#ask"), "submit", (e) => {
@@ -292,7 +300,7 @@ onPage((signal) => {
       // "add house beats" while something plays is about what plays
       const { touch, unknown } = sk.readTouch(bare(askQ.value), sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
       if (touch.beat && !unknown.length && (P.playing() || stage2.sounding())) return stage2.say(askQ.value);
-      make(askQ.value);
+      answer(askQ.value);
     });
     const again = (more = 1) => { const set = lists.now(), take = (set.take || 0) + more; if (set.near) around(byId.get(set.near), take); else make(set.ask, take); };
     on($("#mset-again"), "click", () => again());
@@ -345,7 +353,7 @@ onPage((signal) => {
 
     // ---- asked from outside the page: the desktop's command and Virgil (bitbaum/tlonix, music/shell)
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
-    const ASKS = { play: (a) => { askQ.value = a.words; stage2.stop(); make(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); stage2.say(a.words); }, pause: quiet, resume: () => { if (!P.playing() && !stage2.sounding()) P.toggle(); } };
+    const ASKS = { play: (a) => { askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); stage2.say(a.words); }, pause: quiet, resume: () => { if (!P.playing() && !stage2.sounding()) P.toggle(); } };
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => ASKS[a?.do]?.(a) };
 
