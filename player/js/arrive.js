@@ -5,16 +5,21 @@
 //   https://klangy.orangecat.ch/#from-tlonix=<encoded JSON: {"sets":"…","taste":"…","adventure":"…","prefs":"…","made":[…]}>
 // - In the desktop's window it was kept at the address that window still has, under the old names. The old ones stay:
 //   whoever goes back to an older system finds them there.
+// A wish may come with the link too, also behind the #: https://klangy.orangecat.ch/#ask=a%20rainy%20night
 /** Puts the tracks from before with the others, once the studio's store is open (js/studio.js). */
 let tracksArrive = async () => {};
 {
-  const MARK = "#from-tlonix=", DONE = "klangy:arrived", DESK = location.hostname === "127.0.0.1";
+  const MARK = "#from-tlonix=", ASK = "#ask=", DONE = "klangy:arrived", DESK = location.hostname === "127.0.0.1";
   const read = (text) => { try { return JSON.parse(text); } catch { return null; } };
   const lists = (text) => { const x = read(text || "[]"); return Array.isArray(x) ? x.filter((p) => p?.id) : []; };
 
   let brought = {};
   if (location.hash.startsWith(MARK)) {
     try { if (document.referrer && new URL(document.referrer).origin === "https://tlonix.com") brought = read(decodeURIComponent(location.hash.slice(MARK.length))) || {}; } catch { /* the link was cut short */ }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  if (location.hash.startsWith(ASK)) {
+    try { (window.roomAsks ||= []).push({ do: "play", words: decodeURIComponent(location.hash.slice(ASK.length)).slice(0, 200) }); } catch { /* the link was cut short */ }
     history.replaceState(null, "", location.pathname + location.search);
   }
 

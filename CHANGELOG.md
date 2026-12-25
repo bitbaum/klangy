@@ -10,6 +10,9 @@ What changed for the people who use Klangy, newest first.
   computer's own disk. It takes along the playlists, the taste and the tracks
   from the window that was there before, and it hears a keyboard or a DJ
   controller you plug in. {#tlonix-window}
+- **A feeling fits in a link.** Put `#ask=` and your words behind Klangy's
+  address, `klangy.orangecat.ch/#ask=a rainy night`, and send it to someone:
+  the music for it is ready when they open it. {#wish-in-a-link}
 
 ### Changed
 
