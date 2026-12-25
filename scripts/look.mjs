@@ -14,7 +14,7 @@
 // Why it exists: on 2026-12-24 the pads were cut off on a small tablet and a question in the guide
 // was white on white. Both were live, and no test could see them.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -92,6 +92,15 @@ const lengths = existsSync(root)
 const ANSWER =
   "Press the pad **Under water** and hold it.\n\n1. Tap it: it stays.\n2. Hold it: it lasts as long as your finger.\n\n" +
   "Then try it with a little echo, and go over to the other record while it plays. ".repeat(6);
+/** What a file holds, or nothing: it is not there, it is a folder, or it lies outside what is served. */
+function fileAt(file) {
+  if (file.includes("..") || !file.startsWith(root)) return null;
+  try {
+    return readFileSync(file);
+  } catch {
+    return null;
+  }
+}
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, "http://x").pathname);
   if (path === "/api/guide") {
@@ -100,9 +109,7 @@ const server = createServer((request, response) => {
   }
   const recording = /^\/audio\/(.+)\.mp3$/.exec(path)?.[1];
   const file = join(root, path.endsWith("/") ? `${path}index.html` : path);
-  const body = lengths.has(recording)
-    ? humOf(lengths.get(recording))
-    : existsSync(file) && statSync(file).isFile() && readFileSync(file);
+  const body = lengths.has(recording) ? humOf(lengths.get(recording)) : fileAt(file);
   if (!body) {
     response.writeHead(404);
     return response.end();
@@ -153,33 +160,34 @@ const address = await new Promise((found, failed) => {
   });
 });
 const faults = new Map(); // what is wrong -> where it was seen
+
+// one wire to the browser for all its windows: a question has a number, a window has a session
+const wire = new WebSocket(address);
+await new Promise((open) => wire.addEventListener("open", open, { once: true }));
+const asked = new Map(); // number -> who waits for the answer
+const windows = new Map(); // session -> who hears what happens in it
+let number = 0;
+wire.addEventListener("message", ({ data }) => {
+  const m = JSON.parse(data);
+  const to = m.id ? asked.get(m.id) : windows.get(m.sessionId);
+  asked.delete(m.id);
+  if (typeof to === "function") to(m);
+});
+const ask = (method, params, sessionId) =>
+  new Promise((answered) => {
+    asked.set(++number, answered);
+    wire.send(JSON.stringify({ id: number, method, params, sessionId }));
+  });
+
 /** A window of its own, and what one can do in it. */
 async function openTab() {
-  const base = `http://127.0.0.1:${new URL(address).port}`;
-  const { webSocketDebuggerUrl: door } = await (await fetch(`${base}/json/version`)).json();
-  const boss = new WebSocket(door);
-  await new Promise((open) => boss.addEventListener("open", open, { once: true }));
-  const targetId = await new Promise((made) => {
-    boss.addEventListener("message", ({ data }) => made(JSON.parse(data).result.targetId), {
-      once: true,
-    });
-    const params = { url: "about:blank", newWindow: true };
-    boss.send(JSON.stringify({ id: 1, method: "Target.createTarget", params }));
-  });
-  boss.close();
-  const socket = new WebSocket(`${base.replace("http", "ws")}/devtools/page/${targetId}`);
-  await new Promise((open) => socket.addEventListener("open", open, { once: true }));
-
+  const { targetId } = (await ask("Target.createTarget", { url: "about:blank", newWindow: true }))
+    .result;
+  const { sessionId } = (await ask("Target.attachToTarget", { targetId, flatten: true })).result;
   const tab = { where: "start" };
   tab.fault = (what) => faults.set(what, [...(faults.get(what) ?? []), tab.where]);
-  const waiting = new Map();
-  let number = 0;
-  socket.addEventListener("message", ({ data }) => {
-    const m = JSON.parse(data);
-    if (m.id) {
-      waiting.get(m.id)?.(m);
-      waiting.delete(m.id);
-    } else if (m.method === "Runtime.exceptionThrown") {
+  windows.set(sessionId, (m) => {
+    if (m.method === "Runtime.exceptionThrown") {
       const e = m.params.exceptionDetails;
       tab.fault(`error: ${(e.exception?.description ?? e.text).split("\n")[0]}`);
     } else if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") {
@@ -191,11 +199,7 @@ async function openTab() {
       if (!/\/api\/|favicon|webmanifest/.test(url + text)) tab.fault(`log: ${text} ${url}`);
     }
   });
-  tab.send = (method, params = {}) =>
-    new Promise((answered) => {
-      waiting.set(++number, answered);
-      socket.send(JSON.stringify({ id: number, method, params }));
-    });
+  tab.send = (method, params = {}) => ask(method, params, sessionId);
   /** Runs a function in the page and gives what it gives. */
   tab.run = async (run, ...given) => {
     const { result } = await tab.send("Runtime.evaluate", {
@@ -236,11 +240,12 @@ async function openTab() {
       what,
       words,
     );
-  tab.close = () => socket.close();
+  tab.close = () => ask("Target.closeTarget", { targetId });
   for (const domain of ["Page", "Runtime", "Log"]) await tab.send(`${domain}.enable`);
-  // a colour that is still on its way would be measured half way there
+  // a colour that is still on its way would be measured half way there, and the light that goes with
+  // the music at whatever moment this is: it is measured at its brightest
   const still = `const still = new CSSStyleSheet();
-    still.replaceSync("*, *::before, *::after { transition: none !important; }");
+    still.replaceSync("*, *::before, *::after { transition: none !important; } .playing .sd-light { opacity: 1 !important; }");
     document.adoptedStyleSheets = [still];`;
   await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: still });
   return tab;
@@ -280,7 +285,7 @@ function lookAround(finger) {
     for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) {
       const s = getComputedStyle(p);
       if (placed === "fixed") break;
-      if (/contents|inline$/.test(s.display)) continue; // it has no box to cut with
+      if (s.display === "contents" || s.display === "inline") continue; // it has no box to cut with
       if (placed === "absolute" && s.position === "static") continue; // not held by this one
       placed = s.position;
       if (/auto|scroll/.test(s.overflowX + s.overflowY)) break; // one can go there
