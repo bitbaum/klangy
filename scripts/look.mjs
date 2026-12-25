@@ -316,7 +316,18 @@ function lookAround(finger) {
     }
   }
 
-  // words that end where the box ends
+  // words that end where the box ends, and the tails of g, p and y that something cuts off
+  const line = document.createRange();
+  const TAILS = /[gjpqyç]/;
+  const cutter = (e) => {
+    for (let p = e; p && p !== document.body; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.display === "contents" || s.display === "inline") continue;
+      if (/auto|scroll/.test(s.overflowY)) return null;
+      if (/hidden|clip/.test(s.overflowY)) return p.getBoundingClientRect().bottom;
+    }
+    return null;
+  };
   const written = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (written.nextNode()) {
     const e = written.currentNode.parentElement;
@@ -324,12 +335,20 @@ function lookAround(finger) {
     const s = getComputedStyle(e);
     const tight = e.scrollWidth > e.clientWidth + 1 && /hidden|clip/.test(s.overflowX);
     if (tight && s.textOverflow !== "ellipsis") wrong.push(`the words do not fit: ${name(e)}`);
+    const floor = TAILS.test(written.currentNode.data) ? cutter(e) : null;
+    if (floor === null) continue;
+    line.selectNodeContents(written.currentNode);
+    const size = parseFloat(s.fontSize);
+    // a line that is hidden whole is hidden on purpose
+    const cut = [...line.getClientRects()].some(
+      (r) => r.width > 2 && r.bottom - floor > size * 0.045 && r.bottom - floor < size * 0.5,
+    );
+    if (cut) wrong.push(`the letters are cut off below: ${name(e)}`);
   }
 
   // words that run into the frame of what one presses: "Leidenschaftlich" is longer than "Passionate"
   const AIR = 3; // px
   const bare = (color) => /[,/] ?0\)$/.test(color);
-  const line = document.createRange();
   for (const e of document.querySelectorAll("button, a[href], summary")) {
     if (!seen(e)) continue;
     const s = getComputedStyle(e);
