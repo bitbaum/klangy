@@ -1,11 +1,13 @@
 // Mix, as it is seen and touched: two records, and between them how they fit and how one goes over to the other.
 // Everything is on one screen, and everything is where one looks for it: what is missing on a side is chosen on that
-// side (js/picker.js), what is done to a record is done on that record. What is heard is the booth's (js/booth.js).
+// side (js/picker.js), what is done to a record is done on that record. What is heard is the booth's (js/booth.js), and what a
+// DJ does with two hands is done by js/moves.js.
 //
 //   a record    take it in the hand and scratch; press it to stop and start; its rim is the whole piece, press there to go there
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
-//   a sentence  what should come onto this side, or what should happen to what is on it
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, playlists, quietOthers, studio }) {
+//   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
+//               written under it and goes at a press
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -29,6 +31,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     echo: [t("Echo out"), "M4 8v8M8.5 9.5v5M13 10.8v2.4M17 11.5v1M20.5 11.8v.4"],
     filter: [t("Sweep"), "M3 18c5 0 6-11 11-11h7"],
     spin: [t("Spin back"), "M5.5 9a7.5 7.5 0 1 1-1 5M5 4v5h5"],
+    rise: [t("Build up"), "M3.5 18.5h17V5.5zM8.5 18.5v-3.8M13 18.5v-7.3M17 18.5V8.3"],
   };
   const MORE = [["speed", t("Speed")], ["low", t("Low notes")], ["mid", t("Middle")], ["high", t("High notes")], ["level", t("Loudness")]];
   const spoken = (label, i) => esc(i ? t("{what}, right record", { what: label }) : t("{what}, left record", { what: label }));
@@ -46,6 +49,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         <i class="sd-light" aria-hidden="true"></i>
         <div class="rec-rim" role="slider" tabindex="0" aria-label="${spoken(t("Place in the piece"), i)}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim-all"/></svg><svg class="rim-done" viewBox="0 0 200 200" aria-hidden="true"><path/></svg></div>
         <div class="rec-plate"><span class="rec-disc"><span class="rec-label"></span></span><i class="rec-shine" aria-hidden="true"></i></div>
+        <i class="rec-ring" aria-hidden="true"></i>
         <button type="button" class="rec-play" aria-pressed="false">${`<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`}</button>
         <svg class="rec-arm" viewBox="0 0 70 150" aria-hidden="true"><circle cx="54" cy="16" r="11"/><path d="M54 16v78l-26 38"/><path class="arm-head" d="M31 125l-11 15 8 6 11-15z"/></svg>
         <span class="rec-left" aria-hidden="true"></span>
@@ -56,15 +60,15 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       <label class="sd-much" hidden><span></span><input type="range" min="0.05" max="1" step="0.01" value="0.6"></label>
       ${moreHtml(i)}
       <div class="pick"></div>
-      <form class="sd-say"><input type="text" id="say-${i}" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(i ? t("Say what the right record should be, or do") : t("Say what the left record should be, or do"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button></form>
-      <p class="sd-did" aria-live="polite"></p>
+      <form class="sd-say"><input type="text" id="say-${i}" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(i ? t("Say what the right record should be, or do") : t("Say what the left record should be, or do"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button><div class="sd-ideas" role="group" aria-label="${spoken(t("What can be said"), i)}" hidden></div></form>
+      <div class="sd-now"><div class="sd-on" role="group" aria-label="${spoken(t("What is done to it"), i)}"></div><p class="sd-did" aria-live="polite"></p></div>
     </article>`;
   const fitLine = (name, label, d) => `<li data-f="${name}">${icon(d)}<p><b>${esc(label)}:</b> <span></span></p></li>`;
   const wayHtml = Object.entries(WAY).map(([w, [label, d]]) => `<button type="button" class="way" data-way="${w}">${icon(d)}<span>${esc(label)}</span></button>`).join("");
   const grooveHtml = Object.keys(sk.GROOVES).map((g) => `<button type="button" class="chip" data-groove="${esc(g)}" aria-pressed="false">${esc(g[0].toUpperCase() + g.slice(1))}</button>`).join("");
   host.innerHTML = `
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
-      <div class="st-acts"><button type="button" class="btn small" id="st-pilot" aria-pressed="false">${icon("M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z")}<span>${esc(t("Mix by itself"))}</span></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div></header>
+      <div class="st-acts"><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-pilot" aria-pressed="false">${icon("M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z")}<span>${esc(t("Mix by itself"))}</span></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div></header>
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
@@ -76,7 +80,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       <button type="button" class="btn small quiet st-all-below">${esc(t("More controls"))}</button>
     </div>
     ${sideHtml(1)}`;
-  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), pick: $(".pick", el) }));
+  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
   const coach = $("#st-coach"), fade = $("#st-fade"), steps = $$(".drum-disc > svg > circle", host);
   // the letters as this keyboard prints them
   const letters = () => $$("[data-key]", host).forEach((k) => { k.textContent = keys[k.dataset.key] || ""; });
@@ -90,8 +94,9 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     choosing[i] = false; parts[i].did.textContent = ""; if (B.pilot()) B.setPilot(false);
     parts[i].say.value = "";
     active = i;
-    B.pick(x, i).then((ok) => { if (ok && !B.side(other(i)).track) { active = other(i); shownFor = ""; later(); requestAnimationFrame(lists); } });
+    const on = B.pick(x, i).then((ok) => { if (ok && !B.side(other(i)).track) { active = other(i); shownFor = ""; later(); requestAnimationFrame(lists); } return ok; });
     document.dispatchEvent(new CustomEvent("klangy:put", { detail: { on: i } }));
+    return on;
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
   async function both(a, b) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.warm(b); if (await B.pick(a, 0)) put(1, b); }
@@ -108,21 +113,46 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
 
   // ---- a sentence for one side
   const EFFECT = { drive: t("distortion"), echo: t("echo"), space: t("a big room") };
-  function told(touch) {
+  /** What a change did, as far as neither a pad nor what is written under the sentence (`laid`) shows it. */
+  function told(i, touch) {
     const out = [];
     if (touch.reset) out.push(t("as it was"));
     if (touch.beat === false) out.push(t("no drums")); else if (touch.beat) out.push(typeof touch.beat === "string" ? touch.beat : B.beat()?.groove() || t("drums"));
     if (touch.bpm) out.push(t("{n} beats a minute", { n: touch.bpm }));
-    if (touch.tone <= -0.55) out.push(t("under water")); else if (touch.tone >= 0.45 && touch.effects?.drive) out.push(t("an old radio")); else if (touch.tone) out.push(touch.tone < 0 ? t("darker") : t("brighter"));
+    if (touch.tone <= -0.55) out.push(t("under water")); else if (touch.tone >= 0.45 && touch.effects?.drive) out.push(t("an old radio"));
     for (const [e, v] of Object.entries(touch.effects || {})) if (!(e === "space" && touch.tone <= -0.55) && !(e === "drive" && touch.tone >= 0.45)) out.push(v ? EFFECT[e] : t("no {what}", { what: EFFECT[e] }));
     // within a sentence; a German noun stays as it is, and what stands before one is small ("altes Radio")
     const inside = (p) => { const s = PAD[p][0]; return LANG !== "de" ? s.toLowerCase() : s.includes(" ") ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
     for (const [p, v] of Object.entries(touch.pads || {})) out.push(v ? inside(p) : t("no {what}", { what: inside(p) }));
-    if (touch.rate) out.push(touch.rate < 1 ? t("slower") : t("faster"));
-    if (touch.semitones) out.push(touch.semitones > 0 ? t("higher") : t("lower"));
-    if (touch.low !== undefined) out.push(touch.low < 0 ? t("less bass") : t("more bass")); else if (touch.bass !== undefined && !touch.beat) out.push(touch.bass ? t("a bass line") : t("no bass line"));
-    if (touch.level) out.push(touch.level > 0 ? t("louder") : t("quieter"));
+    if (touch.rate && touch.rate !== 1 && B.pace(i) === 1) out.push(touch.rate < 1 ? t("slower") : t("faster"));
+    if (touch.bass !== undefined && touch.low === undefined && !touch.beat) out.push(touch.bass ? t("a bass line") : t("no bass line"));
+    if (touch.level && B.level(i) === 1) out.push(touch.level > 0 ? t("louder") : t("quieter"));
     return out.length ? t("Done: {what}.", { what: out.join(", ") }) : "";
+  }
+  const BANDS = { low: [t("no bass"), t("less bass"), t("more bass")], mid: [t("no middle"), t("less middle"), t("more middle")], high: [t("no high notes"), t("less high notes"), t("more high notes")] };
+  const MOVING = { swirl: t("swirling"), sway: t("side to side"), wobble: t("out of tune") };
+  /** What is on on side `i` and has no button of its own that would show it: [what it is called, how it goes off]. */
+  function laid(i) {
+    const s = B.state(i), desk = B.desk(), out = [], v = (c) => desk.value(`${i ? "b" : "a"}.${c}`), off = (c) => () => desk.set(`${i ? "b" : "a"}.${c}`, 0);
+    if (!desk || !B.side(i).track) return out;
+    if (B.backward(i)) out.push([t("backwards"), () => B.forwards(i)]);
+    if (s.loop) out.push([B.beats(i) ? t("loop of {n, plural, one {# beat} other {# beats}}", { n: s.loop.beats }) : t("loop of {n, plural, one {# second} other {# seconds}}", { n: Math.max(1, Math.round(s.loop.to - s.loop.from)) }), () => B.decks()[i].loop()]);
+    const pace = B.pace(i), up = B.moved(i);
+    if (Math.abs(pace - 1) > 0.004) out.push([pace === 0.5 ? t("half speed") : pace === 2 ? t("double speed") : t("speed {n}%", { n: Math.round(100 * pace) }), () => B.change(i, { rate: 1 })]);
+    if (up) out.push([up > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n: up }) : t("{n, plural, one {# note} other {# notes}} down", { n: -up }), () => B.moveBack(i)]);
+    for (const [c, [none, less, more]] of Object.entries(BANDS)) if (v(c)) out.push([v(c) <= -0.95 ? none : v(c) < 0 ? less : more, off(c)]);
+    if (v("filter")) out.push([v("filter") < 0 ? t("darker") : t("brighter"), off("filter")]);
+    for (const [c, name] of Object.entries(MOVING)) if (v(c)) out.push([name, off(c)]);
+    const loud = B.level(i);
+    if (loud !== 1) out.push(loud ? [loud < 1 ? t("quieter") : t("louder"), () => B.setLevel(i, 1)] : [t("silent"), () => hands.unmute(i)]);
+    return out;
+  }
+  const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+  function paintLaid(i) {
+    const { laid: el } = parts[i], now = laid(i), is = now.map(([name]) => name).join("|");
+    if (el.dataset.is === is) return;
+    el.dataset.is = is;
+    el.replaceChildren(...now.map(([name], n) => { const b = document.createElement("button"); Object.assign(b, { type: "button", className: "chip", textContent: capital(name) }); b.dataset.off = n; b.setAttribute("aria-label", t("Take off: {what}", { what: name })); return b; }));
   }
   /**
    * "Make it a tango", "as if Satie had written it", "Für Elise as techno": a piece in another manner, or null. On an empty
@@ -134,22 +164,47 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   }
   const read = new Map(); // what a model has read once is not sent again
   let askedNow = 0;
-  // "undo": first what was done to the record since, then the piece itself that was asked for
-  const touched = [false, false], undone = [null, null];
+  // "undo": first what was done to the record since, the last move of a hand before the changes to its sound, then the piece itself that was asked for
+  const moved = [null, null], touched = [false, false], undone = [null, null];
   /** Puts on what was asked for under side `i`, and knows how to take it off again. */
   function bring(i, to, x) {
     const was = B.side(to).track;
     put(to, x);
-    touched[to] = false;
+    touched[to] = false; moved[to] = null;
     undone[i] = undone[to] = () => { if ((B.side(to).next ?? B.side(to).track) !== x) return false; if (was) put(to, was); else { B.clear(to); B.glide(other(to)); } return true; };
   }
+  /** Something that goes with what plays, put onto side `i` since somebody asked for "the next one" and nothing lay there. */
+  const nextOn = (i) => { const x = queue[i].shift() ?? pick.another(i); return x ? put(i, x) : Promise.resolve(false); };
+  const hands = window.KlangyMoves({ signal, sk, B, clock, bring: nextOn });
+  /** What was said to side `i`: one thing after the other, on the side each is about, a move of the hand or something for `one`. */
   async function ask(i, words) {
-    const mine = ++askedNow, el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
+    const mine = ++askedNow, late = () => mine !== askedNow || signal.aborted;
     B.engine().catch(() => {}); // in the press itself
+    parts[i].ideas.hidden = true;
+    if (ends(words)) { parts[i].did.textContent = ""; parts[i].say.value = ""; return; }
+    const steps = sk.commandIn(words, LANG) ? [{ words }] : sk.stepsIn(words, LANG);
+    let all = true; // what was not understood stays in the box
+    for (const { on, move, words: rest } of steps) {
+      const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
+      if (move && (there || hands.alone(move))) {
+        const { say = "", undo = null } = hands.make(k, move);
+        parts[k].did.textContent = say; moved[k] = undo;
+      } else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
+      else all = (await one(k, rest ?? words, late)) && all;
+      if (late()) return;
+      if (k !== i && there) active = k;
+    }
+    if (all) parts[i].say.value = "";
+    later();
+  }
+  /** One thing said to side `i` that is no move: a button, another manner, a change to the sound, or what to put on. True where it was understood. */
+  async function one(i, words, late) {
+    const el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     // a button said instead of pressed: "stop", "from the beginning", "I love this"
-    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; parts[i].say.value = ""; };
+    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; return true; };
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); return done(); }
-    if (button === "again") { B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
+    if (button === "again") { B.forwards(i); B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
+    if (button === "undo" && moved[i]) { const back = moved[i]; moved[i] = null; back(); return done(); }
     if ((button === "back" || (button === "undo" && !touched[i])) && undone[i]?.()) { undone[0] = undone[1] = null; return done(); }
     if (button === "back") return done(t("There is nothing to take back."));
     if (about(button, B.side(i).track, parts[i].say) && button !== "never") return done();
@@ -160,17 +215,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (anew) {
       const o = other(i), to = loaded && B.state(i).playing && !B.state(o).playing ? o : i;
       bring(i, to, anew);
-      parts[i].say.value = "";
       const title = `${cut(anew.title)}, ${anew.performer}`;
-      if (to !== i) el.textContent = to ? t("On the right: {title}.", { title }) : t("On the left: {title}.", { title });
-      return;
+      return done(to === i ? "" : to ? t("On the right: {title}.", { title }) : t("On the left: {title}.", { title }));
     }
     // "the original", said of a version: the recording it was made from, which may still be on the other side
     const of = loaded ? B.side(i).track.of : null;
     if (of && r.change?.reset && /origin/i.test(words)) {
-      parts[i].say.value = "";
       if (B.side(other(i)).track?.id === of.id) B.go("blend", other(i)); else bring(i, i, of);
-      return;
+      return done();
     }
     // What was understood is done at once. Only when nothing was, or hardly anything, a model reads it on the web, in any
     // language, into the same two things; and nobody waits for it longer than a moment.
@@ -185,39 +237,64 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         clearTimeout(stop);
         if (a?.find || a?.change) read.set(key, a);
       }
-      if (mine !== askedNow || signal.aborted) return;
+      if (late()) return false;
       const a = read.get(key);
       if (a?.change) r = { change: a.change };
       else if (a?.find) r = { find: { words, wish: { must: {}, feel: {}, not: [], like: [], unknown: [], ...a.find }, ...(a.find.beat === undefined ? {} : { beat: a.find.beat }) } };
     }
     if (r.change) {
-      if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return; }
+      if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return false; }
       await B.change(i, r.change);
-      touched[i] = !r.change.reset;
-      el.textContent = told(r.change);
-      parts[i].say.value = "";
-    } else if (r.find) {
+      touched[i] = !r.change.reset; moved[i] = null;
+      return done(told(i, r.change));
+    }
+    if (r.find) {
       // While this record plays, a piece that is asked for goes on the other one; only "something else" takes this one off.
       // Where both are on, "what goes with it?" is for the one that is heard less.
       const o = other(i), full = !!B.side(o).track, { where } = r.find;
       const to = !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
       const list = pick.answer(to, r.find);
-      if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return; }
+      if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return false; }
       pick.paint(to);
       const x = list[0], why = pick.why(to, x);
       bring(i, to, x);
       nextOf(to, list.slice(1));
-      parts[i].say.value = "";
       if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
       const { absent } = r.find.wish || {}; // "jazz": what is put on is only the nearest to it
       parts[to].did.textContent = [absent ? t("There is no {what} here yet. This comes nearest.", { what: notHere(absent) }) : "", why ? t("{title}: {why}.", { title: x.title, why }) : absent ? "" : x.title].filter(Boolean).join(" ");
-    } else el.textContent = loaded ? t("Try: under water, slower, add a house beat, as a tango. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
+      return true;
+    }
+    el.textContent = loaded ? t("Try: loop this, build it up, under water, add a house beat, as a tango. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
+    return false;
   }
   const queue = [[], []];
   function nextOf(i, list) { queue[i] = list; }
+  // ---- what can be said to a record: shown one after the other in the empty box, and all at once when somebody goes into it
+  // (each is understood in every language of the page: lib/words.test.ts)
+  const IDEAS = {
+    alone: [t("build it up"), t("loop this"), t("backwards"), t("scratch"), t("go to the best part"), t("no bass"), t("side to side"), t("add a beat"), t("mix in the next one")],
+    both: [t("build it up"), t("swap the bass"), t("loop this"), t("backwards"), t("scratch"), t("only this one"), t("no bass"), t("echo out")],
+    waits: [t("mix it in"), t("drop it in"), t("go to the best part"), t("slower"), t("as a tango")],
+  };
+  const ideas = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"];
+  let hint = 0;
+  if (!reduceMotion) { const turn = setInterval(() => { if (seen() && B.sounding()) { hint++; later(); } }, 5000); signal.addEventListener("abort", () => clearInterval(turn)); }
   sides.forEach((el, i) => {
-    on($(".sd-say", el), "submit", (e) => { e.preventDefault(); const w = parts[i].say.value.trim(); if (w) ask(i, w); });
+    const say = $(".sd-say", el), list = parts[i].ideas, shut = () => { list.hidden = true; };
+    on(say, "submit", (e) => { e.preventDefault(); const w = parts[i].say.value.trim(); if (w) ask(i, w); });
     on(parts[i].say, "input", () => { if (el.dataset.is !== "on" || choosing[i]) pick.type(i, parts[i].say.value); });
+    const offer = (e) => {
+      if (!e.target.matches("input,textarea") || e.target.value || el.dataset.is !== "on") return shut();
+      active = i;
+      list.replaceChildren(...ideas(i).map((x) => Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: x })));
+      list.hidden = false;
+    };
+    for (const type of ["focusin", "click", "input"]) on(say, type, (e) => { if (!list.contains(e.target)) offer(e); });
+    on(say, "focusout", (e) => { if (!say.contains(e.relatedTarget)) shut(); });
+    on(say, "keydown", (e) => { if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); shut(); } });
+    on(list, "pointerdown", (e) => e.preventDefault()); // the box keeps the cursor
+    on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent); });
+    on(parts[i].laid, "click", (e) => { const b = e.target.closest("[data-off]"); if (b) { laid(i)[Number(b.dataset.off)]?.[1](); later(); } });
     on($(".sd-next", el), "click", () => { const x = queue[i].shift() ?? pick.another(i); if (x) put(i, x); });
     const choose = (yes) => { choosing[i] = yes; active = i; if (yes) pick.fresh(i); shownFor = ""; paint(); if (yes) pick.paint(i); };
     on($(".sd-choose", el), "click", () => choose(true)); on($(".sd-back", el), "click", () => choose(false));
@@ -271,7 +348,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     on(el, "input", (e) => {
       const k = e.target.dataset.knob; if (!k) return;
       const v = Number(e.target.value), d = B.decks()?.[i]; if (!d) return;
-      if (k === "speed") { d.unsync(); d.setRate(1 + v * 0.16); } else B.desk().set(`${i ? "b" : "a"}.${k}`, v);
+      if (k === "speed") B.setPace(i, 1 + v * 0.16); else if (k === "level") B.setLevel(i, v); else B.desk().set(`${i ? "b" : "a"}.${k}`, v);
     });
     on(el, "dblclick", (e) => { const k = e.target.dataset?.knob; if (k) { e.target.value = k === "level" ? "1" : "0"; e.target.dispatchEvent(new Event("input", { bubbles: true })); } });
     on(el, "click", (e) => {
@@ -289,7 +366,11 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   on($("#fit-on"), "change", (e) => B.setFitting(e.target.checked));
   on(fade, "input", () => { quietPilot(); B.setFader(Number(fade.value)); });
   on($(".fade-stops", host), "click", (e) => { const b = e.target.closest("[data-x]"); if (b) { quietPilot(); B.engine().then(() => B.glide(Number(b.dataset.x))).catch(() => {}); } });
-  on($(".ways-row", host), "click", (e) => { const b = e.target.closest("[data-way]"); if (b) { quietPilot(); B.go(b.dataset.way); } });
+  on($(".ways-row", host), "click", (e) => { const b = e.target.closest("[data-way]"); if (!b) return;
+    quietPilot();
+    // with nothing on the other side it builds up where it is, and a second press calls it off
+    if (b.dataset.way !== "rise" || b.dataset.over === "1") B.go(b.dataset.way); else B.build(B.air(), B.building() ? { bars: 0 } : {});
+  });
   on($("#drum-on"), "click", () => { const b = B.beat(); B.drums(b?.playing() ? false : true); });
   on($(".drum-kinds", host), "click", (e) => { const l = $("#drum-list"); l.hidden = !l.hidden; e.currentTarget.setAttribute("aria-expanded", String(!l.hidden)); });
   on(document, "pointerdown", (e) => { if (!$("#drum-list").hidden && !e.target.closest(".drum")) { $("#drum-list").hidden = true; $(".drum-kinds", host).setAttribute("aria-expanded", "false"); } });
@@ -321,13 +402,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     const coming = [a, b].findIndex((s) => s.next);
     if (coming >= 0 && B.side(coming).part != null) return t("One moment: {style}. {n}%", { style: B.side(coming).next.performer, n: Math.round(100 * B.side(coming).part) });
     if (coming >= 0) return at >= 0 ? t("{title} is on its way, made to fit.", { title: cut(B.side(coming).next.title) }) : t("{title} is on its way.", { title: cut(B.side(coming).next.title) });
+    if (B.building()) return t("It builds up. Hold your breath…");
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
     if (going) return t("Going over to {title}.", { title: cut(B.side(going.to).track?.title || "") });
     if (B.pilot()) return t("Klangy is mixing. Touch anything and it is yours again.");
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
     const free = other(at), x = B.side(at).track;
     if (!B.side(free).track) return B.gone().length ? t("{title} has the floor. What comes next?", { title: cut(x.title) }) : free ? t("Now tap something on the right, and hear both.") : t("Now tap something on the left, and hear both.");
-    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), t("Take a record in your hand and pull it back."), t("Or say it: “add a beat”, “as a tango”.")][Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14) % 3];
+    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), t("Say “build it up”, and wait for the drop."), t("Take a record in your hand and pull it back."), t("Or say it: “add a beat”, “as a tango”.")][Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14) % 4];
     return free ? t("The right record is ready. Slide over, or choose a way to go.") : t("The left record is ready. Slide over, or choose a way to go.");
   }
   function paintFit() {
@@ -352,7 +434,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   }
   function paint() {
     if (signal.aborted) return;
-    const at = B.air(), going = B.going();
+    const at = B.air(), going = B.going(), building = B.building();
     host.dataset.on = String(active);
     sides.forEach((el, i) => {
       const s = B.side(i), st = B.state(i), x = s.track, p = parts[i], is = x && !choosing[i] ? "on" : s.next && !x ? "coming" : "empty";
@@ -381,7 +463,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       el.classList.toggle("waits", waits);
       p.pick.hidden = (is !== "empty" && !choosing[i]) || waits;
       if (is === "empty" && was !== "empty") pick.fresh(i);
-      p.say.placeholder = is === "on" ? t("slower, add a beat, as a tango…") : B.side(other(i)).track ? t("a slow beat, Satie…") : t("something dreamy, Satie…");
+      el.classList.toggle("rising", building?.deck === i);
+      paintLaid(i);
+      const can = ideas(i), n = hint + 4 * i; // the two sides show different ones
+      p.say.placeholder = is === "on" ? (n % 2 ? can[((n - 1) / 2) % can.length] : t("slower, add a beat, as a tango…")) : B.side(other(i)).track ? t("a slow beat, Satie…") : t("something dreamy, Satie…");
       if (host.classList.contains("all")) {
         const v = B.desk(), d = i ? "b" : "a";
         for (const k of ["low", "mid", "high", "level"]) { const inp = $(`[data-knob="${k}"]`, el); if (v && document.activeElement !== inp) inp.value = String(v.value(`${d}.${k}`)); }
@@ -396,7 +481,12 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     paintFit();
     const to = at < 0 ? -1 : B.state(0).playing && B.state(1).playing ? (B.fader() > 0.5 ? 0 : 1) : other(at), ready = to >= 0 && !!B.side(to).track;
     $("#ways-title").textContent = !ready ? t("Go over") : to ? t("Go over to the right") : t("Go over to the left");
-    $$("[data-way]", host).forEach((b) => { b.disabled = !ready || !!going; b.classList.toggle("now", !!going && (going.style === b.dataset.way || (b.dataset.way === "blend" && /^(bass|fade)$/.test(going.style)))); });
+    $$("[data-way]", host).forEach((b) => {
+      const { way } = b.dataset;
+      b.disabled = way === "rise" ? at < 0 || (!!going && going.style !== "join") : !ready || !!going;
+      if (way === "rise") b.dataset.over = ready ? "1" : "0";
+      b.classList.toggle("now", way === "rise" && building ? true : !!going && (going.style === way || (way === "blend" && /^(bass|fade)$/.test(going.style))));
+    });
     $(".ways", host).dataset.to = String(to);
     const b = B.beat(), live = !!b?.playing();
     $("#drum-on").setAttribute("aria-pressed", String(live)); host.classList.toggle("drums", live);
@@ -416,15 +506,26 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   const later = () => { if (painted) return; painted = true; requestAnimationFrame(() => { painted = false; paint(); }); };
   const seen = () => !view.hidden && !document.hidden;
 
-  let ticking = false, litStep = -1, slow = 0;
+  let ticking = false, litStep = -1, slow = 0, rose = null;
+  /** The moment it breaks loose: a ring flies off that record, and the light of both goes over the desk once. */
+  function burst(i) {
+    const { el } = parts[i] ?? {};
+    if (!el) return;
+    el.classList.remove("dropped"); void el.offsetWidth; el.classList.add("dropped");
+    setTimeout(() => el.classList.remove("dropped"), 1200);
+  }
   function frame() {
     if (ticking || signal.aborted || !seen()) return;
     ticking = true;
     requestAnimationFrame((now) => {
       ticking = false;
-      const going = B.going(), x = B.fader(), gains = sk.equalPower(x), often = now - slow > 200;
+      const going = B.going(), building = B.building(), x = B.fader(), gains = sk.equalPower(x), often = now - slow > 200;
       if (often) slow = now;
-      let moving = !!going;
+      let moving = !!going || !!building;
+      // it breaks loose: the one that is heard then lights up
+      if (rose && !building && B.now() > rose.at - 0.12 && B.sounding()) burst(going?.to ?? B.air());
+      rose = building;
+      const rise = building?.progress ?? 0;
       parts.forEach((p, i) => {
         const st = B.state(i), at = B.place(i);
         if (!st.loaded) { p.light.style.opacity = "0"; return; }
@@ -433,16 +534,17 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
         p.done.style.setProperty("--p", (at / st.seconds).toFixed(4));
         if (!reduceMotion || st.held) p.disc.style.transform = `rotate(${(((at / TURN) * 360) % 360).toFixed(2)}deg)`;
         p.arm.style.transform = `rotate(${st.playing || st.held ? (4 + 17 * (at / st.seconds)).toFixed(2) : -14}deg)`;
-        const heard = st.playing ? B.level(i) : 0;
+        const heard = st.playing ? B.loud(i) : 0;
         // a quiet piece lights its side as well as a loud one: measured against its own loudest moments
         p.most = Math.max(0.05, heard, (p.most || 0) * 0.9985);
         const loud = heard / p.most;
-        p.light.style.opacity = (st.playing ? (0.28 + 0.72 * (reduceMotion ? 0.4 : loud ** 1.4)) * (0.3 + 0.7 * gains[i]) : 0.12).toFixed(3);
+        p.light.style.opacity = (st.playing ? Math.min(1, (0.28 + 0.72 * (reduceMotion ? 0.4 : loud ** 1.4)) * (0.3 + 0.7 * gains[i]) + (building?.deck === i ? 0.5 * rise : 0)) : 0.12).toFixed(3);
         if (often) { p.left.textContent = `−${clock(Math.max(0, st.seconds - at))}`; p.rim.setAttribute("aria-valuenow", String(Math.round(at))); p.rim.setAttribute("aria-valuetext", t("{at} of {all}", { at: clock(at), all: clock(st.seconds) })); }
       });
       if (going || document.activeElement !== fade) fade.value = String(x);
       host.style.setProperty("--x", x.toFixed(3));
-      host.style.setProperty("--going", going ? (going.startsIn > 0 ? 0 : going.progress).toFixed(3) : "0");
+      host.style.setProperty("--going", building ? rise.toFixed(3) : going ? (going.startsIn > 0 ? 0 : going.progress).toFixed(3) : "0");
+      host.style.setProperty("--rise", rise.toFixed(3));
       const b = B.beat(), step = b?.playing() ? b.step() : -1;
       if (step !== litStep) { steps[litStep]?.classList.remove("now"); steps[step]?.classList.add("now"); litStep = step; }
       if (step >= 0) moving = true;
@@ -489,6 +591,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     if (pad) last[d] = sk.PADS[Number(pad[1]) - 1];
     if (name === "play") { if (down) press(d); return; }
     const WAYS = { toA: "blend", toB: "blend", blend: "blend", drop: "cut", echoOut: "echo", sweep: "filter", spinBack: "spin" };
+    if (name === "buildUp") { if (down) $('[data-way="rise"]', host).click(); return; }
     if (WAYS[name]) { if (down) { quietPilot(); B.go(WAYS[name], name === "toA" ? 0 : name === "toB" ? 1 : undefined); } return; }
     if (name === "auto") { if (down) B.setPilot(!B.pilot()); return; }
     if (name === "record") { if (down) B.record(!B.recording()); return; }
@@ -520,7 +623,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   on(host, "pointerdown", (e) => {
     if (!learning) return;
     const at = (s) => e.target.closest(s), d = at(".sd") ? `${at(".sd").dataset.side === "1" ? "b" : "a"}.` : "";
-    const WAYS = { blend: "blend", cut: "drop", echo: "echoOut", filter: "sweep", spin: "spinBack" };
+    const WAYS = { blend: "blend", cut: "drop", echo: "echoOut", filter: "sweep", spin: "spinBack", rise: "buildUp" };
     const control = at("[data-pad]") ? `${d}pad${sk.PADS.indexOf(at("[data-pad]").dataset.pad) + 1}` : at("[data-way]") ? WAYS[at("[data-way]").dataset.way] : at("#st-fade") ? "fader" : at(".rec") ? `${d}play` : at("[data-knob]") ? `${d}${at("[data-knob]").dataset.knob}` : at("[data-hot]") ? `${d}hot${at("[data-hot]").dataset.hot}` : at('[data-act="loop"]') ? `${d}loop` : "";
     if (!sk.isControl(control)) return;
     e.preventDefault(); e.stopPropagation();

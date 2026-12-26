@@ -8,7 +8,7 @@
 //           tempo and key; and where a finished piece goes
 //
 // Before anything is made the record already shows what one press would make. Every clip and knob is in js/timeline.js.
-window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, keyName, lexicon, odds, playlists, open, quiet, toDeck, timeline }) {
+window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, clock, keyName, lexicon, odds, playlists, open, quiet, toDeck, timeline }) {
   const host = $("#make"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -39,7 +39,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   const corner = (id, label, d, more = "") => `<button type="button" class="corner" id="${id}"${more}>${icon(d)}<span>${esc(label)}</span></button>`;
   host.innerHTML = `
     <header class="st-top"><p class="st-coach" id="mk-coach" aria-live="polite"></p>
-      <div class="st-acts"><button type="button" class="btn small quiet" id="mk-more" aria-expanded="false" aria-controls="st-pro">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div></header>
+      <div class="st-acts"><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small quiet" id="mk-more" aria-expanded="false" aria-controls="st-pro">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div></header>
 
     <section class="mk-from" aria-label="${esc(t("What it is made of"))}">
       <div class="mk-music" id="mk-music"></div>
@@ -193,6 +193,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, word, clock, key
   on(el("ask"), "submit", async (e) => {
     e.preventDefault();
     const words = box.value.trim(); if (!words) return;
+    if (ends(words)) { box.value = ""; return; }
     touched = true; el("mean").hidden = true;
     const r = await S.sentence(words, { style: plan.style, piece: plan.ids[0] });
     if (!r?.missed) box.value = ""; // what was not understood stays, to be put another way

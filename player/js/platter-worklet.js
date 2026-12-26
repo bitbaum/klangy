@@ -1,4 +1,4 @@
-// The hand on the record. While somebody holds a record, throws it back or lets it run down, its sound comes from
+// The hand on the record. While somebody holds a record, throws it back, runs it backwards or lets it run down, its sound comes from
 // here instead of from the stretcher (js/vendor/stretch.js): a small copy of the recording, one channel at half the
 // samples, read at whatever speed the record is moved, forwards or backwards, and as high or low as that makes it.
 //
@@ -7,10 +7,12 @@
 //   { hold: seconds }            a hand is on it, at this second of the recording
 //   { to: seconds }              the hand has moved it there; the record follows as a heavy thing does
 //   { go: speed, until }         let go: it runs at this speed until a moment of the clock, then the stretcher has it again
+//   { run: speed, from, was, until }  turned round: after it ran at `was` it runs by itself from there, backwards below nought, until a moment of the clock or its end
 //   { spin: seconds, from }      thrown backwards from there; it slows down and is gone after so many seconds
 //   { brake: seconds, from, speed }  the motor is switched off: it runs down and stops
 //   { stop: true }
-// It answers { at, speed } about thirty times a second while it sounds, so the page can draw the record where it is.
+// It answers { at, speed } about thirty times a second while it sounds, so the page can draw the record where it is; `end` says
+// that one that ran backwards is at its beginning.
 class Platter extends AudioWorkletProcessor {
   constructor() {
     super();
@@ -21,6 +23,7 @@ class Platter extends AudioWorkletProcessor {
       else if ("hold" in m) { this.at = this.to = m.hold; this.speed = 0; this.mode = "hold"; }
       else if ("to" in m) this.to = m.to;
       else if ("go" in m) { this.from = m.go; this.until = m.until; this.mode = "go"; }
+      else if ("run" in m) { this.at = m.from; this.speed = m.was; this.from = m.run; this.until = m.until ?? Infinity; this.mode = "run"; }
       else if ("spin" in m) { this.at = m.from; this.t0 = currentTime; this.long = m.spin; this.mode = "spin"; }
       else if ("brake" in m) { this.at = m.from; this.t0 = currentTime; this.long = m.brake; this.from = m.speed; this.mode = "brake"; }
       else if (m.stop) this.mode = "";
@@ -40,9 +43,15 @@ class Platter extends AudioWorkletProcessor {
       let want = 0, loud = 1;
       if (this.mode === "hold") want = Math.max(-14, Math.min(14, (this.to - this.at) / 0.03));
       else if (this.mode === "go") { want = this.from; if (t >= this.until) this.mode = ""; }
+      else if (this.mode === "run") {
+        want = this.from;
+        if (t >= this.until) this.mode = "";
+        else if (this.from < 0 && this.at <= 0) { this.mode = ""; this.port.postMessage({ at: 0, speed: 0, end: true }); }
+      }
       else if (this.mode === "spin") { const p = (t - this.t0) / this.long; want = p < 0.06 ? 1 - p * 110 : -5.6 * Math.pow(Math.max(0, 1 - p), 1.6); loud = Math.min(1, (1 - p) * 3); if (p >= 1) this.mode = ""; }
       else if (this.mode === "brake") { const p = (t - this.t0) / this.long; want = this.from * Math.max(0, 1 - p); if (p >= 1) this.mode = ""; }
-      this.speed += (want - this.speed) * (this.mode === "hold" ? 0.0022 : 0.004);
+      // a heavy thing that is turned round takes a moment for it, and that is heard
+      this.speed += (want - this.speed) * (this.mode === "hold" ? 0.0022 : this.mode === "run" ? 0.0004 : 0.004);
       this.at += this.speed * dt;
       // a record that stands still makes no sound, and one that is given back fades out under the stretcher
       const on = this.mode ? loud * Math.min(1, Math.abs(this.speed) * 6) : 0;

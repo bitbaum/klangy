@@ -333,6 +333,21 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     return true;
   }
 
+  /** What a DJ says of a record, and a track being made can do as well: to go round in a loop, to go on from somewhere. In beats. */
+  function handled({ do: what, long, by, at }) {
+    const p = now(), { loop } = st.state(), here = st.position();
+    const beats = (l, none) => (!l ? none : l.of === "seconds" ? (l.n * p.bpm) / 60 : l.of === "bars" ? l.n * p.metre : l.n);
+    const go = (to) => { st.seek(Math.max(0, Math.min(p.beats - 1, to))); if (!st.state().playing) void st.play(); };
+    if (what === "loop") { const n = beats(long, 4 * p.metre), from = Math.floor(here / n) * n; st.loop({ from, to: Math.min(p.beats, from + n) }); }
+    else if (what === "unloop") { if (loop) st.loop(null); }
+    else if ((what === "shorter" || what === "longer") && loop) { const n = (loop.to - loop.from) * (what === "shorter" ? 0.5 : 2); st.loop({ from: loop.from, to: Math.min(p.beats, loop.from + Math.max(1, n)) }); }
+    else if (what === "ahead" || what === "behind") go(here + (what === "ahead" ? 1 : -1) * beats(by, 4 * p.metre));
+    else if (what === "place" && at !== "best") go(typeof at === "number" ? (at * p.bpm) / 60 : at === "middle" ? p.beats / 2 : at === "end" ? p.beats - 4 * p.metre : 0);
+    else return false;
+    say();
+    return true;
+  }
+
   /** "Add vocals", "let me sing": in the five languages. */
   const SINGS = /\b(vocals?|vocais|vocales|rap|sing|singen|gesang|chanter|cantar)\b/i;
   const wordsOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
@@ -343,6 +358,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (!words) return {};
     const button = p && sk.commandIn(words, LANG);
     if (button && pressed(button)) return {};
+    const move = p && sk.moveIn(words, LANG);
+    if (move && handled(move)) return {};
     // what it asks for: a piece, new music, or a change of the one that is on. "Like Satie", "for strings" is how a piece is played.
     const b = sk.readBrief(words, cat, { project: p, lang: LANG, styles: styleNames, lexicon: lexicon(words) });
     const nearest = b.absent ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
@@ -370,8 +387,17 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       if (await restyle(to, anySeed())) say(doneSay([{ what: "style", style: to }]));
       return {};
     }
-    if (b.do === "manner") { await remix([o.piece || byId.keys().next().value], b.style, anySeed(), { fresh: true }); return {}; }
+    if (b.do === "manner") { if (await remix([o.piece || byId.keys().next().value], b.style, anySeed(), { fresh: true })) await beside(); return {}; }
     if (b.do === "change") { await carry(b.changed, words, nearest); return {}; }
+    // "normal speed" is as fast as it was made; what stands as it was made already is told so
+    if (p && b.changed && !b.changed.did.length && !b.changed.unknown.length) {
+      const { bpm } = hist.past[0] ?? p, { touch } = sk.readTouch(words, sk.saidIn(sk.langOf(words, LANG)).touches);
+      if (touch.rate !== 1 || bpm === p.bpm) { say(t("That is how it is already.")); return {}; }
+      await commit({ ...p, bpm }); say(doneSay([{ what: "tempo", bpm }]));
+      return {};
+    }
+    // "build it up" of what has no beat that could drop
+    if (move?.do === "build") { say(t("Nothing in it could drop yet. Say “add a beat” first.")); return { missed: true }; }
     // a voice is not made here, it is yours
     if (p && SINGS.test(words) && navigator.mediaDevices?.getUserMedia) { say(t("Press “Record my voice” and sing over it.")); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
