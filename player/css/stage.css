@@ -94,7 +94,7 @@
 @container (max-width: 21.5rem) { .p8 { padding-inline: 0.1rem; font-size: 0.74rem; letter-spacing: -0.015em; } }
 @container (min-width: 23.5rem) { .p8 { gap: 0.4rem; font-size: 0.86rem; } .p8 .ic { width: 1.6rem; height: 1.6rem; } }
 @container (min-width: 32rem) { .p8 { gap: 0.6rem; font-size: 0.95rem; } .p8 .ic { width: 2.1rem; height: 2.1rem; } }
-.p8 kbd { position: absolute; top: 0.3rem; right: 0.4rem; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--ink-2); }
+:is(.p8, .way) kbd { position: absolute; top: 0.3rem; right: 0.4rem; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--ink-2); }
 .p8:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.09); }
 .p8:active:not(:disabled) { scale: 0.95; }
 .p8[aria-pressed="true"] { background: linear-gradient(135deg, var(--c1), var(--c2)); border-color: transparent; color: var(--on-colour); font-weight: 600; }
@@ -349,7 +349,7 @@
   .stage[data-on="0"] .turns [data-turn="0"], .stage[data-on="1"] .turns [data-turn="1"] { background: var(--color-surface-raised); color: var(--color-text); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
   .sd > .p8s { grid-row: 7; }
   .p8 { min-height: 3.3rem; font-size: 0.75rem; }
-  .p8 kbd { display: none; }
+  :is(.p8, .way) kbd { display: none; }
   .sd > .sd-much { grid-row: 8; }
   .sd > .sd-say { grid-row: 9; order: 0; }
   .sd > .sd-now { grid-row: 10; margin: 0; }
@@ -372,12 +372,13 @@
 
 /* ---- a phone on its side is two records and a hand on each: no words but the names, everything at once, the rest below */
 @media (max-height: 500px) and (min-width: 560px) {
-  .stage { --gap: 0.6rem; height: auto; min-height: 100%; grid-template: none / minmax(0, 1fr) minmax(9.5rem, 0.8fr) minmax(0, 1fr); align-content: start; gap: 0.35rem 0.8rem; padding: 0.3rem 0.8rem 1rem; }
+  /* the last row takes what the middle needs more than the sides: a box and what was said into it stay together */
+  .stage { --gap: 0.6rem; height: auto; min-height: 100%; grid-template: repeat(10, auto) 1fr / minmax(0, 1fr) minmax(9.5rem, 0.8fr) minmax(0, 1fr); align-content: start; gap: 0.35rem 0.8rem; padding: 0.3rem 0.8rem 1rem; }
   .st-top { grid-row: 1; min-height: 2.75rem; flex-wrap: nowrap; }
   .st-coach { font-size: 1.15rem; line-height: 1.15; }
   .sd, .mid { display: contents; }
   .sd { container-type: normal; }
-  .sd-light, .sd-wait, .p8 kbd, .way span { display: none; }
+  .sd-light, .sd-wait, .p8 kbd, .way :is(span, kbd) { display: none; }
   .rec { grid-row: 2 / span 3; width: min(100%, calc(100svh - 13.3rem)); min-height: 0; max-height: none; justify-self: center; align-self: center; }
   .rec-play { width: 2.75rem; }
   .corner { min-width: 2.75rem; min-height: 2.75rem; }
@@ -408,11 +409,11 @@
   .fade { grid-row: 3; align-self: center; }
   .drum { grid-row: 4 / span 3; align-self: center; }
   .drum-disc { width: 3.4rem; }
-  .fitbox { grid-row: 8 / span 2; }
-  .wires { grid-row: 10; }
+  .fitbox { grid-row: 8 / span 4; }
+  .wires { grid-row: 12; }
   .turns, .stage .st-all-below { display: none !important; }
 }
-@media (hover: none) and (pointer: coarse) { .p8 kbd { display: none; } .pk-go { opacity: 1; } .sd-notes .btn { min-height: 2.75rem; } .stage :is(.sd-on, .sd-ideas) .chip { min-height: 2.6rem; } }
+@media (hover: none) and (pointer: coarse) { :is(.p8, .way) kbd { display: none; } .pk-go { opacity: 1; } .sd-notes .btn { min-height: 2.75rem; } .stage :is(.sd-on, .sd-ideas) .chip { min-height: 2.6rem; } }
 @media (prefers-reduced-motion: reduce) { .sd-light, .rec-arm, .p8, .way, .pk .cover { transition: none; } .sd.loading .rec-rim .rim-all, .rising .rec-plate, .dropped :is(.rec-ring, .sd-light) { animation: none; } .rising .rec-ring { scale: 1; } }
 
 /* help hangs from its button at the top */

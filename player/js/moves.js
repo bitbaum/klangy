@@ -83,9 +83,10 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     longer(i) { deck(i).loopScale(2); return { undo: () => deck(i).loopScale(0.5) }; },
     go(i, { way = "blend", to = over(i), long }) {
       if (B.air() === to && !plays(other(to))) return { say: t("That one is on already.") };
-      const from = B.side(other(to)).track ? other(to) : to;
+      const o = other(to), from = B.side(o).track ? o : to, was = plays(to) ? B.fader() : o;
       const how = !long ? {} : long.of === "seconds" && way !== "rise" ? { seconds: long.n } : { bars: Math.max(1, Math.round(beats(from, long) / bar(from))) };
       if (B.side(to).track) B.go(way, to, how); else bring(to).then((ok) => ok && B.go(way, to, how));
+      return { undo: B.side(o).track ? () => B.glide(was) : null, both: true };
     },
     both(i) {
       const o = other(i);

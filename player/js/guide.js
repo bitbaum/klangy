@@ -22,7 +22,9 @@ onPage((signal) => {
     pad("room", t("Puts it into a huge hall.")), pad("radio", t("As if it came out of a small old radio.")), pad("chop", t("Cuts the sound open and shut in time: it gives a calm piece a pulse.")),
     pad("stutter", t("Repeats a tiny piece over and over, then plays on as if nothing had happened.")), pad("slow", t("Pulls the record down: slower and lower.")),
     ["how-much", ".sd-much", t("How much of the last thing you switched on.")],
-    ["say-it", ".sd-say", t("Say or type what should come onto this side, or what should happen to what is on it: “slower”, “add a beat”, “as a tango”. Any language.")],
+    ["ideas", ".sd-ideas", t("Things to say. Press one, and it happens.")],
+    ["say-it", ".sd-say", t("Say or type what should come onto this side, or what should happen to what is on it: “something with a beat”, “loop this”, “build it up”, “as a tango”. Any language.")],
+    ["what-you-changed", ".sd-on", t("What you have changed on this record. Press one to take it back.")],
     ["made-anew", ".pk-as", t("The same piece in another style, on a second record. Both are made of the same notes, so they go together.")],
     ["what-goes-with-it", ".pick", t("What goes with the other record, and why. Tap a piece and you hear both.")],
     ["notes", '[data-f="notes"]', t("When the notes of two pieces lie right beside each other they rub. Moving one of them a few notes up or down makes nearly any two agree.")],
@@ -35,6 +37,8 @@ onPage((signal) => {
     ["echo-out", '[data-way="echo"]', t("Leaves the old one in its own echo.")],
     ["sweep", '[data-way="filter"]', t("The old one thins out to nothing while the new one opens up.")],
     ["spin-back", '[data-way="spin"]', t("Throws the old record backwards; the new one drops on the next bar.")],
+    ["build-up", '[data-way="rise"]', t("Thinner and higher, shorter and shorter loops, one beat of silence, and the new one drops. With one record on, that one drops.")],
+    ["when-it-ends", ".ends", t("The music stops by itself then. Press to let it play on.")],
     ["drums", ".drum", t("Drums and a bass under what plays, in its tempo and its key. Press the small record to hear them.")],
     ["mix-by-itself", "#st-pilot", t("Klangy chooses the next piece, makes it fit and goes over, again and again, until you touch something.")],
     ["record-it", "#st-tape", t("Records what you hear into a file you can keep.")],
@@ -69,6 +73,7 @@ onPage((signal) => {
     ["record-what-i-play", "#mk-tape", t("What you play from now on is kept in the piece, in time.")],
     ["record-my-voice", "#mk-sing", t("Sing or speak over it, and your voice becomes a part.")],
     ["plug-in-a-keyboard", "#mk-midi", t("A music keyboard or drum pads on a cable. Every key lands on a note that fits.")],
+    ["when-it-ends", ".ends", t("The music stops by itself then. Press to let it play on.")],
     ["save", "#mk-save", t("A file in the best quality (WAV), for any player and any music program.")],
     ["share", "#mk-share", t("A link. Whoever opens it hears this piece and can change it.")],
     ["into-the-mix", "#mk-mix", t("Puts the finished piece on a record in Mix.")],
@@ -97,7 +102,8 @@ onPage((signal) => {
   }
   function explain(node, after) {
     if (!kept.tips) return;
-    const found = helpFor(node);
+    // whoever writes in a box on a side has ideas over it, and needs the room
+    const found = node.closest(".sd-say:focus-within") ? null : helpFor(node);
     if (!found) return hideTip();
     if (found[1] === tipFor) return;
     hideTip(); tipFor = found[1];

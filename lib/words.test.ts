@@ -4,11 +4,17 @@ import {
   bare,
   commandIn,
   defineCatalogue,
+  endingIn,
   isEmptyWish,
   langOf,
   lexiconFor,
   makeSet,
+  moveIn,
+  readSay,
+  readVersion,
   readWish,
+  saidIn,
+  stepsIn,
   withSound,
 } from "@bitbaum/soundkit";
 import { describe, expect, it } from "vitest";
@@ -23,9 +29,9 @@ const read = (file: string) => readFileSync(new URL(`../player/${file}`, import.
 const json = <T>(file: string) => JSON.parse(read(file)) as T;
 
 const page = read("js/music-page.js");
-const listed = (name: string, end: string) => {
-  const at = page.indexOf(`const ${name} = `);
-  const block = page.slice(at, page.indexOf(end, at));
+const listed = (name: string, end: string, script = page) => {
+  const at = script.indexOf(`const ${name} = `);
+  const block = script.slice(at, script.indexOf(end, at));
   return [...new Set([...block.matchAll(/\bt\("([^"]+)"\)/g)].map((m) => m[1] as string))];
 };
 const offered = listed("HOURS", "};");
@@ -34,6 +40,16 @@ const examples = listed("EXAMPLES", "];");
 const makes = listed("MAKES", "];");
 /** Shown between them while something plays, and said about it. */
 const during = listed("DURING", "];");
+/** Offered over the box under a record in Mix. */
+const ideas = listed("IDEAS", "};", read("js/stage.js"));
+/** Other texts of Mix and Make that quote what one could say. */
+const QUOTES = [
+  "Or say it: “add a beat”, “as a tango”.",
+  "Say “build it up”, and wait for the drop.",
+  "Nothing in it could drop yet. Say “add a beat” first.",
+  "A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.",
+  "Say or type what should come onto this side, or what should happen to what is on it: “something with a beat”, “loop this”, “build it up”, “as a tango”. Any language.",
+];
 
 const cat = withSound(
   defineCatalogue(json("data/music.json")),
@@ -54,6 +70,9 @@ it("the page has words to press and examples", () => {
   expect(examples.length).toBeGreaterThan(3);
   expect(makes.length).toBeGreaterThan(0);
   expect(during.length).toBeGreaterThan(0);
+  expect(ideas.length).toBeGreaterThan(10);
+  const texts = Object.values(english);
+  expect(QUOTES.filter((x) => !texts.includes(x))).toEqual([]);
 });
 
 describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
@@ -81,8 +100,41 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
   });
 
   it.each(during)("takes “%s” for something about what plays", (text) => {
-    const said = commandIn(say(text), code) ?? aimOf(say(text), cat, { lang: code, loaded: true });
-    expect(["add", "what"], say(text)).toContain(said);
+    const words = say(text);
+    const done = endingIn(words, code) !== null || moveIn(words, code) !== null;
+    const said = commandIn(words, code) ?? aimOf(words, cat, { lang: code, loaded: true });
+    expect(done || said === "add" || said === "what", words).toBe(true);
+  });
+
+  /** What is done to a record in Mix when somebody says so, as js/stage.js goes about it. */
+  const does = (words: string, page_: string) =>
+    stepsIn(words, page_).map((step) => {
+      if (step.move) return step.move;
+      const version = readVersion(step.words, cat, { lang: page_, loaded: true });
+      if (version) return { style: version.style };
+      const lang = langOf(step.words, page_);
+      const { change, find, unknown } = readSay(step.words, cat, {
+        ...saidIn(lang),
+        lang,
+        loaded: true,
+      });
+      return { change, find: !!find, unknown };
+    });
+
+  it.each(ideas)("does in Mix what “%s” says", (text) => {
+    const done = does(say(text), code);
+    expect(done, say(text)).toEqual(does(text, "en"));
+    expect(
+      done.some((x) => "unknown" in x && x.unknown.length),
+      say(text),
+    ).toBe(false);
+  });
+
+  it.each(QUOTES)("understands what is quoted in “%s”", (text) => {
+    const quoted = [...say(text).matchAll(/[“„«]\s*(.+?)\s*[”“»]/gu)].map((m) => m[1] as string);
+    expect(quoted.length).toBe((text.match(/“/g) ?? []).length);
+    for (const words of quoted)
+      for (const x of does(words, code)) if ("unknown" in x) expect(x.unknown, words).toEqual([]);
   });
 
   it.each(offered)("means by “%s” what it means in English", (text) => {

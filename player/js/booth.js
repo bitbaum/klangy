@@ -540,9 +540,41 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   /** What was said about one record is not said about the next: the knobs that words turned go back. One that a hand turned stays where the hand left it. */
   function unsaid(i) { for (const c of side[i].said) if (c === "level") setLoudness(i, 1); else E.desk.set(knob(i, c), 0); side[i].said.clear(); }
-  /** A change said in words, or read by a model, on one side. */
+  /** All about the sound of side `i` that words can change, and what keeps the beat: how it is now, and how it is set. */
+  function sound(i) {
+    const { desk, decks, beat } = E, s = side[i], o = other(i), beside = side[o].track;
+    const all = {
+      level: [loudness(i), (v) => setLoudness(i, v)],
+      notes: [st(i).transpose, (v) => decks[i].setTranspose(v)],
+      lent: [s.lent, (v) => { s.lent = v; }],
+      fit: [fit, (v) => { fit = v; }],
+      // two in step have one speed, the one of the record that leads
+      rate: [st(i).rate, (v) => { const l = st(i).synced ? o : i; decks[l].setRate((st(l).rate * v) / st(i).rate); }],
+      pace: [s.pace, (v) => { s.pace = v; }],
+      theirs: [side[o].pace, (v) => { if (side[o].track === beside) side[o].pace = v; }],
+      beat: [JSON.stringify([beat.playing(), beat.groove(), beat.bass(), beat.bpm()]), (v) => {
+        const [on, groove, bass, bpm] = JSON.parse(v);
+        if (!on) beat.stop();
+        beat.setGroove(groove); beat.setBass(bass); beat.setBpm(bpm);
+        if (on) beat.start();
+      }],
+    };
+    for (const c of ["low", "mid", "high", "filter", "echo", "space", "drive", ...sk.MOTIONS]) all[c] = [desk.value(knob(i, c)), (v) => desk.set(knob(i, c), v)];
+    for (const p of sk.PADS) all[`pad ${p}`] = [desk.pads.stays(i, p) ? desk.pads.on(i)[p] : 0, (v) => desk.pads.set(i, p, v)];
+    return all;
+  }
+  /** Called before something is changed on side `i`. What it gives, called after, says how just this is taken back, or null where nothing changed. */
+  function since(i) {
+    if (!E) return () => null;
+    const x = side[i].track, was = sound(i);
+    return () => {
+      const is = sound(i), changed = Object.keys(was).filter((k) => was[k][0] !== is[k][0]);
+      return changed.length ? () => { if (side[i].track !== x) return; for (const k of changed) was[k][1](was[k][0]); keepTime(); tell(); tell("beat"); } : null;
+    };
+  }
+  /** A change said in words, or read by a model, on one side. Gives how it is taken back. */
   async function change(i, { level, ...touch }) {
-    const e = await engine();
+    const e = await engine(), undo = since(i);
     if (touch.reset) setLoudness(i, 1);
     if (level) setLoudness(i, Math.max(0.1, loudness(i) + level));
     const stood = KNOBS.map((c) => e.desk.value(knob(i, c)));
@@ -557,6 +589,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     if (touch.reset) { side[i].lent = 0; refit(); } // as it was, but still beside the other one
     keepTime();
     tell("beat");
+    return undo();
   }
 
   // ---- by itself: Klangy chooses the next one, makes it fit and goes over, until somebody takes it back
@@ -689,7 +722,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     desk: () => E?.desk ?? null, decks: () => E?.decks ?? null,
     move(m) { engine().then((e) => { if ("down" in m && m.down) quietOthers(); e.desk.move(m); }).catch(() => {}); },
     // drums, words, by itself, kept
-    beat: () => E?.beat ?? null, drums, change, keepTime,
+    beat: () => E?.beat ?? null, drums, change, since, keepTime,
     pilot: () => pilot.on, setPilot,
     record, recording: () => taking, now: () => E?.now() ?? 0,
   };
