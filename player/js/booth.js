@@ -50,7 +50,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
         return sk.webStrip(ctx, both, out);
       });
       const decks = nodes.map((n) => sk.createDeck({ stretch: n, now, ahead, onChange: () => tell() }));
-      const desk = sk.createDesk({ decks, strips, now, onChange: () => tell(), onOver, onSpin, onRise });
+      const desk = sk.createDesk({ decks, strips, now, onChange: () => tell(), onOver, onSpin, onRise, onApart });
       const beat = sk.createBeat({ ctx, to: safe, duck: music.gain });
       beat.subscribe((e) => tell(e === "step" ? "step" : "beat"));
       E = { ctx, nodes, decks, desk, beat, safe, loud, eyes, platters, ahead, now, into, riser: sk.createRiser(ctx, safe) };
@@ -94,17 +94,28 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     fetched.add(x.id);
     fetch(urlOf(x), { priority: "low", signal }).then((r) => r.blob()).catch(() => fetched.delete(x.id));
   }
-  // somebody's own file is measured on their own device, away from the page so that nothing stutters
-  let ear = null, asks = 0;
-  const asked = new Map();
-  function listen(mono, rate, told) {
-    if (!ear) {
-      ear = new Worker(new URL("js/studio-worker.js", document.baseURI), { type: "module" });
-      ear.onmessage = ({ data }) => { asked.get(data.n)?.(data.error ? null : data.out ?? true); asked.delete(data.n); };
-      signal.addEventListener("abort", () => ear.terminate());
-    }
-    const ask = (m, move = []) => new Promise((ok) => { const n = ++asks; asked.set(n, ok); ear.postMessage({ n, id: "mine", ...m }, move); });
-    return ask({ job: "source", channels: [mono], rate }, [mono.buffer]).then(() => ask({ job: "hear", beside: true, told })).then((h) => { ask({ job: "forget" }); return h; });
+  /** Heavy arithmetic, away from the page so that nothing on it stutters. Gives how something is asked of it; null is the answer where it could not. */
+  function helper(file) {
+    let thread = null, n = 0;
+    const waits = new Map(), answer = (k, out) => { waits.get(k)?.(out); waits.delete(k); };
+    return (m, move = []) => {
+      if (!thread) {
+        thread = new Worker(new URL(file, document.baseURI), { type: "module" });
+        thread.onmessage = ({ data }) => answer(data.n, data.error ? null : data.out ?? true);
+        thread.onerror = () => { for (const k of waits.keys()) answer(k, null); };
+        signal.addEventListener("abort", () => thread.terminate());
+      }
+      return new Promise((ok) => { waits.set(++n, ok); thread.postMessage({ ...m, n }, move); });
+    };
+  }
+  const ear = helper("js/studio-worker.js"), splitter = helper("js/apart-worker.js");
+  /** What is heard in somebody's own file: worked out on their own device. */
+  async function listen(mono, rate, told) {
+    const ask = (m, move) => ear({ id: "mine", ...m }, move);
+    await ask({ job: "source", channels: [mono], rate }, [mono.buffer]);
+    const h = await ask({ job: "hear", beside: true, told });
+    ask({ job: "forget" });
+    return h;
   }
   /** What the catalogue says of its own pieces, for a file it does not know. */
   function soundOf(h, wave) {
@@ -134,6 +145,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
         return { small, from };
       },
       peaks: () => loud.map((v) => v / top),
+      there: () => there,
       whole: () => there >= all - rate / 5,
       half: all >> 1,
       hear: () => listen(ears.slice(0, Math.floor(there / by)), rate / by, told),
@@ -153,23 +165,26 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       // what was made here knows its own tempo (`told`)
       const { rate, seconds } = first, sketch = sketchOf(rate, seconds, !known, x.told), { small } = sketch.take(first.channels), hand2 = new Int16Array(sketch.half);
       hand2.set(small);
-      const learnt = (h) => {
-        if (!h || signal.aborted) return null;
+      const soundFrom = (h) => {
         const pk = sketch.peaks(), w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * pk.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * pk.length / 96)); let q = 0; for (let j = a; j < z; j++) q += pk[j]; return q / (z - a); }), most = Math.max(...w) || 1;
-        return Object.assign(x, { heard: h, seconds: h.seconds, sound: soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join("")) }).heard;
+        return soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join(""));
       };
+      const learnt = (h) => (h && !signal.aborted ? Object.assign(x, { heard: h, seconds: h.seconds, sound: soundFrom(h) }).heard : null);
       const grows = !sketch.whole(), listening = known ? null : sketch.hear();
       // beside one that plays it is to come in on the beat, so it is listened to first
       const heard = known ?? (grows || st(other(i)).playing ? await listening : null);
       if (listening && heard && !grows) learnt(heard);
+      // its beginning is enough to say what goes with it; the rest is heard when it is there
+      if (listening && heard && grows) x.sound ??= soundFrom({ ...heard, seconds });
       if (mine !== s.turn) return false;
       e.decks[i].unload(); hand[i].on = null;
-      s.holds = mine; // from here on nothing more of the one before comes in
+      s.holds = mine; s.there = 0; // from here on nothing more of the one before comes in
       await e.nodes[i].dropBuffers();
       await e.nodes[i].addBuffers(first.channels, first.channels.map((c) => c.buffer));
       e.platters[i].port.postMessage({ load: hand2, rate: rate / 2 }, [hand2.buffer]);
       if (mine !== s.turn) return false;
-      Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), since: 0, pace: 1, lent: 0, placed: false });
+      Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), rate, there: sketch.there(), since: 0, pace: 1, lent: 0, placed: false });
+      Object.assign(parted[i], { have: [], late: 0 });
       e.decks[i].loaded(seconds, heard && heard.beats.length > 8 ? sk.gridOf(heard) : null, { cue: 0 });
       e.desk.loaded(i, x.id); unsaid(i);
       if (grows) (async () => {
@@ -179,16 +194,17 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
           const more = sketch.take(part.channels);
           await e.nodes[i].addBuffers(part.channels, part.channels.map((c) => c.buffer));
           e.platters[i].port.postMessage({ more: more.small, at: more.from }, [more.small.buffer]);
-          s.peaks = sketch.peaks(); tell("part");
+          s.peaks = sketch.peaks(); s.there = sketch.there(); tell("part");
         }
         const h = s.holds === mine && learnt(await sketch.hear());
         // where it stands was decided when it came in: only its beats and its harmony are known better now
-        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); tell("load"); }
+        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); measure(i); tell("load"); }
       })().catch((err) => window.reportError?.(err));
       else if (listening && !heard) listening.then(learnt).then((h) => {
-        if (h && s.track === x) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); refit(); }
+        if (h && s.track === x) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); refit(); measure(i); }
         tell("load");
       });
+      else measure(i);
       tell("load");
       return true;
     } catch {
@@ -209,6 +225,66 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     tell("load");
   }
 
+  // ---- the drums in a recording and everything else in it, each as loud as somebody wants it (@bitbaum/soundkit/split). They
+  // are taken apart for what is about to be heard, a part of some three seconds after the other, as soon as a record with
+  // drums lies there, so that a press is answered at once. A device that took long over it three times running waits for the press
+  const PART = sk.SPLIT_PART, REACH = sk.SPLIT_REACH, KEPT = 24, LONG = 1000; // a good minute is kept, 13 MB; milliseconds for one part
+  const parted = [0, 1].map(() => ({ have: [], busy: false, broken: false, late: 0 }));
+  /** How loud the drums in the recording on side `i` are now, and the rest of it, 0 to 1: as a hand or a word left them, and without those it left behind to fit. */
+  const shares = (i) => E?.desk.apart(i) ?? { drums: 1, music: 1 };
+  /** Has the recording on side `i` drums that can be taken out of it? Null while nobody knows. */
+  const drumsIn = (i) => { const x = side[i].track, s = x?.sound; return x?.told?.drums ?? (s?.drums === undefined ? null : sk.hasDrums(s)); };
+  /** A stretch of the recording on side `i`, in pieces so short that the thread that makes the sound does not feel it. */
+  async function stretchOf(i, from, count) {
+    const pieces = [];
+    for (let at = 0; at < count; at += 65536) pieces.push(await E.nodes[i].partOf(from + at, Math.min(65536, count - at)));
+    return pieces;
+  }
+  const buffersOf = (pieces) => pieces.flat().map((c) => c.buffer);
+  /** The part to take apart next: of those about to be heard the nearest that is missing, or -1. */
+  function missing(i) {
+    const { have } = parted[i], { rate, there } = side[i], { seconds, loop, hot } = st(i), of = (s) => Math.floor((s * rate) / PART), at = of(place(i));
+    const near = hand[i].on?.back ? [at, at - 1, at - 2, at + 1] : [at, at + 1, ...(loop ? [of(loop.from), of(loop.from) + 1] : []), at + 2, at - 1, at + 3, ...hot.filter((h) => h != null).map(of)]; // also where one press jumps to
+    const all = there >= seconds * rate - rate / 5; // one that is still being made ends where it is
+    return near.find((p) => p >= 0 && p * PART < there && (all || (p + 1) * PART + REACH <= there) && !have.includes(p)) ?? -1;
+  }
+  async function takeApart(i) {
+    const a = parted[i], s = side[i], { holds } = s, wanted = () => Object.values(shares(i)).some((v) => v !== 1) || (a.late < 3 && drumsIn(i));
+    if (a.busy || a.broken || !s.track) return;
+    a.busy = true;
+    try {
+      for (let p; wanted() && (p = missing(i)) >= 0; ) {
+        const pieces = await stretchOf(i, p * PART - REACH, PART + 2 * REACH), t0 = performance.now(), got = await splitter({ pieces, rate: s.rate, from: REACH, to: REACH + PART }, buffersOf(pieces));
+        if (s.holds !== holds) return;
+        a.late = performance.now() - t0 > LONG ? a.late + 1 : 0;
+        if (!got) { a.broken = true; return; }
+        E.nodes[i].addDrums(p, got.drums, got.drums.map((d) => d.buffer));
+        E.platters[i].port.postMessage({ drums: got.small, from: (p * PART) / 2 }, [got.small.buffer]);
+        a.have.push(p);
+        if (a.have.length <= KEPT) continue;
+        const at = (place(i) * s.rate) / PART, far = a.have.reduce((q, k) => (Math.abs(k - at) > Math.abs(q - at) ? k : q));
+        a.have.splice(a.have.indexOf(far), 1); E.nodes[i].addDrums(far, null);
+      }
+    } finally { a.busy = false; }
+  }
+  function onApart(i, loud) {
+    E.nodes[i].setLoud(loud.drums, loud.music); E.platters[i].port.postMessage({ loud });
+    void takeApart(i);
+  }
+  /** How much of a recording is drums, where the catalogue does not say: the most that three stretches of it have, as in tools/music/analyse.mjs. */
+  async function measure(i) {
+    const s = side[i], { track: x, holds, rate, there } = s;
+    if (!x.sound || x.sound.drums !== undefined || x.told?.drums) return;
+    let most = 0;
+    for (const at of [0.25, 0.5, 0.72]) {
+      const from = Math.floor(at * there), pieces = await stretchOf(i, from, Math.min(10 * rate, there - from));
+      if (s.holds !== holds) return;
+      most = Math.max(most, (await splitter({ pieces, rate, measure: true }, buffersOf(pieces))) || 0);
+    }
+    x.sound.drums = Math.round(100 * most) / 100;
+    if (s.holds === holds) { if (fit?.to === i) refit(); tell("load"); }
+  }
+
   // ---- made to fit
   /** Lays side `i` over the other one: how it would stand there, and, unless it is to stay as recorded, what is done about it. */
   function lay(i, o = {}) {
@@ -218,7 +294,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     if ((a.track.of ?? a.track).id === (b.track.of ?? b.track).id) o = { ...o, most: 0 };
     const now = sk.fitOver(
       { heard: a.heard, at: E.decks[other(i)].positionAt(E.now() + 0.4), rate: s.rate, shift: s.transpose, sings: a.track.vocals === true },
-      { heard: b.heard, sings: b.track.vocals === true }, o);
+      { heard: b.heard, sings: b.track.vocals === true }, { ...o, apart: !!drumsIn(i) });
     fit = { to: i, now };
     if (fitting) {
       E.decks[i].setTranspose((b.lent = now.notes.semitones));
@@ -481,7 +557,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       e.desk.set("fader", gliding.from + (gliding.to - gliding.from) * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p)));
       if (p >= 1) gliding = null;
     }
-    for (const i of [0, 1]) { const s = st(i); if (s.playing && !s.loop && s.position >= s.seconds - 0.03) e.decks[i].pause(); }
+    for (const i of [0, 1]) { const s = st(i); if (s.playing && !s.loop && s.position >= s.seconds - 0.03) e.decks[i].pause(); void takeApart(i); }
     if (now - lately < 0.4) return;
     lately = now;
     const a = air(), o = a >= 0 ? other(a) : -1;
@@ -560,7 +636,11 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
         if (on) beat.start();
       }],
     };
-    for (const c of ["low", "mid", "high", "filter", "echo", "space", "drive", ...sk.MOTIONS]) all[c] = [desk.value(knob(i, c)), (v) => desk.set(knob(i, c), v)];
+    for (const c of ["low", "mid", "high", "filter", "echo", "space", "drive", ...sk.MOTIONS, "music"]) all[c] = [desk.value(knob(i, c)), (v) => desk.set(knob(i, c), v)];
+    // what was turned to fit is there again as well: to bring back the drums takes some of it off
+    const { made } = desk.state();
+    all.drums = [desk.value(knob(i, "drums")), (v) => { desk.set(knob(i, "drums"), v); desk.fit(made); }];
+    all.made = [JSON.stringify(made), () => desk.fit(made)];
     for (const p of sk.PADS) all[`pad ${p}`] = [desk.pads.stays(i, p) ? desk.pads.on(i)[p] : 0, (v) => desk.pads.set(i, p, v)];
     return all;
   }
@@ -582,9 +662,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     if (level) setLoudness(i, Math.max(0.1, loudness(i) + level));
     const stood = KNOBS.map((c) => e.desk.value(knob(i, c)));
     const x = side[i].track;
-    if (touch.beat && typeof touch.beat !== "string" && !e.beat.groove()) touch = { ...touch, beat: sk.grooveFor(x) };
     const lead = st(i).synced ? other(i) : i, was = [0, 1].map((k) => st(k).rate);
-    const both = sk.applyTouchToDeck(touch, { desk: e.desk, decks: e.decks, deck: i, beat: e.beat, piece: x });
+    const both = sk.applyTouchToDeck(touch, { desk: e.desk, decks: e.decks, deck: i, beat: e.beat, piece: x, drums: !!drumsIn(i) });
     // a new speed is kept; two in step are one to the ear, so it is for both, and stays with the one that is left
     if (both) side.forEach((s) => { s.pace *= st(lead).rate / was[lead]; });
     else if (touch.reset || st(i).rate !== was[i]) side[i].pace = st(i).synced ? 1 : st(i).rate;
@@ -704,6 +783,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     /** By how many notes somebody moved it, beyond what makes it fit; `moveBack` leaves it as it fits. */
     moved: (i) => st(i).transpose - side[i].lent, moveBack: (i) => E?.decks[i].setTranspose(side[i].lent),
     heardOf, warm, place, loud: level, level: loudness, setLevel: setLoudness,
+    drumsIn, shares, setShare: (i, part, v) => { if (E) E.desk.set(knob(i, part), v); },
     // made to fit
     fit: () => fit, fitting: () => fitting, setFitting, refit,
     // hands
@@ -715,8 +795,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       if (st(0).playing && st(1).playing) { if (st(i).synced) E.decks[i].sync(E.decks[other(i)], true); refit(); }
       tell();
     },
-    press: (i, pad) => { if (side[i].track) E.desk.pads.press(i, pad); },
-    release: (i, pad) => { if (E) E.desk.pads.release(i, pad); },
+    press: (i, pad, ago) => { if (side[i].track) E.desk.pads.press(i, pad, ago); },
+    release: (i, pad, ago) => { if (E) E.desk.pads.release(i, pad, ago); },
     setPad: (i, pad, v) => { if (E) E.desk.pads.set(i, pad, v); },
     pads: (i) => E?.desk.pads.on(i) ?? {},
     stays: (i, pad) => !!E?.desk.pads.stays(i, pad),

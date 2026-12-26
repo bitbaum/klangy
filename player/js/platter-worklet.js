@@ -10,15 +10,19 @@
 //   { run: speed, from, was, until }  turned round: after it ran at `was` it runs by itself from there, backwards below nought, until a moment of the clock or its end
 //   { spin: seconds, from }      thrown backwards from there; it slows down and is gone after so many seconds
 //   { brake: seconds, from, speed }  the motor is switched off: it runs down and stops
+//   { loud: { drums, music } }   how loud the drums in it are, and everything else in it
+//   { drums: Int16Array, from }  the drums of a part of it, as the copy itself is
 //   { stop: true }
 // It answers { at, speed } about thirty times a second while it sounds, so the page can draw the record where it is; `end` says
 // that one that ran backwards is at its beginning.
 class Platter extends AudioWorkletProcessor {
   constructor() {
     super();
-    Object.assign(this, { data: null, rate: 22050, mode: "", at: 0, to: 0, speed: 0, gain: 0, t0: 0, long: 1, from: 1, until: 0, told: 0 });
+    Object.assign(this, { data: null, beat: null, music: 1, over: 0, rate: 22050, mode: "", at: 0, to: 0, speed: 0, gain: 0, t0: 0, long: 1, from: 1, until: 0, told: 0 });
     this.port.onmessage = ({ data: m }) => {
-      if (m.load) { this.data = m.load; this.rate = m.rate; this.mode = ""; }
+      if (m.load) { this.data = m.load; this.beat = null; this.rate = m.rate; this.mode = ""; }
+      else if (m.loud) { this.music = m.loud.music; this.over = m.loud.drums - m.loud.music; }
+      else if (m.drums) { if (this.data) (this.beat ??= new Int16Array(this.data.length)).set(m.drums.subarray(0, Math.max(0, this.data.length - m.from)), m.from); }
       else if (m.more) this.data?.set(m.more, m.at);
       else if ("hold" in m) { this.at = this.to = m.hold; this.speed = 0; this.mode = "hold"; }
       else if ("to" in m) this.to = m.to;
@@ -32,7 +36,12 @@ class Platter extends AudioWorkletProcessor {
   sample(x) {
     const d = this.data, i = Math.floor(x);
     if (i < 1 || i + 2 >= d.length) return 0;
-    const f = x - i, a = d[i - 1], b = d[i], c = d[i + 1], e = d[i + 2];
+    const f = x - i;
+    let a = d[i - 1], b = d[i], c = d[i + 1], e = d[i + 2];
+    if (this.beat && (this.over || this.music !== 1)) {
+      const h = this.beat, m = this.music, o = this.over;
+      a = m * a + o * h[i - 1]; b = m * b + o * h[i]; c = m * c + o * h[i + 1]; e = m * e + o * h[i + 2];
+    }
     return (b + 0.5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - e + f * (3 * (b - c) + e - a)))) / 32768;
   }
   process(_, [out]) {

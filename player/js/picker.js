@@ -35,7 +35,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
   function why(i, x, p) {
     const laid = B.fit(), f = (laid?.to === i && B.side(i).track === x ? laid.now : null) ?? exact.get(keyOf(i, x)), n = f ? f.notes.semitones - B.state(i ? 0 : 1).transpose : p?.semitones ?? 0;
     const beat = f?.beat.is ?? p?.beat;
-    if (beat === "apart") return t("walks in another step: better after it than over it");
+    if (beat === "apart") return sk.hasDrums(x.sound) && B.fitting() ? t("walks in another step: comes in without its drums") : t("walks in another step: better after it than over it");
     const notes = f?.notes.is === "rub" ? t("the notes rub a little") : n ? t("{moved} and it fits", { moved: notesWord(n) }) : t("the notes agree");
     return [p ? brings(x, p.kind, f?.beat.rate ?? p.rate, beside(i)) : "", notes].filter(Boolean).join(" · ");
   }
@@ -145,7 +145,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
         if (turn !== looking[i] || signal.aborted || !B.side(o).heard) return;
         if (!h) continue;
         const s = B.state(o);
-        exact.set(key, sk.fitOver({ heard: B.side(o).heard, at: s.position + 1, rate: s.rate, shift: s.transpose, sings: B.side(o).track.vocals === true }, { heard: h, sings: x.vocals === true }));
+        exact.set(key, sk.fitOver({ heard: B.side(o).heard, at: s.position + 1, rate: s.rate, shift: s.transpose, sings: B.side(o).track.vocals === true }, { heard: h, sings: x.vocals === true }, { apart: sk.hasDrums(x.sound) }));
         if (exact.size > 400) exact.delete(exact.keys().next().value);
       }
       const b = $(`[data-pick="${CSS.escape(id)}"] .pk-why`, el), p = beside(i)?.sound?.notes && x.sound?.notes ? partner(i, id) : null;

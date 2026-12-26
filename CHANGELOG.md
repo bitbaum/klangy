@@ -6,6 +6,16 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Take the drums out of a record.** Press "Drums" under it and they are gone;
+  press "Music" and only the drums are left. So one record's beat runs under the
+  other one's tune, with two presses. Hold the button for a moment without them, or
+  pull it to the side for a little less. It works with 47 of the recordings, with
+  what you make yourself, and with your own files, which stay on your device.
+  {#drums-apart}
+- **Two beats that do not match go together.** The new record leaves its drums out
+  until you go over. Then the drums change hands in one stroke. {#two-beats}
+- **Say it, too.** "No drums", "only the drums", "swap the drums".
+  {#say-the-drums}
 - **Say it your way.** "Crank up the tension", "hol mich zum Refrain", "fais
   tourner ce passage": Klangy knows what you mean, even if nobody ever taught it
   that sentence. A slip of the finger does no harm, and you can ask for two things
@@ -61,6 +71,9 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **What you make in Make is on a record in moments.** It plays in Mix while the
+  end of it is still being written. Before, you waited for all of it.
+  {#into-the-mix-at-once}
 - **"Undo" takes back one thing at a time in Mix.** Before, it took back
   everything at once. {#undo-one-by-one}
 - **"A slow tango" is a tango, and slow.** Make heard only one of the two.
@@ -74,7 +87,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **A tap stays a tap.** While the computer was busy, an effect you had tapped could
+  let go again by itself. {#tap-is-a-tap}
 - **"No echo" is no echo.** In Make it only took a little of it away. {#no-echo}
+- **In Spanish on a tablet, two column names lay on each other** in "All music".
+  {#spanish-columns}
 - **It no longer does the opposite.** "Lose the drums" added some, "enough echo"
   made more of it, and "turn the bass down" put a bass line in.
   {#not-the-opposite}

@@ -532,15 +532,20 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     if (!x || sk.checkProject(x.project).length) { say(t("That link does not lead to a piece any more.")); return false; }
     return opened(x.project, { play: false, said: t("Somebody made this and sent you the link. Press play, then change anything: it becomes yours.") });
   }
-  /** Finished, as a track like any other: it can go on a record in Mix. */
-  const asTrack = () => new Promise((ok) => {
-    void long(t("Putting it on a record…"), async (told, p) => {
-      const b = await render(p, told);
-      st.pause();
-      const [a, two] = madeFrom(p) || [];
-      ok({ id: `made-${id}-${hist.past.length}`, ...(a && !two && byId.has(a) ? { of: byId.get(a), style: p.style } : {}), title: p.name, credits: p.credits, composer: t("Made here"), seconds: b.duration, key: p.key, told: { bpm: p.bpm, metre: p.metre }, era: "Contemporary", mood: "Deep", genres: ["Electronic"], region: "Anywhere", vibes: p.feeling ? [p.feeling] : byId.get(p.from)?.vibes || [], vocals: false, mine: true, file: new Blob([sk.toWav(b)], { type: "audio/" + "wav" }) });
-    }).then(() => ok(null));
-  });
+  /** What a record made here says of itself. A kit in it is drums for certain; without one its recording may still have some. */
+  const tells = (p) => ({ credits: p.credits, key: p.key, told: { bpm: p.bpm, metre: p.metre, ...(p.tracks.some((x) => x.kit && x.clips.length) ? { drums: true } : {}) } });
+  /** What is open here, as a track like any other: on a record in Mix it is heard after a moment, while the rest of it is written. */
+  function asTrack() {
+    const p = now(); if (!p) return null;
+    st.pause();
+    const [a, two] = madeFrom(p) || [], sounds = (told) => sk.soundsFor(p, makes, told);
+    return {
+      id: `made-${id}-${hist.past.length}`, ...(a && !two && byId.has(a) ? { of: byId.get(a), style: p.style } : {}), title: p.name, ...tells(p), composer: t("Made here"), seconds: sk.projectSeconds(p), era: "Contemporary", mood: "Deep", genres: ["Electronic"], region: "Anywhere", vibes: p.feeling ? [p.feeling] : byId.get(p.from)?.vibes || [], vocals: false, mine: true,
+      async *parts(told = () => {}) { yield* sk.renderAlong(p, await sounds((n, all) => told((0.35 * n) / all)), { progress: (n) => told(0.35 + 0.6 * n) }); },
+      /** All of it at once, for whoever makes something new from it. */
+      file: { arrayBuffer: async () => new Blob([sk.toWav(await sk.renderProject(p, await sounds()))]).arrayBuffer() },
+    };
+  }
 
   // ---- a version for Mix: the same piece in another manner, made while something plays, away from what is open here
   const guests = new WeakMap(); // somebody's own file that is on a record: read for this, kept nowhere
@@ -575,7 +580,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
         const c = also ? sk.changeByWords(p, also, LANG, cat.tracks) : null;
         if (c?.did.length) p = c.again ? sk.retaken(c.project, c.again.roles, c.again.take, make) : c.project;
         const sounds = await sk.soundsFor(p, makes, (n, all) => told(0.1 + (0.35 * n) / all));
-        Object.assign(this, { credits: p.credits, key: p.key, told: { bpm: p.bpm, metre: p.metre } });
+        Object.assign(this, tells(p));
         yield* sk.renderAlong(p, sounds, { progress: (n) => told(0.45 + 0.5 * n) });
       },
     };

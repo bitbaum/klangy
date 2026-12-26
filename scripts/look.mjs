@@ -437,7 +437,7 @@ function wordsInSight() {
     }
     solid.remove();
     // partly under something else, and so in its shadow
-    if (points.length < 12 || points.length < asked * 0.75) continue;
+    if (points.length < 12 || points.length < asked * 0.9) continue;
     const words = node.data.replace(/\s+/g, " ").trim().slice(0, 32);
     found.push({ words, color, strength, need: large ? 3 : 4.5, points });
   }

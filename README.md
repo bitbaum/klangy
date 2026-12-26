@@ -9,7 +9,8 @@ Say what you feel and hear it. A music app for the web, at
 - **All music.** One table to sort and filter, a page for every piece and
   person, playlists to drag, rename, undo and bring into the best order.
 - **Mix.** Two records to touch. Put one on and it says what goes with it and
-  why; the second is made to fit. Pads, a sentence under each record, a keyboard,
+  why; the second is made to fit. Take the drums out of one and the music out of the
+  other. Pads, a sentence under each record, a keyboard,
   a controller, or it mixes by itself.
 - **Make.** "Moonlight as deep house" is a finished track, seen as a record: press
   a ring and a drum or a note is there, say what should change, put a second

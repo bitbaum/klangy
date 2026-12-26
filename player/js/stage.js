@@ -4,6 +4,8 @@
 // DJ does with two hands is done by js/moves.js.
 //
 //   a record    take it in the hand and scratch; press it to stop and start; its rim is the whole piece, press there to go there
+//   drums, music  what is in the recording, apart: tap and it is gone, or back, hold and it is so for as long, pull it to the
+//               side and there is less of it. A piece without drums gets some there
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
@@ -34,8 +36,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     rise: [t("Build up"), "M3.5 18.5h17V5.5zM8.5 18.5v-3.8M13 18.5v-7.3M17 18.5V8.3"],
   };
   const MORE = [["speed", t("Speed")], ["low", t("Low notes")], ["mid", t("Middle")], ["high", t("High notes")], ["level", t("Loudness")]];
+  // what is in a recording: what it is called, its sign, the control that takes it out
+  const IN_IT = {
+    drums: [t("Drums"), "M4 8c0-1.9 3.6-3.4 8-3.4S20 6.1 20 8s-3.6 3.4-8 3.4S4 9.9 4 8zM4 8v7.5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5V8", "cutDrums"],
+    music: [t("Music"), "M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z", "cutMusic"],
+  };
   const spoken = (label, i) => esc(i ? t("{what}, right record", { what: label }) : t("{what}, left record", { what: label }));
   const padHtml = (i) => sk.PADS.map((p, n) => `<button type="button" class="p8" data-pad="${p}" aria-pressed="false" aria-label="${spoken(PAD[p][0], i)}">${icon(PAD[p][1])}<span>${esc(PAD[p][0])}</span><kbd data-key="${i ? "b" : "a"}.pad${n + 1}"></kbd></button>`).join("");
+  const inItHtml = (i) => Object.entries(IN_IT).map(([part, [label, d, key]]) => `<button type="button" class="ap" data-part="${part}" aria-pressed="true" aria-label="${spoken(label, i)}">${icon(d)}<span>${esc(label)}</span><kbd data-key="${i ? "b" : "a"}.${key}"></kbd></button>`).join("");
   const hotHtml = (n) => `<button type="button" class="btn small" data-hot="${n}" aria-pressed="false">${n}</button>`;
   const moreHtml = (i) => `<div class="sd-more">${MORE.map(([c, label]) => `<label><span>${esc(label)}</span><input type="range" data-knob="${c}" min="${c === "level" ? 0 : -1}" max="1" step="0.01" value="${c === "level" ? 1 : 0}" aria-label="${spoken(label, i)}"></label>`).join("")}
       <div class="sd-notes"><span>${esc(t("Notes"))}</span><div><button type="button" class="btn small" data-act="lower" aria-label="${spoken(t("A note down"), i)}">−</button><output class="sd-moved"></output><button type="button" class="btn small" data-act="higher" aria-label="${spoken(t("A note up"), i)}">+</button></div></div>
@@ -56,6 +64,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
         <button type="button" class="corner sd-choose">${icon("M5 7h14M5 12h14M5 17h9")}<span>${esc(t("Choose"))}</span></button>
         <button type="button" class="corner sd-next">${icon("M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5")}<span>${esc(t("Another"))}</span></button>
       </div>
+      <div class="aps" role="group" aria-label="${spoken(t("What is in it"), i)}">${inItHtml(i)}</div>
       <div class="p8s" role="group" aria-label="${spoken(t("What to do to the sound"), i)}">${padHtml(i)}</div>
       <label class="sd-much" hidden><span></span><input type="range" min="0.05" max="1" step="0.01" value="0.6"></label>
       ${moreHtml(i)}
@@ -124,11 +133,11 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
    * already (`were`: the pads before) is told with how far it goes now.
    */
   function told(i, touch, { drummed = true, were = {} } = {}) {
-    const out = [], theirs = !drummed && B.beats(i) && (touch.beat === false || touch.drums < 0);
-    if ((touch.drums > 0 || touch.pump > 0) && !drummed) touch = { ...touch, drums: undefined, beat: touch.beat ?? true }; // there were none that could be louder, or push
+    const out = [], own = !!B.drumsIn(i), none = !drummed && !own && (touch.beat === false || touch.drums < 0);
+    if (((touch.drums > 0 && !own) || touch.pump > 0) && !drummed) touch = { ...touch, drums: undefined, beat: touch.beat ?? true }; // there were none that could be louder, or push
     if (touch.reset) out.push(t("as it was"));
-    if (theirs) touch = { ...touch, beat: undefined, drums: undefined }; else if (touch.beat === false) out.push(t("no drums"));
-    if (touch.beat) out.push(typeof touch.beat === "string" ? touch.beat : B.beat()?.groove() || t("drums"));
+    if (none) touch = { ...touch, beat: undefined, drums: undefined }; else if (touch.beat === false) out.push(t("no drums"));
+    if (touch.beat) out.push(typeof touch.beat === "string" ? touch.beat : (B.beat()?.playing() && B.beat().groove()) || t("drums"));
     if (touch.bpm) out.push(t("{n} beats a minute", { n: touch.bpm }));
     for (const [p, v] of Object.entries(touch.pads || {})) {
       const name = EFFECT[p] ?? inside(p);
@@ -138,8 +147,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     if (touch.rate) out.push(touch.rate < 1 ? t("slower") : touch.rate > 1 ? t("faster") : t("normal speed"));
     if (touch.bass !== undefined && touch.low === undefined && !touch.beat) out.push(touch.bass ? t("a bass line") : t("no bass line"));
     if (touch.level) out.push(touch.level > 0 ? t("louder") : t("quieter"));
-    if (touch.drums) out.push(!B.beat()?.playing() ? t("no drums") : touch.drums > 0 ? t("louder drums") : t("quieter drums"));
-    return [out.length && t("Done: {what}.", { what: out.join(", ") }), theirs && t("These drums are in the recording itself. “No bass” or “under water” takes some of them away.")].filter(Boolean).join(" ");
+    if (touch.drums) out.push(!own && !B.beat()?.playing() ? t("no drums") : touch.drums > 0 ? t("louder drums") : t("quieter drums"));
+    return [out.length && t("Done: {what}.", { what: out.join(", ") }), none && t("There are no drums in it.")].filter(Boolean).join(" ");
   }
   const BANDS = { low: [t("no bass"), t("less bass"), t("more bass")], mid: [t("no middle"), t("less middle"), t("more middle")], high: [t("no high notes"), t("fewer high notes"), t("more high notes")] };
   const MOVING = { swirl: t("swirling"), sway: t("side to side"), wobble: t("out of tune") };
@@ -448,15 +457,17 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
   // ---- what can be said to a record: shown one after the other in the empty box, and all at once when somebody goes into it
   // (each is understood in every language of the page: lib/words.test.ts)
   const IDEAS = {
-    alone: [t("build it up"), t("loop this"), t("backwards"), t("scratch"), t("go to the best part"), t("no bass"), t("side to side"), t("add a beat"), t("mix in the next one")],
-    both: [t("build it up"), t("swap the bass"), t("loop this"), t("backwards"), t("scratch"), t("only this one"), t("no bass"), t("echo out")],
+    alone: [t("build it up"), t("no drums"), t("loop this"), t("backwards"), t("scratch"), t("go to the best part"), t("no bass"), t("side to side"), t("add a beat"), t("mix in the next one")],
+    both: [t("swap the drums"), t("build it up"), t("swap the bass"), t("loop this"), t("backwards"), t("scratch"), t("only this one"), t("no bass"), t("echo out")],
     waits: [t("mix it in"), t("drop it in"), t("go to the best part"), t("slower"), t("as a tango")],
   };
   /** Right after a change these come first: each is about that one. */
   const AFTER = [t("a bit more"), t("less"), t("the opposite"), t("undo")];
   const fresh = (i) => !!latest[i]?.touch && B.side(latest[i].k).track === latest[i].x && Date.now() - latest[i].at < JUST_NOW;
   const ideas = (i) => [...(fresh(i) ? AFTER : []), ...offered(i)];
-  const offered = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"].map((x) => (x === t("add a beat") && B.beat()?.playing() ? t("another beat") : x));
+  // what is about drums is offered where there are some
+  const offered = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"].map((x) => (x === t("add a beat") && B.beat()?.playing() ? t("another beat") : x))
+    .filter((x) => (x !== t("no drums") || B.drumsIn(i)) && (x !== t("swap the drums") || (B.drumsIn(0) && B.drumsIn(1))));
   /** All of them at once, under the box of side `i`. */
   function offer(i) {
     parts[i].ideas.replaceChildren(...ideas(i).map((x) => Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: x })));
@@ -464,6 +475,28 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
   }
   let hint = 0;
   if (!reduceMotion) { const turn = setInterval(() => { if (seen() && B.sounding()) { hint++; later(); } }, 5000); signal.addEventListener("abort", () => clearInterval(turn)); }
+  /**
+   * Buttons in `el` that say how much there is of something, and can be pulled to the side, or moved with the arrow keys, for
+   * more or less of it. `of(button)` gives how much there is now and how that is set. What comes back says whether one is
+   * being pulled just now, so that letting go of it is not a press.
+   */
+  function pulls(i, el, of) {
+    let pull = null, on_ = false;
+    const goes = (b) => { const it = of(b); return it && { b, from: it.from, back: B.since(i), to(v) { it.set(Math.min(1, Math.max(0, v))); later(); } }; };
+    on(el, "pointerdown", (e) => { const b = e.target.closest("[data-much]"); on_ = false; pull = b && !e.button ? { ...goes(b), x: e.clientX, wide: b.offsetWidth } : null; });
+    on(el, "pointermove", (e) => {
+      if (!pull?.b || (!on_ && Math.abs(e.clientX - pull.x) < 5)) return;
+      if (!on_) { on_ = true; pull.b.setPointerCapture(e.pointerId); pull.b.classList.add("pulled"); }
+      pull.to(pull.from + (e.clientX - pull.x) / pull.wide);
+    });
+    for (const type of ["pointerup", "pointercancel"]) on(el, type, () => { if (on_ && pull) { pull.b.classList.remove("pulled"); remember(act(i, pull.back())); } pull = null; setTimeout(() => { on_ = false; }); });
+    on(el, "keydown", (e) => {
+      const by = { ArrowLeft: -0.1, ArrowRight: 0.1 }[e.key], b = by && e.target.closest("[data-much]"); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); on_ = false;
+      const it = goes(b); it?.to(it.from + by); if (it) remember(act(i, it.back()));
+    });
+    return () => on_;
+  }
   sides.forEach((el, i) => {
     const say = $(".sd-say", el), list = parts[i].ideas, shut = () => { list.hidden = true; };
     on(say, "submit", (e) => { e.preventDefault(); const w = parts[i].say.value.trim(); if (w) ask(i, w); });
@@ -479,26 +512,13 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     on(list, "pointerdown", (e) => e.preventDefault()); // the box keeps the cursor
     on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent, true); });
     // what was said is taken off at a press; pulled to the side, or with the arrow keys, there is more or less of it
-    let pull = null, pulled = false;
-    const goes = (b) => { const [, , from, set] = laid(i)[Number(b.dataset.off)] ?? []; return set && { b, from, back: B.since(i), to(x) { set(Math.min(1, Math.max(0.05, x))); later(); } }; };
+    const pulled = pulls(i, parts[i].laid, (b) => { const [, , from, set] = laid(i)[Number(b.dataset.off)] ?? []; return set && { from, set: (v) => set(Math.max(0.05, v)) }; });
     on(parts[i].laid, "click", async (e) => {
-      const b = e.target.closest("[data-off]"); if (!b || pulled) return;
+      const b = e.target.closest("[data-off]"); if (!b || pulled()) return;
       const back = B.since(i);
       await laid(i)[Number(b.dataset.off)]?.[1]();
       remember(act(i, back()));
       later();
-    });
-    on(parts[i].laid, "pointerdown", (e) => { const b = e.target.closest("[data-much]"); pulled = false; pull = b && !e.button ? { ...goes(b), x: e.clientX, wide: b.offsetWidth } : null; });
-    on(parts[i].laid, "pointermove", (e) => {
-      if (!pull?.b || (!pulled && Math.abs(e.clientX - pull.x) < 5)) return;
-      if (!pulled) { pulled = true; pull.b.setPointerCapture(e.pointerId); pull.b.classList.add("pulled"); }
-      pull.to(pull.from + (e.clientX - pull.x) / pull.wide);
-    });
-    for (const type of ["pointerup", "pointercancel"]) on(parts[i].laid, type, () => { if (pulled && pull) { pull.b.classList.remove("pulled"); remember(act(i, pull.back())); } pull = null; setTimeout(() => { pulled = false; }); });
-    on(parts[i].laid, "keydown", (e) => {
-      const by = { ArrowLeft: -0.1, ArrowRight: 0.1 }[e.key], b = by && e.target.closest("[data-much]"); if (!b) return;
-      e.preventDefault(); e.stopPropagation(); pulled = false;
-      const it = goes(b); it?.to(it.from + by); if (it) remember(act(i, it.back()));
     });
     on($(".sd-next", el), "click", () => { const x = queue[i].shift() ?? pick.another(i); if (x) put(i, x); });
     const choose = (yes) => { choosing[i] = yes; active = i; if (yes) pick.fresh(i); shownFor = ""; paint(); if (yes) pick.paint(i); };
@@ -535,6 +555,39 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
   const quietPilot = () => { if (B.pilot()) B.setPilot(false); };
   function press(i) { active = i; if (B.side(i).track) B.toggle(i); }
 
+  /** How long ago a finger did this: a busy page hears of it late, and a tap is not a hold for that. */
+  const ago = (e) => Math.max(0, performance.now() - e.timeStamp) / 1000;
+
+  // ---- the drums in a recording and the rest of it. One that has none gets some from the drums in the middle, at the same place
+  const lends = (i, part) => part === "drums" && B.drumsIn(i) === false, drumsHere = () => B.drums(!B.beat()?.playing());
+  sides.forEach((el, i) => {
+    const box = $(".aps", el), partOf = (e) => e.target.closest("[data-part]")?.dataset.part;
+    const cut = (part, down, e) => B.desk()?.move({ control: `${i ? "b" : "a"}.${IN_IT[part][2]}`, down, ago: e && ago(e) });
+    // a press works at once, as on the keyboard; when it turns out to be a pull, it goes on from how loud it was
+    let on_ = null;
+    const pulled = pulls(i, box, (b) => { const { part } = b.dataset, beat = B.beat(); return lends(i, part) ? beat && { from: beat.level(), set: beat.setLevel } : { from: on_?.was ?? B.shares(i)[part], set: (v) => { on_ = null; B.setShare(i, part, v); } }; });
+    on(box, "pointerdown", (e) => {
+      const part = partOf(e); if (!part || e.button > 0) return;
+      B.engine().catch(() => {});
+      if (lends(i, part)) return;
+      on_ = { part, was: B.shares(i)[part], back: B.since(i) };
+      cut(part, true, e);
+    });
+    const end = (e) => {
+      if (!on_) return;
+      const { part, was, back } = on_; on_ = null;
+      if (e.type === "pointercancel") B.setShare(i, part, was); else cut(part, false, e);
+      remember(act(i, back()));
+    };
+    on(document, "pointerup", end); on(document, "pointercancel", end);
+    on(box, "click", (e) => {
+      const part = partOf(e); if (!part || pulled()) return;
+      if (lends(i, part)) drumsHere();
+      else if (e.detail === 0) { const back = B.since(i); cut(part, true); cut(part, false); remember(act(i, back())); } // Enter
+    });
+    on(box, "contextmenu", (e) => e.preventDefault());
+  });
+
   // ---- the pads: with a finger, the mouse or a key; the last one touched says how much
   const last = ["", ""];
   sides.forEach((el, i) => {
@@ -542,8 +595,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     on(pads, "pointerdown", (e) => {
       const b = e.target.closest("[data-pad]"); if (!b || e.button > 0) return;
       e.preventDefault(); b.setPointerCapture(e.pointerId); active = i; last[i] = b.dataset.pad;
-      B.engine(); B.press(i, b.dataset.pad);
-      const up = () => { b.removeEventListener("pointerup", up); b.removeEventListener("pointercancel", up); B.release(i, b.dataset.pad); };
+      B.engine(); B.press(i, b.dataset.pad, ago(e));
+      const up = (ev) => { b.removeEventListener("pointerup", up); b.removeEventListener("pointercancel", up); B.release(i, b.dataset.pad, ago(ev)); };
       b.addEventListener("pointerup", up); b.addEventListener("pointercancel", up);
     });
     on(pads, "click", (e) => { const b = e.target.closest("[data-pad]"); if (b && e.detail === 0) { last[i] = b.dataset.pad; const is = B.pads(i)[b.dataset.pad]; B.setPad(i, b.dataset.pad, is ? 0 : 0.6); } }); // Enter on a pad
@@ -605,7 +658,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     if (!B.able) return t("This browser cannot mix. Chrome, Edge, Firefox and Safari can, in a recent version.");
     if (said) return said;
     const coming = [a, b].findIndex((s) => s.next);
-    if (coming >= 0 && B.side(coming).part != null) return t("One moment: {style}. {n}%", { style: B.side(coming).next.performer, n: Math.round(100 * B.side(coming).part) });
+    if (coming >= 0 && B.side(coming).part != null) { const { next: x, part } = B.side(coming); return t("One moment: {style}. {n}%", { style: x.performer || cut(x.title), n: Math.round(100 * part) }); }
     if (coming >= 0) return at >= 0 ? t("{title} is on its way, made to fit.", { title: cut(B.side(coming).next.title) }) : t("{title} is on its way.", { title: cut(B.side(coming).next.title) });
     if (B.building()) return t("It builds up. Hold your breath…");
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
@@ -614,7 +667,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
     const free = other(at), x = B.side(at).track;
     if (!B.side(free).track) return B.gone().length ? t("{title} has the floor. What comes next?", { title: cut(x.title) }) : free ? t("Now tap something on the right, and hear both.") : t("Now tap something on the left, and hear both.");
-    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), t("Say “build it up”, and wait for the drop."), t("Take a record in your hand and pull it back."), t("Or say it: “add a beat”, “as a tango”.")][Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14) % 4];
+    const drummer = [0, 1].find((i) => B.drumsIn(i) && B.shares(i).drums && B.shares(i).music);
+    if (B.state(0).playing && B.state(1).playing) return [t("Both play. Hold a pad, slide, or go over."), ...(drummer === undefined ? [] : [drummer ? t("Press “Music” on the right: only its drums stay, under the left record.") : t("Press “Music” on the left: only its drums stay, under the right record.")]), t("Say “build it up”, and wait for the drop."), t("Take a record in your hand and pull it back."), t("Or say it: “add a beat”, “as a tango”.")].map((x, n, all) => all[(n + Math.floor(Math.max(0, B.now() - Math.max(a.since, b.since)) / 14)) % all.length])[0];
     return free ? t("The right record is ready. Slide over, or choose a way to go.") : t("The left record is ready. Slide over, or choose a way to go.");
   }
   function paintFit() {
@@ -631,8 +685,9 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     set("notes", !on ? (rubs ? "bad" : "good") : n.notes.is === "rub" ? "soso" : up ? "made" : "good",
       !on ? (rubs ? t("they rub") : t("they agree")) : n.notes.is === "rub" ? t("they rub a little here; {who} steps back", { who }) : up ? t("{who} is {moved}: now they agree", { who, moved: up > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n: up }) : t("{n, plural, one {# note} other {# notes}} down", { n: -up }) }) : t("they agree as they are"));
     const by = Math.round((n.beat.rate - 1) * 100), b = n.beat.is;
-    set("beat", b === "apart" ? "bad" : b === "step" ? (on ? (by ? "made" : "good") : by ? "bad" : "good") : "good",
-      b === "step" ? (!on && by ? t("not in step") : by ? t("{who} runs {n}% {way}: now in step", { who, n: Math.abs(by), way: by > 0 ? t("faster") : t("slower") }) : t("in step")) : b === "brings" ? t("{who} brings it, {whom} floats on top", { who, whom }) : b === "floats" ? t("{whom} has it, {who} floats on top", { who, whom }) : b === "apart" ? t("too far apart to walk in step: go over with a drop or an echo") : t("neither has one, so nothing can fall out of step"));
+    const without = on && b === "apart" && n.make[1].drums < 0; // its drums can be taken out of it
+    set("beat", without ? "made" : b === "apart" ? "bad" : b === "step" ? (on ? (by ? "made" : "good") : by ? "bad" : "good") : "good",
+      b === "step" ? (!on && by ? t("not in step") : by ? t("{who} runs {n}% {way}: now in step", { who, n: Math.abs(by), way: by > 0 ? t("faster") : t("slower") }) : t("in step")) : b === "brings" ? t("{who} brings it, {whom} floats on top", { who, whom }) : b === "floats" ? t("{whom} has it, {who} floats on top", { who, whom }) : without ? t("too far apart to walk in step: {who} leaves its drums out until you go over", { who }) : b === "apart" ? t("too far apart to walk in step: go over with a drop or an echo") : t("neither has one, so nothing can fall out of step"));
     const r = n.room.is;
     set("room", r === "voices" ? "bad" : r === "clear" ? "good" : on ? "made" : "soso",
       r === "voices" ? t("two voices at once: better one after the other") : r === "basses" ? (on ? t("both have a bass; one waits until you go over") : t("both have a bass")) : r === "middles" ? (on ? t("both play in the middle; one steps back a little") : t("both play in the middle")) : t("each has its own place"));
@@ -660,6 +715,12 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
       p.rim.setAttribute("aria-valuemax", String(Math.round(st.seconds)));
       const pads = B.pads(i);
       $$("[data-pad]", el).forEach((b) => { const v = pads[b.dataset.pad] || 0; b.setAttribute("aria-pressed", String(v > 0)); b.classList.toggle("stays", B.stays(i, b.dataset.pad)); b.disabled = !x; });
+      const beat = B.beat(), loud = B.shares(i);
+      $$("[data-part]", el).forEach((b) => {
+        const { part } = b.dataset, lent = lends(i, part), v = lent ? (beat?.playing() ? beat.level() : 0) : loud[part];
+        b.disabled = !x; b.classList.toggle("lent", lent); b.classList.toggle("out", !v);
+        b.setAttribute("aria-pressed", String(v > 0)); b.toggleAttribute("data-much", !lent || v > 0); b.style.setProperty("--much", `${Math.round(100 * v)}%`);
+      });
       const much = $(".sd-much", el), l = last[i], shown = l && pads[l] > 0 && B.stays(i, l);
       much.hidden = !shown;
       if (shown) { $("span", much).textContent = t("{what}: how much", { what: PAD[l][0] }); const inp = $("input", much); if (document.activeElement !== inp) inp.value = String(pads[l]); }
@@ -702,7 +763,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     $("#st-pilot").setAttribute("aria-pressed", String(B.pilot())); $("#st-tape").setAttribute("aria-pressed", String(!!B.recording())); $("#st-tape > span").textContent = B.recording() ? t("Stop and keep it") : t("Record");
     if (document.activeElement !== fade || going) fade.value = String(B.fader());
     host.dataset.air = String(at);
-    host.dataset.both = B.side(0).track && B.side(1).track ? "1" : "0"; host.dataset.any = B.side(0).track || B.side(1).track ? "1" : "0";
+    host.dataset.both = B.side(0).track && B.side(1).track ? "1" : "0"; host.dataset.any = [0, 1].some((i) => B.side(i).track || B.side(i).next) ? "1" : "0"; // one on its way has its place already
     [0, 1].forEach((i) => host.style.setProperty(i ? "--r" : "--l", B.side(i).track ? C.colour(C.feels(B.side(i).track)[0]) : "rgba(255, 255, 255, 0.22)"));
     frame();
     document.dispatchEvent(new CustomEvent("klangy:decks"));
@@ -784,7 +845,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     const m = sk.keyMove(e.code, down, e.shiftKey);
     if (!m || (e.target.type === "range" && /^Arrow/.test(e.code))) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    move(m, e.repeat);
+    move({ ...m, ago: ago(e) }, e.repeat);
   }, { signal, capture: true });
   /** Anything a key or a controller does. */
   function move(m, again) {
@@ -795,6 +856,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     const pad = /^pad([1-8])$/.exec(name);
     if (pad) last[d] = sk.PADS[Number(pad[1]) - 1];
     if (name === "play") { if (down) press(d); return; }
+    if (name === "cutDrums" && lends(d, "drums")) { if (down) drumsHere(); return; }
     const WAYS = { toA: "blend", toB: "blend", blend: "blend", drop: "cut", echoOut: "echo", sweep: "filter", spinBack: "spin" };
     if (name === "buildUp") { if (down) $('[data-way="rise"]', host).click(); return; }
     if (WAYS[name]) { if (down) { quietPilot(); B.go(WAYS[name], name === "toA" ? 0 : name === "toB" ? 1 : undefined); } return; }
@@ -829,7 +891,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     if (!learning) return;
     const at = (s) => e.target.closest(s), d = at(".sd") ? `${at(".sd").dataset.side === "1" ? "b" : "a"}.` : "";
     const WAYS = { blend: "blend", cut: "drop", echo: "echoOut", filter: "sweep", spin: "spinBack", rise: "buildUp" };
-    const control = at("[data-pad]") ? `${d}pad${sk.PADS.indexOf(at("[data-pad]").dataset.pad) + 1}` : at("[data-way]") ? WAYS[at("[data-way]").dataset.way] : at("#st-fade") ? "fader" : at(".rec") ? `${d}play` : at("[data-knob]") ? `${d}${at("[data-knob]").dataset.knob}` : at("[data-hot]") ? `${d}hot${at("[data-hot]").dataset.hot}` : at('[data-act="loop"]') ? `${d}loop` : "";
+    const control = at("[data-part]") ? `${d}${IN_IT[at("[data-part]").dataset.part][2]}` : at("[data-pad]") ? `${d}pad${sk.PADS.indexOf(at("[data-pad]").dataset.pad) + 1}` : at("[data-way]") ? WAYS[at("[data-way]").dataset.way] : at("#st-fade") ? "fader" : at(".rec") ? `${d}play` : at("[data-knob]") ? `${d}${at("[data-knob]").dataset.knob}` : at("[data-hot]") ? `${d}hot${at("[data-hot]").dataset.hot}` : at('[data-act="loop"]') ? `${d}loop` : "";
     if (!sk.isControl(control)) return;
     e.preventDefault(); e.stopPropagation();
     midi.learn(control); wire(t("Now touch the pad, knob or fader that should move it."));
