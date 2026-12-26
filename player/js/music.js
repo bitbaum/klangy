@@ -92,6 +92,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     });
     // a narrowing kept from the time when the site's small player had filters: nothing here could show it or lift it
     if (sk.isNarrowed(P.selection())) P.setSelection({});
+    P.cue(); // what the first press will play has its name on the button before it
     resolveReady({ P, sk, cat, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()), hour: () => now().time });
     // a piece counts when it is left: how much of it was really heard, jumps not included
     let on = null;

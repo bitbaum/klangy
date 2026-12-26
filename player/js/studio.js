@@ -322,12 +322,15 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     return remix([any(l).id], style, anySeed(), { fresh: true });
   }
   /** What is no wish but a button: "undo that", "stop". */
+  /** True where there is such a button here. */
   function pressed(which) {
-    if (which === "play") { if (!st.state().playing) void st.play(); say(); }
-    if (which === "stop") { st.pause(); say(); }
-    if (which === "undo") say(undo() ? t("Taken back.") : t("There is nothing to take back."));
-    if (which === "redo") { redo(); say(); }
-    if (which === "save") void save();
+    if (which === "play" || which === "again") { if (which === "again") st.seek(0); if (!st.state().playing) void st.play(); say(); }
+    else if (which === "stop") { st.pause(); say(); }
+    else if (which === "undo") say(undo() ? t("Taken back.") : t("There is nothing to take back."));
+    else if (which === "redo") { redo(); say(); }
+    else if (which === "save") void save();
+    else return false;
+    return true;
   }
 
   /** "Add vocals", "let me sing": in the five languages. */
@@ -339,7 +342,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     const words = text.trim(), p = o.anew ? null : now();
     if (!words) return {};
     const button = p && sk.commandIn(words, LANG);
-    if (button) { pressed(button); return {}; }
+    if (button && pressed(button)) return {};
     // what it asks for: a piece, new music, or a change of the one that is on. "Like Satie", "for strings" is how a piece is played.
     const b = sk.readBrief(words, cat, { project: p, lang: LANG, styles: styleNames, lexicon: lexicon(words) });
     const nearest = b.absent ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
