@@ -2,8 +2,9 @@
 // heard as soon as its first seconds are here, and not when all four minutes of it are; it goes on coming in while it plays, and
 // a jump brings in the place that was jumped to. In which bytes a second is, and how a stretch of them is decoded to the
 // sample, is known to @bitbaum/soundkit (mp3.ts); the map of each recording lies in data/heard. Mix (js/booth.js) and Make
-// (js/studio.js) take what they need from here, and it is fetched once.
-window.KlangyFlow = function flow({ signal, sk }) {
+// (js/studio.js) take what they need from here, and it is fetched once. Somebody's own file (js/own.js) comes the same way, only
+// that it comes from this device.
+window.KlangyFlow = function flow({ signal, sk, own }) {
   const LANES = 4; // requests at a time
   const SOON = 96 * 1024; // bytes: what a request reaches after so many more is not asked for a second time
   const KEPT = 8; // recordings whose bytes stay, those used last
@@ -16,6 +17,7 @@ window.KlangyFlow = function flow({ signal, sk }) {
   let sure = true; // that this browser decodes a stretch of a file as it decodes the whole of it
   /** `{ heard, map, rim }`, or null for a recording nobody has listened to. */
   function about(id) {
+    if (id.startsWith("own:")) return own.about(id);
     let p = known.get(id);
     if (!p) {
       p = fetch(new URL(`data/heard/${id}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null))
@@ -70,10 +72,12 @@ window.KlangyFlow = function flow({ signal, sk }) {
     stopped.forEach((r) => r.stop.abort());
     free.forEach(run);
   }
+  /** A file of this device, asked for as if it came over the network. */
+  const here = (file, r) => new Response(file.slice(r.at, r.to), { status: 206, headers: { "content-range": `bytes ${r.at}-${r.to - 1}/${file.size}` } });
   async function run(r) {
     const { t } = r, range = r.at === 0 && r.to === t.map.size ? {} : { range: `bytes=${r.at}-${r.to - 1}` };
     try {
-      const res = await fetch(urlOf(t.id), { signal: r.stop.signal, priority: r.low ? "low" : "high", headers: range });
+      const res = own.file(t.id) ? here(own.file(t.id), r) : await fetch(urlOf(t.id), { signal: r.stop.signal, priority: r.low ? "low" : "high", headers: range });
       if (!res.ok) throw Object.assign(new Error(`${res.status}`), { gone: res.status < 500 && res.status !== 408 && res.status !== 429 });
       const size = Number(res.status === 206 ? /\/(\d+)$/.exec(res.headers.get("content-range") || "")?.[1] : res.headers.get("content-length"));
       if (size && size !== t.map.size) { t.other = true; return; } // another file than the one that was listened to
@@ -82,7 +86,7 @@ window.KlangyFlow = function flow({ signal, sk }) {
       let since = performance.now(), came = 0;
       for (;;) {
         const { done, value } = await reader.read();
-        if (done) break;
+        if (done || r.stop.signal.aborted) break;
         put(t, r.at, value); r.at += value.length; t.tries = 0;
         came += value.length;
         const took = performance.now() - since;
@@ -149,6 +153,7 @@ window.KlangyFlow = function flow({ signal, sk }) {
   async function whole(id) {
     const t = tapes.get(id);
     if (t?.bytes && !gaps(t.have, 0, t.map.size).length) return t.bytes.slice().buffer;
+    if (own.file(id)) return own.file(id).arrayBuffer();
     const r = await fetch(urlOf(id), { signal });
     if (!r.ok) throw new Error(`${r.status}`);
     return r.arrayBuffer();

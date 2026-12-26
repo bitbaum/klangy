@@ -18,7 +18,6 @@ onPage((signal) => {
     const streak = () => { const has = new Set(days), t = today(); let d = has.has(t) ? t : t - 1, n = 0; while (has.has(d)) { n++; d--; } return n; };
     const weight = (h) => Math.max(0, h.through + h.chosen - h.left * 0.5);
     const heardOnce = (x) => taste.all()[x.id]?.n > 0;
-    const link = (x) => `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(x.title)}</a>`;
     const byLink = (name) => (people.has(name) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name));
     const bar = (label, share, colour) => `<li><span>${label}</span><span class="you-bar"><i style="width:${Math.round(share * 100)}%${colour ? `;background:${colour}` : ""}"></i></span></li>`;
     /** A piece as it stands in every list beside the record. */
@@ -73,7 +72,7 @@ onPage((signal) => {
       const back = cat.tracks.filter((x) => liked.has(x.id) && (all[x.id]?.day ?? 0) < today() - 13).slice(0, 3);
       $("#you-body").innerHTML = [dayByDay(),
         n ? part(t("What you seem to like"), feel.length ? `<ul class="you-rows">${feel.map(([v, w]) => bar(esc(word(v)), w / top, C.colour(v))).join("")}</ul>` : `<p>${esc(t("Play a few pieces to the end and it shows here."))}</p>`) : "",
-        who.length ? part(t("Whose music you stay with"), `<ul class="you-rows">${who.map(([v, w]) => bar(byLink(v), w / topWho)).join("")}</ul>${all[most.id].n > 1 ? `<p>${t("Played most: {piece}, {n} times", { piece: link(most), n: all[most.id].n })}</p>` : ""}`) : "",
+        who.length ? part(t("Whose music you stay with"), `<ul class="you-rows">${who.map(([v, w]) => bar(byLink(v), w / topWho)).join("")}</ul>${all[most.id].n > 1 ? `<p>${t("Played most: {piece}, {n} times", { piece: pieceLink(most), n: all[most.id].n })}</p>` : ""}`) : "",
         back.length ? part(t("You loved these, and it has been a while"), `<ul class="moffers">${back.map((x) => row(x, esc(x.composer))).join("")}</ul>`) : ""].join("");
       formula(all, liked);
     }

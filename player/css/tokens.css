@@ -37,6 +37,9 @@
   --feel-vast: oklch(0.72 0.13 232);
   --feel-dark: oklch(0.48 0.14 283);
   --feel-playful: oklch(0.83 0.17 128);
+  /* somebody's own music brings a picture: the two colours of the piece have its hues, and this lightness and strength */
+  --tint-1: 0.74 0.14;
+  --tint-2: 0.62 0.13;
 
   /* semantic */
   --color-ground: var(--ground);

@@ -24,6 +24,8 @@ if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.a
 // where a link that somebody else opens leads to: from the desktop and the phone apps too, the web
 const WEB = OWN_PAGES ? location.origin : "https://klangy.orangecat.ch";
 const pageOf = (kind, id) => HOME + (OWN_PAGES ? `${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`);
+/** The title of a piece, leading to its page. Somebody's own file has none: a page is for everybody. */
+const pieceLink = (x, words = x.title) => (x.mine ? esc(words) : `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(words)}</a>`);
 function pageAt(href) {
   const u = new URL(href, location.href), m = /\/(piece|by)\/([a-z0-9-]+)\/?$/.exec(u.pathname), at = (kind, name) => m?.[1] === kind ? m[2] : u.searchParams.get(name);
   return { piece: at("piece", "piece"), artist: at("by", "artist") };
@@ -47,6 +49,24 @@ const midiAccess = OWN_PAGES ? navigator.requestMIDIAccess && (() => navigator.r
   wire.onmessage = (e) => { const [name, ...data] = JSON.parse(e.data); access.inputs.get(name)?.onmidimessage?.({ data }); };
   wire.onerror = () => { if (wire.readyState === EventSource.CLOSED) navigator.requestMIDIAccess ? navigator.requestMIDIAccess().then(ok, no) : no(); };
 });
+/**
+ * Heavy arithmetic in a thread of its own, so that nothing on the page stutters. Gives how something is asked of it; the answer
+ * is null where it could not. After half a minute without a question the thread goes, and its memory with it.
+ */
+function helper(file) {
+  let thread = null, n = 0, idle = 0;
+  const waits = new Map(), answer = (k, out) => { waits.get(k)?.(out); waits.delete(k); if (!waits.size) idle = setTimeout(stop, 30000); };
+  function stop() { clearTimeout(idle); thread?.terminate(); thread = null; for (const k of [...waits.keys()]) answer(k, null); }
+  return (m, move = []) => {
+    clearTimeout(idle);
+    if (!thread) {
+      thread = new Worker(new URL(file, document.baseURI), { type: "module" });
+      thread.onmessage = ({ data }) => answer(data.n, data.error ? null : data.out ?? true);
+      thread.onerror = stop;
+    }
+    return new Promise((ok) => { waits.set(++n, ok); thread.postMessage({ ...m, n }, move); });
+  };
+}
 const page = { ctl: new AbortController() };
 function onPage(fn) {
   try { fn(page.ctl.signal); } catch (e) { window.reportError?.(e); }

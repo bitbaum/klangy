@@ -9,10 +9,10 @@
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
-  const B = window.KlangyBooth({ signal, sk, cat, rec, P, flow, odds, quietOthers });
+  const B = window.KlangyBooth({ signal, sk, cat, own, rec, P, flow, odds, quietOthers });
   const other = (i) => (i ? 0 : 1);
   const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const keys = {}; // what is printed on the key that does a thing
@@ -99,7 +99,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
 
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
+  const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
   const arriving = [null, null];
   /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
   const has = (i) => !!(B.side(i).track || B.side(i).next) && !choosing[i];
@@ -129,7 +129,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
   const isFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
   on(view, "dragover", (e) => { if (isFiles(e)) { e.preventDefault(); dropAt(e.clientX, e.clientY); } });
   on(view, "dragleave", (e) => { if (!view.contains(e.relatedTarget)) dropAt(-1, -1); });
-  on(view, "drop", (e) => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); const to = dropAt(e.clientX, e.clientY, true), added = pick.addFiles(e.dataTransfer.files); if (added[0]) put(to >= 0 ? to : B.free(), added[0]); });
+  // files that are dropped are theirs from then on, and the first of them goes onto the record it was dropped on
+  on(view, "drop", (e) => {
+    if (!isFiles(e)) return;
+    e.preventDefault(); e.stopPropagation();
+    const to = dropAt(e.clientX, e.clientY, true), side = to >= 0 ? to : B.free();
+    B.engine().catch(() => {});
+    void own.dropped(e.dataTransfer).then(own.add).then(([x]) => { if (x) put(side, x); else parts[side].did.textContent = own.says(); });
+  });
 
   // ---- a sentence for one side
   const PUMPS = t("pumping"), EFFECT = { distort: t("distortion"), echo: t("echo"), room: t("a big room"), water: t("under water"), radio: t("an old radio") };
@@ -199,7 +206,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
    * side it is the one beside it; "like Satie" is something to look for there.
    */
   function versionIn(words, i, loaded) {
-    const x = B.side(loaded ? i : other(i)).track, S = studio(), v = sk.readVersion(words, cat, { lang: LANG, styles: S.styleNames, loaded: !!x });
+    const x = B.side(loaded ? i : other(i)).track, S = studio(), v = sk.readVersion(words, own.all(), { lang: LANG, styles: S.styleNames, loaded: !!x });
     return v && (v.piece || loaded || !v.like) ? S.version(v.piece ?? x, v.style, v.also) : null;
   }
   const read = new Map(); // what a model has read once is not sent again
@@ -365,7 +372,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     // a button said instead of pressed: "stop", "from the beginning", "I love this"
     const said = sk.commandIn(words, lang), button = loaded || said === "help" ? said : null, done = (say = "") => { el.textContent = say; return true; };
     // only another piece can be had at once in the place of one that is still on its way
-    if (loaded && button !== "next" && button !== "never" && button !== "help" && (button || sk.readVersion(words, cat, { lang: LANG, styles: studio().styleNames, loaded })) && (!(await arrived(i)) || late())) return false;
+    if (loaded && button !== "next" && button !== "never" && button !== "help" && (button || sk.readVersion(words, own.all(), { lang: LANG, styles: studio().styleNames, loaded })) && (!(await arrived(i)) || late())) return false;
     const goes = B.state(i).playing;
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); return done(); }
     if (button === "again") { B.forwards(i); B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
@@ -378,7 +385,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     if (button === "like") return one(i, "suggest", { late, patient, acts, lang: "en", did });
     if (button === "facts" || button === "why" || button === "help") return done(answers(i, button));
     const LEVEL = { louder: 0.3, quieter: -0.3 }[button], next = button === "next" || button === "never"; // "boring": another one in its place
-    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : LEVEL ? { change: { level: LEVEL }, unknown: [] } : sk.readSay(next ? "another" : words, cat, { ...sk.saidIn(next ? "en" : sk.langOf(words, lang)), lexicon: lexicon(words), loaded });
+    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : LEVEL ? { change: { level: LEVEL }, unknown: [] } : sk.readSay(next ? "another" : words, own.all(), { ...sk.saidIn(next ? "en" : sk.langOf(words, lang)), lexicon: lexicon(words), loaded });
     // "even calmer", said of a piece that was just put on: another one, further that way
     const last = latest[i], steer = !button && last?.found && Date.now() - last.at < JUST_NOW ? further(last.found, words) : null;
     if (steer) r = { find: { words, wish: { must: {}, feel: {}, not: [], like: [], unknown: [] }, steer }, change: null, unknown: [] };
@@ -441,7 +448,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
       const o = other(i), full = !!B.side(o).track, { where } = r.find;
       const to = steer ? last.k : !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
       const list = pick.answer(to, r.find);
-      if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return false; }
+      if (!list.length) { el.textContent = r.find.mine && !own.tracks().length ? t("There is no music of yours here yet. Add some, and it stays.") : t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); if (r.find.mine && !B.side(to).track) pick.paint(to); return false; }
       pick.paint(to);
       did(to, { found: r.find });
       return putFound(i, to, list, r.find);
@@ -712,8 +719,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
       const was = el.dataset.is;
       el.dataset.is = is; el.classList.toggle("playing", st.playing); el.classList.toggle("loading", !!s.next); el.classList.toggle("choosing", choosing[i] && !!x);
       const show = x || s.next;
-      if (el.dataset.piece !== (show?.id || "")) {
-        el.dataset.piece = show?.id || ""; el.style.cssText = show ? C.vars(show) : "";
+      if (el.dataset.piece !== `${show?.id || ""}${show?.big ? "+" : ""}`) { // the larger picture of somebody's own file comes a moment later
+        el.dataset.piece = `${show?.id || ""}${show?.big ? "+" : ""}`; el.style.cssText = show ? C.vars(show) : "";
         $(".sd-title", el).textContent = show?.title || "";
         // of a version its manner comes first: that is what tells it from the other record
         const by = show ? [show.composer, show.performer && show.performer !== show.composer ? show.performer : ""] : [];
@@ -940,7 +947,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     booth: B,
     /** What is on the screen, for whoever helps (js/guide.js). */
     // what a model is told about the two records (js/guide.js), in English whatever the page speaks
-    now: () => { const on = (i) => { const p = B.side(i).track; return p ? `${p.title} (${p.composer}), ${B.state(i).playing ? "playing" : "stopped"}`.slice(0, 200) : ""; }; return { left: on(0), right: on(1), next: advice() }; },
+    // the help on the web is told what is on, but not what somebody has at home
+    now: () => { const on = (i) => { const p = B.side(i).track; return p ? `${(p.of ?? p).own ? "a file of their own" : `${p.title} (${p.composer})`}, ${B.state(i).playing ? "playing" : "stopped"}`.slice(0, 200) : ""; }; return { left: on(0), right: on(1), next: advice() }; },
     sounding: () => B.sounding(),
     stop: () => B.stop(),
     /** A piece from elsewhere in the app: beside what plays, or as the first one. */

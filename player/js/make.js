@@ -8,8 +8,8 @@
 //           tempo and key; and where a finished piece goes
 //
 // Before anything is made the record already shows what one press would make. Every clip and knob is in js/timeline.js.
-window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, clock, keyName, lexicon, odds, playlists, open, quiet, toDeck, timeline }) {
-  const host = $("#make"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
+window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word, clock, keyName, lexicon, odds, playlists, open, quiet, toDeck, timeline }) {
+  const host = $("#make"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover, { byId } = own;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const { st, STYLE, PART, DRUM } = S;
@@ -97,8 +97,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
   function put(slot, x) {
     touched = true; choosing = -1; paintLeft();
     const p = S.now(), style = p?.style || plan.style, from = p ? S.madeFrom(p) || [] : plan.ids;
-    if (!x.file) return S.remix(slot && from[0] ? [from[0], x.id] : slot ? [x.id] : [x.id, from[1]].filter((y, i, l) => y && l.indexOf(y) === i), style, S.anySeed(), fresh);
-    return S.own(x.file, x.title.slice(0, 60)).then((id) => S.remix(slot && from[0] ? [from[0], id] : [id], style, S.anySeed(), fresh)).catch((e) => S.fail(e instanceof DOMException ? S.mine(t("That file is no sound this browser can read.")) : e));
+    return S.remix(slot && from[0] ? [from[0], x.id] : slot ? [x.id] : [x.id, from[1]].filter((y, i, l) => y && l.indexOf(y) === i), style, S.anySeed(), fresh);
   }
 
   // ---- the left: what it is made of
@@ -118,13 +117,13 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
   let before = [];
   const beforeHtml = () => (before.length ? `<h4 class="pk-kind">${esc(t("Made before"))}</h4><ul class="pk-list">${before.map((x) => `<li><button type="button" class="pk" data-kept-p="${esc(x.id)}">${C.html(face(x.project.feeling || !x.feeling ? x.project : { ...x.project, feeling: x.feeling }))}<span class="pk-what"><span class="pk-name"><b>${esc(x.name)}</b></span><span class="pk-why">${esc([STYLE[x.project.style], clock(sk.projectSeconds(x.project))].filter(Boolean).join(" · "))}</span></span></button></li>`).join("")}</ul>` : "");
   const SHOW = byId.has("chopin-nocturne-op9-2") ? { covers: [byId.get("chopin-nocturne-op9-2")], title: t("Show me how it sounds"), words: t("Chopin's nocturne, as liquid drum and bass"), go: () => { choosing = -1; paintLeft(); touched = true; return S.remix(["chopin-nocturne-op9-2"], "liquid drum and bass", S.anySeed(), fresh); } } : null;
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B: slots, word, lexicon, odds, playlists, place: (i) => $(`.pick[data-slot="${i}"]`, host), choose: put, show: SHOW,
+  const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B: slots, word, lexicon, odds, playlists, place: (i) => $(`.pick[data-slot="${i}"]`, host), choose: put, show: SHOW,
     // a piece can be taken to the record with the mouse
     dropAt: (x, y, let_) => { const r = wheelEl.getBoundingClientRect(), over = Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) < r.width / 2; wheelEl.classList.toggle("drop", over && !let_); return over ? Math.max(0, choosing) : -1; },
     more: { tabs: (i) => (i ? [] : [["new", t("Invent"), newHtml]]), mine: (i) => (i ? "" : beforeHtml()), files: ",.json", file: (f) => { if (f && /\.json$/i.test(f.name)) { choosing = -1; touched = true; paintLeft(); void S.openFile(f); } } } });
-  const pieceRow = (x, slot, more = "") => `<div class="mu">${C.html(x)}<p class="mu-what">${byId.has(x.id) ? `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(cut(x.title, 60))}</a>` : `<b>${esc(x.title)}</b>`}<span>${esc(x.composer)}</span></p>${more}</div>`;
+  const pieceRow = (x, slot, more = "") => `<div class="mu">${C.html(x)}<p class="mu-what">${byId.has(x.id) && !x.mine ? pieceLink(x, cut(x.title, 60)) : `<b>${esc(x.title)}</b>`}<span>${esc(x.composer)}</span></p>${more}</div>`;
   /** What a new piece was written after: the recordings whose habits it has. */
-  const learned = (p) => { const l = (p.after || []).map((id) => byId.get(id)).filter(Boolean); return l.length ? `<p>${esc(t("It learned from these which chord follows which and how far a tune steps. No note of theirs is in it:"))}</p><p class="mk-after">${l.map((x) => `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(cut(x.title, 40))}</a>`).join(", ")}</p>` : ""; };
+  const learned = (p) => { const l = (p.after || []).map((id) => byId.get(id)).filter(Boolean); return l.length ? `<p>${esc(t("It learned from these which chord follows which and how far a tune steps. No note of theirs is in it:"))}</p><p class="mk-after">${l.map((x) => pieceLink(x, cut(x.title, 40))).join(", ")}</p>` : ""; };
   let shownLeft = "";
   function paintLeft() {
     const p = S.now(), a = first(), b = second(), key = `${a?.id}/${b?.id}/${p?.name}/${choosing}/${!!p}`;
@@ -161,7 +160,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
     const row = $(`.pick[data-slot="${choosing}"] [data-pick]`, host);
     if (row) return row.click();
     // no title: what it feels like, "dark and dreamy"
-    const words = el("q").value.trim(), r = sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded: false });
+    const words = el("q").value.trim(), r = sk.readSay(words, own.all(), { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded: false });
     if (r.find && pick.answer(choosing, r.find).length) pick.paint(choosing);
   });
 
