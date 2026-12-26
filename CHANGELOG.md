@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Just say it.** "Stop", "next", "louder", "I love this", "what is this?":
+  while music plays, type or say it where you ask for music, and it is done. In
+  five languages. {#just-say-it}
+- **Change what you hear with one sentence.** "Slower, with reverb", "add a
+  beat", "mix it with something calm": the music goes on, and it happens to
+  what plays. {#change-what-you-hear}
 - **Ready for the window on the Tlonix desktop.** There Klangy runs from the
   computer's own disk. It takes along the playlists, the taste and the tracks
   from the window that was there before, and it hears a keyboard or a DJ
@@ -16,11 +22,17 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Ask for techno while something else plays, and you get techno.** Before, a
+  techno beat went under the piece you were hearing. {#techno-is-techno}
+- **The big button names the piece it will play,** the first one too.
+  {#first-piece}
 - **It says at once when you plug something in.** And the keys you play on a
   plugged-in keyboard light up on the screen. {#plugged-in}
 
 ### Fixed
 
+- **"Slower" works on every record.** Once one was slowed down, the button lit
+  up for the next one and nothing happened. {#slower-every-time}
 - **The name at the top leads home in your language, and the music goes on.**
   Before, it opened the English page, and the music stopped. {#name-leads-home}
 - **A wrong address leads back to the music.** It was a blank white page.

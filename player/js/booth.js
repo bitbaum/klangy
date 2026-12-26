@@ -266,8 +266,10 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     return !side[0].track && !side[0].next ? 0 : !side[1].track && !side[1].next ? 1 : 0;
   }
 
-  /** What the page's player is playing goes on, without a break, on the left record. */
-  async function takeOver() {
+  /** What the page's player is playing goes on, without a break, on the left record. The page that opens and the sentence that opened it both ask for it: it is one handing over. */
+  let handing = null;
+  const takeOver = () => (handing ??= goesOver().finally(() => { handing = null; }));
+  async function goesOver() {
     const x = P.track();
     if (!P.playing() || !x || air() >= 0) return false;
     if (!(await load(0, x))) return false;
@@ -516,16 +518,31 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   hears.add((what) => { if (taking && what === "load") [0, 1].forEach((i) => side[i].track && taking.names.add(side[i].track)); });
 
+  let rested = null; // what was heard when all of it was stopped
   function stop() {
     if (!E) return;
+    const on = [0, 1].filter((i) => st(i).playing);
+    if (on.length) rested = { on, fader: E.desk.value("fader"), beat: E.beat.playing(), pilot: pilot.on };
     pilot.on = false; E.beat.stop();
     [0, 1].forEach((i) => { hand[i].on = null; E.platters[i].port.postMessage({ stop: true }); E.decks[i].pause(); });
     tell();
   }
+  /** On with what was heard before `stop`, as it was. False where there is nothing to go on with. */
+  function goOn() {
+    const was = rested;
+    if (!was || air() >= 0 || !was.on.every((i) => side[i].track)) return false;
+    rested = null;
+    was.on.forEach(toggle);
+    E.desk.set("fader", was.fader);
+    if (was.beat) { E.beat.start(); keepTime(); }
+    pilot.on = was.pilot;
+    tell();
+    return true;
+  }
   signal.addEventListener("abort", () => { stop(); E?.ctx.close().catch(() => {}); });
 
   return {
-    able, engine, load, pick, clear, free, air, beats, takeOver, stop,
+    able, engine, load, pick, clear, free, air, beats, takeOver, stop, goOn,
     subscribe(fn) { hears.add(fn); return () => hears.delete(fn); },
     side: (i) => side[i],
     state: (i) => ({ ...st(i), playing: st(i).playing || !!hand[i].on, held: !!hand[i].on }),

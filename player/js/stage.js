@@ -5,7 +5,7 @@
 //   a record    take it in the hand and scratch; press it to stop and start; its rim is the whole piece, press there to go there
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -146,11 +146,15 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   async function ask(i, words) {
     const mine = ++askedNow, el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     B.engine().catch(() => {}); // in the press itself
-    // a button said instead of pressed: "stop", "play", "undo"
-    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing;
-    if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); el.textContent = ""; parts[i].say.value = ""; return; }
-    if (button === "undo" && !touched[i] && undone[i]?.()) { undone[0] = undone[1] = null; el.textContent = ""; parts[i].say.value = ""; return; }
-    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
+    // a button said instead of pressed: "stop", "from the beginning", "I love this"
+    const button = loaded ? sk.commandIn(words, LANG) : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; parts[i].say.value = ""; };
+    if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); return done(); }
+    if (button === "again") { B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
+    if ((button === "back" || (button === "undo" && !touched[i])) && undone[i]?.()) { undone[0] = undone[1] = null; return done(); }
+    if (button === "back") return done(t("There is nothing to take back."));
+    if (about(button, B.side(i).track, parts[i].say) && button !== "never") return done();
+    const LEVEL = { louder: 0.3, quieter: -0.3 }[button], next = button === "next" || button === "never"; // "boring": another one in its place
+    let r = button === "undo" ? { change: { reset: true }, unknown: [] } : LEVEL ? { change: { level: LEVEL }, unknown: [] } : sk.readSay(next ? "another" : words, cat, { ...sk.saidIn(next ? "en" : sk.langOf(words, LANG)), lexicon: lexicon(words), loaded });
     // the same piece once more, in another manner: beside itself while it plays, and in its own place where there is no other
     const anew = button ? null : versionIn(words, i, loaded);
     if (anew) {

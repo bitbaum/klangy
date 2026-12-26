@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import {
   aimOf,
   bare,
+  commandIn,
   defineCatalogue,
   isEmptyWish,
   langOf,
@@ -31,6 +32,8 @@ const offered = listed("HOURS", "};");
 const examples = listed("EXAMPLES", "];");
 /** Shown between them: what is made and not found, a piece in another style and new music. */
 const makes = listed("MAKES", "];");
+/** Shown between them while something plays, and said about it. */
+const during = listed("DURING", "];");
 
 const cat = withSound(
   defineCatalogue(json("data/music.json")),
@@ -50,6 +53,7 @@ it("the page has words to press and examples", () => {
   expect(offered.length).toBeGreaterThan(12);
   expect(examples.length).toBeGreaterThan(3);
   expect(makes.length).toBeGreaterThan(0);
+  expect(during.length).toBeGreaterThan(0);
 });
 
 describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
@@ -74,6 +78,11 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
   it.each([...offered, ...examples])("takes “%s” for something to be found", (text) => {
     for (const loaded of [false, true])
       expect(aimOf(say(text), cat, { lang: code, loaded }), say(text)).toBe("find");
+  });
+
+  it.each(during)("takes “%s” for something about what plays", (text) => {
+    const said = commandIn(say(text), code) ?? aimOf(say(text), cat, { lang: code, loaded: true });
+    expect(["add", "what"], say(text)).toContain(said);
   });
 
   it.each(offered)("means by “%s” what it means in English", (text) => {

@@ -248,14 +248,61 @@ onPage((signal) => {
       // an answer that comes later cuts nothing off: what plays goes on, and what follows it is chosen anew
       if (help && shown.wish === own.wish && (await help) && mine === asked) lists.renew(shown, built(words, take));
     }
+    /** What is heard: the record on the decks, or the player's piece; null while it is quiet. */
+    const heard = () => { const B = stage2.booth, i = B.air(); return i >= 0 ? B.side(i).track : P.playing() ? P.track() : null; };
+    let last = "player"; // what was heard last: the player's piece, the "mix" or a track of one's "own"
+    /** After "stop", or a pause on the desktop, the same thing goes on. */
+    function goOn() {
+      if (heard() || studio.playing() || (last === "mix" && stage2.booth.goOn())) return;
+      if (last === "own" && studio.has()) void studio.st.play(); else P.toggle();
+    }
+    /** Said while a track of one's own plays: it is about that one. */
+    const toOwn = (words) => { const own = !heard() && studio.playing(); if (own) { open("make"); making.change(words); } return own; };
+    /** What somebody thinks of a piece, or wants to know about it, said here or under a deck (js/stage.js). True where there is an answer; a version counts as the recording it was made from. */
+    function about(order, piece, from) {
+      const x = piece && byId.get((piece.of ?? piece).id);
+      if (!x || !["love", "never", "keep", "save", "what"].includes(order)) return false;
+      if (order === "what") library.go(pageOf("piece", x.id));
+      else if (order === "keep" || order === "save") lists.ask(x.id, from);
+      else {
+        if (order === "never") P.hide(x.id); else if (!P.queue().liked.includes(x.id)) P.like(x.id);
+        lists.paintKept(); lists.paintFor();
+      }
+      return true;
+    }
+    /** "Stop", "next", "I love this", "what is this?": a button somebody says instead of pressing it. True where that was all. */
+    function pressed(words) {
+      const order = sk.commandIn(words, LANG), on = heard(), x = on ?? (P.started() ? P.track() : null);
+      if (!order) return false;
+      if (order === "stop") {
+        // "silence", while it is quiet, wishes for quiet music
+        if (!on && !studio.playing()) return sk.isEmptyWish(sk.readWish(bare(words), cat, lexicon(words)));
+        quiet();
+        return true;
+      }
+      if (order === "play") { goOn(); return true; }
+      if (order === "next") { if (stage2.sounding()) stage2.say(words); else P.next(true); return true; }
+      if (toOwn(words)) return true;
+      if (about(order, x ?? (order === "what" ? P.track() : null), $("#ask"))) return true;
+      if (stage2.sounding()) { stage2.say(words); return true; } // of the record that is heard
+      if (order === "redo") P.next(true);
+      else if (order === "back" || order === "undo") { P.seek(0); P.previous(); }
+      else if (order === "again") { P.seek(0); if (!P.playing()) P.play(); }
+      else if (on && (order === "louder" || order === "quieter")) P.setVolume(P.volume() + (order === "louder" ? 0.15 : -0.15));
+      else return false;
+      return true;
+    }
     /** Whatever comes, for somebody who does not know what. */
     function surprise() { P.surprise(); if (!P.playing()) P.next(true); }
-    /** What somebody asks for: most of it is a set to be found, "Für Elise as a tango" and "write me a song" have to be made (js/make.js). */
+    /** What somebody asks for: most of it is a set to be found, "Für Elise as a tango" and "write me a song" have to be made (js/make.js), and "add a beat" goes over what plays (js/stage.js). */
     function answer(words) {
-      const aim = sk.aimOf(words, cat, { lang: LANG, styles: studio.styleNames, lexicon: lexicon(words), loaded: P.playing() });
+      if (pressed(words)) { askQ.value = ""; return; }
+      const on = heard(), aim = sk.aimOf(words, cat, { lang: LANG, styles: studio.styleNames, lexicon: lexicon(words), loaded: !!on || studio.playing() });
       if (aim === "any") return surprise();
       if (aim === "find") return void make(words);
-      making.wish(words, aim === "remake" ? P.track().id : undefined);
+      if (aim !== "make" && toOwn(words)) return;
+      if (aim === "add") return void stage2.say(words); // laid over what plays, which goes on
+      making.wish(words, aim === "remake" ? (on.of ?? on).id : undefined);
     }
     // Words to press: what people do at this hour. Each is a sentence the box understands, in every language (lib/words.test.ts).
     const HOURS = { morning: [t("waking up"), t("breakfast"), t("focus"), t("a run"), t("a walk")], day: [t("focus"), t("a long drive"), t("a walk"), t("the gym"), t("cleaning up")],
@@ -294,17 +341,16 @@ onPage((signal) => {
     // the empty box shows, one after the other, what can be said into it
     const EXAMPLES = [t("a rainy night, no singing"), t("something by Chopin"), t("wide and calm, for thinking"), t("dark techno, faster and faster"), t("like Satie, but stranger")];
     const MAKES = [t("Für Elise as a tango"), t("write a song for my mother")]; // these are made, not found (lib/words.test.ts)
+    const DURING = [t("slower, with reverb"), t("add a beat"), t("what is this?")]; // these are about what plays
     if (!reduceMotion) {
       let shown = 0;
-      const all = [...EXAMPLES.slice(0, 3), MAKES[0], ...EXAMPLES.slice(3), MAKES[1]], turn = setInterval(() => { if (!askQ.value && !document.hidden && app.dataset.now === "listen" && !$("#ask").contains(document.activeElement)) askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);
+      const quietly = [...EXAMPLES.slice(0, 3), MAKES[0], ...EXAMPLES.slice(3), MAKES[1]], during = DURING.flatMap((x, i) => [x, quietly[2 * i + 1]]);
+      const turn = setInterval(() => { if (askQ.value || document.hidden || app.dataset.now !== "listen" || $("#ask").contains(document.activeElement)) return; const all = heard() ? during : quietly; askQ.placeholder = all[(shown = (shown + 1) % all.length)]; }, 4500);
       signal.addEventListener("abort", () => clearInterval(turn));
     }
     on($("#ask"), "submit", (e) => {
       e.preventDefault();
       shutFinds(); map.only(null);
-      // "add house beats" while something plays is about what plays
-      const { touch, unknown } = sk.readTouch(bare(askQ.value), sk.saidIn(sk.langOf(askQ.value, LANG)).touches);
-      if (touch.beat && !unknown.length && (P.playing() || stage2.sounding())) return stage2.say(askQ.value);
       answer(askQ.value);
     });
     const again = (more = 1) => { const set = lists.now(), take = (set.take || 0) + more; if (set.near) around(byId.get(set.near), take); else make(set.ask, take); };
@@ -342,12 +388,12 @@ onPage((signal) => {
     });
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, playlists: () => lists.kept(), studio: () => studio,
-      quietOthers: () => { if (P.playing()) P.pause(); studio.pause(); } });
+    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
+      quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
-    const hush = () => { if (P.playing()) P.pause(); stage2.stop(); };
+    const hush = () => { last = "own"; if (P.playing()) P.pause(); stage2.stop(); };
     const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush, habits: formula.habits });
     const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
@@ -362,14 +408,14 @@ onPage((signal) => {
 
     // ---- asked from outside the page: the desktop's command and Virgil (bitbaum/tlonix, music/shell)
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
-    const ASKS = { play: (a) => { askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); stage2.say(a.words); }, pause: quiet, resume: () => { if (!P.playing() && !stage2.sounding()) P.toggle(); } };
+    const ASKS = { play: (a) => { if (pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => ASKS[a?.do]?.(a) };
 
     const unsub = P.subscribe((ev) => {
       if (signal.aborted) return;
       if (ev === "time") { bar.paint(); return onRecord(); }
-      if (P.playing()) studio.pause();
+      if (P.playing()) { last = "player"; studio.pause(); }
       // only one thing is heard at a time: the player or the records
       if (P.playing() && stage2.sounding()) stage2.stop();
       paintStage();
