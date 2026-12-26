@@ -250,7 +250,7 @@ onPage((signal) => {
     }
     /** What is heard: the record on the decks, or the player's piece; null while it is quiet. */
     const heard = () => { const B = stage2.booth, i = B.air(); return i >= 0 ? B.side(i).track : P.playing() ? P.track() : null; };
-    let last = "player"; // what was heard last: the player's piece, the "mix" or a track of one's "own"
+    let last = "player"; // what was heard last; also "mix", the records, and "own", what was made here
     /** After "stop", or a pause on the desktop, the same thing goes on. */
     function goOn() {
       if (heard() || studio.playing() || (last === "mix" && stage2.booth.goOn())) return;
