@@ -552,8 +552,9 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       rate: [st(i).rate, (v) => { const l = st(i).synced ? o : i; decks[l].setRate((st(l).rate * v) / st(i).rate); }],
       pace: [s.pace, (v) => { s.pace = v; }],
       theirs: [side[o].pace, (v) => { if (side[o].track === beside) side[o].pace = v; }],
-      beat: [JSON.stringify([beat.playing(), beat.groove(), beat.bass(), beat.bpm()]), (v) => {
-        const [on, groove, bass, bpm] = JSON.parse(v);
+      beat: [JSON.stringify([beat.playing(), beat.groove(), beat.bass(), beat.bpm(), beat.level(), beat.pump()]), (v) => {
+        const [on, groove, bass, bpm, loud, pump] = JSON.parse(v);
+        beat.setLevel(loud); beat.setPump(pump);
         if (!on) beat.stop();
         beat.setGroove(groove); beat.setBass(bass); beat.setBpm(bpm);
         if (on) beat.start();
@@ -572,6 +573,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       return changed.length ? () => { if (side[i].track !== x) return; for (const k of changed) was[k][1](was[k][0]); keepTime(); tell(); tell("beat"); } : null;
     };
   }
+  /** What a sentence about side `i` comes to as that record sounds now: "darker" said twice is darker still, "less echo" leaves some. For `change`. */
+  async function settled(i, touch) { const e = await engine(); return sk.settled(touch, { desk: e.desk, deck: i, beat: e.beat }); }
   /** A change said in words, or read by a model, on one side. Gives how it is taken back. */
   async function change(i, { level, ...touch }) {
     const e = await engine(), undo = since(i);
@@ -690,7 +693,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   signal.addEventListener("abort", () => { stop(); E?.ctx.close().catch(() => {}); });
 
   return {
-    able, engine, load, pick, clear, free, air, beats, takeOver, stop, goOn,
+    able, engine, load, pick, clear, free, air, beats, takeOver, handing: () => handing, stop, goOn,
     hush,
     subscribe(fn) { hears.add(fn); return () => hears.delete(fn); },
     side: (i) => side[i],
@@ -722,7 +725,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     desk: () => E?.desk ?? null, decks: () => E?.decks ?? null,
     move(m) { engine().then((e) => { if ("down" in m && m.down) quietOthers(); e.desk.move(m); }).catch(() => {}); },
     // drums, words, by itself, kept
-    beat: () => E?.beat ?? null, drums, change, since, keepTime,
+    beat: () => E?.beat ?? null, drums, change, settled, since, keepTime,
     pilot: () => pilot.on, setPilot,
     record, recording: () => taking, now: () => E?.now() ?? 0,
   };

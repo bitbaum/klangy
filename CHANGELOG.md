@@ -11,6 +11,24 @@ What changed for the people who use Klangy, newest first.
   that sentence. A slip of the finger does no harm, and you can ask for two things
   at once. It works this out on your device; only what it cannot make out goes to
   a language model. {#say-it-your-way}
+- **Keep talking.** "A bit more", "too much", "the opposite", "not that one", "it
+  was better before": every sentence goes on from the last one, in Mix, in Make
+  and while you listen. "Darker" said twice is darker still, and "less echo"
+  leaves some of it. Say several things in a row and they happen one after the
+  other, also while a record is still on its way. {#keep-talking}
+- **Say what bothers you.** "This is far too slow", "the drums are annoying", "too
+  gloomy": Klangy turns the other way, as far as you mean it.
+  {#what-bothers-you}
+- **Go on from what plays.** "Something calmer", "a bit darker", "even stranger":
+  the next music sets out from the piece you are hearing. {#from-what-plays}
+- **Pull it.** What you did to a record stands under it and shows how far it goes.
+  Pull it to the side for more or less, press it to take it off. {#pull-it}
+- **Make it pump.** Say "make it pump" in Mix, and the music steps back at every
+  kick of the drums, as in a club. {#make-it-pump}
+- **Just ask.** "How fast is this?", "why don't they fit?", "what can I say?" get
+  an answer. {#just-ask}
+- **Short or long.** "A short piano piece", "something longer", "nothing over five
+  minutes". {#short-or-long}
 - **Hands free.** In Mix, say "another beat", "mix by itself" or "record the
   mix". While you listen, say "more like this". {#hands-free}
 - **Talk to a record the way a DJ works it.** In Mix, say or type under it:
@@ -56,6 +74,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **"No echo" is no echo.** In Make it only took a little of it away. {#no-echo}
+- **It no longer does the opposite.** "Lose the drums" added some, "enough echo"
+  made more of it, and "turn the bass down" put a bass line in.
+  {#not-the-opposite}
+- **"The bass is too loud" changes what you are hearing.** So does "make this song
+  slower". Klangy went to look for other music. {#what-i-hear}
 - **"Slower" works on every record.** Once one was slowed down, the button lit
   up for the next one and nothing happened. {#slower-every-time}
 - **The name at the top leads home in your language, and the music goes on.**

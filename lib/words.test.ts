@@ -3,6 +3,7 @@ import {
   aimOf,
   bare,
   commandIn,
+  compose,
   defineCatalogue,
   endingIn,
   isEmptyWish,
@@ -10,6 +11,9 @@ import {
   lexiconFor,
   makeSet,
   moveIn,
+  onwardIn,
+  projectFrom,
+  readBrief,
   readSay,
   readVersion,
   readWish,
@@ -42,6 +46,15 @@ const makes = listed("MAKES", "];");
 const during = listed("DURING", "];");
 /** Offered over the box under a record in Mix. */
 const ideas = listed("IDEAS", "};", read("js/stage.js"));
+/** Offered there right after something was changed: how far that change is to go. */
+const after = listed("AFTER", "];", read("js/stage.js"));
+/** What the page suggests to say, in Mix and in Make. */
+const TRIES = [
+  "Try: loop this, build it up, under water, add a house beat, as a tango. Or a name, to put something else on.",
+  "Try: something with a slow beat, Satie, dark and dreamy.",
+];
+const TRY_IN_MAKE =
+  "Try: like Satie, for strings, no drums, slower, more echo on the bass, as if under water. Or name another piece.";
 /** Other texts of Mix and Make that quote what one could say. */
 const QUOTES = [
   "Or say it: “add a beat”, “as a tango”.",
@@ -72,8 +85,9 @@ it("the page has words to press and examples", () => {
   expect(makes.length).toBeGreaterThan(0);
   expect(during.length).toBeGreaterThan(0);
   expect(ideas.length).toBeGreaterThan(10);
+  expect(after.length).toBeGreaterThan(2);
   const texts = Object.values(english);
-  expect(QUOTES.filter((x) => !texts.includes(x))).toEqual([]);
+  expect([...QUOTES, ...TRIES, TRY_IN_MAKE].filter((x) => !texts.includes(x))).toEqual([]);
 });
 
 describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
@@ -129,6 +143,36 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
       done.flatMap((x) => x.unknown),
       say(text),
     ).toEqual([]);
+  });
+
+  it.each(after)("hears in “%s” how far a change is to go", (text) => {
+    const means = (words: string, lang: string) => onwardIn(words, lang) ?? commandIn(words, lang);
+    expect(means(say(text), code), say(text)).toBe(means(text, "en"));
+    expect(means(text, "en"), text).not.toBeNull();
+  });
+
+  /** "Try: this, that. Or a name": this and that. */
+  const suggested = (text: string) =>
+    text
+      .replace(/^[^:]*:\s*/, "")
+      .replace(/\.(?:\s.*)?$/, "")
+      .split(/,\s+/);
+
+  it.each(TRIES)("understands every suggestion of “%s”", (text) => {
+    expect(suggested(say(text))).toHaveLength(suggested(text).length);
+    for (const words of suggested(say(text)))
+      for (const x of does(words, code)) expect(x.unknown, words).toEqual([]);
+  });
+
+  it("understands in Make what it suggests there", () => {
+    const project = projectFrom(compose("Melancholic", { seed: 4 }), "deep house", "New");
+    expect(suggested(say(TRY_IN_MAKE))).toHaveLength(suggested(TRY_IN_MAKE).length);
+    for (const words of suggested(say(TRY_IN_MAKE))) {
+      const lexicon = lexiconFor(cat, langOf(words, code), say);
+      const brief = readBrief(words, cat, { project, lang: code, lexicon });
+      expect(brief.do, words).toBe("change");
+      if (brief.do === "change") expect(brief.changed.unknown, words).toEqual([]);
+    }
   });
 
   it.each(QUOTES)("understands what is quoted in “%s”", (text) => {
