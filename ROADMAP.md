@@ -34,13 +34,14 @@ described as built unless it is.
 
 ### A desk to play by hand {#desk}
 
-- [ ] The parts of a recording apart: drums, bass, voice
+- [ ] The bass and the voice of a recording, each by itself
 - [ ] A recorded set that can be opened again and changed
 - [ ] Listening ahead in headphones
 - [x] Two decks in time: loops, places to come back to, the same pitch at another speed {#desk-decks}
 - [x] Two records to touch, on one screen, with what fits and why beside them {#mix-is-new}
 - [x] Two pieces are made to fit: notes, beat and bass {#do-they-fit}
 - [x] The same piece in another style as the second record: "make it a tango" {#same-piece-anew}
+- [x] The drums of a recording by themselves, or everything but the drums {#drums-apart}
 - [x] Say what a DJ does with two hands: a loop, a scratch, the bass handed over, a build-up and the drop {#say-it-like-a-dj}
 - [x] The whole desk on the computer's keyboard, and any MIDI controller taught by touch {#desk-hands}
 - [x] Going over to the other deck with one key, in five ways {#desk-over}

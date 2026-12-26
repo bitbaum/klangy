@@ -55,6 +55,8 @@ export const MOVES = [
   "no high notes",
   "no middle",
   "swap the bass",
+  "swap the drums",
+  "only the drums",
   "only this one",
   "mix in the next one",
   "cut to the other one",
@@ -72,7 +74,7 @@ export function deckPrompt({ words, loaded, vocabulary, grooves }: Said): string
     'To find: {"find": {"feel": {"<name>": <0 to 1>}, "genre": [], "region": [], "era": [], "instrument": [], "instrumental": false, "not": [], "energy": <0 to 1 or null>, "beat": true | false | null}}. Use only names from the lists below, spelled exactly. "feel" holds up to four names. Fill the other lists only when they ask for it; they are hard limits. beat: true if it should have drums or a beat, false if it must not.',
     ...(loaded
       ? [
-          'To change: {"change": {"beat": "<a groove>" | true | false, "effects": {"drive": <0 to 1>, "echo": <0 to 1>, "space": <0 to 1>}, "tone": <-1 to 1>, "rate": <0.84 to 1.19>, "pads": {"radio": <0 to 1>, "chop": <0 to 1>, "stutter": <0 to 1>}, "semitones": <-3 to 3>, "low": <-1 to 1>, "level": <-1 to 1>, "reset": true}}. Leave out what they did not ask for. beat adds drums or takes them away. drive is distortion, echo is delay, space is reverb. tone below 0 is muffled and dark (another room, under water), above 0 thin and bright. rate below 1 is slower. radio is a small old speaker, chop cuts it in time, low is its bass, level its loudness. reset undoes everything.',
+          'To change: {"change": {"beat": "<a groove>" | true | false, "effects": {"drive": <0 to 1>, "echo": <0 to 1>, "space": <0 to 1>}, "tone": <-1 to 1>, "rate": <0.84 to 1.19>, "pads": {"radio": <0 to 1>, "chop": <0 to 1>, "stutter": <0 to 1>}, "semitones": <-3 to 3>, "low": <-1 to 1>, "level": <-1 to 1>, "reset": true}}. Leave out what they did not ask for. beat adds drums or takes them away, also those in the recording. drive is distortion, echo is delay, space is reverb. tone below 0 is muffled and dark (another room, under water), above 0 thin and bright. rate below 1 is slower. radio is a small old speaker, chop cuts it in time, low is its bass, level its loudness. reset undoes everything.',
           'To do what a DJ does by hand, alone or beside "change": {"do": ["<a move, spelled exactly>", ...]}, one to four, in the order they should happen. "Go crazy" may be several.',
           `moves: ${list(MOVES)}`,
           `grooves: ${list(grooves)}`,

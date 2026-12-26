@@ -72,6 +72,9 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     return { say: t("From {at} on.", { at: clock(to) }), undo: () => B.seek(i, at) };
   }
 
+  /** Something that is turned on a record, and how it goes back. */
+  function changed(i, turn) { const back = B.since(i); turn(); return { undo: back() }; }
+
   const DO = {
     loop(i, { long, last }) {
       const n = long ? beats(i, long) : 4, d = deck(i);
@@ -131,16 +134,25 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     mute(i) { mute(i); return { undo: () => unmute(i) }; },
     unmute(i) { unmute(i); },
     only(i) { const x = B.fader(); B.setFader(i); return { undo: () => B.glide(x) }; },
+    /** Only the drums: of a record that has some its own, else those that are played under it. */
     drums(i) {
+      if (B.drumsIn(i)) return changed(i, () => { B.setShare(i, "drums", 1); B.setShare(i, "music", 0); });
       if (!B.beat().playing()) B.drums(true);
       [0, 1].filter(plays).forEach(mute);
       return { undo: () => unmute(i) };
     },
-    /** Other drums, and never the same twice in a row; without any, those that suit. */
+    /** Other drums, in the place of its own, and never the same twice in a row; without any, those that suit. */
     groove(i) {
-      const beat = B.beat(), on = beat.playing(), was = beat.groove(), name = sk.anotherGroove(on ? was : null, B.side(i).track);
+      const beat = B.beat(), on = beat.playing(), was = beat.groove(), own = B.shares(i).drums, name = sk.anotherGroove(on ? was : null, B.side(i).track);
       B.drums(name);
-      return { say: t("Done: {what}.", { what: name }), undo: () => B.drums(on ? was : false) };
+      if (B.drumsIn(i)) B.setShare(i, "drums", 0);
+      return { say: t("Done: {what}.", { what: name }), undo: () => { B.drums(on ? was : false); if (B.drumsIn(i)) B.setShare(i, "drums", own); } };
+    },
+    /** The drums of one record under the music of the other. Where only one has some, or none, other drums are what can be had. */
+    swapDrums(i) {
+      if (!B.drumsIn(0) || !B.drumsIn(1)) return DO.groove(i);
+      const swap = () => B.desk()?.swapDrums() ?? null, to = swap();
+      return { say: to === null ? t("That takes two records that play.") : to ? t("The drums are on the right now.") : t("The drums are on the left now."), undo: swap };
     },
     pilot() { B.setPilot(true); return { undo: () => B.setPilot(false) }; },
     hands() { B.setPilot(false); return { say: t("Your turn. Klangy no longer mixes by itself.") }; },
@@ -155,12 +167,12 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
       B.forwards(i); // one that runs backwards turns round again
       if (B.going()) B.setFader(B.fader()); // a hand on the slider: it stays where it is
     },
-    apart: () => ({ say: t("A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.") }),
+    apart: (i) => ({ say: B.drumsIn(i) ? t("A finished recording cannot be taken apart into its voices. Its drums can be taken out: say “no drums”.") : t("A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.") }),
   };
-  const AS_IT_RUNS = new Set(["backwards", "forwards", "scratch", "mute", "unmute", "only", "fit", "both", "apart", "groove", "pilot", "hands", "record", "unrecord", "enough"]);
+  const AS_IT_RUNS = new Set(["backwards", "forwards", "scratch", "mute", "unmute", "only", "fit", "both", "apart", "groove", "drums", "swapDrums", "pilot", "hands", "record", "unrecord", "enough"]);
   return {
     /** Which moves can be made with nothing on that side. */
-    alone: (move) => /^(go|both|fit|swap|apart|groove|pilot|hands|record|unrecord)$/.test(move.do),
+    alone: (move) => /^(go|both|fit|swap|swapDrums|apart|groove|pilot|hands|record|unrecord)$/.test(move.do),
     /** Makes a move on side `i`. */
     make(i, move) {
       if (B.side(i).track && !AS_IT_RUNS.has(move.do)) B.forwards(i);
