@@ -452,6 +452,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
 
   new MutationObserver(() => {
     if (app.dataset.now !== "make") return;
+    S.awake();
     // what plays is what one means, as long as nothing has been chosen here
     if (!touched && !S.now() && P.started() && byId.has(P.track()?.id)) plan.ids = [P.track().id];
     paint(); wheel.sized(); frame();

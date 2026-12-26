@@ -9,10 +9,10 @@
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
-  const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
+  const B = window.KlangyBooth({ signal, sk, cat, rec, P, flow, odds, quietOthers });
   const other = (i) => (i ? 0 : 1);
   const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const keys = {}; // what is printed on the key that does a thing
@@ -101,8 +101,15 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
   const choosing = [false, false];
   const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
   const arriving = [null, null];
-  /** What is said while a piece is still on its way is said about that one. */
-  async function arrived(i) { for (let n = 0; n < 3 && B.side(i).next; n++) await Promise.race([arriving[i], new Promise((r) => setTimeout(r, 8000))]); }
+  /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
+  const has = (i) => !!(B.side(i).track || B.side(i).next) && !choosing[i];
+  /** When it is there. False where it did not come. */
+  async function arrived(i) {
+    if (B.side(i).next) await new Promise((ok) => {
+      const off = B.subscribe(() => { if (!B.side(i).next) done(); }), late = setTimeout(() => done(), 40000), done = () => { off(); clearTimeout(late); setTimeout(ok); }; // whoever put it on begins it first
+    });
+    return !!B.side(i).track;
+  }
   function put(i, x) {
     choosing[i] = false; parts[i].did.textContent = ""; if (B.pilot()) B.setPilot(false);
     parts[i].say.value = "";
@@ -333,12 +340,13 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     // "no, slower": not what was done just now, but this
     if (latest[i] && Date.now() - latest[i].at < JUST_NOW && sk.insteadIn(words)) takeBack(latest[i].k);
     // in other words, where somebody has said it in some that no list has (js/ear.js)
-    said: for (const { words: plain, lang } of hearing.plainly(words, { loaded: !!B.side(i).track && !choosing[i] })) {
+    said: for (const { words: plain, lang } of hearing.plainly(words, { loaded: has(i) })) {
       if (ends(plain, lang)) { parts[i].did.textContent = ""; continue; }
       const steps = sk.commandIn(plain, lang) ? [{ words: plain }] : sk.stepsIn(plain, lang);
       for (const { on, move, words: rest } of steps) {
-        const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
-        if (move && there) await arrived(k);
+        const k = on === "other" ? other(i) : on ?? i, had = has(k), there = had && (!move || (await arrived(k)));
+        if (there && move && hands.two(move) && has(other(k))) await arrived(other(k));
+        if (late() || (had && !there)) break said; // it did not come, and that is said already
         if (move && (there || hands.alone(move))) { byHand(k, move, acts); did(i, k, { move }); }
         else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
         else all = (await one(k, rest ?? plain, { late, patient, acts, lang, did: (at, what) => did(i, at, what) })) && all;
@@ -353,9 +361,12 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
   }
   /** One thing said to side `i` that is no move: a button, another manner, a change to the sound, or what to put on. True where it was understood. */
   async function one(i, words, { late, patient, acts, lang = LANG, did = () => {} }) {
-    const el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
+    const el = parts[i].did, loaded = has(i);
     // a button said instead of pressed: "stop", "from the beginning", "I love this"
-    const said = sk.commandIn(words, lang), button = loaded || said === "help" ? said : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; return true; };
+    const said = sk.commandIn(words, lang), button = loaded || said === "help" ? said : null, done = (say = "") => { el.textContent = say; return true; };
+    // only another piece can be had at once in the place of one that is still on its way
+    if (loaded && button !== "next" && button !== "never" && button !== "help" && (button || sk.readVersion(words, cat, { lang: LANG, styles: studio().styleNames, loaded })) && (!(await arrived(i)) || late())) return false;
+    const goes = B.state(i).playing;
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); return done(); }
     if (button === "again") { B.forwards(i); B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
     if (button === "undo" && takeBack(i)) { latest[i] = null; return done(t("Taken back.")); }
@@ -379,8 +390,9 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
       const title = `${cut(anew.title)}, ${anew.performer}`;
       return done(to === i ? "" : to ? t("On the right: {title}.", { title }) : t("On the left: {title}.", { title }));
     }
+    if (r.change && loaded && (!(await arrived(i)) || late())) return false;
     // "the original", said of a version: the recording it was made from, which may still be on the other side
-    const of = loaded ? B.side(i).track.of : null;
+    const of = loaded ? B.side(i).track?.of : null;
     if (of && r.change?.reset && /origin/i.test(words)) {
       if (B.side(other(i)).track?.id === of.id) B.go("blend", other(i)); else bring(i, i, of);
       return done();
@@ -417,8 +429,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyN
     }
     if (r.change) {
       if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return false; }
-      await arrived(i);
-      if (late()) return false;
+      if (!(await arrived(i)) || late()) return false;
       const drummed = !!B.beat()?.playing(), were = B.pads(i), touch = await B.settled(i, r.change);
       acts.push(...act(i, await B.change(i, touch)));
       did(i, { touch });

@@ -72,6 +72,11 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     return { say: t("From {at} on.", { at: clock(to) }), undo: () => B.seek(i, at) };
   }
 
+  /** Something that changes hands between the two, the bass (`low`) or the drums: who has it now, and how both are again as they were. */
+  function handed(part, swap) {
+    const desk = B.desk(), was = desk?.state(), to = desk ? swap(desk) : null;
+    return { to, undo: () => { for (const d of ["a", "b"]) desk.set(`${d}.${part}`, was.values[`${d}.${part}`]); desk.fit(was.made); } };
+  }
   /** Something that is turned on a record, and how it goes back. */
   function changed(i, turn) { const back = B.since(i); turn(); return { undo: back() }; }
 
@@ -123,8 +128,8 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     },
     fit(i) { B.setFitting(true); if (!B.side(0).track || !B.side(1).track) return { say: t("Whatever comes beside it is made to fit.") }; },
     swap() {
-      const to = B.desk()?.swapBass() ?? null;
-      return { say: to === null ? t("That takes two records that play.") : to ? t("The bass is on the right now.") : t("The bass is on the left now."), undo: () => B.desk().swapBass() };
+      const { to, undo } = handed("low", (desk) => desk.swapBass());
+      return to === null ? { say: t("That takes two records that play.") } : { say: to ? t("The bass is on the right now.") : t("The bass is on the left now."), undo };
     },
     fade(i, { long }) {
       const o = other(i), took = long && seconds(i, long);
@@ -151,8 +156,8 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     /** The drums of one record under the music of the other. Where only one has some, or none, other drums are what can be had. */
     swapDrums(i) {
       if (!B.drumsIn(0) || !B.drumsIn(1)) return DO.groove(i);
-      const swap = () => B.desk()?.swapDrums() ?? null, to = swap();
-      return { say: to === null ? t("That takes two records that play.") : to ? t("The drums are on the right now.") : t("The drums are on the left now."), undo: swap };
+      const { to, undo } = handed("drums", (desk) => desk.swapDrums());
+      return to === null ? { say: t("That takes two records that play.") } : { say: to ? t("The drums are on the right now.") : t("The drums are on the left now."), undo };
     },
     pilot() { B.setPilot(true); return { undo: () => B.setPilot(false) }; },
     hands() { B.setPilot(false); return { say: t("Your turn. Klangy no longer mixes by itself.") }; },
@@ -173,6 +178,8 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
   return {
     /** Which moves can be made with nothing on that side. */
     alone: (move) => /^(go|both|fit|swap|swapDrums|apart|groove|pilot|hands|record|unrecord)$/.test(move.do),
+    /** Which are about both records: one that is still on its way belongs to them. */
+    two: (move) => /^(go|both|swap|swapDrums|drop|fade)$/.test(move.do),
     /** Makes a move on side `i`. */
     make(i, move) {
       if (B.side(i).track && !AS_IT_RUNS.has(move.do)) B.forwards(i);

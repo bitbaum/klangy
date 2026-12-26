@@ -4,6 +4,7 @@
 //   node player/tools/music/analyse.mjs --check          every piece of the catalogue has its numbers, and no other
 //   AUDIO=<folder> … analyse.mjs --tunes [ids]           reads only the tunes again, all or some
 //   AUDIO=<folder> … analyse.mjs --drums [ids]           measures only again how much of them is drums, all or some
+//   AUDIO=<folder> … analyse.mjs --files [ids]           reads only the files again: where in them which second is
 // The recordings are not in this repository (lib/player.ts says where they are served from). WORKERS=2 leaves the
 // computer to whoever is using it. Only pieces that are in data/music.json are measured.
 // Per piece: motion (0-1, how much happens), bright (0-1, dull to brilliant), range (0-1, even to wide), timbre (twelve
@@ -17,21 +18,24 @@
 // "ear" is what a music model heard (tools/ear); it is kept from the file that is there.
 // It also writes data/heard/<id>.json: every beat with its harmony and its bass, the bars, the key and the phrases worth
 // taking, and the tune, note by note, which is what "as if Satie had written it" is made from. The decks and the studio work
-// from these. SCORES has what the printed scores say.
+// from these. SCORES has what the printed scores say. With it stands what has to be known of the file itself, so that it is
+// heard before all of it is there (js/flow.js): "mp3", in which of its bytes which second is (@bitbaum/soundkit, mp3.ts), and
+// "rim", its outline as Mix draws it round the record: its loudest moment, of 1000, and 168 steps of up to that, 0 to z.
 // These are measurements, not judgements: what a piece is LIKE (its vibes) is a person's word in data/music.json.
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const { drumShare, hear, notesOf, packHeard, tuneOf, unpackHeard, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
+const { drumShare, hear, mapMp3, notesOf, packHeard, packMp3, tuneOf, unpackHeard, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
 
 const SELF = fileURLToPath(import.meta.url), ROOT = join(dirname(SELF), "../.."), OUT = join(ROOT, "data/music-sound.json"), AUDIO = process.env.AUDIO || join(ROOT, "audio");
 const TRACKS = JSON.parse(readFileSync(join(ROOT, "data/music.json"), "utf8")).tracks, ids = TRACKS.map((x) => x.id).sort();
 // one of these in front of others: its tune is not the highest thing that sounds
 const SOLO = new Set(["cello", "viola", "voice", "erhu", "duduk", "bamboo flute", "shakuhachi", "low whistle", "sarod", "sitar", "veena", "setar", "guqin", "qin"]);
 const withTune = (id, h, x, rate) => ({ ...h, tune: tuneOf([x], rate, h, { solo: !!TRACKS.find((y) => y.id === id)?.instruments?.some((i) => SOLO.has(i)) }) });
-const HEARD = (id) => join(ROOT, "data/heard", `${id}.json`), keepHeard = (id, h) => writeFileSync(HEARD(id), JSON.stringify(packHeard(h)) + "\n");
+const HEARD = (id) => join(ROOT, "data/heard", `${id}.json`), keep = (id, all) => writeFileSync(HEARD(id), JSON.stringify(all) + "\n");
+const keepHeard = (id, h, file = null) => { const { mp3, rim } = file ?? JSON.parse(readFileSync(HEARD(id), "utf8")); keep(id, { ...packHeard(h), ...(mp3 && { mp3 }), rim }); };
 
 // beats to a bar, and the key, where the score is known; arrangements and performances at another pitch have no key here
 const SCORES = Object.fromEntries(`bach-goldberg-aria 3 G; satie-gymnopedie-1 3 D; satie-gymnopedie-3 3 Am; chopin-nocturne-op9-2 4 Eb; debussy-clair-de-lune 3 C#; bach-wtc-prelude-1 4 C;
@@ -62,6 +66,12 @@ function drumsIn(id) {
     const x = decode(join(AUDIO, `${id}.mp3`), RATE, { cut: ["-ss", String(at * seconds), "-t", "10"], channels: 2 });
     return drumShare([0, 1].map((c) => Float32Array.from({ length: x.length >> 1 }, (_, i) => x[2 * i + c])), RATE);
   })));
+}
+function filed(id) {
+  const file = join(AUDIO, `${id}.mp3`), map = mapMp3(readFileSync(file)), x = decode(file, 44100, { channels: 2 }), n = x.length >> 1, STEPS = 168;
+  const loud = Array.from({ length: STEPS }, (_, k) => { let m = 0; for (let i = Math.floor((k * n) / STEPS), z = Math.floor(((k + 1) * n) / STEPS); i < z; i += 6) m = Math.max(m, Math.abs(x[2 * i])); return m; }), top = Math.max(0.05, ...loud);
+  // one that cannot be read frame by frame has no map, and is fetched as a whole
+  return { mp3: map && packMp3(map), rim: `${Math.round(1000 * top)} ${loud.map((v) => Math.round((35 * v) / top).toString(36)).join("")}` };
 }
 function spectra(N) {
   const win = Float64Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N)), cos = Float64Array.from({ length: N / 2 }, (_, i) => Math.cos((2 * Math.PI * i) / N)), sin = Float64Array.from({ length: N / 2 }, (_, i) => -Math.sin((2 * Math.PI * i) / N));
@@ -131,7 +141,7 @@ function listen(id, low, x, rate, lev, usual) {
     h = { ...h, key: { root: at, minor } };
   }
   mkdirSync(join(ROOT, "data/heard"), { recursive: true });
-  keepHeard(id, withTune(id, unpackHeard(packHeard(h)), x, rate)); // from what is kept, so that --tunes reads the same one
+  keepHeard(id, withTune(id, unpackHeard(packHeard(h)), x, rate), filed(id)); // from what is kept, so that --tunes reads the same one
   const begin = h.beats[0] ?? 0, end = h.beats[h.beats.length - 1] ?? h.seconds;
   const notes = (a, z) => { const s = Array(12).fill(0); h.beats.forEach((b, i) => { if (b >= a && b <= z) h.chroma[i].forEach((v, k) => (s[k] += v * (0.3 + h.loud[i]))); }); const top = Math.max(...s) || 1; return s.map((v) => Math.round((99 * v) / top)); };
   const level = (l) => round(10 * Math.log10(mean(l.map((v) => 10 ** (v / 10)))) - usual, 1);
@@ -152,6 +162,10 @@ if (process.argv.includes("--worker")) {
   for (const id of some.length ? some : ids) { const { from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, drums: drumsIn(id), from, to, wave, ...(ear && { ear }) }; }
   write(tracks);
   console.log(`data/music-sound.json: the drums of ${some.length || ids.length} recordings`);
+} else if (process.argv.includes("--files")) {
+  const some = process.argv.slice(process.argv.indexOf("--files") + 1);
+  for (const id of some.length ? some : ids) { const { mp3: _, rim: __, ...heard } = JSON.parse(readFileSync(HEARD(id), "utf8")), { mp3, rim } = filed(id); keep(id, { ...heard, ...(mp3 && { mp3 }), rim }); }
+  console.log(`data/heard: the files of ${some.length || ids.length} recordings`);
 } else if (process.argv.includes("--check")) {
   const have = Object.keys(JSON.parse(readFileSync(OUT, "utf8")).tracks), missing = ids.filter((i) => !have.includes(i)), extra = have.filter((i) => !ids.includes(i));
   const heard = readdirSync(join(ROOT, "data/heard")).map((f) => f.slice(0, -5));
