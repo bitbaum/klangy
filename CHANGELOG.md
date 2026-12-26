@@ -6,6 +6,8 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **"The whole record again."** Say it, and everything you took away or bent is as
+  it was. {#the-whole-record-again}
 - **Take the drums out of a record.** Press "Drums" under it and they are gone;
   press "Music" and only the drums are left. So one record's beat runs under the
   other one's tune, with two presses. Hold the button for a moment without them, or
@@ -71,6 +73,18 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Press, and it plays.** You hear a record in Mix after about a second, and a
+  piece in Make too. Before, all of the recording had to arrive first, and on an
+  ordinary connection that took about ten. The rest comes in while you listen.
+  {#press-and-it-plays}
+- **A version of a piece begins sooner.** "As a tango" took about twenty seconds
+  to begin, now it takes about six. {#versions-sooner}
+- **The music goes on until the record is there.** What plays on Listen or in
+  Make no longer stops while a record in Mix is on its way. And "Mix it" puts a
+  piece beside the one you are hearing. {#on-the-way-to-mix}
+- **The key of a piece is the key of all of it,** not of its beginning. Klangy now
+  hears it right in about nine pieces out of ten; before, it was two out of three.
+  Where it cannot tell, it says nothing. {#right-key}
 - **What you make in Make is on a record in moments.** It plays in Mix while the
   end of it is still being written. Before, you waited for all of it.
   {#into-the-mix-at-once}
@@ -87,6 +101,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **What you say about a record waits until it is there.** "Only the drums", said
+  while the record was still on its way, was taken for a search.
+  {#said-too-early}
+- **"Undo" after "swap the drums" or "swap the bass"** brings back exactly what was,
+  on both records. {#undo-a-swap}
 - **A tap stays a tap.** While the computer was busy, an effect you had tapped could
   let go again by itself. {#tap-is-a-tap}
 - **"No echo" is no echo.** In Make it only took a little of it away. {#no-echo}

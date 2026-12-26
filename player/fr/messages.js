@@ -533,6 +533,7 @@ self.MSG = {
 "The record": "Le disque",
 "The record is still dark.": "Le disque est encore sombre.",
 "The recording it is made from, as it was played. Press again to come back to yours.": "L’enregistrement dont il est fait, tel qu’il a été joué. Appuyez encore pour revenir au vôtre.",
+"The rest of “{title}” does not come. Is the connection gone?": "La suite de « {title} » n’arrive pas. La connexion est-elle coupée ?",
 "The right record": "Le disque de droite",
 "The right record is ready. Slide over, or choose a way to go.": "Le disque de droite est prêt. Glissez vers lui, ou choisissez un passage.",
 "The same music in the same style, put together anew. Undo brings each one back.": "La même musique dans le même style, assemblée de nouveau. Annuler ramène chaque version.",

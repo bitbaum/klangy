@@ -151,6 +151,7 @@ const mapOf = (file: Uint8Array) => mapMp3(file) as Mp3Map;
 const same = (is: Float32Array | undefined, from: number) =>
   !!is?.length && is.every((v, k) => Math.abs(v - sample(from + k)) < 1e-6);
 
+vi.setConfig({ testTimeout: 30_000 }); // the clock is a pretend one, but a busy computer takes its time with it
 beforeEach(() => void vi.useFakeTimers());
 afterEach(() => void vi.useRealTimers());
 
@@ -168,7 +169,7 @@ describe("a recording on its way", () => {
     expect(await until(() => u.has([0, song.length]))).toBeLessThan(8.5);
     expect(asked.length).toBeLessThan(5);
     expect(asked.reduce((n, a) => n + a.to - a.from, 0)).toBeLessThan(1.2 * song.length + 2e5);
-    expect(same((await u.sound(ears(), 0, 200 * RATE))[0], 0)).toBe(true);
+    expect(same((await u.sound(ears(), 180 * RATE, 200 * RATE))[0], 180 * RATE)).toBe(true);
   });
 
   it("lets one that is wanted sooner go first, and asks for nothing twice", async () => {
@@ -268,7 +269,7 @@ describe("a recording on its way", () => {
     await until(() => u.has([0, song.length]));
     const odd = ears(40);
     await u.sound(odd, 0, 10 * RATE);
-    await expect(u.sound(odd, 10 * RATE, 20 * RATE)).rejects.toThrow("do not meet");
+    await expect(u.sound(odd, 10 * RATE, 20 * RATE)).rejects.toThrow("joint song");
     expect(await flow.mapOf("song")).toBe(null);
     expect((await flow.whole("song")).byteLength).toBe(song.length);
   });

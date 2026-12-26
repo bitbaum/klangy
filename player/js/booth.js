@@ -108,7 +108,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   }
   /** What the catalogue says of its own pieces, for a file it does not know. */
   function soundOf(h, wave) {
-    return { motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
+    const key = sk.clearKey(h);
+    return { ...(key ? { key } : {}), motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
   }
 
   const PART = sk.SPLIT_PART, REACH = sk.SPLIT_REACH; // a recording lies on its side in parts of some three seconds, and its drums are taken out of it in the same

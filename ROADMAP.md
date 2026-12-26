@@ -34,6 +34,7 @@ described as built unless it is.
 
 ### A desk to play by hand {#desk}
 
+- [ ] Your own music: it stays on your device, Klangy listens to it there, and says what goes with it
 - [ ] The bass and the voice of a recording, each by itself
 - [ ] A recorded set that can be opened again and changed
 - [ ] Listening ahead in headphones

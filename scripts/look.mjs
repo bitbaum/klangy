@@ -443,12 +443,19 @@ function wordsInSight() {
   }
   return found;
 }
+/** Runs in the page: waits until nothing fades any more. A colour on its way is not the one somebody reads. */
+async function faded() {
+  const going = document.getAnimations().filter((a) => a instanceof CSSTransition);
+  const late = new Promise((done) => setTimeout(done, 3000));
+  await Promise.race([Promise.allSettled(going.map((a) => a.finished)), late]);
+}
 /** Takes the words off the page, or puts them back. */
 function words(on) {
   document.getElementById("wordless")?.remove();
   if (on) return;
   const s = Object.assign(document.createElement("style"), { id: "wordless" });
-  s.textContent = "*, *::before, *::after, *::placeholder { color: transparent !important; }";
+  s.textContent =
+    "*, *::before, *::after, *::placeholder { color: transparent !important; transition: none !important; }";
   document.head.append(s);
 }
 /** Runs in the page, with a picture of it without words: which of them hardly differ from it? */
@@ -513,6 +520,7 @@ async function look(tab, state, sizes, to) {
       const file = `${state.replaceAll(/\W+/g, "-")}-${width}x${height}.png`;
       await writeFile(join(pictures, file), Buffer.from(await picture(), "base64"));
     }
+    await tab.run(faded);
     const found = await tab.run(wordsInSight);
     await tab.run(words, false);
     const bare = await picture();

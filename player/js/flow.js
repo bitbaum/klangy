@@ -117,7 +117,7 @@ window.KlangyFlow = function flow({ signal, sk }) {
       t.joints.delete(key);
       let off = 0, all = 1e-5;
       for (let k = 0; k < samples.length; k++) { off += (samples[k] - was[k]) ** 2; all += was[k] ** 2; }
-      if (off > 0.1 * all) unsure(new Error(`parts of ${id} do not meet at ${at}`));
+      if (off > 0.1 * all) unsure(new Error(`joint ${id} ${at}`));
     }
     return {
       seconds: sk.mp3Seconds(map), size: map.size,
