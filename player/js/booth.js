@@ -74,8 +74,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   // ---- getting a recording: its bytes, and what was heard in it
   /** Every beat, harmony and phrase of a piece: from its file, or, for somebody's own, worked out here. */
   const heardOf = async (x) => x.heard ?? (x.mine ? null : (await flow.about(x.id))?.heard ?? null);
-  /** A few seconds of it from `from` on, fetched before they are asked for. */
-  function warm(x, from = 0) { if (x && !x.file && !x.parts) flow.ahead(x.id, from); }
+  /** A few seconds of it from `from` on, fetched before they are asked for: from where the part of it begins that `from` lies in (`reelOf`). */
+  function warm(x, from = 0) { if (x && !x.file && !x.parts) flow.ahead(x.id, Math.max(0, from - PART / 44100), 7 + PART / 44100); }
   /** This piece may be put on side `i` next: what would be heard of it first is fetched already. `beside`: a piece that will just have begun on the other side. */
   async function near(i, x, beside = null) {
     if (!x || x.file || x.parts || side.some((s) => (s.next ?? s.track) === x)) return;

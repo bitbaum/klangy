@@ -55,6 +55,14 @@ const nextConfig: NextConfig = {
       // Nothing an API answers — a session, a setting, a model's reply — may
       // sit in a shared cache.
       { source: "/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }] },
+      // What was measured in a recording hardly ever changes, and it is asked for right before
+      // the recording is heard: whoever has it already does not wait for it again.
+      {
+        source: "/data/heard/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
+      },
     ];
   },
 };

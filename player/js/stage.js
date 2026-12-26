@@ -430,8 +430,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     if (r.change) {
       if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return false; }
       if (!(await arrived(i)) || late()) return false;
-      const drummed = !!B.beat()?.playing(), were = B.pads(i), touch = await B.settled(i, r.change);
-      acts.push(...act(i, await B.change(i, touch)));
+      const drummed = !!B.beat()?.playing(), were = B.pads(i), touch = await B.settled(i, r.change), silent = touch.reset ? hands.whole() : null;
+      acts.push(...act(i, silent), ...act(i, await B.change(i, touch)));
       did(i, { touch });
       return done(told(i, touch, { drummed, were }));
     }
