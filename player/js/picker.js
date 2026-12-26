@@ -33,7 +33,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
   const keyOf = (i, x) => { const o = i ? 0 : 1, s = B.state(o); return `${beside(i)?.id}/${x.id}/${s.transpose}/${s.rate.toFixed(2)}`; };
   /** What it would take: from its measurements at once, from its beats and harmony when those are here. */
   function why(i, x, p) {
-    const f = exact.get(keyOf(i, x)), n = f ? f.notes.semitones - B.state(i ? 0 : 1).transpose : p?.semitones ?? 0;
+    const laid = B.fit(), f = (laid?.to === i && B.side(i).track === x ? laid.now : null) ?? exact.get(keyOf(i, x)), n = f ? f.notes.semitones - B.state(i ? 0 : 1).transpose : p?.semitones ?? 0;
     const beat = f?.beat.is ?? p?.beat;
     if (beat === "apart") return t("walks in another step: better after it than over it");
     const notes = f?.notes.is === "rub" ? t("the notes rub a little") : n ? t("{moved} and it fits", { moved: notesWord(n) }) : t("the notes agree");
@@ -85,8 +85,8 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
   const wishOf = (words) => sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded: false }).find;
   /** What answers it on side `i`, the best first. */
   function answers(i, find) {
-    const a = beside(i), o = options(i);
-    return sk.answerFind(find, cat, { suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: B.side(i).track ?? a, without: [a?.id, B.side(i).track?.id].filter(Boolean), limit: 9 });
+    const a = beside(i), o = options(i), here = B.side(i).next ?? B.side(i).track; // "calmer" than what is there, or on its way
+    return sk.answerFind(find, cat, { suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: here ?? a, without: [a?.id, here?.id].filter(Boolean), limit: 9 });
   }
   const withPartner = (i) => (x) => ({ x, p: beside(i)?.sound?.notes && x.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null });
   const line = (i) => ({ x, p }) => row(i, x, beside(i) && (p || exact.has(keyOf(i, x))) ? why(i, x, p) : x.mine && !x.sound ? t("your file") : facts(x));

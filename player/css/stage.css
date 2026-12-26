@@ -139,7 +139,10 @@
 .sd-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; margin-top: -0.2rem; }
 .sd-on { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .sd-now:not(:has(button, .sd-did:not(:empty))), .sd-on:empty, .sd-did:empty { display: none; }
-/* what is done to it, each to take off again */
+/* what is done to it, each to take off again, and filled as far as it goes */
+@property --much { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.stage .sd-on .chip[data-much] { background: linear-gradient(90deg, color-mix(in srgb, var(--c1) 46%, transparent) var(--much), color-mix(in srgb, var(--c1) 12%, transparent) 0); transition: --much 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); touch-action: pan-y; }
+.stage .sd-on .chip.pulled { transition: none; cursor: ew-resize; }
 .stage .sd-on .chip { min-height: 2.1rem; padding: 0 0.7rem; border-color: color-mix(in srgb, var(--c1) 60%, transparent); background: color-mix(in srgb, var(--c1) 16%, transparent); color: var(--color-text); }
 .sd-on .chip::after { content: "×"; margin-inline-start: 0.45rem; font-size: 1.25em; line-height: 1; color: var(--color-text-muted); }
 .sd-on .chip:hover::after { color: var(--color-text); }

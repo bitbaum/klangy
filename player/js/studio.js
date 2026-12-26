@@ -3,7 +3,7 @@
 // timeline js/timeline.js; both ask `now()` what there is and hear from `on()` when it changed. Everything happens on this
 // computer: the sounds are made in js/studio-worker.js, projects and recordings of one's own are kept in this browser's
 // IndexedDB, and nothing is sent.
-window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName, quiet, habits }) {
+window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing, keyName, quiet, habits }) {
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const STYLE = { "faded tape": t("faded tape"), "trip hop": t("trip hop"), "lo-fi beats": t("lo-fi beats"), "night garage": t("night garage"), dubstep: t("dubstep"), "liquid drum and bass": t("liquid drum and bass"), jungle: t("jungle"), "deep house": t("deep house"),
     "dub techno": t("dub techno"), "melodic electronica": t("melodic electronica"), "broken machines": t("broken machines"), synthwave: t("synthwave"), "night drive cinema": t("night drive cinema"), "ambient drift": t("ambient drift"),
@@ -265,10 +265,11 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   }
 
   // ---- a sentence: a piece and a manner, something new, or what should happen to what is there
-  const more = (w) => t("more {what}", { what: w }), less = (w) => t("less {what}", { what: w });
+  const more = (w) => t("more {what}", { what: w }), less = (w) => t("less {what}", { what: w }), none = (w) => t("no {what}", { what: w });
   const DID = {
     slower: t("slower"), faster: t("faster"), darker: t("darker"), brighter: t("brighter"), dirtier: t("dirtier"), cleaner: t("cleaner"), echo: more(t("echo")), space: more(t("space")), dry: t("drier"), wobble: t("wobbling"), crushed: t("crushed"), pumping: t("pumping"), louder: t("louder"), quieter: t("quieter"),
     "less darker": t("brighter"), "less brighter": t("darker"), "less dirtier": t("cleaner"), "less cleaner": t("dirtier"), "less echo": less(t("echo")), "less space": less(t("space")), "less dry": more(t("space")), "less wobble": t("steadier"), "less crushed": t("cleaner"), "less pumping": t("steadier"),
+    ...Object.fromEntries([["dirtier", t("cleaner")], ["echo", none(t("echo"))], ["space", none(t("space"))], ["wobble", t("steadier")], ["crushed", t("cleaner")], ["pumping", none(t("pumping"))]].map(([k, v]) => [`no ${k}`, v])),
     swing: t("more groove"), "less swing": t("straighter"), backwards: t("backwards"), "less backwards": t("forwards again"), break: t("a break in the middle"), drop: t("a drop"), shorter: t("shorter"), longer: t("longer"), all: t("everything back in"), reset: t("as it was made"), other: t("another version"), else: t("another piece"),
   };
   const listed = (l) => { try { return new Intl.ListFormat(LANG, { type: "conjunction" }).format(l); } catch { return l.join(", "); } };
@@ -300,19 +301,23 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   }
   const doneSay = (did, missed = []) => [did.length ? t("Done: {what}.", { what: [...new Set(did.map(told))].join(", ") }) : "", missed.length ? t("Not understood: {what}.", { what: missed.join(", ") }) : ""].filter(Boolean).join(" ");
 
-  /** What was understood is done, one step to take back; a part that is to be played differently is made again for it. */
+  /**
+   * What was understood is done, one step to take back; a part that is to be played differently is made again for it.
+   * True where it is what is on now: whoever is quicker than its sounds has done something else by then, and is told of that.
+   */
   async function carry(c, words, note = "") {
-    if (c.other === "piece") return void (await somethingElse(c.style));
+    if (c.other === "piece") return !!(await somethingElse(c.style));
     const own = c.did.filter((d) => d.what !== "style" && d.what !== "other");
     if (c.style || c.other) {
       const ok = await (c.style ? restyle(c.style, c.other ? anySeed() : undefined) : another());
-      if (!ok || !now()) return;
+      if (!ok || !now()) return false;
       // "as jungle, without drums": what else was said is about the new one
-      if (own.length) { const next = sk.changeByWords(now(), words, LANG, cat.tracks); await put({ ...next, did: own }); }
-    } else await put(c);
+      if (own.length) { const next = sk.changeByWords(now(), words, LANG, cat.tracks); if (!(await put({ ...next, did: own }))) return false; }
+    } else if (!(await put(c))) return false;
     say(note || doneSay(c.did, c.unknown));
+    return true;
   }
-  async function put(c) { const next = c.again ? sk.retaken(c.project, c.again.roles, c.again.take, await maker(c.project)) : c.project; await commit(next); }
+  async function put(c) { const next = c.again ? sk.retaken(c.project, c.again.roles, c.again.take, await maker(c.project)) : c.project; await commit(next); return now() === next; }
 
   /** "Something else": another piece of the same feeling, in the manner that is on; new music where new music was. */
   function somethingElse(style = now().style || "faded tape") {
@@ -329,6 +334,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     else if (which === "undo") say(undo() ? t("Taken back.") : t("There is nothing to take back."));
     else if (which === "redo") { redo(); say(); }
     else if (which === "save") void save();
+    else if (which === "facts") say([t("{n} beats a minute", { n: Math.round(now().bpm) }), keyName(now().key)].filter(Boolean).join(", "));
+    else if (which === "help") say(HINT);
     else return false;
     return true;
   }
@@ -352,21 +359,48 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
   const SINGS = /\b(vocals?|vocais|vocales|rap|sing|singen|gesang|chanter|cantar)\b/i;
   const wordsOf = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
   const styleNames = Object.fromEntries(Object.entries(STYLE).map(([k, v]) => [v, k]));
+  /** The sentence that changed the piece last, and how it was then: "more", "too much", "the opposite" and "no" are about that one, as long as nothing else was done. */
+  let latest = null;
+  async function onward(by, said) {
+    if (by === 0) { say(t("It stays as it is.")); return true; }
+    const about = latest?.is === now() ? latest : null;
+    // "not that one" is a button as well, where nothing was changed: another one
+    if (by === "back" || (by === "no" && (about || !sk.commandIn(said, LANG)))) { latest = null; return pressed("undo"); }
+    if (!about || typeof by !== "number") return false;
+    const before = JSON.stringify(now()), next = hearing.onward(about.words, by, about.lang);
+    if (next.back) undo();
+    if (!next.words) { latest = null; say(t("Taken back.")); return true; }
+    // "a little sadder" is still about "sadder", and "more" of the opposite about the opposite
+    await sentence(next.words, { of: by <= -1 ? next : about });
+    // of strings there are none or some: "too much" of them is none
+    if (next.back && JSON.stringify(now()) === before) { latest = null; return pressed("undo"); }
+    if (next.back && by > -1) say(t("Done: {what}.", { what: t("less") }));
+    return true;
+  }
+  const HINT = t("Try: like Satie, for strings, no drums, slower, more echo on the bass, as if under water. Or name another piece.");
   /** Anything anybody writes into the box. Resolves to `{ others, style }` when a name could mean more than one piece, and `missed` when it was not understood. */
   async function sentence(text, o = {}) {
     const words = text.trim(), p = o.anew ? null : now();
     if (!words) return {};
+    const by = p && !o.of && !o.heard && !o.read ? sk.onwardIn(words, LANG) : null;
+    if (by !== null && (await onward(by, words))) return {};
     const button = p && sk.commandIn(words, LANG);
     if (button && pressed(button)) return {};
     const move = p && sk.moveIn(words, LANG);
     if (move && handled(move)) return {};
     // what it asks for: a piece, new music, or a change of the one that is on. "Like Satie", "for strings" is how a piece is played.
     const b = sk.readBrief(words, cat, { project: p, lang: LANG, styles: styleNames, lexicon: lexicon(words) });
+    // Where the lists are not sure, the ear may know what is meant (js/ear.js): then it is read once more as the ear would put it.
+    const sure = b.do === "change" ? !b.changed.unknown.length : b.do === "piece" ? b.sure : b.do === "new" || b.do === "manner";
+    if (p && !sure && !o.heard && !o.read) {
+      const all = hearing.plainly(words, { studio: true });
+      if (all.some((x) => x.means)) { const r = await sentence(all.map((x) => x.words).join(", "), { ...o, heard: true, said: o.of ?? { words, lang: LANG } }); if (!r.missed) return r; }
+    }
     const nearest = b.absent ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
     /** "Moonlight as a tango, slower", "something dark, no drums": what was said beside it is about the new one. */
     const beside = async () => {
       const c = b.also && now() ? sk.changeByWords(now(), b.also, LANG, cat.tracks) : null, also = c?.did.filter((d) => !["style", "other", "else", "all", "only"].includes(d.what)) || [];
-      if (also.length) { await put(c); say(doneSay(also)); }
+      if (also.length && (await put(c))) say(doneSay(also));
     };
     if (b.do === "piece") {
       // "add the Swan", "with the Swan", "the Swan over it": the second piece of this one
@@ -388,7 +422,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
       return {};
     }
     if (b.do === "manner") { if (await remix([o.piece || byId.keys().next().value], b.style, anySeed(), { fresh: true })) await beside(); return {}; }
-    if (b.do === "change") { await carry(b.changed, words, nearest); return {}; }
+    const keep = (what = { words, lang: LANG }) => { latest = { ...what, ...(o.said ?? o.of), is: now() }; };
+    if (b.do === "change") { if (await carry(b.changed, words, nearest)) keep(); return {}; }
     // "normal speed" is as fast as it was made; what stands as it was made already is told so
     if (p && b.changed && !b.changed.did.length && !b.changed.unknown.length) {
       const { bpm } = hist.past[0] ?? p, { touch } = sk.readTouch(words, sk.saidIn(sk.langOf(words, LANG)).touches);
@@ -401,14 +436,14 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     // a voice is not made here, it is yours
     if (p && SINGS.test(words) && navigator.mediaDevices?.getUserMedia) { say(t("Press “Record my voice” and sing over it.")); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
-    const read = o.read ? null : await model(words, p); // once: what a model wrote is not sent to one again
+    const read = o.read || o.heard ? null : await model(words, p); // once: what a model wrote is not sent to one again
     if (read === undefined) return {}; // something else was asked for meanwhile
     if (read?.piece) return sentence([read.piece, read.style ? STYLE[read.style] : "", ...(read.changes || [])].filter(Boolean).join(", "), { ...o, read: true });
     if (read?.feeling && (!p || !read.changes?.length)) { if (await invent(read.feeling, read.style || sk.styleFor({ feel: { [read.feeling]: 1 } }), anySeed(), { fresh: true }) && read.changes?.length) await put(sk.changeByWords(now(), read.changes.join(", "), "en")); return {}; }
-    if (p && read) { const said2 = [read.style, ...(read.changes || [])].filter(Boolean).join(", "), then = sk.changeByWords(p, said2, "en"); if (then.did.length) { await carry(then, said2); return {}; } }
+    if (p && read) { const said2 = [read.style, ...(read.changes || [])].filter(Boolean).join(", "), then = sk.changeByWords(p, said2, "en"); if (then.did.length) { if (await carry(then, said2)) keep({ words: said2, lang: "en" }); return {}; } }
     if (!p && read?.style) { await remix([o.piece || byId.keys().next().value], read.style, anySeed(), { fresh: true }); return {}; }
-    if (b.changed?.did.length) { await carry(b.changed, words); return {}; }
-    say(p ? t("Try: like Satie, for strings, no drums, slower, more echo on the bass, as if under water. Or name another piece.") : t("Name a piece, a feeling or a manner: Für Elise like Satie, Moonlight as deep house, something dark."));
+    if (b.changed?.did.length) { if (await carry(b.changed, words)) keep(); return {}; }
+    say(p ? HINT : t("Name a piece, a feeling or a manner: Für Elise like Satie, Moonlight as deep house, something dark."));
     return { missed: true };
   }
   /** What a model made of a sentence, once for each; null when it has no answer in time, undefined when nobody waits for it any more. */

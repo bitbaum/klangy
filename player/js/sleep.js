@@ -44,8 +44,8 @@ window.KlangySleep = function sleep({ signal, sk, P, mix, own }) {
   paint();
   return {
     /** True where the sentence was only about the end. In the quiet "until I fall asleep" is a wish for something to fall asleep to as well. */
-    take(words) {
-      const e = sk.endingIn(words, LANG);
+    take(words, lang = LANG) {
+      const e = sk.endingIn(words, lang);
       if (e === null) return false;
       const on = sounding();
       if (e === "never") { if (!at && !last && !back) return on; set(); return true; }

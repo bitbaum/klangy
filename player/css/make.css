@@ -69,6 +69,7 @@
 .mk-find input::placeholder { color: var(--color-text-faint); font-style: italic; font-family: var(--font-serif); font-size: 1.1em; }
 .mk-choose .pk-tabs { justify-content: space-between; gap: 0; }
 .mk-choose .pk-tabs button { padding: 0 0.35rem; font-size: 0.88rem; white-space: nowrap; }
+@media (max-width: 380px) { .mk-choose .pk-tabs button { padding: 0 0.2rem; font-size: 0.82rem; } } /* four of them, in French */
 /* the column is narrow: a title has two lines instead of an ellipsis */
 .mk-choose .pk { gap: 0.7rem; padding-inline: 0.35rem; }
 .mk-choose .pk-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; }

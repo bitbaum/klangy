@@ -1,6 +1,7 @@
 // Puts the player into public/, where Next serves it as files:
 //   public/                            player/ without its tools and message files
 //   public/js/vendor/soundkit.js       @bitbaum/soundkit, one ES module
+//   public/js/vendor/ear.js            what its ear has learned, fetched when somebody begins to write (player/js/ear.js)
 //   public/js/vendor/langkit-format.js @bitbaum/langkit's formatter, as published
 //   public/js/vendor/islands.js        the fleet's React pieces for the player (web/islands.tsx):
 //                                      accountkit's account corner, chatkit's box with a microphone
@@ -37,14 +38,18 @@ cpSync(from, to, {
   filter: (file) => !LEFT_OUT.has(relative(from, file).split(sep)[0]),
 });
 mkdirSync(join(to, "js/vendor"), { recursive: true });
-await build({
-  stdin: { contents: 'export * from "@bitbaum/soundkit";', resolveDir: root },
-  bundle: true,
-  format: "esm",
-  minify: true,
-  outfile: join(to, "js/vendor/soundkit.js"),
-  logLevel: "warning",
-});
+for (const [name, contents] of [
+  ["soundkit", 'export * from "@bitbaum/soundkit";'],
+  ["ear", 'export { EAR } from "@bitbaum/soundkit/ear";'],
+])
+  await build({
+    stdin: { contents, resolveDir: root },
+    bundle: true,
+    format: "esm",
+    minify: true,
+    outfile: join(to, `js/vendor/${name}.js`),
+    logLevel: "warning",
+  });
 // the fleet's React pieces for the player's plain files: the account corner, the microphone
 await build({
   entryPoints: [join(root, "web/islands.tsx")],

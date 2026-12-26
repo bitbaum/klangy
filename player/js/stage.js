@@ -7,7 +7,7 @@
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, ends, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -91,11 +91,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
   const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
+  const arriving = [null, null];
+  /** What is said while a piece is still on its way is said about that one. */
+  async function arrived(i) { for (let n = 0; n < 3 && B.side(i).next; n++) await Promise.race([arriving[i], new Promise((r) => setTimeout(r, 8000))]); }
   function put(i, x) {
     choosing[i] = false; parts[i].did.textContent = ""; if (B.pilot()) B.setPilot(false);
     parts[i].say.value = "";
     active = i;
-    const on = B.pick(x, i).then((ok) => { if (ok && !B.side(other(i)).track) { active = other(i); shownFor = ""; later(); requestAnimationFrame(lists); } return ok; });
+    const on = arriving[i] = B.pick(x, i).then((ok) => { if (ok && !B.side(other(i)).track) { active = other(i); shownFor = ""; later(); requestAnimationFrame(lists); } return ok; });
     document.dispatchEvent(new CustomEvent("klangy:put", { detail: { on: i } }));
     return on;
   }
@@ -113,28 +116,36 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   on(view, "drop", (e) => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); const to = dropAt(e.clientX, e.clientY, true), added = pick.addFiles(e.dataTransfer.files); if (added[0]) put(to >= 0 ? to : B.free(), added[0]); });
 
   // ---- a sentence for one side
-  const EFFECT = { drive: t("distortion"), echo: t("echo"), space: t("a big room") };
-  /** What a change did, as far as neither a pad nor what is written under the sentence (`laid`) shows it. */
-  function told(i, touch) {
-    const out = [];
+  const PUMPS = t("pumping"), EFFECT = { distort: t("distortion"), echo: t("echo"), room: t("a big room"), water: t("under water"), radio: t("an old radio") };
+  // within a sentence; a German noun stays as it is, and what stands before one is small ("altes Radio")
+  const inside = (p) => { const s = PAD[p][0]; return LANG !== "de" ? s.toLowerCase() : s.includes(" ") ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
+  /**
+   * What a change did, as far as neither a pad nor what is written under the sentence (`laid`) shows it. What was on
+   * already (`were`: the pads before) is told with how far it goes now.
+   */
+  function told(i, touch, { drummed = true, were = {} } = {}) {
+    const out = [], theirs = !drummed && B.beats(i) && (touch.beat === false || touch.drums < 0);
+    if ((touch.drums > 0 || touch.pump > 0) && !drummed) touch = { ...touch, drums: undefined, beat: touch.beat ?? true }; // there were none that could be louder, or push
     if (touch.reset) out.push(t("as it was"));
-    if (touch.beat === false) out.push(t("no drums")); else if (touch.beat) out.push(typeof touch.beat === "string" ? touch.beat : B.beat()?.groove() || t("drums"));
+    if (theirs) touch = { ...touch, beat: undefined, drums: undefined }; else if (touch.beat === false) out.push(t("no drums"));
+    if (touch.beat) out.push(typeof touch.beat === "string" ? touch.beat : B.beat()?.groove() || t("drums"));
     if (touch.bpm) out.push(t("{n} beats a minute", { n: touch.bpm }));
-    if (touch.tone <= -0.55) out.push(t("under water")); else if (touch.tone >= 0.45 && touch.effects?.drive) out.push(t("an old radio"));
-    for (const [e, v] of Object.entries(touch.effects || {})) if (!(e === "space" && touch.tone <= -0.55) && !(e === "drive" && touch.tone >= 0.45)) out.push(v ? EFFECT[e] : t("no {what}", { what: EFFECT[e] }));
-    // within a sentence; a German noun stays as it is, and what stands before one is small ("altes Radio")
-    const inside = (p) => { const s = PAD[p][0]; return LANG !== "de" ? s.toLowerCase() : s.includes(" ") ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
-    for (const [p, v] of Object.entries(touch.pads || {})) out.push(v ? inside(p) : t("no {what}", { what: inside(p) }));
-    if (touch.rate && touch.rate !== 1 && B.pace(i) === 1) out.push(touch.rate < 1 ? t("slower") : t("faster"));
+    for (const [p, v] of Object.entries(touch.pads || {})) {
+      const name = EFFECT[p] ?? inside(p);
+      out.push(!v ? t("no {what}", { what: p === "water" ? inside(p) : name }) : were[p] && were[p] !== v ? t("{what} {n}%", { what: name, n: Math.round(100 * v) }) : name);
+    }
+    if (touch.pump === 0) out.push(t("no {what}", { what: PUMPS }));
+    if (touch.rate) out.push(touch.rate < 1 ? t("slower") : touch.rate > 1 ? t("faster") : t("normal speed"));
     if (touch.bass !== undefined && touch.low === undefined && !touch.beat) out.push(touch.bass ? t("a bass line") : t("no bass line"));
-    if (touch.level && B.level(i) === 1) out.push(touch.level > 0 ? t("louder") : t("quieter"));
-    return out.length ? t("Done: {what}.", { what: out.join(", ") }) : "";
+    if (touch.level) out.push(touch.level > 0 ? t("louder") : t("quieter"));
+    if (touch.drums) out.push(!B.beat()?.playing() ? t("no drums") : touch.drums > 0 ? t("louder drums") : t("quieter drums"));
+    return [out.length && t("Done: {what}.", { what: out.join(", ") }), theirs && t("These drums are in the recording itself. “No bass” or “under water” takes some of them away.")].filter(Boolean).join(" ");
   }
   const BANDS = { low: [t("no bass"), t("less bass"), t("more bass")], mid: [t("no middle"), t("less middle"), t("more middle")], high: [t("no high notes"), t("fewer high notes"), t("more high notes")] };
   const MOVING = { swirl: t("swirling"), sway: t("side to side"), wobble: t("out of tune") };
-  /** What is on on side `i` and has no button of its own that would show it: [what it is called, how it goes off]. */
+  /** What is on on side `i` and has no button of its own that would show it: [what it is called, how it goes off, how much of it there is, 0 to 1, and how that is set]. */
   function laid(i) {
-    const s = B.state(i), desk = B.desk(), out = [], v = (c) => desk.value(`${i ? "b" : "a"}.${c}`), off = (c) => () => desk.set(`${i ? "b" : "a"}.${c}`, 0);
+    const s = B.state(i), desk = B.desk(), out = [], v = (c) => desk.value(`${i ? "b" : "a"}.${c}`), set = (c) => { const way = Math.sign(v(c)); return (x) => desk.set(`${i ? "b" : "a"}.${c}`, way * x); }, off = (c) => () => set(c)(0);
     if (!desk || !B.side(i).track) return out;
     if (B.backward(i)) out.push([t("backwards"), () => B.forwards(i)]);
     // the last beats of a build-up go round by themselves
@@ -142,19 +153,30 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     const pace = B.pace(i), up = B.moved(i);
     if (Math.abs(pace - 1) > 0.004) out.push([pace === 0.5 ? t("half speed") : pace === 2 ? t("double speed") : t("speed {n}%", { n: Math.round(100 * pace) }), () => B.change(i, { rate: 1 })]);
     if (up) out.push([up > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n: up }) : t("{n, plural, one {# note} other {# notes}} down", { n: -up }), () => B.moveBack(i)]);
-    for (const [c, [none, less, more]] of Object.entries(BANDS)) if (v(c)) out.push([v(c) <= -0.95 ? none : v(c) < 0 ? less : more, off(c)]);
-    if (v("filter")) out.push([v("filter") < 0 ? t("darker") : t("brighter"), off("filter")]);
-    for (const [c, name] of Object.entries(MOVING)) if (v(c)) out.push([name, off(c)]);
+    for (const [c, [none, less, more]] of Object.entries(BANDS)) if (v(c)) out.push([v(c) <= -0.95 ? none : v(c) < 0 ? less : more, off(c), Math.abs(v(c)), set(c)]);
+    if (v("filter")) out.push([v("filter") < 0 ? t("darker") : t("brighter"), off("filter"), Math.abs(v("filter")), set("filter")]);
+    for (const [c, name] of Object.entries(MOVING)) if (v(c)) out.push([name, off(c), v(c), set(c)]);
+    // the kick of the drums pushes all the music back; it is written where one would look for it
+    const beat = B.beat();
+    if (beat?.playing() && beat.pump() && i === Math.max(0, B.air())) out.push([PUMPS, () => beat.setPump(0), beat.pump(), beat.setPump]);
     const loud = B.level(i);
     if (loud !== 1) out.push(loud ? [loud < 1 ? t("quieter") : t("louder"), () => B.setLevel(i, 1)] : [t("silent"), () => hands.unmute(i)]);
     return out;
   }
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function paintLaid(i) {
-    const { laid: el } = parts[i], now = laid(i), is = now.map(([name]) => name).join("|");
+    const { laid: el } = parts[i], now = laid(i), n100 = (v) => Math.round(100 * v), is = now.map(([name, , v]) => `${name} ${v === undefined ? "" : n100(v)}`).join("|");
     if (el.dataset.is === is) return;
     el.dataset.is = is;
-    el.replaceChildren(...now.map(([name], n) => { const b = document.createElement("button"); Object.assign(b, { type: "button", className: "chip", textContent: capital(name) }); b.dataset.off = n; b.setAttribute("aria-label", t("Take off: {what}", { what: name })); return b; }));
+    // the buttons stay the same ones, so that one that is being pulled is not taken out of the hand
+    while (el.children.length > now.length) el.lastChild.remove();
+    while (el.children.length < now.length) el.append(Object.assign(document.createElement("button"), { type: "button", className: "chip" }));
+    now.forEach(([name, , v], n) => {
+      const b = el.children[n], some = v !== undefined;
+      b.textContent = capital(name); b.dataset.off = n; b.title = some ? t("Pull it to the side for more or less of it.") : "";
+      b.setAttribute("aria-label", t("Take off: {what}", { what: some ? t("{what} {n}%", { what: name, n: n100(v) }) : name }));
+      b.toggleAttribute("data-much", some); b.style.setProperty("--much", `${n100(v ?? 0)}%`);
+    });
   }
   /**
    * "Make it a tango", "as if Satie had written it", "Für Elise as techno": a piece in another manner, or null. On an empty
@@ -165,7 +187,6 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     return v && (v.piece || loaded || !v.like) ? S.version(v.piece ?? x, v.style, v.also) : null;
   }
   const read = new Map(); // what a model has read once is not sent again
-  let askedNow = 0;
   // "undo": what was done, one sentence after the other, the last one first, and then the piece itself that was asked for
   const past = [[], []], undone = [null, null];
   /** Keeps what one sentence or one press did, `acts`: which side, the record there, and how it is taken back. */
@@ -175,7 +196,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
   function takeBack(i) {
     while (past[i].length) {
       const acts = past[i].pop().splice(0).filter(([k, x]) => B.side(k).track === x); // emptied: the other side may know of it too
-      if (acts.length) { acts.reverse().forEach(([, , back]) => back()); return true; }
+      if (acts.length) { acts.reverse().forEach(([k, , back]) => { back(); parts[k].did.textContent = ""; }); return true; }
     }
     return false;
   }
@@ -186,6 +207,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     past[to] = [];
     undone[i] = undone[to] = () => { if ((B.side(to).next ?? B.side(to).track) !== x) return false; if (was) put(to, was); else { B.clear(to); B.glide(other(to)); } return true; };
   }
+  /** The record that lay there before the last one was asked for. */
+  const putBack = (i) => { const ok = !!undone[i]?.(); if (ok) undone[0] = undone[1] = null; return ok; };
   /** Something that goes with what plays, put onto side `i` since somebody asked for "the next one" and nothing lay there. */
   const nextOn = (i) => { const x = queue[i].shift() ?? pick.another(i); return x ? put(i, x) : Promise.resolve(false); };
   const hands = window.KlangyMoves({ signal, sk, B, clock, bring: nextOn });
@@ -194,21 +217,125 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     parts[k].did.textContent = say;
     acts.push(...act(k, undo), ...(two ? act(other(k), undo && (() => {})) : []));
   }
-  /** What was said to side `i`: one thing after the other, on the side each is about, a move of the hand or something for `one`. */
-  async function ask(i, words) {
-    const mine = ++askedNow, late = () => mine !== askedNow || signal.aborted;
+  /**
+   * What was said last under each side, and did something: to which record, and what: `touch`, a change to its sound; `move`,
+   * a move of the hand; `found`, something was put on. "More", "a bit less" and "the opposite" are about that.
+   */
+  const latest = [null, null], JUST_NOW = 60000;
+  const did = (i, k, what) => { latest[i] = { k, x: B.side(k).track, at: Date.now(), ...what }; };
+  /** Puts the first of `list` onto side `to`, as what was asked for under side `i` with `find`, and says why this one; the others wait for "another one". */
+  function putFound(i, to, list, find) {
+    const x = list[0], { absent } = find.wish; // "jazz": what is put on is only the nearest to it
+    bring(i, to, x);
+    nextOf(to, list.slice(1));
+    if (to !== i) parts[i].did.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
+    const about = () => { const why = pick.why(to, x); return [absent ? t("There is no {what} here yet. This comes nearest.", { what: notHere(absent) }) : "", why ? t("{title}: {why}.", { title: x.title, why }) : absent ? "" : x.title].filter(Boolean).join(" "); };
+    const first = (parts[to].did.textContent = about());
+    // what it took to make it fit is known exactly once it is here
+    void arriving[to]?.then((ok) => { if (ok && B.side(to).track === x && parts[to].did.textContent === first) parts[to].did.textContent = about(); });
+    return true;
+  }
+  /** Another one of those that were found last, or else whatever goes best. */
+  function nextFound(i, { k, found }) {
+    const list = queue[k].length ? queue[k] : [pick.another(k)].filter(Boolean);
+    if (!list.length) return false;
+    did(i, k, { found });
+    return putFound(i, k, list, found);
+  }
+  /** "Even calmer" after "something calm": where to look on. "Slower" is about the record that lies there, unless something slow was asked for. */
+  function further({ wish, than, steer }, words) {
+    const s = sk.steerIn(words, cat, { lang: LANG, lexicon: lexicon(words) });
+    return s && (Object.keys(s.feel).length ? steer || Object.keys(wish.feel).length : steer?.pace || than?.pace) ? s : null;
+  }
+  /** "More", "too much", "again", "no, the other one": what was done last goes on from there. False where nothing was, or where that is nothing one could have more of. */
+  async function onward(i, by, words, { late, patient, acts }) {
+    const was = latest[i], el = parts[i].did, done = (say = "") => { el.textContent = say; return true; };
+    const now = !!was && Date.now() - was.at < JUST_NOW;
+    // "no" to a piece that was put on: another one. "It was better before": the one that lay there. "Not this one" is a button too
+    if (by === "no" && now && was.found) return nextFound(i, was);
+    if (by === "no" && !now && sk.commandIn(words, LANG)) return false;
+    if ((by === "no" || by === "back") && now && (was.found ? putBack(was.k) : takeBack(was.k))) { latest[i] = null; return done(t("Taken back.")); }
+    if (by === "enough" || by === "no" || by === "back") {
+      if (hands.busy(i)) { byHand(i, { do: "enough" }, acts); return true; }
+      if (by === "back" && B.side(i).track) return one(i, "undo", { late, patient, acts, lang: "en" });
+      return by !== "enough" && done(t("There is nothing to take back."));
+    }
+    // too long, or too short: what goes round is, or the echo that was put on
+    const round = [i, other(i)].find((k) => B.state(k).loop);
+    if (by === "shorter" || by === "longer") {
+      if (round !== undefined) { byHand(round, { do: by }, acts); return true; }
+      if (!was?.touch?.effects) return false;
+      by = by === "longer" ? 1 : -0.5;
+    }
+    if (by === 0) return done(t("It stays as it is."));
+    // "more" and "again" may be about the music itself, where nothing was done to it
+    if (!was || (!was.found && B.side(was.k).track !== was.x)) return by !== "again" && !(by > 0) && done(t("Nothing has been changed here yet."));
+    const { k, touch, move, found } = was;
+    if (by === "other" || by === "both") {
+      const o = other(k);
+      if (found) return false;
+      if (!B.side(o).track) return done(t("There is nothing on the other side yet."));
+      if (by === "other") takeBack(k);
+      if (move) byHand(o, move, acts); else { const were = B.pads(o); acts.push(...act(o, await B.change(o, touch))); parts[o].did.textContent = told(o, touch, { were }); }
+      did(i, o, { touch, move });
+      return done(el.textContent);
+    }
+    if (move) {
+      const next = sk.moveOnward(move, by);
+      if (!next) return false;
+      byHand(k, next, acts);
+      if (by <= -1) did(i, k, { move: { ...move, ...next } });
+      return true;
+    }
+    // "again" of a change is from the beginning again, and of a piece that was found the next one like it
+    if (found) return by === "again" || by > 0 ? nextFound(i, was) : false;
+    if (typeof by !== "number") return false;
+    const next = sk.further(touch, by);
+    if (!next) return done(t("That is as far as it goes."));
+    const were = B.pads(k);
+    acts.push(...act(k, await B.change(k, next.touch)));
+    if (late()) return true;
+    did(i, k, { touch: next.last });
+    return done(told(k, next.touch, { were }));
+  }
+  // What is said is done one sentence after the other, in the order in which it was said, because a record may still be on
+  // its way. Stopping and going on cannot wait for that; and a model is given up with the next sentence.
+  const AT_ONCE = new Set(["stop", "play", "next"]);
+  let line = Promise.resolve(), giveUp = () => {};
+  function ask(i, words, known = false) {
     B.engine().catch(() => {}); // in the press itself
     parts[i].ideas.hidden = true;
-    if (ends(words)) { parts[i].did.textContent = ""; parts[i].say.value = ""; return; }
-    const steps = sk.commandIn(words, LANG) ? [{ words }] : sk.stepsIn(words, LANG), acts = [];
+    giveUp();
+    const now = () => carryOut(i, words, known);
+    if (AT_ONCE.has(sk.commandIn(words, LANG))) now(); else line = line.then(now).catch((e) => window.reportError?.(e));
+  }
+  /** What was said to side `i`: one thing after the other, on the side each is about, a move of the hand or something for `one`. */
+  async function carryOut(i, words, known) {
+    let over = false;
+    const late = () => over || signal.aborted, acts = [];
+    /** While a model is asked, the next sentence calls `stop`. */
+    const patient = (stop) => { giveUp = () => { over = true; stop(); }; };
+    if (!known) await hearing.ready();
+    await B.handing();
+    if (late()) return;
     let all = true; // what was not understood stays in the box
-    for (const { on, move, words: rest } of steps) {
-      const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
-      if (move && (there || hands.alone(move))) byHand(k, move, acts);
-      else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
-      else all = (await one(k, rest ?? words, { late, acts })) && all;
-      if (late()) break;
-      if (k !== i && there) active = k;
+    const by = sk.onwardIn(words, LANG);
+    if (by !== null && (await onward(i, by, words, { late, patient, acts }))) { remember(acts); if (!late()) { parts[i].say.value = ""; later(); } return; }
+    // "no, slower": not what was done just now, but this
+    if (latest[i] && Date.now() - latest[i].at < JUST_NOW && sk.insteadIn(words)) takeBack(latest[i].k);
+    // in other words, where somebody has said it in some that no list has (js/ear.js)
+    said: for (const { words: plain, lang } of hearing.plainly(words, { loaded: !!B.side(i).track && !choosing[i] })) {
+      if (ends(plain, lang)) { parts[i].did.textContent = ""; continue; }
+      const steps = sk.commandIn(plain, lang) ? [{ words: plain }] : sk.stepsIn(plain, lang);
+      for (const { on, move, words: rest } of steps) {
+        const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
+        if (move && there) await arrived(k);
+        if (move && (there || hands.alone(move))) { byHand(k, move, acts); did(i, k, { move }); }
+        else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
+        else all = (await one(k, rest ?? plain, { late, patient, acts, lang, did: (at, what) => did(i, at, what) })) && all;
+        if (late()) break said;
+        if (k !== i && there) active = k;
+      }
     }
     remember(acts);
     if (late()) return;
@@ -216,20 +343,25 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     later();
   }
   /** One thing said to side `i` that is no move: a button, another manner, a change to the sound, or what to put on. True where it was understood. */
-  async function one(i, words, { late, acts, lang = LANG }) {
+  async function one(i, words, { late, patient, acts, lang = LANG, did = () => {} }) {
     const el = parts[i].did, loaded = !!B.side(i).track && !choosing[i];
     // a button said instead of pressed: "stop", "from the beginning", "I love this"
-    const button = loaded ? sk.commandIn(words, lang) : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; return true; };
+    const said = sk.commandIn(words, lang), button = loaded || said === "help" ? said : null, goes = B.state(i).playing, done = (say = "") => { el.textContent = say; return true; };
     if ((button === "stop" && goes) || (button === "play" && !goes)) { B.toggle(i); return done(); }
     if (button === "again") { B.forwards(i); B.seek(i, 0); if (!goes) B.toggle(i); return done(); }
-    if (button === "undo" && takeBack(i)) return done();
-    if ((button === "back" || button === "undo") && undone[i]?.()) { undone[0] = undone[1] = null; return done(); }
-    if (button === "undo" && takeBack(other(i))) return done();
+    if (button === "undo" && takeBack(i)) { latest[i] = null; return done(t("Taken back.")); }
+    if ((button === "back" || button === "undo") && putBack(i)) return done();
+    if (button === "undo" && takeBack(other(i))) { latest[i] = null; return done(t("Taken back.")); }
     // what a hand has turned goes back all at once
     if (button === "back" || (button === "undo" && !laid(i).length && !Object.values(B.pads(i)).some(Boolean))) return done(t("There is nothing to take back."));
     if (about(button, B.side(i).track, parts[i].say) && button !== "never") return done();
+    if (button === "like") return one(i, "suggest", { late, patient, acts, lang: "en", did });
+    if (button === "facts" || button === "why" || button === "help") return done(answers(i, button));
     const LEVEL = { louder: 0.3, quieter: -0.3 }[button], next = button === "next" || button === "never"; // "boring": another one in its place
     let r = button === "undo" ? { change: { reset: true }, unknown: [] } : LEVEL ? { change: { level: LEVEL }, unknown: [] } : sk.readSay(next ? "another" : words, cat, { ...sk.saidIn(next ? "en" : sk.langOf(words, lang)), lexicon: lexicon(words), loaded });
+    // "even calmer", said of a piece that was just put on: another one, further that way
+    const last = latest[i], steer = !button && last?.found && Date.now() - last.at < JUST_NOW ? further(last.found, words) : null;
+    if (steer) r = { find: { words, wish: { must: {}, feel: {}, not: [], like: [], unknown: [] }, steer }, change: null, unknown: [] };
     // the same piece once more, in another manner: beside itself while it plays, and in its own place where there is no other
     const anew = button ? null : versionIn(words, i, loaded);
     if (anew) {
@@ -252,20 +384,22 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
       const key = `${loaded}/${words.toLowerCase()}`;
       if (!read.has(key)) {
         const vocabulary = { feel: [...(cat.vibes || []), ...cat.moods], genre: cat.genres, region: cat.regions, era: cat.eras, instrument: [...new Set(cat.tracks.flatMap((x) => x.instruments || []))] };
-        const late = new AbortController(), stop = setTimeout(() => late.abort(), 9500);
-        const a = await fetch("/api/deck", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), loaded, vocabulary, grooves: Object.keys(sk.GROOVES) }), signal: late.signal }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+        const asked = new AbortController(), stop = setTimeout(() => asked.abort(), 9500);
+        patient(() => asked.abort());
+        const a = await fetch("/api/deck", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ words: words.slice(0, 300), loaded, vocabulary, grooves: Object.keys(sk.GROOVES) }), signal: asked.signal }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
         clearTimeout(stop);
+        giveUp = () => {};
         if (a?.find || a?.change || a?.do) read.set(key, a);
       }
       if (late()) return false;
       const a = read.get(key);
       if (a?.do && loaded) {
         // "let it go crazy": the model has said it again in moves that are known here
-        if (a.change) acts.push(...act(i, await B.change(i, a.change)));
+        if (a.change) acts.push(...act(i, await B.change(i, await B.settled(i, a.change))));
         el.textContent = "";
         for (const { move, words: rest } of a.do.flatMap((x) => sk.stepsIn(x, "en"))) {
           if (late()) return false;
-          if (move) byHand(i, move, acts); else await one(i, rest, { late, acts, lang: "en" });
+          if (move) { byHand(i, move, acts); did(i, { move }); } else await one(i, rest, { late, patient, acts, lang: "en", did });
         }
         return true;
       }
@@ -274,27 +408,40 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     }
     if (r.change) {
       if (!loaded) { el.textContent = t("There is nothing on this side to change yet. Say what should come first."); return false; }
-      acts.push(...act(i, await B.change(i, r.change)));
-      return done(told(i, r.change));
+      await arrived(i);
+      if (late()) return false;
+      const drummed = !!B.beat()?.playing(), were = B.pads(i), touch = await B.settled(i, r.change);
+      acts.push(...act(i, await B.change(i, touch)));
+      did(i, { touch });
+      return done(told(i, touch, { drummed, were }));
     }
     if (r.find) {
       // While this record plays, a piece that is asked for goes on the other one; only "something else" takes this one off.
       // Where both are on, "what goes with it?" is for the one that is heard less.
       const o = other(i), full = !!B.side(o).track, { where } = r.find;
-      const to = !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
+      const to = steer ? last.k : !loaded || !B.state(i).playing || where === "instead" ? i : where === "beside" ? (full ? B.free() : o) : full ? i : o;
       const list = pick.answer(to, r.find);
       if (!list.length) { el.textContent = t("Nothing here is like that. Try a feeling, a name, or “with a beat”."); return false; }
       pick.paint(to);
-      const x = list[0], why = pick.why(to, x);
-      bring(i, to, x);
-      nextOf(to, list.slice(1));
-      if (to !== i) el.textContent = to ? t("On the right: {title}.", x) : t("On the left: {title}.", x);
-      const { absent } = r.find.wish || {}; // "jazz": what is put on is only the nearest to it
-      parts[to].did.textContent = [absent ? t("There is no {what} here yet. This comes nearest.", { what: notHere(absent) }) : "", why ? t("{title}: {why}.", { title: x.title, why }) : absent ? "" : x.title].filter(Boolean).join(" ");
-      return true;
+      did(to, { found: r.find });
+      return putFound(i, to, list, r.find);
     }
     el.textContent = loaded ? t("Try: loop this, build it up, under water, add a house beat, as a tango. Or a name, to put something else on.") : t("Try: something with a slow beat, Satie, dark and dreamy.");
     return false;
+  }
+  /** "How fast is this?", "why don't they fit?", "what can I say?": what is written under side `i`. */
+  function answers(i, asks) {
+    if (asks === "facts") {
+      const x = B.side(i).track, bpm = Math.round(B.state(i).bpm);
+      return [B.beats(i) && bpm ? t("{n} beats a minute", { n: bpm }) : t("no steady beat"), keyName(x.sound?.keyIn || x.key, B.state(i).transpose)].filter(Boolean).join(", ");
+    }
+    if (asks === "why") {
+      if (!B.fit()) return t("Put something on the other side. Then you see between them how they go together, and why.");
+      return $$(".fit3 li p", host).map((p) => p.textContent.replace(/\s+/g, " ").trim()).join(". ") + ".";
+    }
+    if (!B.side(i).track || choosing[i]) return t("Try: something with a slow beat, Satie, dark and dreamy.");
+    offer(i);
+    return t("Press one of these, or say it in your own words.");
   }
   const queue = [[], []];
   function nextOf(i, list) { queue[i] = list; }
@@ -305,30 +452,53 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     both: [t("build it up"), t("swap the bass"), t("loop this"), t("backwards"), t("scratch"), t("only this one"), t("no bass"), t("echo out")],
     waits: [t("mix it in"), t("drop it in"), t("go to the best part"), t("slower"), t("as a tango")],
   };
-  const ideas = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"];
+  /** Right after a change these come first: each is about that one. */
+  const AFTER = [t("a bit more"), t("less"), t("the opposite"), t("undo")];
+  const fresh = (i) => !!latest[i]?.touch && B.side(latest[i].k).track === latest[i].x && Date.now() - latest[i].at < JUST_NOW;
+  const ideas = (i) => [...(fresh(i) ? AFTER : []), ...offered(i)];
+  const offered = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"].map((x) => (x === t("add a beat") && B.beat()?.playing() ? t("another beat") : x));
+  /** All of them at once, under the box of side `i`. */
+  function offer(i) {
+    parts[i].ideas.replaceChildren(...ideas(i).map((x) => Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: x })));
+    parts[i].ideas.hidden = false;
+  }
   let hint = 0;
   if (!reduceMotion) { const turn = setInterval(() => { if (seen() && B.sounding()) { hint++; later(); } }, 5000); signal.addEventListener("abort", () => clearInterval(turn)); }
   sides.forEach((el, i) => {
     const say = $(".sd-say", el), list = parts[i].ideas, shut = () => { list.hidden = true; };
     on(say, "submit", (e) => { e.preventDefault(); const w = parts[i].say.value.trim(); if (w) ask(i, w); });
     on(parts[i].say, "input", () => { if (el.dataset.is !== "on" || choosing[i]) pick.type(i, parts[i].say.value); });
-    const offer = (e) => {
+    const typing = (e) => {
       if (!e.target.matches("input,textarea") || e.target.value || el.dataset.is !== "on") return shut();
       active = i;
-      list.replaceChildren(...ideas(i).map((x) => Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: x })));
-      list.hidden = false;
+      offer(i);
     };
-    for (const type of ["focusin", "click", "input"]) on(say, type, (e) => { if (!list.contains(e.target)) offer(e); });
+    for (const type of ["focusin", "click", "input"]) on(say, type, (e) => { if (!list.contains(e.target)) typing(e); });
     on(say, "focusout", (e) => { if (!say.contains(e.relatedTarget)) shut(); });
     on(say, "keydown", (e) => { if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); shut(); } });
     on(list, "pointerdown", (e) => e.preventDefault()); // the box keeps the cursor
-    on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent); });
+    on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent, true); });
+    // what was said is taken off at a press; pulled to the side, or with the arrow keys, there is more or less of it
+    let pull = null, pulled = false;
+    const goes = (b) => { const [, , from, set] = laid(i)[Number(b.dataset.off)] ?? []; return set && { b, from, back: B.since(i), to(x) { set(Math.min(1, Math.max(0.05, x))); later(); } }; };
     on(parts[i].laid, "click", async (e) => {
-      const b = e.target.closest("[data-off]"); if (!b) return;
+      const b = e.target.closest("[data-off]"); if (!b || pulled) return;
       const back = B.since(i);
       await laid(i)[Number(b.dataset.off)]?.[1]();
       remember(act(i, back()));
       later();
+    });
+    on(parts[i].laid, "pointerdown", (e) => { const b = e.target.closest("[data-much]"); pulled = false; pull = b && !e.button ? { ...goes(b), x: e.clientX, wide: b.offsetWidth } : null; });
+    on(parts[i].laid, "pointermove", (e) => {
+      if (!pull?.b || (!pulled && Math.abs(e.clientX - pull.x) < 5)) return;
+      if (!pulled) { pulled = true; pull.b.setPointerCapture(e.pointerId); pull.b.classList.add("pulled"); }
+      pull.to(pull.from + (e.clientX - pull.x) / pull.wide);
+    });
+    for (const type of ["pointerup", "pointercancel"]) on(parts[i].laid, type, () => { if (pulled && pull) { pull.b.classList.remove("pulled"); remember(act(i, pull.back())); } pull = null; setTimeout(() => { pulled = false; }); });
+    on(parts[i].laid, "keydown", (e) => {
+      const by = { ArrowLeft: -0.1, ArrowRight: 0.1 }[e.key], b = by && e.target.closest("[data-much]"); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); pulled = false;
+      const it = goes(b); it?.to(it.from + by); if (it) remember(act(i, it.back()));
     });
     on($(".sd-next", el), "click", () => { const x = queue[i].shift() ?? pick.another(i); if (x) put(i, x); });
     const choose = (yes) => { choosing[i] = yes; active = i; if (yes) pick.fresh(i); shownFor = ""; paint(); if (yes) pick.paint(i); };
@@ -707,6 +877,12 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     /** A set from elsewhere: Klangy mixes it, in its order. */
     playSet(list) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.setPilot(true, list); },
     /** Said somewhere else in the app about what plays now. */
-    async say(words) { const was = B.air(); open("decks"); if (was < 0 && P.started()) { if (P.playing()) await B.takeOver(); else await B.pick(P.track(), 0); } ask(Math.max(0, B.air()), words); },
+    async say(words) {
+      const was = B.air();
+      open("decks");
+      if (was < 0 && P.started()) { if (P.playing()) await B.takeOver(); else await B.pick(P.track(), 0); }
+      active = Math.max(0, B.air()); // a phone shows one side: this one, where what was said is answered
+      ask(active, words);
+    },
   };
 };

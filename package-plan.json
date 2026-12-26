@@ -1,4 +1,5 @@
 {
+  "entries": ["web/islands.tsx"],
   "blocks": {
     "shell": {
       "package": "@bitbaum/sitekit",
@@ -55,8 +56,12 @@
           "file": "app/globals.css"
         },
         {
-          "file": "components/chat/SharedChat.tsx",
+          "file": "web/guide.tsx",
           "symbols": ["ChatThread", "ChatStarters", "Composer"]
+        },
+        {
+          "file": "web/say.tsx",
+          "symbols": ["DictationField"]
         }
       ]
     }

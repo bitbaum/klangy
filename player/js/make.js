@@ -113,7 +113,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
     if (!id) return star(new Set());
     S.heard(id).then((h) => { if (listened !== id) return; heardNow[0] = h; if (choosing === 1) pick.paint(1); return S.easyFor(id).then(star); }).catch(() => star(new Set()));
   }
-  const slots = { side: (i) => ({ track: i ? second() : first()?.sound?.notes ? first() : null, heard: heardNow[i] }), state: () => ({ transpose: 0, rate: 1, position: 0 }), gone: () => [], sounding: () => false, warm() {}, heardOf: (x) => S.heard(x.id).catch(() => null) };
+  const slots = { side: (i) => ({ track: i ? second() : first()?.sound?.notes ? first() : null, heard: heardNow[i] }), state: () => ({ transpose: 0, rate: 1, position: 0 }), fit: () => null, gone: () => [], sounding: () => false, warm() {}, heardOf: (x) => S.heard(x.id).catch(() => null) };
   const newHtml = () => `<p class="pk-note">${esc(t("Klangy writes it on this computer, by rules and chance: no AI model makes it, and it is yours, for anything."))}</p><div class="mk-feels"><button type="button" class="pk" data-new=""><i class="feel any" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(t("Surprise me"))}</b></span><span class="pk-why">${esc(t("any feeling, any manner"))}</span></span></button>${sk.FEELINGS.map((f) => `<button type="button" class="pk" data-new="${esc(f)}" style="--c1:${C.colour(f)};--c2:${C.colour(f)}"><i class="feel" aria-hidden="true"></i><span class="pk-what"><span class="pk-name"><b>${esc(word(f))}</b></span><span class="pk-why">${esc(STYLE[sk.styleFor({ feel: { [f]: 1 } })])}</span></span></button>`).join("")}</div>`;
   let before = [];
   const beforeHtml = () => (before.length ? `<h4 class="pk-kind">${esc(t("Made before"))}</h4><ul class="pk-list">${before.map((x) => `<li><button type="button" class="pk" data-kept-p="${esc(x.id)}">${C.html(face(x.project.feeling || !x.feeling ? x.project : { ...x.project, feeling: x.feeling }))}<span class="pk-what"><span class="pk-name"><b>${esc(x.name)}</b></span><span class="pk-why">${esc([STYLE[x.project.style], clock(sk.projectSeconds(x.project))].filter(Boolean).join(" · "))}</span></span></button></li>`).join("")}</ul>` : "");
@@ -371,7 +371,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
     const b = p ? sk.bendOf(p) : { x: 0, y: 0 };
     field.classList.toggle("bent", !!(b.x || b.y)); field.style.setProperty("--x", b.x.toFixed(3)); field.style.setProperty("--y", b.y.toFixed(3)); wheelEl.style.setProperty("--bx", b.x.toFixed(3)); wheelEl.style.setProperty("--by", b.y.toFixed(3));
     $$("input", field).forEach((i) => { i.disabled = !p; if (document.activeElement !== i) i.value = String(b[i.dataset.axis]); });
-    el("bpm").textContent = p ? String(Math.round(p.bpm)) : "–"; el("key").textContent = p ? keyName(p.key) : "–";
+    el("bpm").textContent = p ? String(Math.round(p.bpm)) : "–"; el("key").textContent = p ? keyName(p.key).replace(/ (?:sostenido|sustenido|dièse)/, "♯").replace(/ b[eé]mol/, "♭") : "–"; // the signs take less room
     $$(".mk-nums button, .mk-out button, .corner", host).forEach((x) => { x.disabled = !p; });
     el("undo").disabled = !can.undo; el("redo").disabled = !can.redo; el("again").disabled = busy; el("was").disabled = !p?.from || !byId.has(p.from);
     paintState();

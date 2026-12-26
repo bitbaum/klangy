@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
 import { isPlayer, PLAYER_LANGUAGES } from "./player";
@@ -44,6 +45,48 @@ describe.each(pages)("%s", (page) => {
   it("has no inline script, which the content security policy refuses", () => {
     expect(html).not.toMatch(/<script(?![^>]*\bsrc=)[^>]*>/);
     expect(html).not.toMatch(/\son[a-z]+="/);
+  });
+});
+
+/** Every node of one of the player's scripts. */
+function* nodes(file: string): Generator<ts.Node> {
+  const all: ts.Node[] = [ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest)];
+  for (let n = all.pop(); n; n = all.pop()) {
+    yield n;
+    ts.forEachChild(n, (child) => void all.push(child));
+  }
+}
+const keysOf = (o: ts.ObjectLiteralExpression) =>
+  o.properties.map((p) => (p.name && ts.isIdentifier(p.name) ? p.name.text : ""));
+
+describe("the desk", () => {
+  /** What a script asks of the desk it was given as `B`. */
+  const asked = (file: string) =>
+    [...nodes(file)].flatMap((n) =>
+      ts.isPropertyAccessExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === "B"
+        ? [n.name.text]
+        : [],
+    );
+  const expressionOf = (n: ts.ReturnStatement | ts.VariableDeclaration) =>
+    ts.isReturnStatement(n) ? n.expression : n.initializer;
+  const objects = (file: string, wanted: (n: ts.Node) => boolean) =>
+    [...nodes(file)].flatMap((n) => {
+      const o =
+        ts.isReturnStatement(n) || ts.isVariableDeclaration(n) ? expressionOf(n) : undefined;
+      return o && ts.isObjectLiteralExpression(o) && wanted(n) ? [keysOf(o)] : [];
+    });
+
+  it("has all that the pages ask of it", () => {
+    const has = objects("js/booth.js", ts.isReturnStatement).find((keys) => keys.includes("fader"));
+    for (const file of ["js/stage.js", "js/moves.js", "js/picker.js"])
+      expect(asked(file).filter((name) => !has?.includes(name))).toEqual([]);
+  });
+
+  it("is stood in for, in Make, by something that has all the list of pieces asks of it", () => {
+    const [has] = objects("js/make.js", (n) =>
+      Boolean(ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === "slots"),
+    );
+    expect(asked("js/picker.js").filter((name) => !has?.includes(name))).toEqual([]);
   });
 });
 
