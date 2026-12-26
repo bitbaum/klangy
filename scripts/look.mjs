@@ -41,7 +41,7 @@ const SIZES = (
   .split(" ")
   .map((s) => s.split("x").map(Number));
 // the other languages have longer words: at the sizes where that shows
-const TIGHT = SIZES.filter(([w]) => [1280, 390].includes(w));
+const TIGHT = SIZES.filter(([w]) => [1280, 900, 390].includes(w));
 // pages that follow the visitor's hour are looked at by night and by day, whenever this runs
 const HOUR = { night: "2026-12-25T22:00:00Z", day: "2026-12-25T11:00:00Z" };
 
@@ -443,12 +443,19 @@ function wordsInSight() {
   }
   return found;
 }
+/** Runs in the page: waits until nothing fades any more. A colour on its way is not the one somebody reads. */
+async function faded() {
+  const going = document.getAnimations().filter((a) => a instanceof CSSTransition);
+  const late = new Promise((done) => setTimeout(done, 3000));
+  await Promise.race([Promise.allSettled(going.map((a) => a.finished)), late]);
+}
 /** Takes the words off the page, or puts them back. */
 function words(on) {
   document.getElementById("wordless")?.remove();
   if (on) return;
   const s = Object.assign(document.createElement("style"), { id: "wordless" });
-  s.textContent = "*, *::before, *::after, *::placeholder { color: transparent !important; }";
+  s.textContent =
+    "*, *::before, *::after, *::placeholder { color: transparent !important; transition: none !important; }";
   document.head.append(s);
 }
 /** Runs in the page, with a picture of it without words: which of them hardly differ from it? */
@@ -513,6 +520,7 @@ async function look(tab, state, sizes, to) {
       const file = `${state.replaceAll(/\W+/g, "-")}-${width}x${height}.png`;
       await writeFile(join(pictures, file), Buffer.from(await picture(), "base64"));
     }
+    await tab.run(faded);
     const found = await tab.run(wordsInSight);
     await tab.run(words, false);
     const bare = await picture();

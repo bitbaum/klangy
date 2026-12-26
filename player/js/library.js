@@ -12,7 +12,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   const artistLink = (name) => people.has(sk.slug(name)) ? `<a href="${pageOf("by", sk.slug(name))}" data-go>${esc(name)}</a>` : esc(name);
   /** The feelings of a piece with their colours, as on the record. */
   const feels = (list, n = 9) => `<span class="feels">${(list || []).slice(0, n).map((v) => `<span><i style="--c:${C.colour(v)}"></i>${esc(word(v))}</span>`).join("")}</span>`;
-  const keyOf = (x) => x.key || x.sound?.keyIn || x.sound?.keyOut || "";
+  const keyOf = (x) => x.key || x.sound?.key || ""; // of all of it; where that is not clear, none
   const wheel = (x) => { const k = sk.parseKey(keyOf(x)); return k ? sk.camelot(k) : ""; };
   const bpm = (x) => (x.sound?.bpm ? Math.round(x.sound.bpm) : 0);
 
@@ -60,8 +60,8 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   const act = (kind, attr, x, long, short) => `<button type="button" class="mset-x lib-${kind}" ${attr}="${esc(x.id)}" aria-label="${esc(long)}" title="${esc(short)}">${ICON[kind]}</button>`;
   let rows = null; // 185 rows nobody sees yet can wait until there is nothing else to do
   const build = () => { listEl.innerHTML = cat.tracks.map((x) => {
-    const a = keyName(x.sound?.keyIn || x.key), b = keyName(x.sound?.keyOut);
-    return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(a || b)}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
+    const a = keyName(x.sound?.keyIn), b = keyName(x.sound?.keyOut);
+    return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(keyName(keyOf(x)))}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
   }).join("");
   rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li])); };
   let standing = "", meant = "";

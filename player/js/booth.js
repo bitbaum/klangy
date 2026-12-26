@@ -6,7 +6,7 @@
 // when something has changed.
 //
 // The one gesture everything here serves is pick(): put a piece beside the one that plays, made to fit, and hear both.
-window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers }) {
+window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quietOthers }) {
   const hears = new Set(), tell = (what = "change") => { if (!signal.aborted) hears.forEach((fn) => fn(what)); };
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const other = (i) => (i ? 0 : 1);
@@ -72,27 +72,16 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   const beats = (i) => (side[i].heard?.steady ?? 0) >= sk.LOCKS;
 
   // ---- getting a recording: its bytes, and what was heard in it
-  const heards = new Map();
   /** Every beat, harmony and phrase of a piece: from its file, or, for somebody's own, worked out here. */
-  function heardOf(x) {
-    if (x.heard) return Promise.resolve(x.heard);
-    if (x.mine) return Promise.resolve(null);
-    let p = heards.get(x.id);
-    if (!p) {
-      p = fetch(new URL(`data/heard/${x.id}.json`, document.baseURI)).then((r) => (r.ok ? r.json() : null)).then((h) => h && sk.unpackHeard(h)).catch(() => null);
-      heards.set(x.id, p);
-      p.then((h) => { if (!h) heards.delete(x.id); });
-    }
-    return p;
-  }
-  const urlOf = (x) => new URL(`audio/${x.id}.mp3`, document.baseURI);
-  const bytesOf = (x) => (x.file ? x.file.arrayBuffer() : fetch(urlOf(x)).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }));
-  /** Fetched before it is asked for, so that a press is answered at once. Not on a connection somebody pays for by the byte. */
-  const fetched = new Set();
-  function warm(x) {
-    if (!x || x.file || x.parts || fetched.has(x.id) || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || "")) return;
-    fetched.add(x.id);
-    fetch(urlOf(x), { priority: "low", signal }).then((r) => r.blob()).catch(() => fetched.delete(x.id));
+  const heardOf = async (x) => x.heard ?? (x.mine ? null : (await flow.about(x.id))?.heard ?? null);
+  /** A few seconds of it from `from` on, fetched before they are asked for. */
+  function warm(x, from = 0) { if (x && !x.file && !x.parts) flow.ahead(x.id, from); }
+  /** This piece may be put on side `i` next: what would be heard of it first is fetched already. `beside`: a piece that will just have begun on the other side. */
+  async function near(i, x, beside = null) {
+    if (!x || x.file || x.parts || side.some((s) => (s.next ?? s.track) === x)) return;
+    const a = beside && (await heardOf(beside)), h = a || st(other(i)).playing ? await heardOf(x) : null;
+    const at = h && a ? sk.fitOver({ heard: a, at: 0.45, rate: 1, shift: 0, sings: beside.vocals === true }, { heard: h, sings: x.vocals === true }, { apart: !!drumsOf(x) }) : h && st(other(i)).playing ? over(i, x, h) : null;
+    warm(x, at?.from ?? 0);
   }
   /** Heavy arithmetic, away from the page so that nothing on it stutters. Gives how something is asked of it; null is the answer where it could not. */
   function helper(file) {
@@ -119,52 +108,116 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   /** What the catalogue says of its own pieces, for a file it does not know. */
   function soundOf(h, wave) {
-    return { motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
+    const key = sk.clearKey(h);
+    return { ...(key ? { key } : {}), motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
   }
 
-  /** A recording as it comes: at once from a file, or part by part while it is still being made (js/studio.js). */
-  async function* partsOf(x, e, told) {
-    if (x.parts) return void (yield* x.parts(told));
-    const buf = await e.ctx.decodeAudioData(await bytesOf(x)), L = new Float32Array(buf.getChannelData(0));
-    yield { channels: [L, buf.numberOfChannels > 1 ? new Float32Array(buf.getChannelData(1)) : L.slice()], rate: buf.sampleRate, from: 0, seconds: buf.duration };
+  const PART = sk.SPLIT_PART, REACH = sk.SPLIT_REACH; // a recording lies on its side in parts of some three seconds, and its drums are taken out of it in the same
+  /**
+   * The sound of a recording as it comes. `next()` gives one stretch of it after the other, [the sample it begins at, its two
+   * channels], and null after the last. One of ours comes as it is needed (js/flow.js): first what the needle is about to come to
+   * (`needle`: the sample it is at, and whether it goes backwards), then where a press jumps to (`aims`), the rest, and the
+   * beginning last. One that is still being made comes as it is made (js/studio.js), and somebody's own file all at once.
+   */
+  async function reelOf(x, e, { needle, aims, told }) {
+    const map = x.file || x.parts ? null : await flow.mapOf(x.id);
+    if (!map) return allOf(x, e, told);
+    const rate = e.ctx.sampleRate, tape = flow.open(x.id, map), total = Math.round(tape.seconds * rate), n = Math.ceil(total / PART), have = new Uint8Array(n);
+    let given = 0, shut = false;
+    const span = (k, many = 1) => tape.span(rate, k * PART, Math.min(total, (k + many) * PART));
+    /** The part that is wanted most, and in how many seconds. */
+    function wanted() {
+      const [at, back] = needle(), here = Math.max(0, Math.min(n - 1, Math.floor(at / PART)));
+      const near = (back ? [0, -1, -2, 1, -3, 2, -4, 3] : [0, 1, 2, 3, 4, 5, 6, 7, -2, -1]).map((d) => here + d), k = [...near, ...aims().map((v) => Math.floor(v / PART))].find((p) => p >= 0 && p < n && !have[p]) ?? have.indexOf(0, here + 1);
+      const p = k < 0 ? have.indexOf(0) : k;
+      return [p, !given ? 0 : p < here ? (back ? 5 : 600) : Math.max(0, p * PART - at) / rate];
+    }
+    async function next() {
+      for (;;) {
+        const [k, due] = wanted();
+        if (shut || k < 0) { tape.close(); return null; }
+        let many = 0; while (many < 4 && k + many < n && !have[k + many] && tape.has(span(k, many + 1))) many++;
+        // it begins with five seconds of it; on a slow connection with twenty
+        const enough = given ? 1 : Math.min(n - k, tape.quick() ? 2 : 4);
+        if (many >= enough) {
+          const at = k * PART, sound = await tape.sound(e.ctx, at, Math.min(total, at + many * PART));
+          if (shut) return null;
+          have.fill(1, k, k + many); given++;
+          return [at, sound];
+        }
+        tape.want([[span(k)[0], tape.size], [0, span(k)[0]]], due);
+        await tape.more();
+      }
+    }
+    // where stretches of it will not do after all, it is laid down anew as a whole
+    let instead = null;
+    return { rate, get total() { return instead?.total ?? total; }, close() { shut = true; tape.close(); instead?.close(); }, next: async () => {
+      if (instead) return instead.next();
+      try { return await next(); } catch (err) { if (!tape.other()) throw err; tape.close(); }
+      instead = await allOf(x, e, told);
+      return shut ? null : instead.next();
+    } };
   }
-  /** What is kept of a recording beside its sound: its outline, a small copy for the hand, and what the ear needs. Filled as far as the recording is there. */
-  function sketchOf(rate, seconds, hears, told) {
-    const all = Math.ceil(rate * seconds), per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 11025)), loud = new Float32Array(Math.ceil(all / per)), ears = hears ? new Float32Array(Math.floor(all / by)) : null;
-    let there = 0, top = 0.05;
+  /** One that is there as a whole, or comes in its order. */
+  async function allOf(x, e, told) {
+    const parts = x.parts ? x.parts(told) : null;
+    const buf = parts ? null : await e.ctx.decodeAudioData(await (x.file ? x.file.arrayBuffer() : flow.whole(x.id)));
+    let part = parts ? (await parts.next()).value : { channels: [0, buf.numberOfChannels > 1 ? 1 : 0].map((c) => buf.getChannelData(c)), rate: buf.sampleRate, seconds: buf.duration }, at = 0, shut = false;
+    const { rate, seconds } = part;
+    return { rate, total: Math.ceil(rate * seconds), close() { shut = true; }, async next() {
+      const now = part ?? (parts && !shut ? (await parts.next()).value : null);
+      part = null;
+      if (!now || shut) return null;
+      const from = at; at += now.channels[0].length;
+      return [from, now.channels];
+    } };
+  }
+  /** What is kept of a recording beside its sound: its outline, a small copy for the hand, and what the ear needs. Filled as the recording comes; `rim` is its outline as we know it before. */
+  function sketchOf(rate, total, rim, hears, told) {
+    const per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 11025)), loud = new Float32Array(Math.ceil(total / per)).fill(-1), ears = hears ? new Float32Array(Math.floor(total / by)) : null;
+    const [most, line] = rim ? rim.split(" ") : ["50", ""];
+    let there = 0, top = Number(most) / 1000;
     return {
-      /** One more part. Gives the small copy of it (js/platter-worklet.js): one channel, half the samples. */
-      take([L, R]) {
-        const n = L.length, at = there, first = (step) => Math.ceil(at / step), last = (step) => Math.floor((at + n) / step);
+      /** One more stretch. Gives the small copy of it (js/platter-worklet.js): one channel, half the samples. */
+      take(at, [L, R]) {
+        const n = L.length, first = (step) => Math.ceil(at / step), last = (step) => Math.floor((at + n) / step);
         // the outline: the loudest moment of every fiftieth of a second
-        for (let k = first(per); k * per < at + n && k < loud.length; k++) { let m = 0; for (let j = k * per - at; j < Math.min(n, (k + 1) * per - at); j += 6) { const v = Math.abs(L[j]); if (v > m) m = v; } loud[k] = m; if (m > top) top = m; }
+        for (let k = Math.floor(at / per); k * per < at + n && k < loud.length; k++) { let m = Math.max(0, loud[k]); for (let j = Math.max(0, k * per - at), z = Math.min(n, (k + 1) * per - at); j < z; j += 6) { const v = Math.abs(L[j]); if (v > m) m = v; } loud[k] = m; if (m > top) top = m; }
         const from = first(2), small = new Int16Array(last(2) - from);
         for (let k = 0; k < small.length; k++) { const j = 2 * (from + k) - at; small[k] = Math.max(-32767, Math.min(32767, (L[j] + L[j + 1] + R[j] + R[j + 1]) * 8191)); }
         if (ears) for (let k = first(by); k < Math.min(ears.length, last(by)); k++) { let q = 0; for (let j = k * by - at; j < (k + 1) * by - at; j++) q += L[j] + R[j]; ears[k] = q / (2 * by); }
         there += n;
         return { small, from };
       },
-      peaks: () => loud.map((v) => v / top),
-      there: () => there,
-      whole: () => there >= all - rate / 5,
-      half: all >> 1,
+      peaks: () => loud.map((v, k) => (v >= 0 ? v / top : line ? parseInt(line[Math.floor((k * line.length) / loud.length)], 36) / 35 : 0)),
+      whole: () => there >= total - rate / 5,
       hear: () => listen(ears.slice(0, Math.floor(there / by)), rate / by, told),
     };
   }
 
-  /** Puts a piece onto a side, stopped at its beginning. False when it would not load, or something else was asked for meanwhile. */
-  async function load(i, x) {
+  /**
+   * Puts a piece onto a side, stopped where it is to begin (`begins`: the second, by what was heard in it), as soon as enough of
+   * it is here; the rest comes in while it plays. False when it would not load, or something else was asked for meanwhile.
+   */
+  async function load(i, x, begins = () => 0) {
     const s = side[i], mine = ++s.turn;
     Object.assign(s, { next: x, part: null, error: "" }); mind = null;
     tell("load");
+    let reel = null;
     try {
-      const e = await engine();
-      const parts = partsOf(x, e, (part) => { if (mine === s.turn) { s.part = part; tell("part"); } });
-      const [{ value: first }, known] = await Promise.all([parts.next(), heardOf(x)]);
+      const going = engine();
+      const known = await heardOf(x);
       if (mine !== s.turn) return false;
+      const starts = known ? Math.max(0, begins(known)) : 0;
+      if (starts || known) warm(x, starts); // while the sound is still being opened
+      const e = await going;
+      const needle = () => (s.holds === mine ? [place(i) * reel.rate, !!hand[i].on] : [starts * reel.rate, false]);
+      reel = await reelOf(x, e, { needle, aims: () => (s.holds === mine ? [st(i).loop?.from, ...st(i).hot].filter((v) => v != null).map((v) => v * reel.rate) : []), told: (part) => { if (mine === s.turn) { s.part = part; tell("part"); } } });
+      const first = await reel.next(), { rate, total } = reel;
+      if (mine !== s.turn || !first) { reel.close(); return false; }
       // what was made here knows its own tempo (`told`)
-      const { rate, seconds } = first, sketch = sketchOf(rate, seconds, !known, x.told), { small } = sketch.take(first.channels), hand2 = new Int16Array(sketch.half);
-      hand2.set(small);
+      const seconds = total / rate, sketch = sketchOf(rate, total, x.parts || x.file ? null : (await flow.about(x.id))?.rim, !known, x.told);
+      let cut = sketch.take(...first);
       const soundFrom = (h) => {
         const pk = sketch.peaks(), w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * pk.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * pk.length / 96)); let q = 0; for (let j = a; j < z; j++) q += pk[j]; return q / (z - a); }), most = Math.max(...w) || 1;
         return soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join(""));
@@ -176,30 +229,52 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       if (listening && heard && !grows) learnt(heard);
       // its beginning is enough to say what goes with it; the rest is heard when it is there
       if (listening && heard && grows) x.sound ??= soundFrom({ ...heard, seconds });
-      if (mine !== s.turn) return false;
+      if (mine !== s.turn) { reel.close(); return false; }
       e.decks[i].unload(); hand[i].on = null;
-      s.holds = mine; s.there = 0; // from here on nothing more of the one before comes in
+      s.reel?.close(); s.reel = reel;
+      s.holds = mine; // from here on nothing more of the one before comes in
       await e.nodes[i].dropBuffers();
-      await e.nodes[i].addBuffers(first.channels, first.channels.map((c) => c.buffer));
-      e.platters[i].port.postMessage({ load: hand2, rate: rate / 2 }, [hand2.buffer]);
-      if (mine !== s.turn) return false;
-      Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), rate, there: sketch.there(), since: 0, pace: 1, lent: 0, placed: false });
+      await e.nodes[i].layOut(total, PART);
+      e.platters[i].port.postMessage({ load: new Int16Array(total >> 1), rate: rate / 2 });
+      const here = new Uint8Array(Math.ceil(total / PART)), open = new Map();
+      /** A stretch of it is laid where it belongs. One that is made may end within a part: that is laid as far as it goes, and again when it is whole. */
+      const put = ([at, channels], { small, from }) => {
+        const n = channels[0].length;
+        for (let k = Math.floor(at / PART); k * PART < at + n; k++) {
+          const a = k * PART, long = Math.min(PART, total - a), p = Math.max(a, at), z = Math.min(a + long, at + n);
+          let part;
+          if (z - p === long) part = channels.map((c) => c.slice(p - at, z - at));
+          else {
+            const o = open.get(k) ?? { c: channels.map(() => new Float32Array(long)), n: 0 };
+            o.c.forEach((c, j) => c.set(channels[j].subarray(p - at, z - at), p - a)); o.n += z - p;
+            if (o.n < long) { open.set(k, o); part = o.c.map((c) => c.slice()); } else { open.delete(k); part = o.c; }
+          }
+          e.nodes[i].lay(k, part, part.map((c) => c.buffer));
+          if (!open.has(k)) here[k] = 1;
+        }
+        e.platters[i].port.postMessage({ more: small, at: from }, [small.buffer]);
+      };
+      put(first, cut);
+      if (mine !== s.turn) { reel.close(); return false; }
+      Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), rate, total, here, dry: 0, waits: false, since: 0, pace: 1, lent: 0, placed: false });
       Object.assign(parted[i], { have: [], late: 0 });
       e.decks[i].loaded(seconds, heard && heard.beats.length > 8 ? sk.gridOf(heard) : null, { cue: 0 });
+      if (starts) e.decks[i].seek(starts);
       e.desk.loaded(i, x.id); unsaid(i);
       if (grows) (async () => {
-        // it is on and may be heard while the rest of it is made, also while the next one is on its way: it must not run dry
-        for await (const part of parts) {
-          if (s.holds !== mine) return;
-          const more = sketch.take(part.channels);
-          await e.nodes[i].addBuffers(part.channels, part.channels.map((c) => c.buffer));
-          e.platters[i].port.postMessage({ more: more.small, at: more.from }, [more.small.buffer]);
-          s.peaks = sketch.peaks(); s.there = sketch.there(); tell("part");
+        // it is on and may be heard while the rest of it comes, also while the next one is on its way
+        for (let part; (part = await reel.next()); ) {
+          if (s.holds !== mine) return reel.close();
+          cut = sketch.take(...part); put(part, cut);
+          s.peaks = sketch.peaks(); tell("part");
         }
-        const h = s.holds === mine && learnt(await sketch.hear());
+        if (s.holds !== mine) return;
+        here.fill(1); // nothing more comes: a sample too few at its end is no hole
+        const h = listening && learnt(await sketch.hear());
         // where it stands was decided when it came in: only its beats and its harmony are known better now
-        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); measure(i); tell("load"); }
-      })().catch((err) => window.reportError?.(err));
+        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); tell("load"); }
+        measure(i);
+      })().catch((err) => { if (s.holds === mine) { mind = t("The rest of “{title}” does not come. Is the connection gone?", { title: x.title }); tell(); } if (x.parts) window.reportError?.(err); });
       else if (listening && !heard) listening.then(learnt).then((h) => {
         if (h && s.track === x) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); refit(); measure(i); }
         tell("load");
@@ -208,6 +283,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       tell("load");
       return true;
     } catch {
+      reel?.close();
       if (mine !== s.turn) return false;
       s.next = null; if (E) mind = t("“{title}” would not play. Try another one.", { title: x.title });
       tell("load");
@@ -216,24 +292,40 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   function clear(i) {
     const s = side[i];
-    s.turn++; s.holds = 0;
+    s.turn++; s.holds = 0; s.reel?.close(); s.reel = null;
     if (s.track) { gone.unshift(s.track); gone.splice(40); }
-    Object.assign(s, { track: null, next: null, heard: null, peaks: null, error: "" });
+    Object.assign(s, { track: null, next: null, heard: null, peaks: null, here: null, waits: false, error: "" });
     hand[i].on = null;
     if (fit) fit = null;
     if (E) { unsaid(i); E.desk.fit(null); E.desk.pads.clear(i); E.platters[i].port.postMessage({ stop: true }); E.decks[i].unload(); E.nodes[i].dropBuffers(); }
     tell("load");
   }
 
+  /** The needle has come to a place that is not here yet. For a moment it is silent there and stays in step; where that takes longer it waits, and goes on from there. */
+  function runsDry(i) {
+    const s = side[i], d = st(i);
+    if (!s.track || !(d.playing || s.waits)) { s.dry = 0; return; }
+    const k = Math.floor(((s.waits ? s.dryAt : d.position + 0.05) * s.rate) / PART), empty = s.here[k] === 0;
+    if (s.waits) {
+      if (empty || s.here[k + 1] === 0) return; // not for one part, and then wait again
+      s.waits = false; E.decks[i].seek(s.dryAt); toggle(i);
+      return;
+    }
+    if (!empty) { s.dry = 0; return; }
+    if (!s.dry) { s.dry = E.now(); s.dryAt = d.position; }
+    if (E.now() - s.dry > 0.8 && !E.desk.state().going) { s.waits = true; E.decks[i].pause(); tell(); }
+  }
+
   // ---- the drums in a recording and everything else in it, each as loud as somebody wants it (@bitbaum/soundkit/split). They
   // are taken apart for what is about to be heard, a part of some three seconds after the other, as soon as a record with
   // drums lies there, so that a press is answered at once. A device that took long over it three times running waits for the press
-  const PART = sk.SPLIT_PART, REACH = sk.SPLIT_REACH, KEPT = 24, LONG = 1000; // a good minute is kept, 13 MB; milliseconds for one part
+  const KEPT = 24, LONG = 1000; // a good minute is kept, 13 MB; milliseconds for one part
   const parted = [0, 1].map(() => ({ have: [], busy: false, broken: false, late: 0 }));
   /** How loud the drums in the recording on side `i` are now, and the rest of it, 0 to 1: as a hand or a word left them, and without those it left behind to fit. */
   const shares = (i) => E?.desk.apart(i) ?? { drums: 1, music: 1 };
   /** Has the recording on side `i` drums that can be taken out of it? Null while nobody knows. */
-  const drumsIn = (i) => { const x = side[i].track, s = x?.sound; return x?.told?.drums ?? (s?.drums === undefined ? null : sk.hasDrums(s)); };
+  const drumsOf = (x) => x?.told?.drums ?? (x?.sound?.drums === undefined ? null : sk.hasDrums(x.sound));
+  const drumsIn = (i) => drumsOf(side[i].track);
   /** A stretch of the recording on side `i`, in pieces so short that the thread that makes the sound does not feel it. */
   async function stretchOf(i, from, count) {
     const pieces = [];
@@ -243,10 +335,10 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   const buffersOf = (pieces) => pieces.flat().map((c) => c.buffer);
   /** The part to take apart next: of those about to be heard the nearest that is missing, or -1. */
   function missing(i) {
-    const { have } = parted[i], { rate, there } = side[i], { seconds, loop, hot } = st(i), of = (s) => Math.floor((s * rate) / PART), at = of(place(i));
+    const { have } = parted[i], { rate, here } = side[i], { loop, hot } = st(i), of = (s) => Math.floor((s * rate) / PART), at = of(place(i));
     const near = hand[i].on?.back ? [at, at - 1, at - 2, at + 1] : [at, at + 1, ...(loop ? [of(loop.from), of(loop.from) + 1] : []), at + 2, at - 1, at + 3, ...hot.filter((h) => h != null).map(of)]; // also where one press jumps to
-    const all = there >= seconds * rate - rate / 5; // one that is still being made ends where it is
-    return near.find((p) => p >= 0 && p * PART < there && (all || (p + 1) * PART + REACH <= there) && !have.includes(p)) ?? -1;
+    // where one drum ends and the next begins is heard from what lies around it, so its neighbours have to be here as well
+    return near.find((p) => here[p] && here[p - 1] !== 0 && here[p + 1] !== 0 && !have.includes(p)) ?? -1;
   }
   async function takeApart(i) {
     const a = parted[i], s = side[i], { holds } = s, wanted = () => Object.values(shares(i)).some((v) => v !== 1) || (a.late < 3 && drumsIn(i));
@@ -273,11 +365,11 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
   /** How much of a recording is drums, where the catalogue does not say: the most that three stretches of it have, as in tools/music/analyse.mjs. */
   async function measure(i) {
-    const s = side[i], { track: x, holds, rate, there } = s;
+    const s = side[i], { track: x, holds, rate, total } = s;
     if (!x.sound || x.sound.drums !== undefined || x.told?.drums) return;
     let most = 0;
     for (const at of [0.25, 0.5, 0.72]) {
-      const from = Math.floor(at * there), pieces = await stretchOf(i, from, Math.min(10 * rate, there - from));
+      const from = Math.floor(at * total), pieces = await stretchOf(i, from, Math.min(10 * rate, total - from));
       if (s.holds !== holds) return;
       most = Math.max(most, (await splitter({ pieces, rate, measure: true }, buffersOf(pieces))) || 0);
     }
@@ -286,15 +378,20 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   }
 
   // ---- made to fit
+  /** How a piece, of which `heard` is known, would stand over the one on the other side of `i`; null where nothing was heard in that. */
+  function over(i, x, heard, o = {}) {
+    const a = side[other(i)], s = st(other(i));
+    if (!a.heard) return null;
+    // a piece and a version of it are the same notes already
+    if ((a.track.of ?? a.track).id === (x.of ?? x).id) o = { ...o, most: 0 };
+    return sk.fitOver(
+      { heard: a.heard, at: E.decks[other(i)].positionAt(E.now() + 0.4), rate: s.rate, shift: s.transpose, sings: a.track.vocals === true },
+      { heard, sings: x.vocals === true }, { ...o, apart: !!drumsOf(x) });
+  }
   /** Lays side `i` over the other one: how it would stand there, and, unless it is to stay as recorded, what is done about it. */
   function lay(i, o = {}) {
-    const a = side[other(i)], b = side[i], s = st(other(i));
-    if (!a.heard || !b.heard || !E) { fit = null; return null; }
-    // a piece and a version of it are the same notes already
-    if ((a.track.of ?? a.track).id === (b.track.of ?? b.track).id) o = { ...o, most: 0 };
-    const now = sk.fitOver(
-      { heard: a.heard, at: E.decks[other(i)].positionAt(E.now() + 0.4), rate: s.rate, shift: s.transpose, sings: a.track.vocals === true },
-      { heard: b.heard, sings: b.track.vocals === true }, { ...o, apart: !!drumsIn(i) });
+    const b = side[i], now = E && b.heard ? over(i, b.track, b.heard, o) : null;
+    if (!now) { fit = null; return null; }
     fit = { to: i, now };
     if (fitting) {
       E.decks[i].setTranspose((b.lent = now.notes.semitones));
@@ -331,13 +428,14 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
 
   /** The gesture of Mix: this piece, beside what plays, so that both are heard. With nothing playing it simply plays. */
   async function pick(x, i = free()) {
-    quietOthers();
     engine().catch(() => {}); // in the press itself
-    if (!(await load(i, x))) return false;
     const o = other(i);
+    // it comes in where it fits best, so that is what is fetched first
+    if (!(await load(i, x, (h) => (st(o).playing && over(i, x, h)?.from) || 0))) return false;
+    quietOthers(); // what plays on another page goes on until this one is there
     side[i].since = E.now();
     if (st(o).playing) {
-      const f = lay(i);
+      const f = lay(i, st(i).position ? { from: st(i).position } : {});
       E.desk.join(i, { seconds: 3.5, ...(f ? { from: f.from } : {}) });
       if (!fitting) { E.decks[i].unsync(); E.decks[i].setRate(1); }
     } else {
@@ -361,7 +459,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   async function goesOver() {
     const x = P.track();
     if (!P.playing() || !x || air() >= 0) return false;
-    if (!(await load(0, x))) return false;
+    if (!(await load(0, x, () => P.position() + 1))) return false;
     if (!P.playing() || P.track()?.id !== x.id) return false;
     const at = E.now() + E.ahead + 0.06;
     E.desk.set("fader", 0);
@@ -377,6 +475,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   function toggle(i) {
     if (!side[i].track) return;
     if (hand[i].on?.back) { still(i, true); if (air() < 0) E.beat.stop(); return tell(); }
+    if (side[i].waits) { side[i].waits = false; return tell(); }
     const s = st(i), e = E;
     if (s.playing) {
       e.platters[i].port.postMessage({ brake: 0.38, from: s.position, speed: s.rate });
@@ -557,7 +656,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
       e.desk.set("fader", gliding.from + (gliding.to - gliding.from) * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p)));
       if (p >= 1) gliding = null;
     }
-    for (const i of [0, 1]) { const s = st(i); if (s.playing && !s.loop && s.position >= s.seconds - 0.03) e.decks[i].pause(); void takeApart(i); }
+    for (const i of [0, 1]) { const s = st(i); if (s.playing && !s.loop && s.position >= s.seconds - 0.03) e.decks[i].pause(); runsDry(i); void takeApart(i); }
     if (now - lately < 0.4) return;
     lately = now;
     const a = air(), o = a >= 0 ? other(a) : -1;
@@ -588,7 +687,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
   function drumsFor(a, name) {
     const b = E.beat, l = leader(), x = side[a].track;
     b.setGroove(name === true ? b.groove() ?? sk.grooveFor(x) : name, l >= 0 ? st(l).bpm : undefined);
-    b.setKey(x?.key ?? x?.sound?.keyIn ?? null, st(a).transpose);
+    b.setKey(sk.keyOfTrack(x), st(a).transpose);
     return l;
   }
   /** Beats a minute to count side `i` in: its own, or, where it keeps none, those of the drums that suit it. */
@@ -776,13 +875,13 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, odds, quietOthers
     hush,
     subscribe(fn) { hears.add(fn); return () => hears.delete(fn); },
     side: (i) => side[i],
-    state: (i) => ({ ...st(i), playing: st(i).playing || !!hand[i].on, held: !!hand[i].on }),
+    state: (i) => ({ ...st(i), playing: st(i).playing || !!hand[i].on || side[i].waits, held: !!hand[i].on }),
     sounding: () => air() >= 0,
     gone: () => gone,
     said: () => mind,
     /** By how many notes somebody moved it, beyond what makes it fit; `moveBack` leaves it as it fits. */
     moved: (i) => st(i).transpose - side[i].lent, moveBack: (i) => E?.decks[i].setTranspose(side[i].lent),
-    heardOf, warm, place, loud: level, level: loudness, setLevel: setLoudness,
+    heardOf, near, place, loud: level, level: loudness, setLevel: setLoudness,
     drumsIn, shares, setShare: (i, part, v) => { if (E) E.desk.set(knob(i, part), v); },
     // made to fit
     fit: () => fit, fitting: () => fitting, setFitting, refit,

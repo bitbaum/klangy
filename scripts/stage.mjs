@@ -76,6 +76,12 @@ const CHANGED = [
     /audioSamples \+= count;(\s+)blockSamples \+= count;/,
     "audioSamples += audioBuffer[0].length;$1inputSamples += count;$1blockSamples += count;",
   ],
+  // A recording comes over the network from where it is needed (player/js/flow.js): it is laid
+  // out silent, in parts of one size, and each part is put in its place as it comes.
+  [
+    /let buffers = this\.audioBuffers\.flat\(1\)\.map\(b => b\.buffer\);/,
+    "let buffers = [...new Set(this.audioBuffers.flat(1).map(b => b.buffer))];",
+  ],
   // The drums of a recording can have their own loudness. It is read anew from the recording for
   // every block, so that costs next to nothing: the page asks for a part of the recording
   // (`partOf`), has its drums taken out elsewhere, and hands those in beside it (`addDrums`).
@@ -86,7 +92,20 @@ const CHANGED = [
   [/this\.audioBuffers = \[\];(\s+)this\.audioBuffersStart = /, "this.drums = [];$1$&"],
   [
     /addBuffers: sampleBuffers => \{/,
-    `partOf: (from, count) => {
+    `layOut: (total, size) => {
+					const quiet = new Float32Array(size);
+					this.audioBuffers = [];
+					for (let at = 0; at < total; at += size) {
+						const part = quiet.subarray(0, Math.min(size, total - at));
+						this.audioBuffers.push([part, part]);
+					}
+					this.audioBuffersStart = 0;
+					this.audioBuffersEnd = total;
+				},
+				lay: (part, channels) => {
+					if (this.audioBuffers[part]) this.audioBuffers[part] = channels;
+				},
+				partOf: (from, count) => {
 					const value = (this.audioBuffers[0] ?? []).map((_, c) => {
 						const out = new Float32Array(count);
 						let at = this.audioBuffersStart;

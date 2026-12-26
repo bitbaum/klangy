@@ -47,12 +47,13 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
   const group = (label, rows) => (rows.length ? `<h4 class="pk-kind">${esc(label)}</h4><ul class="pk-list">${rows.join("")}</ul>` : "");
   const none = (words) => `<p class="pk-none">${esc(words)}</p>`;
   const small = (attrs, label) => `<button type="button" class="chip" ${attrs}>${esc(label)}</button>`;
-  /** With nothing playing yet: today's piece, what the player was at, and something of every kind. */
+  /** With nothing on yet, three of each kind, other ones every day: what has a beat, and what is calm, as the box would understand it. */
+  const steady = (x) => (x.sound?.steady ?? 0) >= sk.LOCKS, BEATS = cat.tracks.filter(steady), CALM = sk.answerWish(cat, sk.readWish("calm", cat)).tracks.filter((x) => !steady(x));
+  CALM.length = Math.ceil((2 * CALM.length) / 3); // the best come first, and the last ones are lively
   function openers(take) {
-    const day = sk.dayNumber(siteMoment().date) + take * 7, first = take ? null : P.track(), out = first ? [first] : [], o = odds();
-    const beats = cat.tracks.filter((x) => (x.sound?.steady ?? 0) >= sk.LOCKS), calm = cat.tracks.filter((x) => (x.sound?.steady ?? 0) < sk.LOCKS);
-    const from = (list, n, salt) => list.map((x, k) => [sk.seeded(day * 131 + k * 17 + salt) * o(x), x]).sort((a, b) => b[0] - a[0]).map((p) => p[1]).filter((x) => !out.includes(x)).slice(0, n);
-    return { calm: [...out, ...from(calm, out.length ? 2 : 3, 1)], beats: from(beats, 3, 2) };
+    const day = sk.dayNumber(siteMoment().date) + take * 7, was = !take && P.started() && P.track(), o = odds();
+    const from = (list, salt) => list.map((x, k) => [x === was ? Infinity : sk.seeded(day * 131 + k * 17 + salt) * o(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((p) => p[1]);
+    return { calm: from(CALM, 1), beats: from(BEATS, 2) };
   }
   // The one press that shows what mixing is. Of all the pieces with a beat this one agrees with the nocturne best: its
   // bass and drums are all it has, so the tune stays Chopin's, and one note up is what it takes.
@@ -137,7 +138,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     const el = place(i), turn = ++looking[i], o = i ? 0 : 1, a = B.side(o);
     if (!a.heard) return;
     const ids = $$("[data-pick]", el).slice(0, 9).map((b) => b.dataset.pick);
-    if (ids[0] && B.sounding() && look[i].tab === "fit") setTimeout(() => { if (turn === looking[i]) B.warm(find(ids[0])); }, 1500);
+    if (ids[0] && B.sounding() && look[i].tab === "fit") setTimeout(() => { if (turn === looking[i]) B.near(i, find(ids[0])); }, 1500);
     for (const id of ids) {
       const x = find(id), key = keyOf(i, x);
       if (!exact.has(key)) {
@@ -211,8 +212,17 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
       if (at("[data-tab],[data-feel],[data-beat],[data-others]")) paint(i);
     });
     on(el, "change", (e) => { if (!e.target.matches("[data-files]")) return; const added = addFiles(e.target.files); if (!added.length) more?.file?.(e.target.files[0]); e.target.value = ""; if (added.length === 1) choose(i, added[0]); else paint(i); });
+    // a hand that rests on a piece is about to press it: a moment that is enough to have its first seconds here
+    let rests = 0;
+    on(el, "pointerover", (e) => {
+      const id = e.target.closest("[data-pick]")?.dataset.pick;
+      clearTimeout(rests);
+      if (id && e.pointerType === "mouse") rests = setTimeout(() => B.near(i, find(id)), 90);
+    });
+    on(el, "pointerleave", () => clearTimeout(rests));
     on(el, "pointerdown", (e) => {
       const b = e.target.closest("[data-pick]");
+      if (b) { clearTimeout(rests); B.near(i, find(b.dataset.pick)); }
       if (!b || e.pointerType !== "mouse" || e.button) return;
       const from = [e.clientX, e.clientY];
       const move = (m) => {

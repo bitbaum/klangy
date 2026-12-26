@@ -489,13 +489,14 @@ onPage((signal) => {
     });
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
+    const flow = window.KlangyFlow({ signal, sk });
+    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
       ends: (words, lang) => sleep.take(words, lang), quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
     const hush = () => { last = "own"; if (P.playing()) P.pause(); stage2.stop(); };
-    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, hearing, keyName, quiet: hush, habits: formula.habits });
+    const studio = window.KlangyStudio({ signal, sk, cat, flow, word, lexicon, hearing, keyName, quiet: hush, habits: formula.habits });
     const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, ends: (words) => sleep.take(words), word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another

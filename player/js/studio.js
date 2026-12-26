@@ -3,7 +3,7 @@
 // timeline js/timeline.js; both ask `now()` what there is and hear from `on()` when it changed. Everything happens on this
 // computer: the sounds are made in js/studio-worker.js, projects and recordings of one's own are kept in this browser's
 // IndexedDB, and nothing is sent.
-window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing, keyName, quiet, habits }) {
+window.KlangyStudio = function studio({ signal, sk, cat, flow, word, lexicon, hearing, keyName, quiet, habits }) {
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const STYLE = { "faded tape": t("faded tape"), "trip hop": t("trip hop"), "lo-fi beats": t("lo-fi beats"), "night garage": t("night garage"), dubstep: t("dubstep"), "liquid drum and bass": t("liquid drum and bass"), jungle: t("jungle"), "deep house": t("deep house"),
     "dub techno": t("dub techno"), "melodic electronica": t("melodic electronica"), "broken machines": t("broken machines"), synthwave: t("synthwave"), "night drive cinema": t("night drive cinema"), "ambient drift": t("ambient drift"),
@@ -52,27 +52,51 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     }
     return new Promise((ok, no) => { const n = ++turnNo; waiting.set(n, { ok, no }); worker.postMessage({ n, job, ...more }, move); });
   }
+  /** The worker takes a moment to begin: so it begins when somebody comes here, and not with the first press. */
+  const awake = () => { if (!worker) ask("forget", { id: "" }).catch(() => {}); };
   async function decoded(bytes) {
     const b = await new OfflineAudioContext(2, 44100, 44100).decodeAudioData(bytes);
     return { channels: Array.from({ length: Math.min(2, b.numberOfChannels) }, (_, i) => new Float32Array(b.getChannelData(i))), rate: b.sampleRate, seconds: b.duration };
   }
-  const held = new Map(); // source id → promise; the three used last stay
-  function source(id) {
-    let p = held.get(id);
-    if (p) { held.delete(id); held.set(id, p); return p; }
-    p = (async () => {
-      const own = id.startsWith("own:") ? await idb("sources", "readonly", (s) => s.get(id)) : null;
-      if (id.startsWith("own:") && !own) throw mine(t("That recording is no longer on this computer."));
-      const bytes = own ? await own.file.arrayBuffer() : await fetch(new URL(`audio/${id}.mp3`, document.baseURI)).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); });
-      const { channels, rate, seconds } = await decoded(bytes);
-      await ask("source", { id, channels, rate }, channels.map((c) => c.buffer));
-      return { seconds };
-    })();
-    held.set(id, p);
-    p.catch(() => held.delete(id));
+  const held = new Map(); // source id → { all: promise, or null; parts: Map }; the three used last stay
+  /** Brings a recording to the worker, all of it. */
+  async function whole(id) {
+    const own = id.startsWith("own:") ? await idb("sources", "readonly", (s) => s.get(id)) : null;
+    if (id.startsWith("own:") && !own) throw mine(t("That recording is no longer on this computer."));
+    const { channels, rate, seconds } = await decoded(await (own ? own.file.arrayBuffer() : flow.whole(id)));
+    await ask("source", { id, channels, rate }, channels.map((c) => c.buffer));
+    return { seconds };
+  }
+  /** Five seconds of one of ours: what a sound is not made from need not come over the network (js/flow.js). */
+  const LONG = 5 * 44100;
+  let decoder = null;
+  async function part(id, map, k) {
+    const tape = flow.open(id, map), total = Math.round(tape.seconds * 44100), from = k * LONG, to = Math.min(total, from + LONG), span = tape.span(44100, from, to);
+    try {
+      tape.want([span], 1);
+      while (!tape.has(span)) await tape.more();
+      const channels = await tape.sound((decoder ??= new OfflineAudioContext(2, 44100, 44100)), from, to);
+      await ask("source", { id, at: from, channels, rate: 44100 }, channels.map((c) => c.buffer));
+    } finally { tape.close(); }
+  }
+  /** Sees to it that the worker has a recording, or these seconds of it (`span`). */
+  async function source(id, span = null) {
+    const h = held.get(id) ?? { all: null, parts: new Map() };
+    held.delete(id); held.set(id, h);
     const used = new Set(Object.values(now()?.sounds || {}).map((r) => r.source));
     for (const old of held.keys()) if (held.size > 3 && old !== id && !used.has(old)) { held.delete(old); ask("forget", { id: old }); }
-    return p;
+    const map = span && !h.all && !id.startsWith("own:") ? await flow.mapOf(id) : null;
+    if (map) {
+      const last = Math.ceil((sk.mp3Seconds(map) * 44100) / LONG) - 1, k0 = Math.floor((span[0] * 44100) / LONG), k1 = Math.min(last, Math.floor((span[1] * 44100) / LONG));
+      const all = Array.from({ length: Math.max(0, k1 - k0 + 1) }, (_, j) => k0 + j).map((k) => {
+        let p = h.parts.get(k);
+        if (!p) { h.parts.set(k, (p = part(id, map, k))); p.catch(() => h.parts.delete(k)); }
+        return p;
+      });
+      try { await Promise.all(all); return { seconds: sk.mp3Seconds(map) }; } catch (e) { if (await flow.mapOf(id)) throw e; } // stretches of it will not do
+    }
+    if (!h.all) { h.all = whole(id); h.all.catch(() => { h.all = null; }); }
+    return h.all;
   }
   /** What was heard in a recording: its beats, its harmony, its passages. Measured before for ours, here for one's own. */
   const heards = new Map();
@@ -80,7 +104,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     let p = heards.get(id);
     if (!p) {
       p = (async () => {
-        if (!id.startsWith("own:")) { const r = await fetch(new URL(`data/heard/${id}.json`, document.baseURI)).catch(() => null); if (r?.ok) return sk.unpackHeard(await r.json()); }
+        if (!id.startsWith("own:")) { const known = await flow.about(id); if (known) return known.heard; }
         else { const own = await idb("sources", "readonly", (s) => s.get(id)); if (own?.heard?.a !== undefined) return sk.unpackHeard(own.heard); } // measured before tunes were read: once more
         await source(id);
         const h = await ask("hear", { id });
@@ -102,13 +126,13 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     await idb("sources", "readwrite", (s) => s.put({ id: sid, name, file }));
     if (!(await idb("sources", "readonly", (s) => s.count(sid)))) { // storage refused: it lives as long as the page
       const { channels, rate, seconds } = await decoded(await file.arrayBuffer());
-      held.set(sid, ask("source", { id: sid, channels, rate }, channels.map((c) => c.buffer)).then(() => ({ seconds })));
+      held.set(sid, { all: ask("source", { id: sid, channels, rate }, channels.map((c) => c.buffer)).then(() => ({ seconds })), parts: new Map() });
     }
     return sid;
   }
 
   // ---- the transport, and every step back
-  const makes = async (r, bpm) => { if (r.source) await source(r.source); return ask("make", { recipe: r, bpm }); };
+  const makes = async (r, bpm) => { if (r.source) await source(r.source, sk.takesFrom(r)); return ask("make", { recipe: r, bpm }); };
   const st = sk.createStudio({ make: makes });
   let hist = null, id = "", lastKey = "", lastAt = 0, saveTimer = 0, tasks = 0;
   const now = () => hist?.now ?? null;
@@ -124,7 +148,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
   function apply() {
     clearTimeout(saveTimer); saveTimer = setTimeout(keep, 900);
     tell("project");
-    return st.set(now()).then(listenIn).catch(fail);
+    return st.set(now(), { from: st.position() }).then(listenIn).catch(fail);
   }
   const undo = () => { if (hist?.past.length) { hist = sk.undone(hist); lastKey = ""; return apply(); } };
   const redo = () => { if (hist?.next.length) { hist = sk.redone(hist); lastKey = ""; return apply(); } };
@@ -174,12 +198,12 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     lastKey = "";
     const was = st.state().playing;
     tell("project");
-    await st.set(p);
-    if (now() !== p) return;
     const from = o.play === false ? 0 : lead(p);
+    await st.set(p, { from: other ? from : st.position() });
+    if (now() !== p) return;
     if (other) st.seek(from);
     if (o.play !== false && !was) await st.play(other ? from : undefined);
-    keep(); listenIn(); tell("project");
+    keep(); listenIn().catch(fail); tell("project");
   }
   async function made(words, fn, o) {
     const me = ++turn;
@@ -534,14 +558,15 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
   }
   /** What a record made here says of itself. A kit in it is drums for certain; without one its recording may still have some. */
   const tells = (p) => ({ credits: p.credits, key: p.key, told: { bpm: p.bpm, metre: p.metre, ...(p.tracks.some((x) => x.kit && x.clips.length) ? { drums: true } : {}) } });
+  /** Seconds that are written before a made piece is heard, and at a time after that. A record that runs out of it waits for the rest (js/booth.js). */
+  const SOON = { first: 12, each: 24 };
   /** What is open here, as a track like any other: on a record in Mix it is heard after a moment, while the rest of it is written. */
   function asTrack() {
     const p = now(); if (!p) return null;
-    st.pause();
     const [a, two] = madeFrom(p) || [], sounds = (told) => sk.soundsFor(p, makes, told);
     return {
       id: `made-${id}-${hist.past.length}`, ...(a && !two && byId.has(a) ? { of: byId.get(a), style: p.style } : {}), title: p.name, ...tells(p), composer: t("Made here"), seconds: sk.projectSeconds(p), era: "Contemporary", mood: "Deep", genres: ["Electronic"], region: "Anywhere", vibes: p.feeling ? [p.feeling] : byId.get(p.from)?.vibes || [], vocals: false, mine: true,
-      async *parts(told = () => {}) { yield* sk.renderAlong(p, await sounds((n, all) => told((0.35 * n) / all)), { progress: (n) => told(0.35 + 0.6 * n) }); },
+      async *parts(told = () => {}) { yield* sk.renderAlong(p, await sounds((n, all) => told((0.35 * n) / all)), { ...SOON, progress: (n) => told(0.35 + 0.6 * n) }); },
       /** All of it at once, for whoever makes something new from it. */
       file: { arrayBuffer: async () => new Blob([sk.toWav(await sk.renderProject(p, await sounds()))]).arrayBuffer() },
     };
@@ -553,8 +578,8 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     if (!x.file) return x.id;
     const sid = guests.get(x.file) ?? `own:${Date.now().toString(36)}-guest`;
     guests.set(x.file, sid); names.set(sid, x.title);
-    if (!held.has(sid)) { const p = x.file.arrayBuffer().then(decoded).then(({ channels, rate, seconds }) => ask("source", { id: sid, channels, rate }, channels.map((c) => c.buffer)).then(() => ({ seconds }))); held.set(sid, p); p.catch(() => held.delete(sid)); }
-    await held.get(sid);
+    if (!held.has(sid)) { const all = x.file.arrayBuffer().then(decoded).then(({ channels, rate, seconds }) => ask("source", { id: sid, channels, rate }, channels.map((c) => c.buffer)).then(() => ({ seconds }))); held.set(sid, { all, parts: new Map() }); all.catch(() => held.delete(sid)); }
+    await held.get(sid).all;
     return sid;
   }
   /** A manner as one says it: "tango", "like Satie". */
@@ -581,7 +606,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
         if (c?.did.length) p = c.again ? sk.retaken(c.project, c.again.roles, c.again.take, make) : c.project;
         const sounds = await sk.soundsFor(p, makes, (n, all) => told(0.1 + (0.35 * n) / all));
         Object.assign(this, tells(p));
-        yield* sk.renderAlong(p, sounds, { progress: (n) => told(0.45 + 0.5 * n) });
+        yield* sk.renderAlong(p, sounds, { ...SOON, progress: (n) => told(0.45 + 0.5 * n) });
       },
     };
   }
@@ -632,7 +657,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing,
     st, STYLE, PART, PLAY, DRUM, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
     now, commit, undo, redo, can, said: () => said, say, work: () => work, busy: () => work != null, fail, mine,
     remix, invent, write, surprise, restyle, another, retake, easyFor, sentence, opened, own, heard, source, titleOf, madeFrom, allIn, peaks,
-    kept, openKept, save, saveParts, saveProject, openFile, link, openLink, asTrack, version, manners, styleNames,
+    awake, kept, openKept, save, saveParts, saveProject, openFile, link, openLink, asTrack, version, manners, styleNames,
     record, sing, singing: () => !!mic, tidy: (v) => { tidy = v; }, anySeed,
     has: () => !!now(), playing: () => st.state().playing, pause: () => { if (st.state().playing) st.pause(); },
   };
