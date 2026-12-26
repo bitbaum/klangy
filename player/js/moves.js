@@ -1,5 +1,5 @@
 // What a DJ does with two hands, done here when somebody says it: a loop, the record backwards, a scratch, more and more
-// and then the drop, the good part, the bass handed over, this one alone. What a sentence means is decided in
+// and then the drop, the good part, the bass handed over, this one alone, another beat. What a sentence means is decided in
 // @bitbaum/soundkit (stepsIn); a move is made on the records of js/booth.js. Each gives back what is to be said about it,
 // where the page does not show it by itself, and how it is taken back.
 window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
@@ -134,12 +134,22 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
       [0, 1].filter(plays).forEach(mute);
       return { undo: () => unmute(i) };
     },
+    /** Other drums, and never the same twice in a row; without any, those that suit. */
+    groove(i) {
+      const beat = B.beat(), on = beat.playing(), was = beat.groove(), name = sk.anotherGroove(on ? was : null, B.side(i).track);
+      B.drums(name);
+      return { say: t("Done: {what}.", { what: name }), undo: () => B.drums(on ? was : false) };
+    },
+    pilot() { B.setPilot(true); return { undo: () => B.setPilot(false) }; },
+    hands() { B.setPilot(false); return { say: t("Your turn. Klangy no longer mixes by itself.") }; },
+    record() { B.record(true); return { say: t("Recording what you hear. Say “stop recording” to keep it.") }; },
+    unrecord() { const on = !!B.recording(); B.record(false); return { say: on ? "" : t("Nothing is being recorded.") }; },
     apart: () => ({ say: t("A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.") }),
   };
-  const AS_IT_RUNS = new Set(["backwards", "forwards", "scratch", "mute", "unmute", "only", "fit", "both", "apart"]);
+  const AS_IT_RUNS = new Set(["backwards", "forwards", "scratch", "mute", "unmute", "only", "fit", "both", "apart", "groove", "pilot", "hands", "record", "unrecord"]);
   return {
     /** Which moves can be made with nothing on that side. */
-    alone: (move) => /^(go|both|fit|swap|apart)$/.test(move.do),
+    alone: (move) => /^(go|both|fit|swap|apart|groove|pilot|hands|record|unrecord)$/.test(move.do),
     /** Makes a move on side `i`. */
     make(i, move) {
       if (B.side(i).track && !AS_IT_RUNS.has(move.do)) B.forwards(i);

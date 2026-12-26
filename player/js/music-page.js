@@ -143,6 +143,7 @@ onPage((signal) => {
       if (!lexicons.has(lang)) lexicons.set(lang, sk.lexiconFor(cat, lang, word));
       return lexicons.get(lang);
     }
+    const hearing = window.KlangyEar({ signal, sk, cat, lexicon });
     /** "Dunkle Lieder" as the word lists have it: "dunkel lied". */
     const bare = (words) => sk.bare(words, sk.langOf(words, LANG));
     const askQ = $("#ask-q");
@@ -272,8 +273,8 @@ onPage((signal) => {
       return true;
     }
     /** "Stop", "next", "I love this", "what is this?": a button somebody says instead of pressing it. True where that was all. */
-    function pressed(words) {
-      const order = sk.commandIn(words, LANG), on = heard(), x = on ?? (P.started() ? P.track() : null);
+    function pressed(words, lang = LANG) {
+      const order = sk.commandIn(words, lang), on = heard(), x = on ?? (P.started() ? P.track() : null);
       if (!order) return false;
       if (order === "stop") {
         // "silence", while it is quiet, wishes for quiet music
@@ -285,6 +286,8 @@ onPage((signal) => {
       if (order === "next") { if (stage2.sounding()) stage2.say(words); else P.next(true); return true; }
       if (toOwn(words)) return true;
       // "I do not like this one" of a record in the mix: another one takes its place there
+      // "more like this": what lies around it on the record, and it plays on
+      if (order === "like") { const like = byId.get((x?.of ?? x)?.id); if (like) around(like); return !!like; }
       if (!(order === "never" && stage2.sounding()) && about(order, x ?? (order === "what" ? P.track() : null), $("#ask"))) return true;
       if (stage2.sounding()) { stage2.say(words); return true; } // of the record that is heard
       if (order === "redo") P.next(true);
@@ -295,10 +298,10 @@ onPage((signal) => {
       return true;
     }
     /** What a DJ would do with a hand. The plain player can jump to a place and fall silent; all else is done on a record in Mix, where what plays goes on. True where it was such a move. */
-    function handled(words) {
-      if (!heard()) return false;
-      const steps = sk.stepsIn(words, LANG), [{ on: side, move: m }] = steps;
-      if (!steps.some((s) => s.move)) return false;
+    function handled(words, lang = LANG) {
+      const steps = sk.stepsIn(words, lang), [{ on: side, move: m }] = steps;
+      // "mix by itself", "record the mix": where it is quiet as well
+      if (!steps.some((s) => s.move && (heard() || /^(pilot|record)$/.test(s.move.do)))) return false;
       if (stage2.sounding() || steps.length > 1 || side !== undefined || !m) { stage2.say(words); return true; }
       const far = m.by ?? m.long, by = !far ? 10 : far.of === "seconds" ? far.n : 0, x = P.track();
       if (m.do === "only") return false; // "solo" is a wish here
@@ -311,13 +314,20 @@ onPage((signal) => {
     /** Whatever comes, for somebody who does not know what. */
     function surprise() { P.surprise(); if (!P.playing()) P.next(true); }
     /** What somebody asks for: most of it is a set to be found, "Für Elise as a tango" and "write me a song" have to be made (js/make.js), and "add a beat" goes over what plays (js/stage.js). */
-    function answer(words) {
-      if (sleep.take(words) || pressed(words) || handled(words)) { askQ.value = ""; return; }
-      const on = heard(), aim = sk.aimOf(words, cat, { lang: LANG, styles: studio.styleNames, lexicon: lexicon(words), loaded: !!on || studio.playing() });
+    function answer(said) {
+      const on = heard(), loaded = !!on || studio.playing(), all = hearing.plainly(said, { loaded });
+      if (all.length > 1) {
+        // "louder, and then the next one": two buttons. Anything else in one breath is for a record in Mix, where it is read again
+        const buttons = all.every((p) => sk.endingIn(p.words, p.lang) !== null || sk.commandIn(p.words, p.lang));
+        if (buttons || on) { askQ.value = ""; if (buttons) all.forEach((p) => sleep.take(p.words, p.lang) || pressed(p.words, p.lang)); else stage2.say(said); return; }
+      }
+      const { words, lang } = all.length > 1 ? { words: said, lang: LANG } : all[0];
+      if (sleep.take(words, lang) || pressed(words, lang) || handled(words, lang)) { askQ.value = ""; return; }
+      const aim = sk.aimOf(words, cat, { lang, styles: studio.styleNames, lexicon: lexicon(words), loaded });
       if (aim === "any") return surprise();
       if (aim === "find") return void make(words);
-      if (aim !== "make" && toOwn(words)) return;
-      if (aim === "add") return void stage2.say(words); // laid over what plays, which goes on
+      if (aim !== "make" && toOwn(said)) return;
+      if (aim === "add") return void stage2.say(said); // laid over what plays, which goes on
       making.wish(words, aim === "remake" ? (on.of ?? on).id : undefined);
     }
     // Words to press: what people do at this hour. Each is a sentence the box understands, in every language (lib/words.test.ts).
@@ -404,13 +414,13 @@ onPage((signal) => {
     });
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
-      ends: (words) => sleep.take(words), quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
+    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, word, clock, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
+      ends: (words, lang) => sleep.take(words, lang), quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
     const hush = () => { last = "own"; if (P.playing()) P.pause(); stage2.stop(); };
-    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, keyName, quiet: hush, habits: formula.habits });
+    const studio = window.KlangyStudio({ signal, sk, cat, word, lexicon, hearing, keyName, quiet: hush, habits: formula.habits });
     const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, ends: (words) => sleep.take(words), word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another
@@ -427,7 +437,7 @@ onPage((signal) => {
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
     const ASKS = { play: (a) => { if (sleep.take(a.words) || pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (sleep.take(a.words)) return; if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
     const waiting = window.roomAsks || [];
-    window.roomAsks = { push: (a) => ASKS[a?.do]?.(a) };
+    window.roomAsks = { push: (a) => { if (a?.words) hearing.ready().then(() => ASKS[a.do]?.(a)); else ASKS[a?.do]?.(a); } };
 
     const unsub = P.subscribe((ev) => {
       if (signal.aborted) return;

@@ -3,7 +3,7 @@
 // timeline js/timeline.js; both ask `now()` what there is and hear from `on()` when it changed. Everything happens on this
 // computer: the sounds are made in js/studio-worker.js, projects and recordings of one's own are kept in this browser's
 // IndexedDB, and nothing is sent.
-window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName, quiet, habits }) {
+window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, hearing, keyName, quiet, habits }) {
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const STYLE = { "faded tape": t("faded tape"), "trip hop": t("trip hop"), "lo-fi beats": t("lo-fi beats"), "night garage": t("night garage"), dubstep: t("dubstep"), "liquid drum and bass": t("liquid drum and bass"), jungle: t("jungle"), "deep house": t("deep house"),
     "dub techno": t("dub techno"), "melodic electronica": t("melodic electronica"), "broken machines": t("broken machines"), synthwave: t("synthwave"), "night drive cinema": t("night drive cinema"), "ambient drift": t("ambient drift"),
@@ -362,6 +362,12 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     if (move && handled(move)) return {};
     // what it asks for: a piece, new music, or a change of the one that is on. "Like Satie", "for strings" is how a piece is played.
     const b = sk.readBrief(words, cat, { project: p, lang: LANG, styles: styleNames, lexicon: lexicon(words) });
+    // Where the lists are not sure, the ear may know what is meant (js/ear.js): then it is read once more as the ear would put it.
+    const sure = b.do === "change" ? !b.changed.unknown.length : b.do === "piece" ? b.sure : b.do === "new" || b.do === "manner";
+    if (p && !sure && !o.heard && !o.read) {
+      const all = hearing.plainly(words, { studio: true });
+      if (all.some((x) => x.means)) { const r = await sentence(all.map((x) => x.words).join(", "), { ...o, heard: true }); if (!r.missed) return r; }
+    }
     const nearest = b.absent ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
     /** "Moonlight as a tango, slower", "something dark, no drums": what was said beside it is about the new one. */
     const beside = async () => {
@@ -401,7 +407,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, word, lexicon, keyName,
     // a voice is not made here, it is yours
     if (p && SINGS.test(words) && navigator.mediaDevices?.getUserMedia) { say(t("Press “Record my voice” and sing over it.")); return {}; }
     // Not understood here: on the web a model reads it, in any language, and says it again in words the studio knows.
-    const read = o.read ? null : await model(words, p); // once: what a model wrote is not sent to one again
+    const read = o.read || o.heard ? null : await model(words, p); // once: what a model wrote is not sent to one again
     if (read === undefined) return {}; // something else was asked for meanwhile
     if (read?.piece) return sentence([read.piece, read.style ? STYLE[read.style] : "", ...(read.changes || [])].filter(Boolean).join(", "), { ...o, read: true });
     if (read?.feeling && (!p || !read.changes?.length)) { if (await invent(read.feeling, read.style || sk.styleFor({ feel: { [read.feeling]: 1 } }), anySeed(), { fresh: true }) && read.changes?.length) await put(sk.changeByWords(now(), read.changes.join(", "), "en")); return {}; }

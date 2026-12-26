@@ -46,6 +46,7 @@ const ideas = listed("IDEAS", "};", read("js/stage.js"));
 const QUOTES = [
   "Or say it: “add a beat”, “as a tango”.",
   "Say “build it up”, and wait for the drop.",
+  "Recording what you hear. Say “stop recording” to keep it.",
   "Nothing in it could drop yet. Say “add a beat” first.",
   "A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.",
   "Say or type what should come onto this side, or what should happen to what is on it: “something with a beat”, “loop this”, “build it up”, “as a tango”. Any language.",

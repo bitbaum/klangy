@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say it your way.** "Crank up the tension", "hol mich zum Refrain", "fais
+  tourner ce passage": Klangy knows what you mean, even if nobody ever taught it
+  that sentence. A slip of the finger does no harm, and you can ask for two things
+  at once. It works this out on your device; only what it cannot make out goes to
+  a language model. {#say-it-your-way}
+- **Hands free.** In Mix, say "another beat", "mix by itself" or "record the
+  mix". While you listen, say "more like this". {#hands-free}
 - **Talk to a record the way a DJ works it.** In Mix, say or type under it:
   "loop this", "backwards", "scratch", "go to the best part", "swap the bass",
   "mix in the next one". Tap the box and the ideas are there to press. What is

@@ -7,7 +7,7 @@
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
-window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, open, odds, about, ends, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, rec, P, odds, quietOthers });
@@ -195,20 +195,25 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     acts.push(...act(k, undo), ...(two ? act(other(k), undo && (() => {})) : []));
   }
   /** What was said to side `i`: one thing after the other, on the side each is about, a move of the hand or something for `one`. */
-  async function ask(i, words) {
-    const mine = ++askedNow, late = () => mine !== askedNow || signal.aborted;
+  async function ask(i, words, known = false) {
+    const mine = ++askedNow, late = () => mine !== askedNow || signal.aborted, acts = [];
     B.engine().catch(() => {}); // in the press itself
     parts[i].ideas.hidden = true;
-    if (ends(words)) { parts[i].did.textContent = ""; parts[i].say.value = ""; return; }
-    const steps = sk.commandIn(words, LANG) ? [{ words }] : sk.stepsIn(words, LANG), acts = [];
+    if (!known) await hearing.ready();
+    if (late()) return;
     let all = true; // what was not understood stays in the box
-    for (const { on, move, words: rest } of steps) {
-      const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
-      if (move && (there || hands.alone(move))) byHand(k, move, acts);
-      else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
-      else all = (await one(k, rest ?? words, { late, acts })) && all;
-      if (late()) break;
-      if (k !== i && there) active = k;
+    // in other words, where somebody has said it in some that no list has (js/ear.js)
+    said: for (const { words: plain, lang } of hearing.plainly(words, { loaded: !!B.side(i).track && !choosing[i] })) {
+      if (ends(plain, lang)) { parts[i].did.textContent = ""; continue; }
+      const steps = sk.commandIn(plain, lang) ? [{ words: plain }] : sk.stepsIn(plain, lang);
+      for (const { on, move, words: rest } of steps) {
+        const k = on === "other" ? other(i) : on ?? i, there = !!B.side(k).track && !choosing[k];
+        if (move && (there || hands.alone(move))) byHand(k, move, acts);
+        else if (move && (on !== undefined || steps.length > 1)) parts[i].did.textContent = t("There is nothing on this side to change yet. Say what should come first.");
+        else all = (await one(k, rest ?? plain, { late, acts, lang })) && all;
+        if (late()) break said;
+        if (k !== i && there) active = k;
+      }
     }
     remember(acts);
     if (late()) return;
@@ -228,6 +233,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     // what a hand has turned goes back all at once
     if (button === "back" || (button === "undo" && !laid(i).length && !Object.values(B.pads(i)).some(Boolean))) return done(t("There is nothing to take back."));
     if (about(button, B.side(i).track, parts[i].say) && button !== "never") return done();
+    if (button === "like") return one(i, "suggest", { late, acts, lang: "en" });
     const LEVEL = { louder: 0.3, quieter: -0.3 }[button], next = button === "next" || button === "never"; // "boring": another one in its place
     let r = button === "undo" ? { change: { reset: true }, unknown: [] } : LEVEL ? { change: { level: LEVEL }, unknown: [] } : sk.readSay(next ? "another" : words, cat, { ...sk.saidIn(next ? "en" : sk.langOf(words, lang)), lexicon: lexicon(words), loaded });
     // the same piece once more, in another manner: beside itself while it plays, and in its own place where there is no other
@@ -305,7 +311,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     both: [t("build it up"), t("swap the bass"), t("loop this"), t("backwards"), t("scratch"), t("only this one"), t("no bass"), t("echo out")],
     waits: [t("mix it in"), t("drop it in"), t("go to the best part"), t("slower"), t("as a tango")],
   };
-  const ideas = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"];
+  const ideas = (i) => IDEAS[!B.state(i).playing && B.state(other(i)).playing ? "waits" : B.state(0).playing && B.state(1).playing ? "both" : "alone"].map((x) => (x === t("add a beat") && B.beat()?.playing() ? t("another beat") : x));
   let hint = 0;
   if (!reduceMotion) { const turn = setInterval(() => { if (seen() && B.sounding()) { hint++; later(); } }, 5000); signal.addEventListener("abort", () => clearInterval(turn)); }
   sides.forEach((el, i) => {
@@ -322,7 +328,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, word, clock, lexi
     on(say, "focusout", (e) => { if (!say.contains(e.relatedTarget)) shut(); });
     on(say, "keydown", (e) => { if (e.key === "Escape" && !list.hidden) { e.stopPropagation(); shut(); } });
     on(list, "pointerdown", (e) => e.preventDefault()); // the box keeps the cursor
-    on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent); });
+    on(list, "click", (e) => { const b = e.target.closest("button"); if (b) ask(i, b.textContent, true); });
     on(parts[i].laid, "click", async (e) => {
       const b = e.target.closest("[data-off]"); if (!b) return;
       const back = B.since(i);
