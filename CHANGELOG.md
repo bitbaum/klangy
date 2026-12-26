@@ -6,6 +6,20 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Talk to a record the way a DJ works it.** In Mix, say or type under it:
+  "loop this", "backwards", "scratch", "go to the best part", "swap the bass",
+  "mix in the next one". Tap the box and the ideas are there to press. What is
+  on stands under the record, and a press takes it off. In five languages.
+  {#say-it-like-a-dj}
+- **Build it up, and then the drop.** Say "build it up", press B, or go over to
+  the other record with it: the loop gets shorter and shorter, the drums climb,
+  everything holds its breath, and it breaks loose. {#build-up}
+- **"Stop in 20 minutes."** Or "at midnight", "after this one", "until I fall
+  asleep". The music gets quieter and stops by itself, and the time that is left
+  stands beside it. {#stop-in-20-minutes}
+- **More ways to bend a sound.** From side to side, swirling, out of tune like an
+  old tape, at half speed, or without its high, middle or low notes.
+  {#more-ways-to-bend}
 - **Just say it.** "Stop", "next", "louder", "I love this", "what is this?":
   while music plays, type or say it where you ask for music, and it is done. In
   five languages. {#just-say-it}
@@ -22,6 +36,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **"Undo" takes back one thing at a time in Mix.** Before, it took back
+  everything at once. {#undo-one-by-one}
+- **"A slow tango" is a tango, and slow.** Make heard only one of the two.
+  {#slow-tango}
 - **Ask for techno while something else plays, and you get techno.** Before, a
   techno beat went under the piece you were hearing. {#techno-is-techno}
 - **The big button names the piece it will play,** the first one too.

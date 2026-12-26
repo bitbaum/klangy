@@ -1,6 +1,7 @@
+import { readSay, saidIn, stepsIn } from "@bitbaum/soundkit";
 import { describe, expect, it } from "vitest";
 import { MAX_PROMPT } from "./ai";
-import { deckPrompt, readModelDeck, Said } from "./deck";
+import { deckPrompt, MOVES, readModelDeck, Said } from "./deck";
 import { catalogue } from "./player-page";
 
 const said: Said = {
@@ -40,14 +41,40 @@ describe("readModelDeck", () => {
     });
   });
 
+  it("keeps the moves there are, four of them, beside a change or alone", () => {
+    const moves = ["Loop this", "explode", "scratch", "build it up", "drop it", "echo out"];
+    expect(
+      readModelDeck(JSON.stringify({ change: { effects: { drive: 0.8 } }, do: moves }), said),
+    ).toEqual({
+      change: { effects: { drive: 0.8 } },
+      do: ["loop this", "scratch", "build it up", "drop it"],
+    });
+    expect(readModelDeck('{"do": ["backwards"]}', said)).toEqual({ do: ["backwards"] });
+    expect(readModelDeck('{"do": "backwards"}', said)).toEqual({});
+  });
+
   it("changes nothing on an empty record", () => {
-    expect(readModelDeck('{"change": {"tone": -0.6}}', { ...said, loaded: false })).toEqual({});
+    const answer = '{"change": {"tone": -0.6}, "do": ["scratch"]}';
+    expect(readModelDeck(answer, { ...said, loaded: false })).toEqual({});
   });
 
   it("is empty when there is nothing to read", () => {
     for (const answer of ["no", "{}", '{"find": {}}', '{"change": "louder"}', '{"find": [1]}'])
       expect(readModelDeck(answer, said)).toEqual({});
   });
+});
+
+it.each(MOVES)("the player does “%s” when it is said", (move) => {
+  const [step, ...more] = stepsIn(move, "en");
+  expect(more).toEqual([]);
+  if (step?.move) return;
+  const heard = readSay(step?.words ?? "", catalogue, {
+    ...saidIn("en"),
+    lang: "en",
+    loaded: true,
+  });
+  expect(heard.change, move).toBeTruthy();
+  expect(heard.unknown, move).toEqual([]);
 });
 
 describe("deckPrompt", () => {

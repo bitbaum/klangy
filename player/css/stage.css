@@ -74,6 +74,15 @@
 .rec-arm circle { fill: #2a2a33; stroke: #b9b9c4; stroke-width: 2.5; }
 .rec-arm .arm-head { fill: #b9b9c4; stroke-width: 1; }
 .rec-left { position: absolute; left: var(--edge); bottom: 0.35rem; font: 400 var(--step--2)/1 var(--font-mono); color: var(--color-text-muted); }
+/* it builds up: a ring closes in on the record and arrives with the drop; there it flies off again, and its light goes over the desk */
+.rec-ring { position: absolute; inset: 0; border: 2px solid var(--c1); border-radius: 50%; opacity: 0; pointer-events: none; }
+.rising .rec-ring { opacity: calc(0.25 + 0.75 * var(--rise, 0)); scale: calc(2 - var(--rise, 0)); box-shadow: 0 0 calc(2rem * var(--rise, 0)) var(--c1), inset 0 0 calc(2rem * var(--rise, 0)) var(--c1); }
+.rising .rec-plate { animation: rise-shake 0.11s steps(2, jump-none) infinite alternate; }
+.dropped .rec-ring { animation: drop-ring 0.9s var(--ease) both; }
+.dropped .sd-light { animation: drop-light 1.1s ease-out; }
+@keyframes rise-shake { from { translate: calc(var(--rise, 0) * -1.6px) 0; } to { translate: calc(var(--rise, 0) * 1.6px) 0; } }
+@keyframes drop-ring { from { opacity: 1; scale: 1; border-width: 0.7rem; } to { opacity: 0; scale: 2.4; border-width: 1px; } }
+@keyframes drop-light { from { opacity: 1; scale: 1.5; } }
 .sd.loading .rec-rim .rim-all { animation: rim-wait 1.1s ease-in-out infinite alternate; }
 @keyframes rim-wait { to { stroke: var(--c1); } }
 
@@ -85,7 +94,7 @@
 @container (max-width: 21.5rem) { .p8 { padding-inline: 0.1rem; font-size: 0.74rem; letter-spacing: -0.015em; } }
 @container (min-width: 23.5rem) { .p8 { gap: 0.4rem; font-size: 0.86rem; } .p8 .ic { width: 1.6rem; height: 1.6rem; } }
 @container (min-width: 32rem) { .p8 { gap: 0.6rem; font-size: 0.95rem; } .p8 .ic { width: 2.1rem; height: 2.1rem; } }
-.p8 kbd { position: absolute; top: 0.3rem; right: 0.4rem; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--ink-2); }
+:is(.p8, .way) kbd { position: absolute; top: 0.3rem; right: 0.4rem; padding: 0; border: 0; background: none; font: 400 0.72rem/1 var(--font-mono); color: var(--ink-2); }
 .p8:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.09); }
 .p8:active:not(:disabled) { scale: 0.95; }
 .p8[aria-pressed="true"] { background: linear-gradient(135deg, var(--c1), var(--c2)); border-color: transparent; color: var(--on-colour); font-weight: 600; }
@@ -126,8 +135,24 @@
 .sd-go { flex: none; width: 3rem; height: 3rem; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--color-text); color: var(--color-ground); cursor: pointer; }
 .sd-go .ic { width: 1.3rem; height: 1.3rem; stroke-width: 1.9; }
 .sd-go:hover { background: var(--color-accent); }
-.sd-did { margin: -0.2rem 0 0; font-size: var(--step--2); line-height: 1.35; color: var(--color-text-muted); }
-.sd-did:empty { display: none; }
+.sd-did { margin: 0; font-size: var(--step--2); line-height: 1.35; color: var(--color-text-muted); }
+.sd-now { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; margin-top: -0.2rem; }
+.sd-on { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.sd-now:not(:has(button, .sd-did:not(:empty))), .sd-on:empty, .sd-did:empty { display: none; }
+/* what is done to it, each to take off again */
+.stage .sd-on .chip { min-height: 2.1rem; padding: 0 0.7rem; border-color: color-mix(in srgb, var(--c1) 60%, transparent); background: color-mix(in srgb, var(--c1) 16%, transparent); color: var(--color-text); }
+.sd-on .chip::after { content: "×"; margin-inline-start: 0.45rem; font-size: 1.25em; line-height: 1; color: var(--color-text-muted); }
+.sd-on .chip:hover::after { color: var(--color-text); }
+/* what can be said to it opens over the box when somebody goes into it */
+.sd-ideas { position: absolute; z-index: 6; inset: auto 0 calc(100% + 0.45rem); display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.7rem; border: 1px solid var(--color-line-strong); border-radius: 16px; background: var(--color-surface-raised); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); }
+.sd-ideas[hidden] { display: none; }
+.stage .sd-ideas .chip { color: var(--color-text); }
+/* when it all ends, and how to take that back (js/sleep.js) */
+.ends[hidden] { display: none !important; }
+.ends .ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.st-acts .ends b { display: none; font-weight: 500; }
+.st-acts .ends[aria-pressed="true"] { border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); background: none; color: var(--color-accent); }
+.st-acts .ends::after { content: "×"; font-size: 1.25em; line-height: 1; opacity: 0.7; }
 
 /* choosing, where the record is missing */
 .pick { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.35rem; }
@@ -203,7 +228,7 @@
 
 .ways { container-type: inline-size; }
 .ways h3 { margin-bottom: 0.45rem; }
-.ways-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.3rem; }
+.ways-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
 .way { position: relative; overflow: hidden; display: grid; justify-items: center; align-content: center; gap: 0.3rem; min-height: 3.9rem; padding: 0.3rem 0.1rem; border: 1px solid var(--color-line-strong); border-radius: 12px; background: rgba(var(--fg-rgb), 0.045); color: var(--color-text); font: 400 0.74rem/1.1 var(--font-sans); text-align: center; cursor: pointer; touch-action: manipulation; transition: scale 0.12s var(--ease), background 0.12s; }
 .way .ic { width: 1.5rem; height: 1.5rem; }
 @container (max-width: 20.5rem) { .ways-row { gap: 0.2rem; } .way { padding-inline: 0; font-size: 0.7rem; letter-spacing: -0.02em; } }
@@ -249,8 +274,9 @@
 @media (min-width: 940.02px) and (max-width: 1280px) and (min-height: 700px) and (max-height: 859.98px) { .p8 .ic { width: 1.5rem; height: 1.5rem; } }
 /* narrower or higher: the two records beside each other, and below them what lies between them */
 @media (min-width: 760.02px) and (max-width: 940px), (min-width: 940.02px) and (max-width: 1080px) and (min-height: 860px) {
-  .stage { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); min-height: 51.5rem; }
+  .stage { grid-template: auto minmax(31rem, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); min-height: 57.5rem; }
   .mid { grid-area: 3 / 1 / 4 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ways-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; } .way { padding-inline: 0.2rem; font-size: 0.7rem; letter-spacing: -0.02em; }
   .sd[data-side="1"] { grid-area: 2 / 2; }
 }
 /* an upright tablet has height to give: the pads take it, and are as big as fingertips like */
@@ -259,6 +285,7 @@
   .p8 .ic { width: 1.6rem; height: 1.6rem; }
 }
 @media (min-width: 760.02px) and (max-width: 1240px) { .st-acts > .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts > .btn { padding: 0 0.8rem; } }
+@media (max-width: 1600px) { .st-acts > .ends span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts .ends b { display: inline; } }
 @media (max-height: 760px) and (min-width: 1080.02px) { .stage { gap: 0.5rem var(--gap); min-height: 36rem; } .sd { gap: 0.5rem; padding: 0.6rem 0.8rem 0.8rem; } .p8 { min-height: 2.9rem; } .pk { min-height: 3.1rem; } .fit3 { gap: 0.3rem; } }
 
 /* between a phone and a wide window the two tools need the width: the rail folds up, a sign and a short word each */
@@ -280,6 +307,7 @@
   .st-acts { gap: 0; }
   .st-acts > .btn, .guide-tab { width: 2.75rem; padding: 0 !important; justify-content: center; border-color: transparent; }
   .st-acts > .btn span, .guide-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .st-acts > .ends { width: auto; padding: 0 0.4rem !important; gap: 0.3rem; }
   .guide-tab::after { margin: 0; width: 1.6rem; height: 1.6rem; }
   #st-all { display: none; }
   .sd, .mid { display: contents; }
@@ -309,30 +337,32 @@
   .sd[data-side="0"] :is(.rec, .sd-head) { grid-column: 1; }
   .stage[data-both="0"][data-on="0"] .sd[data-side="1"][data-is="empty"] .sd-head, .sd[data-is="empty"]:not(.choosing) .sd-head { display: none; }
 
-  .fade, .ways, .turns, .fitbox, .drum, .sd > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-did, .pick) { grid-column: 1 / -1; }
+  .fade, .ways, .turns, .fitbox, .drum, .sd > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-now, .pick) { grid-column: 1 / -1; }
   .fade { grid-row: 4; }
   .stage .fade input { height: 2.5rem; }
   .fade-stops { margin-top: -0.4rem; }
   .fade-stops button { min-height: 2.25rem; }
   .ways { grid-row: 5; }
   .ways h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ways-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; }
   .way { min-height: 3.5rem; }
   .turns { grid-row: 6; display: grid; }
   .stage[data-on="0"] .turns [data-turn="0"], .stage[data-on="1"] .turns [data-turn="1"] { background: var(--color-surface-raised); color: var(--color-text); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.4); }
   .sd > .p8s { grid-row: 7; }
   .p8 { min-height: 3.3rem; font-size: 0.75rem; }
-  .p8 kbd { display: none; }
+  :is(.p8, .way) kbd { display: none; }
   .sd > .sd-much { grid-row: 8; }
   .sd > .sd-say { grid-row: 9; order: 0; }
-  .sd > .sd-did { grid-row: 10; margin: 0; }
+  .sd > .sd-now { grid-row: 10; margin: 0; }
   .sd > .pick { grid-row: 11; }
+  .rising .rec-ring { scale: calc(1.6 - 0.6 * var(--rise, 0)); }
   .fitbox { grid-row: 12; margin-top: 0.5rem; }
   .fitbox h3 { font-size: 1.05rem; }
   .fit3 { gap: 0.35rem; margin: 0; }
   .drum { grid-row: 13; }
   .pk-body { overflow: visible; }
   .pk-tabs button { flex: 1; padding: 0 0.3rem; }
-  .stage[data-on="0"] .sd[data-side="1"] > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-did, .pick), .stage[data-on="1"] .sd[data-side="0"] > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-did, .pick) { display: none; }
+  .stage[data-on="0"] .sd[data-side="1"] > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-now, .pick), .stage[data-on="1"] .sd[data-side="0"] > :is(.p8s, .sd-much, .sd-more, .sd-say, .sd-now, .pick) { display: none; }
   /* with one side still empty there is nothing to slide to, to go over to or to compare */
   .stage[data-both="0"] :is(.fade, .ways, .fitbox), .stage[data-any="0"] :is(.turns, .drum) { display: none; }
   .stage.all .wires { display: none; }
@@ -343,12 +373,13 @@
 
 /* ---- a phone on its side is two records and a hand on each: no words but the names, everything at once, the rest below */
 @media (max-height: 500px) and (min-width: 560px) {
-  .stage { --gap: 0.6rem; height: auto; min-height: 100%; grid-template: none / minmax(0, 1fr) minmax(9.5rem, 0.8fr) minmax(0, 1fr); align-content: start; gap: 0.35rem 0.8rem; padding: 0.3rem 0.8rem 1rem; }
+  /* the last row takes what the middle needs more than the sides: a box and what was said into it stay together */
+  .stage { --gap: 0.6rem; height: auto; min-height: 100%; grid-template: repeat(10, auto) 1fr / minmax(0, 1fr) minmax(9.5rem, 0.8fr) minmax(0, 1fr); align-content: start; gap: 0.35rem 0.8rem; padding: 0.3rem 0.8rem 1rem; }
   .st-top { grid-row: 1; min-height: 2.75rem; flex-wrap: nowrap; }
   .st-coach { font-size: 1.15rem; line-height: 1.15; }
   .sd, .mid { display: contents; }
   .sd { container-type: normal; }
-  .sd-light, .sd-wait, .p8 kbd, .way span { display: none; }
+  .sd-light, .sd-wait, .p8 kbd, .way :is(span, kbd) { display: none; }
   .rec { grid-row: 2 / span 3; width: min(100%, calc(100svh - 13.3rem)); min-height: 0; max-height: none; justify-self: center; align-self: center; }
   .rec-play { width: 2.75rem; }
   .corner { min-width: 2.75rem; min-height: 2.75rem; }
@@ -365,7 +396,7 @@
   .pk-tabs button { flex: 1; padding: 0 0.2rem; font-size: var(--step--2); white-space: nowrap; }
   .sd > .sd-much { grid-row: 7; }
   .sd > .sd-say { grid-row: 8; order: 0; }
-  .sd > .sd-did { grid-row: 9; margin: 0; }
+  .sd > .sd-now { grid-row: 9; margin: 0; }
   .sd > .sd-more { grid-row: 10; }
   .sd > .pick { grid-row: 2 / span 5; max-height: calc(100svh - 6.9rem); }
   .sd[data-is="empty"] > .sd-say { grid-row: 7; }
@@ -375,16 +406,17 @@
   .mid > * { grid-column: 2; }
   .ways { grid-row: 2; align-self: center; }
   .ways h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ways-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
   .way { min-height: 2.75rem; }
   .fade { grid-row: 3; align-self: center; }
   .drum { grid-row: 4 / span 3; align-self: center; }
   .drum-disc { width: 3.4rem; }
-  .fitbox { grid-row: 8 / span 2; }
-  .wires { grid-row: 10; }
+  .fitbox { grid-row: 8 / span 4; }
+  .wires { grid-row: 12; }
   .turns, .stage .st-all-below { display: none !important; }
 }
-@media (hover: none) and (pointer: coarse) { .p8 kbd { display: none; } .pk-go { opacity: 1; } .sd-notes .btn { min-height: 2.75rem; } }
-@media (prefers-reduced-motion: reduce) { .sd-light, .rec-arm, .p8, .way, .pk .cover { transition: none; } .sd.loading .rec-rim .rim-all { animation: none; } }
+@media (hover: none) and (pointer: coarse) { :is(.p8, .way) kbd { display: none; } .pk-go { opacity: 1; } .sd-notes .btn { min-height: 2.75rem; } .stage :is(.sd-on, .sd-ideas) .chip { min-height: 2.6rem; } }
+@media (prefers-reduced-motion: reduce) { .sd-light, .rec-arm, .p8, .way, .pk .cover { transition: none; } .sd.loading .rec-rim .rim-all, .rising .rec-plate, .dropped :is(.rec-ring, .sd-light) { animation: none; } .rising .rec-ring { scale: 1; } }
 
 /* help hangs from its button at the top */
 .guide { position: relative; }

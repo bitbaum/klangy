@@ -1,0 +1,152 @@
+// What a DJ does with two hands, done here when somebody says it: a loop, the record backwards, a scratch, more and more
+// and then the drop, the good part, the bass handed over, this one alone. What a sentence means is decided in
+// @bitbaum/soundkit (stepsIn); a move is made on the records of js/booth.js. Each gives back what is to be said about it,
+// where the page does not show it by itself, and how it is taken back.
+window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
+  const other = (i) => (i ? 0 : 1), deck = (i) => B.decks()[i], plays = (i) => B.state(i).playing;
+  /** A record that keeps no beat is counted in half seconds, as its loops are. */
+  const pulse = (i) => B.state(i).bpm || 120, bar = (i) => { const g = deck(i).grid(); return g ? sk.barOf(g) : 4; };
+  const beats = (i, { n, of }) => (of === "beats" ? n : of === "bars" ? n * bar(i) : Math.max(1, Math.round((n * pulse(i)) / 60)));
+  const seconds = (i, long) => (long.of === "seconds" ? long.n : (60 * beats(i, long)) / pulse(i));
+  /** Something that goes on for a while, called about fifty times a second with the seconds since it began, until it gives false. */
+  function run(fn) {
+    const t0 = B.now(), id = setInterval(() => { if (signal.aborted || fn(B.now() - t0) === false) stop(); }, 20), stop = () => clearInterval(id);
+    return stop;
+  }
+
+  // there and back in quarters of a beat, twice as quick, there and back again, and one long pull: beats, and seconds of the record
+  const SCRATCH = [[0, 0], [0.25, 0.22], [0.5, 0], [0.75, 0.22], [1, 0], [1.13, 0.14], [1.25, 0], [1.38, 0.14], [1.5, 0], [1.75, 0.24], [2, -0.04], [2.25, 0.24], [2.5, 0], [2.63, 0.14], [2.75, 0], [2.88, 0.14], [3, 0], [3.9, -0.5]];
+  /** A hand scratches for four beats; then the record goes on where it would have been. */
+  function scratch(i) {
+    if (B.state(i).held) return;
+    const beat = Math.max(0.36, Math.min(0.62, 60 / pulse(i)));
+    let was = 0;
+    B.grab(i);
+    run((s) => {
+      const p = s / beat, k = SCRATCH.findIndex(([at]) => at > p);
+      if (k < 0) { B.letGo(i); return false; }
+      const [a, from] = SCRATCH[k - 1], [z, to] = SCRATCH[k], q = (p - a) / (z - a), at = from + (to - from) * q * q * (3 - 2 * q);
+      B.turn(i, at - was);
+      was = at;
+    });
+  }
+
+  const muted = [null, null]; // how loud it was
+  function mute(i) { if (B.level(i)) { muted[i] = B.level(i); B.setLevel(i, 0); } }
+  function unmute(i) {
+    const was = [0, 1].filter((k) => muted[k] !== null && !B.level(k));
+    was.forEach((k) => B.setLevel(k, muted[k]));
+    if (!was.length && !B.level(i)) B.setLevel(i, 1);
+    // it may be there, only with the slider on the other side
+    if (!was.length && plays(0) && plays(1)) B.glide(0.5);
+    muted.fill(null);
+  }
+  let fading = null;
+  /** Quieter and quieter, and then it stands still. The drums go with the last record. */
+  function fadeOut(i, long) {
+    fading?.();
+    const from = B.level(i), beat = B.beat(), alone = !plays(other(i)), loud = beat.level();
+    const back = () => { B.setLevel(i, from); if (alone) beat.setLevel(loud); };
+    const stop = run((s) => {
+      const left = Math.max(0, 1 - s / long) ** 1.5;
+      if (left > 0 && plays(i)) { B.setLevel(i, from * left); if (alone) beat.setLevel(loud * left); return true; }
+      fading = null;
+      if (plays(i)) B.toggle(i);
+      setTimeout(back, 700); // it runs down unheard
+      return false;
+    });
+    fading = () => { fading = null; stop(); back(); };
+  }
+
+  /** Where a sentence that names no side goes over to: to the one that is heard less; where both are heard alike, away from the one it was said to. */
+  function over(i) {
+    const a = B.air();
+    return a < 0 || (plays(0) && plays(1) && Math.abs(B.fader() - 0.5) < 0.2) ? other(i) : other(a);
+  }
+  function shift(i, by, sign) {
+    const steady = B.beats(i), long = by ?? (steady ? { n: 16, of: "beats" } : { n: 10, of: "seconds" });
+    const at = B.state(i).position, to = Math.max(0, Math.min(B.state(i).seconds - 1, at + sign * seconds(i, long) * (long.of === "seconds" ? 1 : B.state(i).rate)));
+    if (long.of === "seconds") B.seek(i, to); else deck(i).jump(sign * beats(i, long));
+    return { say: t("From {at} on.", { at: clock(to) }), undo: () => B.seek(i, at) };
+  }
+
+  const DO = {
+    loop(i, { long, last }) {
+      const n = long ? beats(i, long) : 4, d = deck(i);
+      if (B.state(i).loop) d.loop();
+      if (last) d.jump(-n);
+      d.loop(n);
+      return { undo: () => DO.unloop(i) };
+    },
+    unloop(i) { if (B.state(i).loop) deck(i).loop(); },
+    shorter(i) { deck(i).loopScale(0.5); return { undo: () => deck(i).loopScale(2) }; },
+    longer(i) { deck(i).loopScale(2); return { undo: () => deck(i).loopScale(0.5) }; },
+    go(i, { way = "blend", to = over(i), long }) {
+      if (B.air() === to && !plays(other(to))) return { say: t("That one is on already.") };
+      const o = other(to), from = B.side(o).track ? o : to, was = plays(to) ? B.fader() : o;
+      const how = !long ? {} : long.of === "seconds" && way !== "rise" ? { seconds: long.n } : { bars: Math.max(1, Math.round(beats(from, long) / bar(from))) };
+      if (B.side(to).track) B.go(way, to, how); else bring(to).then((ok) => ok && B.go(way, to, how));
+      return { undo: B.side(o).track ? () => B.glide(was) : null, both: true };
+    },
+    both(i) {
+      const o = other(i);
+      if (!B.side(o).track) return void bring(o);
+      if (B.air() < 0) B.toggle(i);
+      B.glide(0.5);
+    },
+    ahead: (i, { by }) => shift(i, by, 1),
+    behind: (i, { by }) => shift(i, by, -1),
+    place(i, { at }) {
+      const was = B.state(i).position, { track, heard } = B.side(i), all = B.state(i).seconds;
+      const to = Math.max(0, Math.min(all - 1, typeof at === "number" ? at : sk.placeOf(at, { track, heard, seconds: all })));
+      B.seek(i, to);
+      if (B.air() < 0) B.toggle(i);
+      return { say: t("From {at} on.", { at: clock(to) }), undo: () => B.seek(i, was) };
+    },
+    backwards(i) { B.backwards(i); return { undo: () => B.forwards(i) }; },
+    forwards(i) { if (!B.forwards(i) && !plays(i)) B.toggle(i); },
+    scratch(i) { scratch(i); },
+    build(i, { long }) {
+      const drums = B.beat().playing();
+      B.build(i, long ? { bars: Math.max(1, Math.round(beats(i, long) / bar(i))) } : {});
+      return { undo: () => { if (B.building()) B.build(i, { bars: 0 }); else if (!drums) B.drums(false); } };
+    },
+    /** The one that waits drops in; without one, this one holds its breath for a bar. */
+    drop(i) {
+      const o = other(i);
+      if (B.side(o).track && plays(i) !== plays(o)) B.go("cut", plays(i) ? o : i); else B.build(i, { bars: 1 });
+    },
+    fit(i) { B.setFitting(true); if (!B.side(0).track || !B.side(1).track) return { say: t("Whatever comes beside it is made to fit.") }; },
+    swap() {
+      const to = B.desk()?.swapBass() ?? null;
+      return { say: to === null ? t("That takes two records that play.") : to ? t("The bass is on the right now.") : t("The bass is on the left now."), undo: () => B.desk().swapBass() };
+    },
+    fade(i, { long }) {
+      const o = other(i), took = long && seconds(i, long);
+      if (plays(o) || !plays(i)) B.go("fade", plays(o) ? o : i, took ? { seconds: took } : {});
+      else { fadeOut(i, took || 6); return { undo: () => fading?.() }; }
+    },
+    mute(i) { mute(i); return { undo: () => unmute(i) }; },
+    unmute(i) { unmute(i); },
+    only(i) { const x = B.fader(); B.setFader(i); return { undo: () => B.glide(x) }; },
+    drums(i) {
+      if (!B.beat().playing()) B.drums(true);
+      [0, 1].filter(plays).forEach(mute);
+      return { undo: () => unmute(i) };
+    },
+    apart: () => ({ say: t("A finished recording cannot be taken apart into its voices. Its low, middle and high notes can: try “no bass”.") }),
+  };
+  const AS_IT_RUNS = new Set(["backwards", "forwards", "scratch", "mute", "unmute", "only", "fit", "both", "apart"]);
+  return {
+    /** Which moves can be made with nothing on that side. */
+    alone: (move) => /^(go|both|fit|swap|apart)$/.test(move.do),
+    /** Makes a move on side `i`. */
+    make(i, move) {
+      if (B.side(i).track && !AS_IT_RUNS.has(move.do)) B.forwards(i);
+      if (move.do !== "fade") fading?.();
+      return DO[move.do](i, move) ?? {};
+    },
+    muted: (i) => !B.level(i),
+    unmute,
+  };
+};
