@@ -274,8 +274,9 @@
 @media (min-width: 940.02px) and (max-width: 1280px) and (min-height: 700px) and (max-height: 859.98px) { .p8 .ic { width: 1.5rem; height: 1.5rem; } }
 /* narrower or higher: the two records beside each other, and below them what lies between them */
 @media (min-width: 760.02px) and (max-width: 940px), (min-width: 940.02px) and (max-width: 1080px) and (min-height: 860px) {
-  .stage { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); min-height: 51.5rem; }
+  .stage { grid-template: auto minmax(31rem, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); min-height: 57.5rem; }
   .mid { grid-area: 3 / 1 / 4 / 3; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ways-row { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; } .way { padding-inline: 0.2rem; font-size: 0.7rem; letter-spacing: -0.02em; }
   .sd[data-side="1"] { grid-area: 2 / 2; }
 }
 /* an upright tablet has height to give: the pads take it, and are as big as fingertips like */

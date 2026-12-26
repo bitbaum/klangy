@@ -8,7 +8,7 @@ described as built unless it is.
 
 ### A home of its own {#home}
 
-- [ ] tlonix.com/music.html leads here and brings a listener's playlists along
+- [x] tlonix.com's music page leads here and brings a listener's playlists along {#from-tlonix}
 - [x] The player, the decks and the studio, in five languages {#player}
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
 - [x] Signing in from the player {#account-door}
@@ -41,6 +41,7 @@ described as built unless it is.
 - [x] Two records to touch, on one screen, with what fits and why beside them {#mix-is-new}
 - [x] Two pieces are made to fit: notes, beat and bass {#do-they-fit}
 - [x] The same piece in another style as the second record: "make it a tango" {#same-piece-anew}
+- [x] Say what a DJ does with two hands: a loop, a scratch, the bass handed over, a build-up and the drop {#say-it-like-a-dj}
 - [x] The whole desk on the computer's keyboard, and any MIDI controller taught by touch {#desk-hands}
 - [x] Going over to the other deck with one key, in five ways {#desk-over}
 - [x] Search that forgives typing, from the shared search {#search}
@@ -52,6 +53,6 @@ described as built unless it is.
 ### More music, in more places {#more}
 
 - [ ] Many more recordings that may be shared
-- [ ] The Tlonix desktop takes its music app from here
 - [ ] Android and iOS
+- [x] The Tlonix desktop takes its music app from here {#tlonix-window}
 - [x] Opens without a network, and a playlist can be kept on the device {#offline}
