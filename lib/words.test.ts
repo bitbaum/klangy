@@ -109,9 +109,9 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
   /** What is done to a record in Mix when somebody says so, as js/stage.js goes about it. */
   const does = (words: string, page_: string) =>
     stepsIn(words, page_).map((step) => {
-      if (step.move) return step.move;
+      if (step.move) return { move: step.move, unknown: [] as string[] };
       const version = readVersion(step.words, cat, { lang: page_, loaded: true });
-      if (version) return { style: version.style };
+      if (version) return { style: version.style, unknown: [] as string[] };
       const lang = langOf(step.words, page_);
       const { change, find, unknown } = readSay(step.words, cat, {
         ...saidIn(lang),
@@ -125,16 +125,16 @@ describe.each(["en", ...PLAYER_LANGUAGES])("%s", (code) => {
     const done = does(say(text), code);
     expect(done, say(text)).toEqual(does(text, "en"));
     expect(
-      done.some((x) => "unknown" in x && x.unknown.length),
+      done.flatMap((x) => x.unknown),
       say(text),
-    ).toBe(false);
+    ).toEqual([]);
   });
 
   it.each(QUOTES)("understands what is quoted in “%s”", (text) => {
     const quoted = [...say(text).matchAll(/[“„«]\s*(.+?)\s*[”“»]/gu)].map((m) => m[1] as string);
     expect(quoted.length).toBe((text.match(/“/g) ?? []).length);
     for (const words of quoted)
-      for (const x of does(words, code)) if ("unknown" in x) expect(x.unknown, words).toEqual([]);
+      for (const x of does(words, code)) expect(x.unknown, words).toEqual([]);
   });
 
   it.each(offered)("means by “%s” what it means in English", (text) => {
