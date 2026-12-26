@@ -138,7 +138,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     const el = place(i), turn = ++looking[i], o = i ? 0 : 1, a = B.side(o);
     if (!a.heard) return;
     const ids = $$("[data-pick]", el).slice(0, 9).map((b) => b.dataset.pick);
-    if (ids[0] && B.sounding() && look[i].tab === "fit") setTimeout(() => { if (turn === looking[i]) B.warm(find(ids[0])); }, 1500);
+    if (ids[0] && B.sounding() && look[i].tab === "fit") setTimeout(() => { if (turn === looking[i]) B.near(i, find(ids[0])); }, 1500);
     for (const id of ids) {
       const x = find(id), key = keyOf(i, x);
       if (!exact.has(key)) {
@@ -212,8 +212,17 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
       if (at("[data-tab],[data-feel],[data-beat],[data-others]")) paint(i);
     });
     on(el, "change", (e) => { if (!e.target.matches("[data-files]")) return; const added = addFiles(e.target.files); if (!added.length) more?.file?.(e.target.files[0]); e.target.value = ""; if (added.length === 1) choose(i, added[0]); else paint(i); });
+    // a hand that rests on a piece is about to press it: a moment that is enough to have its first seconds here
+    let rests = 0;
+    on(el, "pointerover", (e) => {
+      const id = e.target.closest("[data-pick]")?.dataset.pick;
+      clearTimeout(rests);
+      if (id && e.pointerType === "mouse") rests = setTimeout(() => B.near(i, find(id)), 90);
+    });
+    on(el, "pointerleave", () => clearTimeout(rests));
     on(el, "pointerdown", (e) => {
       const b = e.target.closest("[data-pick]");
+      if (b) { clearTimeout(rests); B.near(i, find(b.dataset.pick)); }
       if (!b || e.pointerType !== "mouse" || e.button) return;
       const from = [e.clientX, e.clientY];
       const move = (m) => {

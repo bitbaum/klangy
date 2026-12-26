@@ -41,7 +41,7 @@ const SIZES = (
   .split(" ")
   .map((s) => s.split("x").map(Number));
 // the other languages have longer words: at the sizes where that shows
-const TIGHT = SIZES.filter(([w]) => [1280, 390].includes(w));
+const TIGHT = SIZES.filter(([w]) => [1280, 900, 390].includes(w));
 // pages that follow the visitor's hour are looked at by night and by day, whenever this runs
 const HOUR = { night: "2026-12-25T22:00:00Z", day: "2026-12-25T11:00:00Z" };
 

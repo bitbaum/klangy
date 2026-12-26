@@ -74,8 +74,15 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   // ---- getting a recording: its bytes, and what was heard in it
   /** Every beat, harmony and phrase of a piece: from its file, or, for somebody's own, worked out here. */
   const heardOf = async (x) => x.heard ?? (x.mine ? null : (await flow.about(x.id))?.heard ?? null);
-  /** Its first seconds, fetched before it is asked for: from its beginning, or from where it would come in. */
+  /** A few seconds of it from `from` on, fetched before they are asked for. */
   function warm(x, from = 0) { if (x && !x.file && !x.parts) flow.ahead(x.id, from); }
+  /** This piece may be put on side `i` next: what would be heard of it first is fetched already. `beside`: a piece that will just have begun on the other side. */
+  async function near(i, x, beside = null) {
+    if (!x || x.file || x.parts || side.some((s) => (s.next ?? s.track) === x)) return;
+    const a = beside && (await heardOf(beside)), h = a || st(other(i)).playing ? await heardOf(x) : null;
+    const at = h && a ? sk.fitOver({ heard: a, at: 0.45, rate: 1, shift: 0, sings: beside.vocals === true }, { heard: h, sings: x.vocals === true }, { apart: !!drumsOf(x) }) : h && st(other(i)).playing ? over(i, x, h) : null;
+    warm(x, at?.from ?? 0);
+  }
   /** Heavy arithmetic, away from the page so that nothing on it stutters. Gives how something is asked of it; null is the answer where it could not. */
   function helper(file) {
     let thread = null, n = 0;
@@ -230,7 +237,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       e.platters[i].port.postMessage({ load: new Int16Array(total >> 1), rate: rate / 2 });
       const here = new Uint8Array(Math.ceil(total / PART)), open = new Map();
       /** A stretch of it is laid where it belongs. One that is made may end within a part: that is laid as far as it goes, and again when it is whole. */
-      const lay = ([at, channels], { small, from }) => {
+      const put = ([at, channels], { small, from }) => {
         const n = channels[0].length;
         for (let k = Math.floor(at / PART); k * PART < at + n; k++) {
           const a = k * PART, long = Math.min(PART, total - a), p = Math.max(a, at), z = Math.min(a + long, at + n);
@@ -246,7 +253,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
         }
         e.platters[i].port.postMessage({ more: small, at: from }, [small.buffer]);
       };
-      lay(first, cut);
+      put(first, cut);
       if (mine !== s.turn) { reel.close(); return false; }
       Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), rate, total, here, dry: 0, waits: false, since: 0, pace: 1, lent: 0, placed: false });
       Object.assign(parted[i], { have: [], late: 0 });
@@ -257,7 +264,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
         // it is on and may be heard while the rest of it comes, also while the next one is on its way
         for (let part; (part = await reel.next()); ) {
           if (s.holds !== mine) return reel.close();
-          cut = sketch.take(...part); lay(part, cut);
+          cut = sketch.take(...part); put(part, cut);
           s.peaks = sketch.peaks(); tell("part");
         }
         if (s.holds !== mine) return;
@@ -299,7 +306,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (!s.track || !(d.playing || s.waits)) { s.dry = 0; return; }
     const k = Math.floor(((s.waits ? s.dryAt : d.position + 0.05) * s.rate) / PART), empty = s.here[k] === 0;
     if (s.waits) {
-      if (empty || (!E.nodes[i] || s.here[k + 1] === 0)) return;
+      if (empty || s.here[k + 1] === 0) return; // not for one part, and then wait again
       s.waits = false; E.decks[i].seek(s.dryAt); toggle(i);
       return;
     }
@@ -420,11 +427,11 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
 
   /** The gesture of Mix: this piece, beside what plays, so that both are heard. With nothing playing it simply plays. */
   async function pick(x, i = free()) {
-    quietOthers();
     engine().catch(() => {}); // in the press itself
     const o = other(i);
     // it comes in where it fits best, so that is what is fetched first
     if (!(await load(i, x, (h) => (st(o).playing && over(i, x, h)?.from) || 0))) return false;
+    quietOthers(); // what plays on another page goes on until this one is there
     side[i].since = E.now();
     if (st(o).playing) {
       const f = lay(i, st(i).position ? { from: st(i).position } : {});
@@ -679,7 +686,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   function drumsFor(a, name) {
     const b = E.beat, l = leader(), x = side[a].track;
     b.setGroove(name === true ? b.groove() ?? sk.grooveFor(x) : name, l >= 0 ? st(l).bpm : undefined);
-    b.setKey(x?.key ?? x?.sound?.keyIn ?? null, st(a).transpose);
+    b.setKey(sk.keyOfTrack(x), st(a).transpose);
     return l;
   }
   /** Beats a minute to count side `i` in: its own, or, where it keeps none, those of the drums that suit it. */
@@ -873,7 +880,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     said: () => mind,
     /** By how many notes somebody moved it, beyond what makes it fit; `moveBack` leaves it as it fits. */
     moved: (i) => st(i).transpose - side[i].lent, moveBack: (i) => E?.decks[i].setTranspose(side[i].lent),
-    heardOf, warm, place, loud: level, level: loudness, setLevel: setLoudness,
+    heardOf, near, place, loud: level, level: loudness, setLevel: setLoudness,
     drumsIn, shares, setShare: (i, part, v) => { if (E) E.desk.set(knob(i, part), v); },
     // made to fit
     fit: () => fit, fitting: () => fitting, setFitting, refit,

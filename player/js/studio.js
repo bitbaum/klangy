@@ -563,7 +563,6 @@ window.KlangyStudio = function studio({ signal, sk, cat, flow, word, lexicon, he
   /** What is open here, as a track like any other: on a record in Mix it is heard after a moment, while the rest of it is written. */
   function asTrack() {
     const p = now(); if (!p) return null;
-    st.pause();
     const [a, two] = madeFrom(p) || [], sounds = (told) => sk.soundsFor(p, makes, told);
     return {
       id: `made-${id}-${hist.past.length}`, ...(a && !two && byId.has(a) ? { of: byId.get(a), style: p.style } : {}), title: p.name, ...tells(p), composer: t("Made here"), seconds: sk.projectSeconds(p), era: "Contemporary", mood: "Deep", genres: ["Electronic"], region: "Anywhere", vibes: p.feeling ? [p.feeling] : byId.get(p.from)?.vibes || [], vocals: false, mine: true,

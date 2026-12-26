@@ -119,7 +119,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     return on;
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
-  async function both(a, b) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.warm(b); if (await B.pick(a, 0)) put(1, b); }
+  async function both(a, b) { quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.near(1, b, a); if (await B.pick(a, 0)) put(1, b); }
   /** The side under a point, lit up while something is held over it; with `end` the light goes out. */
   function dropAt(x, y, end) {
     const el = document.elementFromPoint(x, y)?.closest(".sd");
@@ -453,7 +453,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
   function answers(i, asks) {
     if (asks === "facts") {
       const x = B.side(i).track, bpm = Math.round(B.state(i).bpm);
-      return [B.beats(i) && bpm ? t("{n} beats a minute", { n: bpm }) : t("no steady beat"), keyName(x.sound?.keyIn || x.key, B.state(i).transpose)].filter(Boolean).join(", ");
+      return [B.beats(i) && bpm ? t("{n} beats a minute", { n: bpm }) : t("no steady beat"), keyName(x.key || x.sound?.key, B.state(i).transpose)].filter(Boolean).join(", ");
     }
     if (asks === "why") {
       if (!B.fit()) return t("Put something on the other side. Then you see between them how they go together, and why.");
@@ -944,7 +944,16 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     sounding: () => B.sounding(),
     stop: () => B.stop(),
     /** A piece from elsewhere in the app: beside what plays, or as the first one. */
-    put(x) { open("decks"); put(B.free(), x); },
+    async put(x) {
+      const on = P.playing() && !B.sounding() ? P.track() : null;
+      open("decks");
+      // what the page's player is playing goes on, on the left record, and this one comes in beside it
+      if (on) {
+        if (on.id !== x.id) B.near(1, x, on);
+        if ((await B.takeOver()) && on.id === x.id) return;
+      }
+      put(B.free(), x);
+    },
     /** Two pieces from elsewhere, the second laid over the first. */
     both,
     /** A set from elsewhere: Klangy mixes it, in its order. */

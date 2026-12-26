@@ -86,6 +86,7 @@ function start(files: Record<string, Uint8Array>, line: Line = {}, maps = files)
       const range = /bytes=(\d+)-(\d+)/.exec(new Headers(o.headers).get("range") ?? "");
       const [from, to] = range ? [Number(range[1]), Number(range[2]) + 1] : [0, song?.length ?? 0];
       asked.push({ id, from, to });
+      if (asked.length > 500) return; // a storm: it gets no more answers, so that the test comes to its end
       const over = () => new DOMException("given up", "AbortError");
       if (o.signal?.aborted) return fail(over());
       let off = false;
@@ -139,6 +140,13 @@ async function until(so: () => boolean, most = 120): Promise<number> {
   while (!so() && performance.now() - from < 1000 * most) await vi.advanceTimersByTimeAsync(20);
   return (performance.now() - from) / 1000;
 }
+/** Somebody who plays it: whenever more is here, they say again what they need, as the records in Mix do. */
+async function plays(u: User, list: Span[], due: number) {
+  while (list.some((span) => !u.has(span))) {
+    u.want(list, due);
+    await u.more();
+  }
+}
 const mapOf = (file: Uint8Array) => mapMp3(file) as Mp3Map;
 const same = (is: Float32Array | undefined, from: number) =>
   !!is?.length && is.every((v, k) => Math.abs(v - sample(from + k)) < 1e-6);
@@ -167,28 +175,30 @@ describe("a recording on its way", () => {
     for (const due of [0, 3, 6, 9, 11.9, 12.1, 14, 16, 18, 19.9, 20.1, 30, 1000]) {
       const next = recording(180);
       const { flow, asked } = start({ song, next }, { speed: 150_000 });
-      const plays = flow.open("song", mapOf(song));
-      plays.want([[0, song.length]], due);
+      const on = flow.open("song", mapOf(song));
+      const first = plays(on, [[0, song.length]], due);
       await vi.advanceTimersByTimeAsync(1500);
       const comes = flow.open("next", mapOf(next));
-      const first = comes.span(RATE, 0, 3 * RATE);
-      comes.want([first, [0, next.length]], 0);
-      const took = await until(() => comes.has(first));
+      const start3 = comes.span(RATE, 0, 3 * RATE);
+      const second = plays(comes, [start3], 0);
+      const took = await until(() => comes.has(start3));
       // one that is nearly out of sound shares the line; one that has enough leaves it
       expect(took, `with ${due} s in hand`).toBeLessThan(due > 20 ? 0.8 : 1.5);
-      comes.want([[0, next.length]], 16);
-      plays.want([[0, song.length]], 16);
-      await until(() => comes.has([0, next.length]) && plays.has([0, song.length]));
-      expect(comes.has([0, next.length]) && plays.has([0, song.length])).toBe(true);
-      expect(asked.length, `requests with ${due} s in hand`).toBeLessThan(12);
+      expect(asked.length, `requests with ${due} s in hand`).toBeLessThan(6);
+      const rest = plays(comes, [[0, next.length]], 16);
+      await until(() => comes.has([0, next.length]) && on.has([0, song.length]));
+      await Promise.all([first, second, rest]);
+      expect(asked.length, `requests with ${due} s in hand, in all`).toBeLessThan(12);
     }
   });
 
   it("is asked for by many at once, and comes once", async () => {
     const { flow, asked } = start({ song });
     const all = Array.from({ length: 6 }, () => flow.open("song", mapOf(song)));
-    all.forEach((u, k) => u.want([u.span(RATE, 20 * k * RATE, (20 * k + 5) * RATE)], k));
-    await until(() => all.every((u, k) => u.has(u.span(RATE, 20 * k * RATE, (20 * k + 5) * RATE))));
+    const spans = all.map((u, k) => u.span(RATE, 20 * k * RATE, (20 * k + 5) * RATE));
+    const played = all.map((u, k) => plays(u, [spans[k] as Span], k));
+    await until(() => all.every((u, k) => u.has(spans[k] as Span)));
+    await Promise.all(played);
     expect(asked.length).toBeLessThan(8);
     expect(asked.reduce((n, a) => n + a.to - a.from, 0)).toBeLessThan(0.4 * song.length);
     all.forEach((u) => u.close());
