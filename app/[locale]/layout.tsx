@@ -45,13 +45,15 @@ export const viewport: Viewport = { themeColor: "#040405", colorScheme: "dark" }
 /** The visitor's hour, as in the player: the same three files it uses. */
 const HOUR = ["/js/tz-places.js", "/js/astro.js", "/js/theme.js"];
 
-/** The player's pages by name, and where each one is (player/js/music-page.js). */
+/**
+ * The three things Klangy does, each a place in the player (player/js/music-page.js).
+ * The player has its own menu with all of its places; up here they stand beside
+ * the pages that say what Klangy is.
+ */
 const PLACES = [
-  ["listen", ""],
-  ["all", "#all"],
+  ["listen", "#listen"],
   ["mix", "#mix"],
   ["make", "#make"],
-  ["you", "#you"],
 ] as const;
 
 /**
@@ -96,6 +98,8 @@ export default async function LocaleLayout({
             chrome={chrome}
             navItems={[
               ...PLACES.map(([place, hash]) => ({ path: home + hash, label: nav(place) })),
+              { path: ROUTES.science, label: footer("science") },
+              { path: ROUTES.compare, label: footer("compare") },
               { path: ROUTES.about, label: nav("about", { site: SITE.title }) },
             ]}
             currentPath=""

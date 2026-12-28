@@ -33,6 +33,7 @@ export default function proxy(request: NextRequest) {
   if (isPlayer(pathname) && !first) {
     const page = NextResponse.next();
     page.headers.set("Content-Security-Policy", PLAYER_POLICY);
+    page.headers.append("Vary", "Cookie");
     return page;
   }
   // English is the root of the player; the pages beside it are under /en.
@@ -67,6 +68,7 @@ export default function proxy(request: NextRequest) {
   }
   response.headers.set("x-middleware-override-headers", [...names].join(","));
   response.headers.set("Content-Security-Policy", csp);
+  if (first) response.headers.append("Vary", "Cookie");
   return response;
 }
 

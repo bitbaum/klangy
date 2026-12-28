@@ -34,7 +34,7 @@
     "@bitbaum/design-tokens": "^1.9.2",
     "@bitbaum/langkit": "^0.4.0",
     "@bitbaum/mail-kit": "^0.4.1",
-    "@bitbaum/sitekit": "^0.16.0",
+    "@bitbaum/sitekit": "^0.16.1",
     "@bitbaum/soundkit": "file:vendor/bitbaum-soundkit-0.32.0.tgz",
     "better-auth": "^1.7.31",
     "drizzle-orm": "^0.45.4",

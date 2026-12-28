@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **The address now opens with what Klangy is.** Whoever comes for the first time sees the
+  three things it does, with a way in beside each. Whoever has been in before, or comes for a
+  piece, a search or a shared set, lands in the player as before, and so does the installed
+  app. {#front-door}
 - **Your own music stays.** Add files or a whole folder under "Your music" in All music, in
   Mix, in Make, or by dropping them on the page. They stay on this device and are sent
   nowhere. Klangy listens to each one: beat, notes, how loud it is where. From then on it
