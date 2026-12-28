@@ -6,6 +6,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **What Klangy is, on a page of its own.** "What is Klangy?" shows Listen, Mix and Make,
+  who mixes, and answers the first questions. {#what-is-klangy}
+- **How it works.** Nine short articles: what is measured in a recording, when two pieces
+  fit, how a DJ set is planned, what music for falling asleep must not do, and what nobody
+  knows yet. All of it also as one white paper to print. {#how-it-works}
+- **Klangy beside the others.** Spotify, Apple Music, SoundCloud, djay, rekordbox, Serato,
+  Ableton Live, Logic Pro and Suno: what they do better, and what Klangy is
+  for. {#beside-the-others}
 - **Say it, and Klangy does it.** "Ask Klangy" is on every page now. Say what you want to
   hear, what should happen to it, or who should mix, and it happens. Ask a question, and
   you get an answer. {#ask-klangy}

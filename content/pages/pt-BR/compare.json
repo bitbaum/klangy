@@ -1,0 +1,168 @@
+{
+  "title": "O Klangy ao lado dos outros",
+  "first": "O que os outros fazem melhor.",
+  "second": "E para que serve o Klangy.",
+  "lead": [
+    "O Klangy é jovem e pequeno. Para muitas coisas outro programa é o certo, e esta página diz qual. Verificado em 28 de dezembro de 2026."
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "kind": "table",
+      "anchor": "table",
+      "heading": "Num relance",
+      "columns": [
+        "O quê",
+        "Klangy",
+        "Spotify, Apple Music, SoundCloud",
+        "djay, rekordbox, Serato",
+        "Ableton Live, Logic Pro",
+        "Suno"
+      ],
+      "rows": [
+        [
+          "Música incluída",
+          "185 gravações, todas livres para remixar",
+          "mais de 100 milhões de músicas",
+          "seus arquivos e serviços de streaming",
+          "suas gravações, muitos sons",
+          "músicas feitas com ele"
+        ],
+        [
+          "Uma lista a partir de uma frase",
+          "sim, em cinco idiomas",
+          "Spotify: sim, com Premium em alguns países",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Passa sozinho de uma música a outra",
+          "sim, e diz por quê",
+          "Spotify e Apple Music: sim",
+          "djay: sim",
+          "–",
+          "–"
+        ],
+        [
+          "Mixar à mão",
+          "dois discos",
+          "Spotify: transições numa playlist",
+          "o que os clubes usam",
+          "Live: no palco",
+          "não"
+        ],
+        [
+          "Bateria, baixo e voz separados",
+          "só a bateria",
+          "não",
+          "sim",
+          "sim; no Live só na Suite",
+          "das próprias músicas"
+        ],
+        [
+          "Uma versão nova de uma peça",
+          "de uma frase, em 32 estilos",
+          "não",
+          "ao vivo, à mão",
+          "à mão, exatamente como você quer",
+          "de uma frase, com um modelo"
+        ],
+        ["Canto", "só em gravações", "sim", "sim", "você grava", "sim, ele canta"],
+        [
+          "Controlador de DJ",
+          "sim, mas ainda não testado com um real",
+          "não",
+          "muitíssimos",
+          "sim",
+          "não"
+        ],
+        [
+          "Preço",
+          "nada",
+          "grátis com limites, ou assinatura",
+          "grátis para começar, depois pago",
+          "pago",
+          "grátis para começar, depois assinatura"
+        ]
+      ],
+      "note": "Preços e recursos mudam. Os links no fim desta página levam ao estado mais recente."
+    },
+    {
+      "kind": "cards",
+      "columns": 2,
+      "anchor": "which",
+      "heading": "Qual é para você?",
+      "cards": [
+        {
+          "title": "Spotify, Apple Music, SoundCloud",
+          "body": "Fique com eles para a música que você conhece. Eles têm quase tudo, e conhecem milhões de ouvintes. O Spotify monta uma playlist a partir de uma frase, o Apple Music funde uma música na seguinte. As músicas deles são só para ouvir: você não pode remixar e compartilhar. Aqui pode, com cada peça."
+        },
+        {
+          "title": "djay, rekordbox, Serato",
+          "body": "Fique com eles para uma noite num clube. Qualquer música, voz e bateria separadas, pré-escuta no fone e aparelhos que funcionam ao plugar. O Klangy é onde você descobre o que é mixar: no navegador, no primeiro minuto, com cada passo explicado."
+        },
+        {
+          "title": "Ableton Live, Logic Pro",
+          "body": "Fique com eles quando uma peça tem de virar exatamente o que você ouve na cabeça. Quantas pistas quiser, instrumentos de verdade, cada detalhe na sua mão. Aprender leva semanas. O Klangy começa pela outra ponta: primeiro existe uma peça inteira, e depois você muda."
+        },
+        {
+          "title": "Suno",
+          "body": "Fique com ele para uma canção pronta, com letra e canto. Os modelos mais novos aprenderam com músicas licenciadas por gravadoras. O Klangy não tem um modelo assim. Ele escreve por regras que você pode olhar, parte de uma gravação real que você ainda reconhece, e deixa cada nota aberta para você."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "missing",
+      "heading": "O que o Klangy ainda não consegue",
+      "paragraphs": [
+        "Ele não tem músicas que você conhece do rádio. Não consegue tocar sozinha a voz de uma gravação. Você não consegue pré-escutar no fone. Ele não sabe cantar. Não está nas lojas de apps. E ninguém ainda testou com um controlador de DJ.",
+        "Uma parte vem a seguir, outra é difícil. A página “O que vem a seguir” diz qual é qual."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Spotify: Prompted Playlists",
+      "href": "https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/"
+    },
+    {
+      "label": "Spotify: Mix",
+      "href": "https://techcrunch.com/2025/08/19/spotifys-latest-feature-lets-you-add-your-own-transitions-to-playlists"
+    },
+    {
+      "label": "Spotify: About",
+      "href": "https://newsroom.spotify.com/company-info/"
+    },
+    {
+      "label": "Apple Music: AutoMix",
+      "href": "https://www.macrumors.com/2025/06/12/ios-26-automix-apple-music/"
+    },
+    {
+      "label": "SoundCloud: About",
+      "href": "https://soundcloud.com/company/about-us"
+    },
+    {
+      "label": "djay",
+      "href": "https://www.algoriddim.com/djay-pro-mac/releasenotes"
+    },
+    {
+      "label": "rekordbox: Stems",
+      "href": "https://rekordbox.com/en/2025/12/rekordbox-v728-release-information/"
+    },
+    {
+      "label": "Ableton Live: Stem Separation",
+      "href": "https://www.ableton.com/en/stem-separation-in-ableton-live/"
+    },
+    {
+      "label": "Logic Pro",
+      "href": "https://apple.com/newsroom/2024/05/logic-pro-takes-music-making-to-the-next-level-with-new-ai-features"
+    },
+    {
+      "label": "Suno",
+      "href": "https://thenextweb.com/news/suno-v6-warner-bmg-believe-licensed-models"
+    }
+  ],
+  "description": "O Klangy é jovem e pequeno. Para muitas coisas outro programa é o certo, e esta página diz qual. Verificado em 28 de dezembro de 2026."
+}

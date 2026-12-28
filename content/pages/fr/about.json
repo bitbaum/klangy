@@ -1,0 +1,151 @@
+{
+  "title": "Qu’est-ce que Klangy ?",
+  "first": "L’application de musique",
+  "second": "à qui l’on peut parler.",
+  "lead": [
+    "Dites ce que vous ressentez, et elle le joue. Dites ce que doit être une nuit, et elle la mixe. Dites ce qu’un morceau doit devenir, et elle le fait."
+  ],
+  "actions": [
+    {
+      "label": "Ouvrir Klangy",
+      "href": "/#listen"
+    },
+    {
+      "label": "Prévoir une heure de techno",
+      "href": "/#ask=Un set DJ d’une heure pour un club techno"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "feature",
+      "anchor": "listen",
+      "heading": "Écouter",
+      "paragraphs": [
+        "Un sentiment, une heure, un lieu, un nom : une phrase suffit. Klangy joue ce qui convient et vous dit pourquoi.",
+        "Ce que vous écoutez jusqu’au bout lui apprend ce que vous aimez. Cela reste dans votre navigateur."
+      ],
+      "cta": {
+        "label": "« une nuit de pluie, sans chant »",
+        "href": "/#ask=une nuit de pluie, sans chant"
+      },
+      "image": {
+        "src": "/img/about/fr/listen.webp",
+        "alt": "La page Écouter : un champ pour une phrase, et toute la musique en lumières sur un disque"
+      }
+    },
+    {
+      "kind": "feature",
+      "anchor": "mix",
+      "heading": "Mixer",
+      "paragraphs": [
+        "Deux disques, et quelqu’un qui sait faire. Klangy choisit ce qui vient ensuite, accorde les deux, passe au bon moment, et dit ce qu’il fait et pourquoi.",
+        "Regardez-le faire, faites-le ensemble, ou prenez la main. Tous les outils sont là, pour la souris, le clavier et un contrôleur."
+      ],
+      "cta": {
+        "label": "Poser deux disques",
+        "href": "/#mix"
+      },
+      "image": {
+        "src": "/img/about/fr/mix.webp",
+        "alt": "La page Mixer : deux disques côte à côte, et ce qui vient ensuite avec sa raison"
+      }
+    },
+    {
+      "kind": "feature",
+      "anchor": "make",
+      "heading": "Créer",
+      "paragraphs": [
+        "« La Lettre à Élise en dubstep », et vous avez un nouveau morceau. Ouvrez chaque partie, changez-la, jouez avec. Chaque note que vous pressez convient.",
+        "Quand il est prêt, vous envoyez un lien, et la personne qui l’ouvre peut continuer."
+      ],
+      "cta": {
+        "label": "« La Lettre à Élise en dubstep »",
+        "href": "/#ask=La Lettre à Élise en dubstep"
+      },
+      "image": {
+        "src": "/img/about/fr/make.webp",
+        "alt": "La page Créer : un morceau en anneaux sur un disque, avec ses parties et ses styles"
+      }
+    },
+    {
+      "kind": "definitions",
+      "anchor": "who-mixes",
+      "heading": "Qui mixe ?",
+      "items": [
+        {
+          "term": "Klangy mixe",
+          "detail": "Pour qui ne l’a jamais fait. Il fait tout, et vous entendez et lisez ce que pense un DJ."
+        },
+        {
+          "term": "Ensemble",
+          "detail": "Pour qui apprend. Il propose le pas suivant avec sa raison, et vous décidez."
+        },
+        {
+          "term": "Vous mixez",
+          "detail": "Pour qui sait faire. Il se tait. Boucles, repères, basse, effets et tempo sont à vous."
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "columns": 3,
+      "anchor": "closer",
+      "heading": "Regardez de plus près",
+      "cards": [
+        {
+          "title": "Comment ça marche",
+          "body": "Ce qui a été mesuré, ce qu’on sait de la musique et du sommeil, des beats et des notes. Et ce que personne ne sait encore.",
+          "action": {
+            "label": "Vers la science",
+            "href": "/science"
+          }
+        },
+        {
+          "title": "À côté des autres",
+          "body": "Spotify, djay, Ableton, Suno : ce qu’ils font mieux, et quand Klangy est le meilleur choix.",
+          "action": {
+            "label": "Comparer",
+            "href": "/compare"
+          }
+        },
+        {
+          "title": "Où cela va",
+          "body": "Klangy est en bêta et change presque chaque jour. Voyez ce qui est nouveau et ce qui vient.",
+          "action": {
+            "label": "Ce qui vient ensuite",
+            "href": "/roadmap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "faq",
+      "anchor": "questions",
+      "heading": "Questions",
+      "items": [
+        {
+          "question": "Est-ce payant ?",
+          "answer": "Non. Cela marche aussi sans compte. Avec un compte, vos playlists sont sur tous vos appareils."
+        },
+        {
+          "question": "Quelle musique y trouve-t-on ?",
+          "answer": "185 enregistrements qu’on peut partager, de Gesualdo et Chopin à la techno et à la drum and bass. Les chansons de la radio n’y sont pas. Vous pouvez poser vos propres fichiers sur les disques."
+        },
+        {
+          "question": "Puis-je utiliser ce que je crée ?",
+          "answer": "Oui, sous la licence de l’enregistrement dont c’est tiré. Elle est indiquée à côté de chaque morceau, et demande souvent de citer l’artiste. Ce que Klangy écrit sans aucun enregistrement est à vous, pour tout usage."
+        },
+        {
+          "question": "Est-ce une IA ?",
+          "answer": "Ce sont surtout des règles et des mesures, sur votre propre appareil. Un modèle de langage lit les phrases qu’elles ne comprennent pas, et répond aux questions. Aucun modèle ne fait la musique."
+        },
+        {
+          "question": "Cela marche-t-il sur un téléphone ?",
+          "answer": "Oui, dans le navigateur, et vous pouvez l’ajouter à l’écran d’accueil. Des applications pour Android et iPhone sont prévues."
+        }
+      ]
+    }
+  ],
+  "sources": [],
+  "description": "Dites ce que vous ressentez, et elle le joue. Dites ce que doit être une nuit, et elle la mixe. Dites ce qu’un morceau doit devenir, et elle le fait."
+}

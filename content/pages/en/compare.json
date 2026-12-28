@@ -1,0 +1,161 @@
+{
+  "title": "Klangy beside the others",
+  "first": "What the others do better.",
+  "second": "And what Klangy is for.",
+  "lead": [
+    "Klangy is young and small. For many things another program is the right one, and this page says which. Checked on 28 December 2026."
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "kind": "table",
+      "anchor": "table",
+      "heading": "At a glance",
+      "columns": [
+        "What",
+        "Klangy",
+        "Spotify, Apple Music, SoundCloud",
+        "djay, rekordbox, Serato",
+        "Ableton Live, Logic Pro",
+        "Suno"
+      ],
+      "rows": [
+        [
+          "Music in it",
+          "185 recordings, all free to remix",
+          "over 100 million songs",
+          "your files and streaming services",
+          "your own recordings, many sounds",
+          "songs made with it"
+        ],
+        [
+          "A list from a sentence",
+          "yes, in five languages",
+          "Spotify: yes, for Premium in some countries",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Goes from song to song by itself",
+          "yes, and says why",
+          "Spotify and Apple Music: yes",
+          "djay: yes",
+          "–",
+          "–"
+        ],
+        [
+          "Mixing by hand",
+          "two records",
+          "Spotify: transitions in a playlist",
+          "what clubs use",
+          "Live: on stage",
+          "no"
+        ],
+        [
+          "Drums, bass and voice apart",
+          "the drums only",
+          "no",
+          "yes",
+          "yes; Live only in Suite",
+          "of its own songs"
+        ],
+        [
+          "A new version of a piece",
+          "from a sentence, in 32 styles",
+          "no",
+          "live, by hand",
+          "by hand, exactly as you want",
+          "from a sentence, with a model"
+        ],
+        ["Singing", "only in recordings", "yes", "yes", "you record it", "yes, it sings"],
+        ["DJ controller", "yes, but not yet tried with a real one", "no", "very many", "yes", "no"],
+        [
+          "Price",
+          "nothing",
+          "free with limits, or a subscription",
+          "free to start, then paid",
+          "paid",
+          "free to start, then a subscription"
+        ]
+      ],
+      "note": "Prices and features change. Follow the links at the end of this page for the newest state."
+    },
+    {
+      "kind": "cards",
+      "columns": 2,
+      "anchor": "which",
+      "heading": "Which one is for you?",
+      "cards": [
+        {
+          "title": "Spotify, Apple Music, SoundCloud",
+          "body": "Take them for the music you know. They have nearly all of it, and they know millions of listeners. Spotify builds a playlist from a sentence, Apple Music blends one song into the next. Their songs are for listening only: you may not remix and share them. Here you may, with every piece."
+        },
+        {
+          "title": "djay, rekordbox, Serato",
+          "body": "Take them for a night in a club. Any song, voice and drums apart, listening ahead in headphones, and hardware that works when you plug it in. Klangy is where you find out what mixing is: in the browser, in the first minute, with every step explained."
+        },
+        {
+          "title": "Ableton Live, Logic Pro",
+          "body": "Take them when a piece has to become exactly what you hear in your head. As many tracks as you like, real instruments, every detail in your hands. They take weeks to learn. Klangy starts at the other end: first there is a whole piece, and then you change it."
+        },
+        {
+          "title": "Suno",
+          "body": "Take it for a finished song with words and singing. Its newest models learned from songs licensed by record companies. Klangy has no such model. It writes by rules you can look into, starts from a real recording you still recognise, and leaves every note open to you."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "missing",
+      "heading": "What Klangy cannot do yet",
+      "paragraphs": [
+        "It has no songs you know from the radio. It cannot play a recording’s voice by itself. You cannot listen ahead in headphones. It cannot sing. It is not in the app stores. And nobody has tried it with a DJ controller yet.",
+        "Some of this comes next, and some is hard. The page “What comes next” says which is which."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Spotify: Prompted Playlists",
+      "href": "https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/"
+    },
+    {
+      "label": "Spotify: Mix",
+      "href": "https://techcrunch.com/2025/08/19/spotifys-latest-feature-lets-you-add-your-own-transitions-to-playlists"
+    },
+    {
+      "label": "Spotify: About",
+      "href": "https://newsroom.spotify.com/company-info/"
+    },
+    {
+      "label": "Apple Music: AutoMix",
+      "href": "https://www.macrumors.com/2025/06/12/ios-26-automix-apple-music/"
+    },
+    {
+      "label": "SoundCloud: About",
+      "href": "https://soundcloud.com/company/about-us"
+    },
+    {
+      "label": "djay",
+      "href": "https://www.algoriddim.com/djay-pro-mac/releasenotes"
+    },
+    {
+      "label": "rekordbox: Stems",
+      "href": "https://rekordbox.com/en/2025/12/rekordbox-v728-release-information/"
+    },
+    {
+      "label": "Ableton Live: Stem Separation",
+      "href": "https://www.ableton.com/en/stem-separation-in-ableton-live/"
+    },
+    {
+      "label": "Logic Pro",
+      "href": "https://apple.com/newsroom/2024/05/logic-pro-takes-music-making-to-the-next-level-with-new-ai-features"
+    },
+    {
+      "label": "Suno",
+      "href": "https://thenextweb.com/news/suno-v6-warner-bmg-believe-licensed-models"
+    }
+  ],
+  "description": "Klangy is young and small. For many things another program is the right one, and this page says which. Checked on 28 December 2026."
+}

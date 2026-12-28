@@ -1,0 +1,168 @@
+{
+  "title": "Klangy neben den anderen",
+  "first": "Was die anderen besser können.",
+  "second": "Und wofür Klangy da ist.",
+  "lead": [
+    "Klangy ist jung und klein. Für vieles ist ein anderes Programm das richtige, und diese Seite sagt, welches. Geprüft am 28. Dezember 2026."
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "kind": "table",
+      "anchor": "table",
+      "heading": "Auf einen Blick",
+      "columns": [
+        "Was",
+        "Klangy",
+        "Spotify, Apple Music, SoundCloud",
+        "djay, rekordbox, Serato",
+        "Ableton Live, Logic Pro",
+        "Suno"
+      ],
+      "rows": [
+        [
+          "Musik darin",
+          "185 Aufnahmen, alle frei zum Remixen",
+          "über 100 Millionen Lieder",
+          "deine Dateien und Streamingdienste",
+          "eigene Aufnahmen, viele Klänge",
+          "damit gemachte Lieder"
+        ],
+        [
+          "Eine Liste aus einem Satz",
+          "ja, in fünf Sprachen",
+          "Spotify: ja, mit Premium in einigen Ländern",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Geht von selbst von Lied zu Lied",
+          "ja, und sagt, warum",
+          "Spotify und Apple Music: ja",
+          "djay: ja",
+          "–",
+          "–"
+        ],
+        [
+          "Von Hand mischen",
+          "zwei Platten",
+          "Spotify: Übergänge in einer Playlist",
+          "was Clubs benutzen",
+          "Live: auf der Bühne",
+          "nein"
+        ],
+        [
+          "Schlagzeug, Bass und Stimme getrennt",
+          "nur das Schlagzeug",
+          "nein",
+          "ja",
+          "ja; bei Live nur in Suite",
+          "bei eigenen Liedern"
+        ],
+        [
+          "Eine neue Version eines Stücks",
+          "aus einem Satz, in 32 Stilen",
+          "nein",
+          "live, von Hand",
+          "von Hand, genau wie du willst",
+          "aus einem Satz, mit einem Modell"
+        ],
+        ["Gesang", "nur in Aufnahmen", "ja", "ja", "du nimmst ihn auf", "ja, es singt"],
+        [
+          "DJ-Controller",
+          "ja, aber noch mit keinem echten erprobt",
+          "nein",
+          "sehr viele",
+          "ja",
+          "nein"
+        ],
+        [
+          "Preis",
+          "nichts",
+          "gratis mit Grenzen, oder Abo",
+          "gratis zum Anfangen, dann bezahlt",
+          "bezahlt",
+          "gratis zum Anfangen, dann Abo"
+        ]
+      ],
+      "note": "Preise und Funktionen ändern sich. Den neuesten Stand findest du über die Links am Ende dieser Seite."
+    },
+    {
+      "kind": "cards",
+      "columns": 2,
+      "anchor": "which",
+      "heading": "Welches ist das Richtige für dich?",
+      "cards": [
+        {
+          "title": "Spotify, Apple Music, SoundCloud",
+          "body": "Nimm sie für die Musik, die du kennst. Sie haben fast alles, und sie kennen Millionen von Hörenden. Spotify baut aus einem Satz eine Playlist, Apple Music blendet ein Lied ins nächste. Ihre Lieder sind nur zum Hören da: Remixen und teilen darfst du sie nicht. Hier darfst du es, mit jedem Stück."
+        },
+        {
+          "title": "djay, rekordbox, Serato",
+          "body": "Nimm sie für eine Nacht im Club. Jedes Lied, Stimme und Schlagzeug getrennt, Vorhören im Kopfhörer, und Geräte, die beim Einstecken funktionieren. Bei Klangy findest du heraus, was Mischen ist: im Browser, in der ersten Minute, mit einer Erklärung zu jedem Schritt."
+        },
+        {
+          "title": "Ableton Live, Logic Pro",
+          "body": "Nimm sie, wenn ein Stück genau so werden soll, wie du es im Kopf hörst. So viele Spuren, wie du willst, echte Instrumente, jede Einzelheit in deiner Hand. Sie zu lernen, dauert Wochen. Klangy fängt am anderen Ende an: Zuerst ist ein ganzes Stück da, und dann änderst du es."
+        },
+        {
+          "title": "Suno",
+          "body": "Nimm es für ein fertiges Lied mit Text und Gesang. Seine neusten Modelle haben von Liedern gelernt, die Plattenfirmen lizenziert haben. Klangy hat kein solches Modell. Es schreibt nach Regeln, in die du hineinschauen kannst, geht von einer echten Aufnahme aus, die du noch erkennst, und lässt dir jeden Ton offen."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "missing",
+      "heading": "Was Klangy noch nicht kann",
+      "paragraphs": [
+        "Es hat keine Lieder, die du aus dem Radio kennst. Es kann die Stimme einer Aufnahme nicht allein spielen. Du kannst nicht im Kopfhörer vorhören. Es kann nicht singen. Es ist nicht in den App-Stores. Und mit einem DJ-Controller hat es noch niemand erprobt.",
+        "Manches davon kommt als Nächstes, manches ist schwer. Was was ist, steht unter «Was als Nächstes kommt»."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Spotify: Prompted Playlists",
+      "href": "https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/"
+    },
+    {
+      "label": "Spotify: Mix",
+      "href": "https://techcrunch.com/2025/08/19/spotifys-latest-feature-lets-you-add-your-own-transitions-to-playlists"
+    },
+    {
+      "label": "Spotify: About",
+      "href": "https://newsroom.spotify.com/company-info/"
+    },
+    {
+      "label": "Apple Music: AutoMix",
+      "href": "https://www.macrumors.com/2025/06/12/ios-26-automix-apple-music/"
+    },
+    {
+      "label": "SoundCloud: About",
+      "href": "https://soundcloud.com/company/about-us"
+    },
+    {
+      "label": "djay",
+      "href": "https://www.algoriddim.com/djay-pro-mac/releasenotes"
+    },
+    {
+      "label": "rekordbox: Stems",
+      "href": "https://rekordbox.com/en/2025/12/rekordbox-v728-release-information/"
+    },
+    {
+      "label": "Ableton Live: Stem Separation",
+      "href": "https://www.ableton.com/en/stem-separation-in-ableton-live/"
+    },
+    {
+      "label": "Logic Pro",
+      "href": "https://apple.com/newsroom/2024/05/logic-pro-takes-music-making-to-the-next-level-with-new-ai-features"
+    },
+    {
+      "label": "Suno",
+      "href": "https://thenextweb.com/news/suno-v6-warner-bmg-believe-licensed-models"
+    }
+  ],
+  "description": "Klangy ist jung und klein. Für vieles ist ein anderes Programm das richtige, und diese Seite sagt, welches. Geprüft am 28. Dezember 2026."
+}
