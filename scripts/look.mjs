@@ -583,6 +583,17 @@ async function visit(language, part, sizes) {
     await until("#mset:not([hidden]) .mset-item");
     await nap(1200);
     await seeToo(`${by}listen, a set for a sentence`);
+    // the chat, with a whole DJ set in it, planned from the first of its examples
+    if (!option("site")) {
+      await press("#ma-chat");
+      await until("#guide-chat .ck-starters button");
+      await see(`${by}the chat`);
+      await press("#guide-chat .ck-starters button");
+      await until("#guide-chat .nc-row");
+      await nap(600);
+      await seeToo(`${by}the chat, a set for a club`);
+      await press("#chat-x");
+    }
     await press("#ask-now [data-say]");
     await until('#ask-now [data-say][aria-pressed="true"]');
     await nap(700);
@@ -660,16 +671,16 @@ async function visit(language, part, sizes) {
     await press("#drum-on");
     if (!option("site")) {
       await press("#guide-tab");
-      await until("#guide .ck-composer-wrap textarea");
+      await until("#guide-chat .ck-composer-wrap textarea");
       await tab.run(async () => {
-        const box = document.querySelector("#guide .ck-composer-wrap textarea");
+        const box = document.querySelector("#guide-chat .ck-composer-wrap textarea");
         const value = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
         value.set.call(box, "How do I make it sound as if it were under water?");
         box.dispatchEvent(new Event("input", { bubbles: true }));
         await new Promise((done) => setTimeout(done, 250));
-        [...document.querySelectorAll("#guide .ck-composer-wrap button")].at(-1).click();
+        [...document.querySelectorAll("#guide-chat .ck-composer-wrap button")].at(-1).click();
       });
-      await until("#guide .ck-turn-answer");
+      await until("#guide-chat .ck-turn-answer");
       await nap(400);
       await see("the guide's answer");
     }

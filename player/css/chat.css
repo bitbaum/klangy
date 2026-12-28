@@ -1,0 +1,48 @@
+/* The chat: one press away on every page (js/guide.js, js/chat.js). On a computer it stands at the right edge, over a phone it comes up from below. */
+.ma-chat { flex: none; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-top: auto; padding: 0 0.9rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: none; color: var(--color-text); font: 400 var(--step--1)/1.2 var(--font-sans); cursor: pointer; }
+.ma-chat[hidden] { display: none; }
+.ma-chat:hover, .ma-chat[aria-expanded="true"] { border-color: var(--color-accent); }
+.ma-chat .ic { flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-accent-text); }
+.ma-chat:not([hidden]) + .ma-acct { margin-top: 0; }
+.chat { position: relative; z-index: 40; grid-area: main; justify-self: end; min-height: 0; margin: 0.75rem; width: min(25rem, 100% - 1.5rem); display: flex; flex-direction: column; gap: 0.6rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--color-line-strong); border-radius: 18px; background: var(--color-surface-raised); box-shadow: 0 24px 70px rgb(0 0 0 / 0.45); }
+.chat[hidden] { display: none; }
+.chat-top { display: flex; align-items: center; justify-content: space-between; }
+.chat-top h2 { margin: 0; font: italic 400 var(--step-1)/1.2 var(--font-serif); }
+.chat-top .ma-ic { margin: -0.5rem -0.6rem -0.5rem 0; }
+/* a set, under the answer that made it */
+.nc { display: grid; gap: 0.6rem; margin-top: 0.4rem; padding: 0.8rem; border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+#guide-chat .ck-thread { padding-inline-end: 0.5rem; }
+.nc-shape { width: 100%; height: 2.6rem; overflow: visible; }
+.nc-shape path { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.nc-list { list-style: none; margin: 0; padding: 0; }
+.nc-row { width: 100%; display: grid; grid-template-columns: 2.9rem 2.2rem minmax(0, 1fr); align-items: center; gap: 0.6rem; min-height: 3rem; padding: 0.25rem 0; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; }
+.nc-row .cover { width: 2.2rem; }
+button.nc-row { padding-inline: 0.4rem; cursor: pointer; }
+button.nc-row:hover { background: rgba(var(--fg-rgb), 0.06); }
+.nc-at { font-size: var(--step--2); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+.nc-list .was { opacity: 0.75; }
+.nc-list [aria-current] .nc-at { color: var(--color-accent-text); }
+.nc-all { justify-self: start; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: inherit; font-size: var(--step--1); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.nc-do, .nc-also { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+@media (max-width: 760px) {
+  .chat { position: fixed; inset: max(3.5rem, 8svh) 0 0; width: auto; margin: 0; border-width: 1px 0 0; border-radius: 22px 22px 0 0; padding-bottom: max(0.9rem, env(safe-area-inset-bottom)); z-index: 60; }
+  .ma-chat { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 0.4rem); right: calc(env(safe-area-inset-right, 0px) + 0.6rem); width: 2.75rem; padding: 0; margin: 0; justify-content: center; background: var(--color-surface); transition: opacity 0.2s; }
+  .ma-chat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ma-chat:not([hidden]) + .ma-acct { right: calc(env(safe-area-inset-right, 0px) + 3.9rem); }
+  .ma-nav:has(.ma-acct.away) .ma-chat { opacity: 0; pointer-events: none; }
+  /* in Mix and Make "?" at the top opens it */
+  .ma:has(.ma-view:is([data-view="decks"], [data-view="make"]):not([hidden])) .ma-chat { display: none; }
+}
+/* a phone on its side: the whole height, and the button is one more sign in the rail */
+@media (max-height: 500px) {
+  .chat { position: fixed; z-index: 60; inset: 0 0 0 auto; width: min(32rem, 100%); margin: 0; gap: 0.3rem; padding: 0.4rem max(0.8rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) 0.9rem; border-width: 0 0 0 1px; border-radius: 0; }
+  .chat-top { min-height: 2rem; }
+  .guide-help { display: none; }
+}
+@media (max-height: 500px) and (min-width: 560px) {
+  .ma-tabs button { min-height: 2.75rem; }
+  .ma-chat { position: static; width: 100%; padding: 0; margin: 0; justify-content: center; border: 0; background: none; }
+  .ma-chat span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* four tabs beside a record, on a phone */
+@media (max-width: 760px) { .pk-tabs button:first-child:nth-last-child(n + 4), .pk-tabs button:first-child:nth-last-child(n + 4) ~ button { flex: 1 1 auto; padding: 0 0.2rem; font-size: var(--step--2); white-space: nowrap; } }

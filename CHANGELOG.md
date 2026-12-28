@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say it, and Klangy does it.** "Ask Klangy" is on every page now. Say what you want to
+  hear, what should happen to it, or who should mix, and it happens. Ask a question, and
+  you get an answer. {#ask-klangy}
+- **A whole DJ set from one sentence.** "An hour-long DJ set for a techno club": Klangy
+  picks the records, puts them into an order that climbs, peaks and lands, and says why each
+  one follows. Let Klangy mix it, mix it together, or take the list and mix it
+  yourself. {#a-whole-set}
 - **Who mixes: Klangy, both of you, or you.** "Klangy mixes" does all of it by itself.
   "Together" proposes, and one press does it. "You mix" keeps quiet: every tool is
   yours. {#who-mixes}

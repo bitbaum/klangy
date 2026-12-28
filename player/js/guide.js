@@ -1,13 +1,13 @@
-// Help in Mix and in Make. The screen says by itself what can be done next (the line at its top, js/stage.js and js/make.js);
+// Help in Mix and in Make, and the chat that is one press away on every page. The screen says by itself what can be done next (the line at its top, js/stage.js and js/make.js);
 // this is for whoever wants to know more:
 //  - what a thing does, said beside it when it is pointed at, held for a moment with a finger or reached with Tab;
-//  - a box to ask anything. On the web a model answers (/api/guide) and may point at a control; the thread and the box
-//    are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
+//  - a chat to say or ask anything. js/chat.js does what was said; what it does not understand a model reads (/api/guide), on
+//    the web only. The thread and the box are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
 // Whether things are explained is kept in this browser.
 onPage((signal) => {
   const el = $("#guide"), tip = $("#tip"), app = $("#ma"), views = { decks: $('[data-view="decks"]'), make: $('[data-view="make"]') };
   if (!el || !views.decks || !views.make) return;
-  const here = () => (app.dataset.now === "make" ? "make" : "decks");
+  const here = () => (app.dataset.now === "make" ? "make" : "decks"), tool = () => /^(make|decks)$/.test(app.dataset.now);
   const on = (node, type, fn, o) => node.addEventListener(type, fn, { signal, ...o });
   // ---- what each thing does: [name, where it is, what it does]. The first that fits is said.
   const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold. Pull it to the right for more.");
@@ -140,13 +140,21 @@ onPage((signal) => {
   on(tipsBox, "change", () => { kept.tips = tipsBox.checked; keep(); hideTip(); });
 
   // its button stands with the others at the top of the page that is open, as soon as that is drawn
-  const move = () => { const acts = $(".st-acts", views[here()]); if (!acts || el.parentNode === acts) return; hideTip(); show(false); acts.append(el); document.dispatchEvent(new Event("klangy:guide")); };
+  const move = () => { const acts = $(".st-acts", views[here()]); if (acts && el.parentNode !== acts) acts.append(el); if (was !== app.dataset.now) { was = app.dataset.now; hideTip(); help.hidden = !tool(); document.dispatchEvent(new Event("klangy:guide")); } };
+  let was = "";
+  const body = $("#chat"), tab = $("#guide-tab"), opener = $("#ma-chat"), help = $("#guide-help");
   for (const [id, o] of [["#ma", { attributes: true, attributeFilter: ["data-now"] }], ["#stage", { childList: true }], ["#make", { childList: true }]]) { const w = new MutationObserver(move); w.observe($(id), o); signal.addEventListener("abort", () => w.disconnect()); }
-  const body = $("#guide-body"), tab = $("#guide-tab");
-  function show(open) { el.classList.toggle("open", open); body.hidden = !open; tab.setAttribute("aria-expanded", String(open)); }
+  let from = tab; // the button it was opened with
+  function show(open) {
+    el.classList.toggle("open", open); body.hidden = !open;
+    for (const b of [tab, opener]) b.setAttribute("aria-expanded", String(open));
+    // with a finger the keyboard would cover what can be pressed
+    if (open && matchMedia("(pointer: fine)").matches) $("textarea, input:not([type=checkbox])", $("#guide-chat"))?.focus();
+  }
   move();
-  on(tab, "click", () => show(body.hidden));
-  on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); tab.focus(); } });
+  for (const b of [tab, opener]) on(b, "click", () => { from = b; show(body.hidden); });
+  on($("#chat-x"), "click", () => { show(false); from.focus(); });
+  on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); from.focus(); } });
   /** Brings a thing into view and rings it. */
   function point(sel) {
     const at = $$(sel, views[here()]).find((n) => n.offsetParent !== null);
@@ -158,20 +166,29 @@ onPage((signal) => {
     return true;
   }
 
-  // ---- ask anything (the web only: a model answers)
+  // ---- say or ask anything (the web only: a model answers what the page cannot)
   const chat = $("#guide-chat");
   if (OWN_PAGES && chat) {
-    chat.hidden = false;
+    chat.hidden = false; opener.hidden = false;
+    const said = { listen: [t("An hour-long DJ set for a techno club"), t("Something calm for a rainy night"), t("Für Elise as dubstep"), t("What can you do?")], decks: [t("An hour-long DJ set for a techno club"), t("What do I do first?"), t("How do I make two pieces fit together?"), t("Build it up and drop")], make: [t("What do I do first?"), t("How do I make it sound like a real track?"), t("What is a bass, a chord, a tune?")] };
     window.KlangyGuide = {
       slot: chat,
       askUrl: "/api/guide",
       transcribeUrl: "/api/transcribe",
       language: LANG,
-      labels: { send: t("Ask"), failed: t("No answer came. Try again."), title: t("Or ask") },
-      /** What stands in the box and what one could ask, on the page that is open; "klangy:guide" says that it is another one. */
-      asks: () => (here() === "make" ? { placeholder: t("Ask anything about making music"), starters: [t("What do I do first?"), t("How do I make it sound like a real track?"), t("What is a bass, a chord, a tune?")] } : { placeholder: t("Ask anything about mixing"), starters: [t("What do I do first?"), t("How do I make two pieces fit together?"), t("What is a beat, a bar, a key?")] }),
-      /** What the model is told about the page: what is on it, and what the page itself advises next. */
-      context: () => { const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }; return { on: here() === "make" ? "make" : "mix", left: now.left, right: now.right, step: now.next, controls: HELP[here()].map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) }; },
+      labels: { send: t("Send"), failed: t("No answer came. Try again."), title: t("Say what you want to hear, or ask. For example:") },
+      /** What stands in the box and what one could say, on the page that is open; "klangy:guide" says that it is another one. */
+      asks: () => ({ placeholder: t("Say or ask anything"), starters: tool() ? said[here()] : said.listen }),
+      /** What the model is told about the page: what is on it, what the page itself advises next, and by which words the music is sorted. */
+      context: () => {
+        const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }, words = window.KlangyActs?.words ?? [];
+        return { on: tool() ? (here() === "make" ? "make" : "mix") : "listen", left: now.left, right: now.right, step: tool() ? now.next : "", words, controls: tool() ? HELP[here()].map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) : [] };
+      },
+      say: async (words) => (await window.KlangyActs?.say(words)) ?? null,
+      anyway: async (words) => (await window.KlangyActs?.anyway(words)) ?? null,
+      carryOut: (orders, answer) => window.KlangyActs.carryOut(orders, answer),
+      /** Once a set begins, the records are what one wants to see. */
+      draw: (host, night, act) => window.KlangyActs.draw(host, night, (next) => { if (next) act(next); else show(false); }),
       point: (name) => { const h = HELP[here()].find((x) => x[0] === name); return h ? point(h[1]) : false; },
     };
   }

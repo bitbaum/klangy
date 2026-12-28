@@ -397,7 +397,7 @@ onPage((signal) => {
         if (buttons || on) { askQ.value = ""; if (buttons) all.forEach((p) => sleep.take(p.words, p.lang) || pressed(p.words, p.lang)); else stage2.say(said); return; }
       }
       const { words, lang } = all.length > 1 ? { words: said, lang: LANG } : all[0];
-      if (sleep.take(words, lang) || pressed(words, lang) || handled(words, lang)) { askQ.value = ""; return; }
+      if (sleep.take(words, lang) || pressed(words, lang) || handled(words, lang) || window.KlangyActs.begin(said)) { askQ.value = ""; return; }
       const aim = sk.aimOf(words, cat, { lang, styles: studio.styleNames, lexicon: lexicon(words), loaded });
       if (aim === "any") return surprise();
       if (aim === "find") { if (words !== said) meant.set(said.trim(), words); return void make(said); }
@@ -522,6 +522,9 @@ onPage((signal) => {
       if (P.track().id === id && audio.readyState > 0) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
     };
     const ASKS = { take, play: (a) => { if (sleep.take(a.words) || pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (sleep.take(a.words)) return; if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
+    // ---- the chat (js/chat.js); js/guide.js puts it on the page
+    window.KlangyActs = window.KlangyChat({ signal, sk, cat, rec, lexicon, hearing, odds, day, stage: stage2, asks: ASKS, open, hidden: () => P.queue().hidden, keep: (name, ids) => lists.keep(name, ids),
+      now: () => ({ page: app.dataset.now, heard: heard(), mixing: stage2.sounding(), making: studio.has() }) });
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => { if (a?.words) hearing.ready().then(() => ASKS[a.do]?.(a)); else ASKS[a?.do]?.(a); } };
 
