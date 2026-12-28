@@ -29,6 +29,12 @@ What changed for the people who use Klangy, newest first.
 - **The drums are as loud as the music, not louder**, and stay behind somebody who
   plays alone. {#drums-behind}
 
+- **Music to fall asleep to does not wake you.** Klangy has measured in every recording
+  how far and how fast its sounds jump out of the quiet. For sleeping it takes only what
+  stays even, begins with the liveliest and ends with the stillest. It gets slowly
+  quieter (not on an iPhone, which forbids it) and stops after 45 minutes; a press lets
+  it play on. {#falling-asleep}
+
 ### Fixed
 
 - **"Dubstep version of Für Elise à la Burial"** forgot Burial. Now it sounds like
