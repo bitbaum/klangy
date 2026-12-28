@@ -6,6 +6,15 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say what mix you want.** An empty Mix has a field for the whole mix: "hard techno",
+  "something for Berghain", "a drum and bass mix", an artist, a mood. Klangy plans it, keeps
+  it to one kind of music, begins it and mixes it; where nothing here is exactly that, it
+  says so. {#say-the-mix}
+- **Klangy says what it is doing, and why.** While it mixes, a panel says what plays now,
+  what comes next, where it will go over, how and for what reason, and what comes after
+  that. {#klangy-says}
+- **Klangy's own hand.** While it goes over from one record to the next, a second pointer
+  marked "Klangy" sits on the control it is moving. {#klangys-hand}
 - **One tap starts a mix.** An empty Mix now offers "Let Klangy play a set" with the kinds of
   music there is enough of: techno, drum and bass, dubstep, IDM, ambient, piano, classical.
   One tap, and Klangy plays a set of only that kind and mixes it. {#one-tap-set}
@@ -114,6 +123,18 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **The play button in the middle of a transition.** Pausing while Klangy went over let
+  the transition run on unheard, and pressing play left both records playing on top of each
+  other for good. It now waits and goes on from where it was. {#pause-in-a-way-over}
+- **The golden play button shows its sign again.** While music played it was a blank gold
+  disc: the pause sign was drawn gold on gold. {#golden-button}
+- **An effect can no longer get stuck.** One that Klangy turned on is turned off by Klangy
+  after its time, whatever happens in between. {#effect-stuck}
+- **Nothing is done to a record unless you ask.** "By the book" is now how Klangy mixes: no
+  effects, and only the quiet ways from one record to the next. "Playful" does one thing in
+  a record, where the music asks for it; "Wild" does more. {#by-the-book}
+- **"The same piece, made anew" is no longer offered in Mix.** A tango version of a record
+  that plays did not sound good. Making a piece anew stays in Make. {#no-anew-in-mix}
 - **Klangy no longer drifts from techno into dubstep.** Mixing by itself it changed the kind
   of music every third or fourth record and jolted the energy up and down. It now stays with
   the kind that plays as long as there is any of it, takes small steps in how awake the next

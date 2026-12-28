@@ -85,11 +85,20 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
     /** A set of one kind of music, begun at once and mixed by Klangy: what one tap in an empty Mix asks for. */
     startSet(kind, minutes = 45) {
       const night = planned(kind, { minutes });
+      if (!night) return false;
       // only what is of that kind: a techno set that is filled up with dubstep is not what was asked for. When it is
-      // through, Klangy goes on by itself and says where it goes.
-      const own = night?.stops.filter((s) => s.own !== false).map(({ at, ...s }) => s) ?? [];
-      if (own.length) stage.playNight(own, "auto", night.name, { open: true });
-      return !!own.length;
+      // through, Klangy goes on by itself and says where it goes. Where there is too little of exactly that, the
+      // nearest is played, and it is said.
+      const exact = night.stops.filter((s) => s.own !== false).map(({ at, ...s }) => s), enough = exact.length >= 4;
+      // and one kind of music it is: where what was found is of many kinds (a word that nothing here answers to),
+      // the largest group that belongs together is played, and that is said too
+      const found = enough ? exact : night.stops, kinds = new Set(found.map((x) => (x.track.genres || [])[0])).size;
+      const first = (x) => (x.track.genres || [])[0], most = [...new Set(found.map(first))].map((g) => found.filter((x) => first(x) === g)).sort((a, b) => b.length - a.length)[0] ?? [];
+      const group = kinds > 2 ? found.filter((x) => most.includes(x) || most.every((m) => !sk.crossing(m.track, x.track))) : found;
+      const narrowed = group.length >= 4 && group.length < found.length, stops = narrowed ? group : found, seconds = stops.reduce((n, s) => n + (s.stays ?? s.track.seconds), 0);
+      const about = [t("{n} records, {time}.", { n: stops.length, time: length(Math.max(5, Math.round(seconds / 300) * 5)) }), narrowed ? t("Nothing here is exactly that. This is the nearest that stays one kind of music.") : enough ? "" : t("There is not enough here yet of exactly that: {n} of them are, the others come nearest and fit.", { n: exact.length })].filter(Boolean).join(" ");
+      stage.playNight(stops, "auto", night.name, { open: true, about });
+      return true;
     },
     /** "An hour-long DJ set for a club", said in the box on Listen: it begins at once. True where that was it. */
     begin(words) {

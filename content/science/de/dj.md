@@ -38,6 +38,8 @@ Die Wege stehen in einer Tabelle. Jeder hat, was er braucht (zwei Beats im Schri
 
 Manche DJs spielen Platten nur ab, andere spielen mit ihnen. Du sagst, wie sehr: nach Lehrbuch, verspielt, wild. Klangy tut dann drei kleine Dinge, und nur dort, wo die Musik selbst eine Stelle gibt. Wo eine Phrase mindestens 2 Dezibel lauter ist als die davor, lässt es die Platte hineinstolpern. Wo eine Phrase um so viel leiser ist, lässt es den letzten Schlag nachklingen. Wo sich sechzehn Takte lang nichts geändert hat, lässt es Luft herein. Nichts geschieht zufällig, und es sagt, was es getan hat.
 
+Nach Lehrbuch, und so mischt Klangy, solange nichts anderes verlangt wird, läuft eine Platte so, wie sie gemacht wurde, und einen Übergang bemerkt niemand. Alles oben Genannte muss verlangt werden: «Verspielt» macht eine einzige Sache in einer ganzen Platte, dort, wo die Musik danach verlangt, und erst «Wild» macht mehr.
+
 ## Eine Stärke halten, und die Art der Musik wechseln
 
 Sich selbst überlassen, atmet ein Set, in kleinen Schritten, und es bleibt bei der Art Musik, die läuft, solange es davon noch etwas gibt. «Diese Stärke halten» hält den Raum so wach, wie er jetzt ist. Und wenn die nächste Platte eine Art Musik für eine andere verlässt, Techno für Dubstep, sagt Klangy es, bevor es geschieht, und du kannst ihm sagen, dass es bleiben soll.

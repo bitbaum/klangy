@@ -38,6 +38,8 @@ Os caminhos ficam em uma única tabela. Cada um tem o que precisa (duas batidas 
 
 Alguns DJs só tocam discos, outros brincam com eles. Você diz quanto: pelo manual, brincalhão, selvagem. O Klangy faz então três coisas pequenas, e só onde a própria música dá um lugar. Onde uma frase é pelo menos 2 decibéis mais forte que a anterior, ele faz o disco tropeçar para dentro dela. Onde uma frase é outro tanto mais fraca, deixa a última batida ressoando. Onde nada mudou por dezesseis compassos, deixa entrar ar. Nada é feito ao acaso, e ele diz o que fez.
 
+Pelo manual, que é como o Klangy mixa enquanto não se pede outra coisa, um disco toca como foi feito e ninguém nota a passagem. Tudo o que está acima precisa ser pedido: “Brincalhão” faz uma única coisa em um disco inteiro, onde a música pede, e só “Selvagem” faz mais.
+
 ## Manter um nível, e mudar de tipo de música
 
 Deixado por conta própria, um set respira, em passos pequenos, e fica no tipo de música que está tocando enquanto houver algo dele. “Manter este nível” mantém a sala tão acordada quanto está agora. E quando o próximo disco deixa um tipo de música por outro, techno por dubstep, o Klangy diz antes de acontecer, e você pode pedir que ele fique.

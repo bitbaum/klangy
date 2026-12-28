@@ -5,7 +5,7 @@
 window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top, startSet }) {
   // the kinds of music there is enough of for a set: one tap on one, and Klangy plays it
   const KINDS = !startSet ? [] : ["Techno", "Drum & Bass", "Dubstep", "IDM", "Ambient", "Piano", "Classical"].filter((g) => cat.tracks.filter((x) => x.sound && x.genres?.includes(g)).length >= 6);
-  const setsHtml = () => (KINDS.length ? `<div class="pk-sets"><p class="pk-h">${esc(t("Let Klangy play a set"))}</p><div class="pk-lean">${KINDS.map((g) => `<button type="button" class="chip" data-set="${esc(g)}">${esc(word(g))}</button>`).join("")}</div></div>` : "");
+  const setsHtml = () => (KINDS.length ? `<div class="pk-sets"><p class="pk-h">${esc(t("Let Klangy play a set"))}</p><form class="pk-setask" data-set-ask><input type="text" name="set" autocomplete="off" enterkeyhint="go" placeholder="${esc(t("hard techno, Berghain, Burial…"))}" aria-label="${esc(t("What mix should Klangy play?"))}"><button type="submit" class="btn small primary">${esc(t("Play it"))}</button><output></output></form><div class="pk-lean">${KINDS.map((g) => `<button type="button" class="chip" data-set="${esc(g)}">${esc(word(g))}</button>`).join("")}</div></div>` : "");
   const C = window.KlangyCover, { byId } = own;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", lean: "", words: "", found: null, more: 40, next: [] }));
@@ -257,6 +257,14 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
   let drag = null;
   for (const i of [0, 1]) {
     const el = place(i);
+    // a whole mix, said in words: a kind of music, a place, an artist, a mood
+    on(el, "submit", (e) => {
+      const f = e.target.closest("[data-set-ask]");
+      if (!f) return;
+      e.preventDefault();
+      const words = String(new FormData(f).get("set") || "").trim();
+      if (words && !startSet(words)) f.querySelector("output").textContent = t("Klangy found no music for that. Try a kind of music, a mood or an artist.");
+    });
     on(el, "click", (e) => {
       // what was pressed, inside this place: the place itself says which tab it shows (data-tab), and is no button
       const at = (s) => { const b = e.target.closest(s); return b && b !== el && el.contains(b) ? b : null; }, l = look[i], b = at("[data-pick]");

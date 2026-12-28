@@ -23,7 +23,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
     into: t("It let the record stumble into the part that breaks loose."), rings: t("It left the last stroke ringing into the quiet part."),
     air: t("Nothing had changed for a while, so it let some air in."),
   };
-  const PLAYS = [[0.2, t("By the book")], [0.55, t("Playful")], [1, t("Wild")]];
+  const PLAYS = [[0, t("By the book")], [0.55, t("Playful")], [1, t("Wild")]];
   const deed = (d) => (d.what === "over" ? `${t("It went over to {title}.", d)} ${WAY[d.why] ?? ""}` : TRICK[d.why] ?? "");
   const TOUCH = { hangs: t("Its last notes hang in a big room."), trips: t("It stumbles over its last beat.") };
   const where = ({ at, why }) => why === "ending" ? t("At its end.") : why === "thins" ? t("At {at}, where the music thins out and leaves room.", { at: clock(at) }) : t("At {at}, where a new phrase begins.", { at: clock(at) });
@@ -65,5 +65,19 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
       return (about === "why" ? [what, why, cross, how] : [what, how, cross]).filter(Boolean).join(" ");
     },
     title: (p) => cut(p.next.track.title),
+    /**
+     * What Klangy is doing, what it will do next and what after that, each with its reason: rows of [label, words].
+     * `p` the plan, `doing` what its hand is on, `set` the set that is played, `plays` the record that is heard.
+     */
+    says({ p, doing, set, plays }) {
+      const rows = set?.about ? [[t("Set"), `${set.name}. ${set.about}`]] : [], names = (l) => l.map((s) => cut(s.track.title)).join(", ");
+      if (doing?.what === "over") rows.push([t("Now"), `${t("Going over to {title}.", { title: cut(doing.title) })} ${WAY[doing.why] ?? ""}`.trim()]);
+      else if (doing) rows.push([t("Now"), TRICK[doing.why] ?? ""]);
+      else if (plays) rows.push([t("Now"), p && p.play >= 0.4 ? t("{title} plays. Klangy may do one thing to it, where the music asks for it.", { title: cut(plays.title) }) : t("{title} plays as it was made. Nothing is done to it.", { title: cut(plays.title) })]);
+      if (p) rows.push([t("Next"), [t("{title} comes {when}.", { title: cut(p.next.track.title), when: when(p) }), where(p.leave), WAY[p.way.why], reasons(p.next.because), p.next.crosses ? t("This leaves {from} for {to}.", p.next.crosses) : ""].filter(Boolean).join(" ")]);
+      const coming = p?.next.track.title ?? (doing?.what === "over" ? doing.title : ""), ahead = set ? set.stops.slice(set.stop + 1).filter((s, i) => i || s.track.title !== coming) : [];
+      rows.push([t("Then"), ahead.length ? `${names(ahead.slice(0, 2))}${ahead.length > 2 ? ` ${t("and {n} more", { n: ahead.length - 2 })}` : ""}. ${t("Change the order under “Your set”.")}` : t("Whatever fits best: the same kind of music, in small steps. Say or tap if it should go elsewhere.")]);
+      return rows;
+    },
   };
 };

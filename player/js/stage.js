@@ -57,7 +57,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   };
   const spoken = (label, i) => esc(i ? t("{what}, right record", { what: label }) : t("{what}, left record", { what: label }));
   const padHtml = (i) => sk.PADS.map((p, n) => KlangyDial.html({ of: `data-pad="${p}"`, cls: "p8", face: icon(PAD[p][1]), label: esc(PAD[p][0]), name: spoken(PAD[p][0], i), kbd: `<kbd data-key="${i ? "b" : "a"}.pad${n + 1}"></kbd>` })).join("");
-  const inItHtml = (i) => Object.entries(IN_IT).map(([part, [label, d, key]]) => `<button type="button" class="ap" data-part="${part}" aria-pressed="true" aria-label="${spoken(label, i)}">${icon(d)}<span>${esc(label)}</span><kbd data-key="${i ? "b" : "a"}.${key}"></kbd></button>`).join("");
+  const inItHtml = (i) => Object.entries(IN_IT).map(([part, [label, d, key]]) => `<button type="button" class="ap" data-part="${part}" aria-pressed="true" aria-label="${spoken(label, i)}" title="${esc(t("Tap to take out, tap again to bring back."))}">${icon(d)}<span>${esc(label)}</span><kbd data-key="${i ? "b" : "a"}.${key}"></kbd></button>`).join("");
   const hotHtml = (n) => `<button type="button" class="btn small" data-hot="${n}" aria-pressed="false">${n}</button>`;
   const moreHtml = (i) => `<div class="sd-more">${MORE.map(([c, label]) => `<label><span>${esc(label)}</span><input type="range" data-knob="${c}" min="${c === "level" ? 0 : -1}" max="1" step="0.01" value="${c === "level" ? 1 : 0}" aria-label="${spoken(label, i)}"></label>`).join("")}
       <div class="sd-notes"><span>${esc(t("Notes"))}</span><div><button type="button" class="btn small" data-act="lower" aria-label="${spoken(t("A note down"), i)}">−</button><output class="sd-moved"></output><button type="button" class="btn small" data-act="higher" aria-label="${spoken(t("A note up"), i)}">+</button></div></div>
@@ -79,7 +79,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
         <button type="button" class="corner sd-start">${icon("M7 6v12M18 6.5v11L9.5 12z")}<span>${esc(t("To the start"))}</span></button>
         <button type="button" class="corner sd-next">${icon("M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5")}<span>${esc(t("Another"))}</span></button>
       </div>
-      <div class="aps" role="group" aria-label="${spoken(t("What is in it"), i)}">${inItHtml(i)}</div>
+      <div class="aps" role="group" aria-label="${spoken(t("What is in it"), i)}"><p class="aps-h">${esc(t("Tap to take out, tap again to bring back."))}</p>${inItHtml(i)}</div>
       <div class="p8s" role="group" aria-label="${spoken(t("What to do to the sound"), i)}">${padHtml(i)}</div>
       <div class="hows" role="group" aria-label="${spoken(t("How much of each"), i)}"></div>
       ${moreHtml(i)}
@@ -95,6 +95,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
       <div class="st-acts"><button type="button" class="btn small st-go" data-mix-go aria-pressed="false"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button><button type="button" class="btn small st-go" data-mix-end aria-label="${esc(t("Stop, and back to the start"))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg></button><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
       <div class="modes" role="radiogroup" aria-label="${esc(t("Who mixes?"))}">${Object.entries(MODE).map(([m, [label, d]]) => `<button type="button" role="radio" data-mode="${m}" aria-checked="false">${icon(d)}<span>${esc(label)}</span></button>`).join("")}</div></header>
+    <details class="dj-says" id="st-says" open hidden><summary>${esc(t("What Klangy is doing, and why"))}</summary><dl></dl></details>
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
@@ -119,7 +120,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   const sets = window.KlangyNightCard({ C, clock, sk, card });
   /** What the DJ proposes for side `i`: nothing where a record lies already, or nobody wants proposals. */
   const proposed = (i) => { const p = B.dj.plan(); return p && p.to === i && !B.side(i).track && !B.side(i).next ? p : null; };
-  const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) }, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; },
+  const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; },
     more: { tabs: () => (B.dj.set() ? [["set", t("Your set"), () => sets.list(B.dj.set(), { pick: true, edit: true })]] : []), move: (i, by) => B.dj.move(i, by), drop: (i) => B.dj.drop(i) },
     // one tap in an empty Mix: a set of one kind of music, planned, begun and mixed by Klangy
     startSet: (kind) => window.KlangyActs?.startSet(kind) });
@@ -741,6 +742,19 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   }
   /** A title as one says it: without its number in the catalogue. */
   const cut = (s, n = 34) => { const x = s.replace(/,? \(.*| ?, (BWV|B\.|op\.|Op\.|K\.|D\.).*/, "").replace(/: (Adagio|Allegro|Andante|Largo|Aria|first|Variation).*$/, "") || s; return x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x; };
+  // what Klangy does, will do and why, in words; and its own hand on the control it moves
+  const says = $("#st-says"), saysRows = $("dl", says), hand = window.KlangyHand(); let saysNow = "";
+  function paintSays() {
+    const p = B.dj.plan(), doing = B.dj.doing(), at = B.air(), on = B.dj.mode() !== "hand" && !!(p || doing || (B.dj.set() && at >= 0));
+    says.hidden = !on;
+    if (!on) return hand.away();
+    const html = card.says({ p, doing, set: B.dj.set(), plays: at >= 0 ? B.side(at).track : null }).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    if (html !== saysNow) saysRows.innerHTML = saysNow = html;
+    // the slider while it goes over; the effect it holds, or the record itself where the effects are put away
+    if (doing?.what === "over") return hand.at(fade, { x: B.fader() });
+    if (doing) { const pad = $$(`[data-pad="${doing.pad}"]`, host)[doing.side]; return hand.at(pad?.offsetParent ? pad : $$(".rec", host)[doing.side]); }
+    hand.away();
+  }
   /** One sentence that always says what can be done next: the whole tutorial. */
   function advice() {
     const [a, b] = [B.side(0), B.side(1)], going = B.going(), at = B.air(), said = B.said();
@@ -846,6 +860,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       }
     });
     coach.textContent = advice();
+    paintSays();
     paintFit();
     const to = at < 0 ? -1 : B.state(0).playing && B.state(1).playing ? (B.fader() > 0.5 ? 0 : 1) : other(at), ready = to >= 0 && !!B.side(to).track;
     $("#ways-title").textContent = !ready ? t("Go over") : to ? t("Go over to the right") : t("Go over to the left");
