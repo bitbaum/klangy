@@ -21,6 +21,27 @@ export function isPlayer(pathname: string): boolean {
 }
 
 /**
+ * The front door. Somebody who comes to the player's own address for the first
+ * time, with nothing in their hand, sees what Klangy is (the page /about) and
+ * goes in from there. Whoever has been in, or comes for something (a search, a
+ * piece, a shared set), is let straight through. The player sets `ENTERED`
+ * when it opens (player/js/base.js); a page beside it sets it when somebody
+ * goes in (components/Enter.tsx). It says nothing about who that is.
+ */
+export const ENTERED = "klangy_in";
+
+/** The language of the page to show instead of the player, or null to let the player through. */
+export function frontDoor(at: {
+  pathname: string;
+  search: string;
+  entered: boolean;
+}): string | null {
+  const path = at.pathname.length > 1 ? at.pathname.replace(/\/$/, "") : at.pathname;
+  if (at.entered || at.search || !ADDRESSES.has(path)) return null;
+  return path === "/" ? "en" : path.slice(1);
+}
+
+/**
  * Where the recordings are. 439 MB of MP3 do not belong in a code repository;
  * until they have a home of their own they are served by tlonix.com, through
  * this origin, so the player and its sound engine never leave it.

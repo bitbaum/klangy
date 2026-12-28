@@ -20,6 +20,8 @@ const HOME = LANG === "en" ? "/" : `/${LANG}/`;
 const OWN_PAGES = /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 // On the web the address changes while the page stays (/ becomes /piece/<id>): without this, "audio/x.mp3" would
 // then be looked for under /piece/. The pages made for a piece or a language already carry it.
+// whoever has opened the player comes straight to it from then on, and not to the page that says what it is (lib/player.ts)
+if (OWN_PAGES) document.cookie = "klangy_in=1; path=/; max-age=31536000; samesite=lax";
 if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: "/" }));
 // where a link that somebody else opens leads to: from the desktop and the phone apps too, the web
 const WEB = OWN_PAGES ? location.origin : "https://klangy.orangecat.ch";

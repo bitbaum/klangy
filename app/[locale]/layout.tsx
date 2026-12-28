@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import Script from "next/script";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Enter } from "@/components/Enter";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { NavLink } from "@/components/NavLink";
 import { SiteLink } from "@/components/SiteLink";
@@ -89,6 +90,7 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-surface-page text-fg-primary">
         <NextIntlClientProvider>
+          <Enter />
           <SiteMasthead
             appearance="application"
             chrome={chrome}
