@@ -75,6 +75,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **Two records together no longer break up.** On a busy computer the sound stopped and
+  started many times a second as soon as a second record was made to fit. Klangy now listens
+  to its own sound, and where it breaks a record runs as a real one does: made faster it also
+  sounds a little higher. That costs the computer nothing, and the sound stays whole. "Keep
+  the notes" brings the old way back. {#sound-stays-whole}
+- A record that gives only its drums no longer bursts in whole for a moment. {#only-drums-whole}
 - **"Dubstep version of Für Elise à la Burial"** forgot Burial. Now it sounds like
   Burial, with the drums of dubstep. {#a-la-burial}
 - **Klangy counts Bach right.** In a dozen pieces where one note is as long as the
