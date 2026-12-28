@@ -564,3 +564,14 @@
 .guide-tab:hover, .guide.open .guide-tab { color: var(--color-text); }
 .guide.open .guide-tab::after { content: "×"; }
 .guide-tips input { accent-color: var(--color-accent); }
+/* one tap in an empty Mix: a set of one kind of music */
+.pk-sets { display: grid; gap: 0.45rem; margin: 0.2rem 0 0.75rem; }
+.pk-sets .pk-h { margin: 0; }
+.pk-sets .chip { min-height: 2.75rem; padding-inline: 1rem; border-color: color-mix(in srgb, var(--color-accent) 55%, transparent); }
+/* a set that lies open: what is still to come can be moved and taken out */
+.nc-list li:has(.nc-edit) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.15rem; }
+.nc-edit { display: flex; }
+.nc-edit button { display: grid; place-items: center; width: 2.4rem; height: 2.75rem; border: 0; border-radius: 10px; background: none; color: var(--color-text-muted); cursor: pointer; }
+.nc-edit button:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.08); color: var(--color-text); }
+.nc-edit button:disabled { opacity: 0.25; cursor: default; }
+.nc-edit .ic { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

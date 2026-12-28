@@ -82,6 +82,15 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
       await hearing.ready();
       return known(words) ? { answer: await onPage(words) } : null;
     },
+    /** A set of one kind of music, begun at once and mixed by Klangy: what one tap in an empty Mix asks for. */
+    startSet(kind, minutes = 45) {
+      const night = planned(kind, { minutes });
+      // only what is of that kind: a techno set that is filled up with dubstep is not what was asked for. When it is
+      // through, Klangy goes on by itself and says where it goes.
+      const own = night?.stops.filter((s) => s.own !== false).map(({ at, ...s }) => s) ?? [];
+      if (own.length) stage.playNight(own, "auto", night.name, { open: true });
+      return !!own.length;
+    },
     /** "An hour-long DJ set for a club", said in the box on Listen: it begins at once. True where that was it. */
     begin(words) {
       const night = sk.nightIn(words, LANG) && planned(words);

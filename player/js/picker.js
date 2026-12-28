@@ -2,7 +2,10 @@
 // It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
 // would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
 // has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
-window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top }) {
+window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top, startSet }) {
+  // the kinds of music there is enough of for a set: one tap on one, and Klangy plays it
+  const KINDS = !startSet ? [] : ["Techno", "Drum & Bass", "Dubstep", "IDM", "Ambient", "Piano", "Classical"].filter((g) => cat.tracks.filter((x) => x.sound && x.genres?.includes(g)).length >= 6);
+  const setsHtml = () => (KINDS.length ? `<div class="pk-sets"><p class="pk-h">${esc(t("Let Klangy play a set"))}</p><div class="pk-lean">${KINDS.map((g) => `<button type="button" class="chip" data-set="${esc(g)}">${esc(word(g))}</button>`).join("")}</div></div>` : "");
   const C = window.KlangyCover, { byId } = own;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", lean: "", words: "", found: null, more: 40, next: [] }));
@@ -155,7 +158,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
     if (!all.length && wayOf(i)) return (top?.(i) ?? "") + ways + none(t("Nothing here goes further that way and still fits. Tap it again to see everything."));
     if (!all.length) return (top?.(i) ?? "") + anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to it. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
     const [first, ...rest] = all.map((k) => group(k.label, k.list.map(line(i))));
-    return (beside(i) ? top?.(i) ?? "" : showMe()) + ways + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}${small('data-tab="mine"', t("Your own music"))}</div>`;
+    return (beside(i) ? top?.(i) ?? "" : setsHtml() + showMe()) + ways + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}${small('data-tab="mine"', t("Your own music"))}</div>`;
   }
   const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ...extra(i), ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
 
@@ -259,6 +262,10 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
       const at = (s) => { const b = e.target.closest(s); return b && b !== el && el.contains(b) ? b : null; }, l = look[i], b = at("[data-pick]");
       if (b) { if (!drag) take(i, b.dataset.pick); return; }
       if (at("[data-show-me]")) return SHOW.go();
+      if (at("[data-set]")) return void startSet(at("[data-set]").dataset.set);
+      // a set that lies open here is changed by whoever put it here (`more`): this list knows nothing of who mixes
+      if (at("[data-set-move]")) return more?.move?.(Number(at("[data-set-move]").dataset.i), Number(at("[data-set-move]").dataset.setMove));
+      if (at("[data-set-out]")) return more?.drop?.(Number(at("[data-set-out]").dataset.i));
       if (at("[data-anew]")) { const x = versions.make(beside(i), at("[data-anew]").dataset.anew); if (x) choose(i, x); return; }
       if (at("[data-own-all]")) return document.dispatchEvent(new CustomEvent("klangy:own"));
       if (at("[data-tab]")) Object.assign(l, { tab: at("[data-tab]").dataset.tab, words: "", found: null, more: 40 });

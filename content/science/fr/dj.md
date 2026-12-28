@@ -40,7 +40,7 @@ Certains DJ passent des disques, d’autres jouent avec. Vous dites à quel poin
 
 ## Garder un niveau, et changer de genre
 
-Laissé à lui-même, un set respire. « Garder ce niveau » garde la salle aussi éveillée qu’elle l’est maintenant. Et quand le disque suivant quitte un genre pour un autre, la techno pour le dubstep, Klangy le dit avant que cela arrive, et vous pouvez lui dire de rester.
+Laissé à lui-même, un set respire, à petits pas, et il reste sur le genre de musique qui joue tant qu’il en reste. « Garder ce niveau » garde la salle aussi éveillée qu’elle l’est maintenant. Et quand le disque suivant quitte un genre pour un autre, la techno pour le dubstep, Klangy le dit avant que cela arrive, et vous pouvez lui dire de rester.
 
 ## Trois façons de partager le travail
 

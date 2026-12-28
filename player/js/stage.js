@@ -120,7 +120,9 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   /** What the DJ proposes for side `i`: nothing where a record lies already, or nobody wants proposals. */
   const proposed = (i) => { const p = B.dj.plan(); return p && p.to === i && !B.side(i).track && !B.side(i).next ? p : null; };
   const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) }, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; },
-    more: { tabs: () => (B.dj.set() ? [["set", t("Your set"), () => sets.list(B.dj.set(), { pick: true })]] : []) } });
+    more: { tabs: () => (B.dj.set() ? [["set", t("Your set"), () => sets.list(B.dj.set(), { pick: true, edit: true })]] : []), move: (i, by) => B.dj.move(i, by), drop: (i) => B.dj.drop(i) },
+    // one tap in an empty Mix: a set of one kind of music, planned, begun and mixed by Klangy
+    startSet: (kind) => window.KlangyActs?.startSet(kind) });
   const arriving = [null, null];
   /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
   const has = (i) => !!(B.side(i).track || B.side(i).next) && !choosing[i];
@@ -141,11 +143,12 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
   /** A whole set, mixed by Klangy, together, or by hand: then it lies open beside the record. */
-  function playNight(stops, mode = "auto", name = "") {
+  function playNight(stops, mode = "auto", name = "", how = {}) {
     if (!stops.length) return;
     quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear);
-    B.dj.play(stops, mode, name);
-    if (mode === "hand") pick.tab(1, "set");
+    B.dj.play(stops, mode, name, how);
+    // what is to come lies open at once, wherever it is looked at: it can be moved and taken out there
+    [0, 1].forEach((i) => pick.tab(i, "set"));
   }
   async function both(a, b) { quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.near(1, b, a); if (await B.pick(a, 0)) put(1, b); }
   /** The side under a point, lit up while something is held over it; with `end` the light goes out. */
@@ -949,7 +952,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   /** The lists change when a record changes or the sound begins, not with every turn of it. */
   let shownFor = "";
   function lists() {
-    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}/${card.key(proposed(i))}/${B.dj.set()?.stop}`).join("|");
+    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}/${card.key(proposed(i))}/${B.dj.set()?.stop}/${B.dj.set()?.rev}`).join("|");
     if (now === shownFor || !seen()) return;
     shownFor = now;
     [0, 1].forEach((i) => { if (!parts[i].pick.hidden) pick.paint(i); });

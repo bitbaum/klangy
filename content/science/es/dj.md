@@ -40,7 +40,7 @@ Algunos DJ solo ponen discos y otros juegan con ellos. Tú dices cuánto: según
 
 ## Mantener un nivel, y cambiar de tipo de música
 
-Si se le deja, un set respira. «Mantener este nivel» mantiene la sala tan despierta como está ahora. Y cuando el siguiente disco deja un tipo de música por otro, techno por dubstep, Klangy lo dice antes de que ocurra, y puedes decirle que se quede.
+Si se le deja, un set respira, a pasos pequeños, y sigue con el tipo de música que suena mientras quede algo de él. «Mantener este nivel» mantiene la sala tan despierta como está ahora. Y cuando el siguiente disco deja un tipo de música por otro, techno por dubstep, Klangy lo dice antes de que ocurra, y puedes decirle que se quede.
 
 ## Tres maneras de repartir el trabajo
 

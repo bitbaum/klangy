@@ -101,7 +101,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     if (touched && air() !== touched.i) untouch();
     follow();
     // its last record is on: Klangy no longer goes on by itself, it proposes
-    if (set && !ahead()) { set = null; stop = -1; if (mode === "auto") setMode("together"); else tell(); }
+    // but a set that was only a beginning (`open`) goes on by itself: Klangy chooses what follows
+    if (set && !ahead()) { const { open } = set; set = null; stop = -1; if (mode === "auto" && !open) setMode("together"); else tell(); }
     if (mode === "hand") { plan = null; key = ""; return; }
     think();
     if (!plan) return;
@@ -134,8 +135,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     tell();
   }
   /** A whole set, by whom it is mixed, and what it is called. It begins at once. */
-  function playSet(stops, to, name = "") {
-    set = { stops: stops.slice(), name }; stop = -1; came = { id: "", at: 0, after: "" };
+  function playSet(stops, to, name = "", { open = false } = {}) {
+    set = { stops: stops.slice(), name, rev: 0, open }; stop = -1; came = { id: "", at: 0, after: "" };
     setMode(to);
     if (to !== "auto") begin(ahead().track);
   }
@@ -157,6 +158,24 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
       set.stops.splice(stop + 1, 1, ...(p ? [{ track: p.next.track, feel: p.next.feel, because: p.next.because }] : []));
     }
     aim = to; think(); tell();
+  }
+  /** The set, changed by hand: what was planned around a stop no longer holds, so the ones to come are only their records again. */
+  function edited() {
+    set.stops = set.stops.map((s, i) => (i <= stop ? s : { track: s.track, ...(s.stays && { stays: s.stays }) }));
+    set.rev++; key = ""; think(); tell();
+  }
+  /** A stop that is still to come moves up or down by one. */
+  function move(i, by) {
+    const j = i + by;
+    if (!set || i <= stop || j <= stop || j >= set.stops.length) return;
+    set.stops.splice(j, 0, ...set.stops.splice(i, 1));
+    edited();
+  }
+  /** A stop that is still to come is taken out. The last one stays: a set of nothing is none. */
+  function drop(i) {
+    if (!set || i <= stop || set.stops.length - stop <= 2) return;
+    set.stops.splice(i, 1);
+    edited();
   }
   /** "Another way over": this one is not wanted for this record; when none is left, all of them are back. */
   function another() {
@@ -182,7 +201,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   }
 
   return {
-    steer, setMode, play: playSet, take, instead, another, setPlay, hold, keep: keepTo, mode: () => mode, modes: MODES,
+    steer, setMode, play: playSet, take, instead, another, move, drop, setPlay, hold, keep: keepTo, mode: () => mode, modes: MODES,
     /** What Klangy did by itself, the last first: { what: "over" | "trick", why, title?, at }. */
     did: () => did.slice(),
     /** The set that is played: its stops, what it is called, and at which stop it is. */
