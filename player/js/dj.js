@@ -15,6 +15,16 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   const ahead = () => set?.stops[stop + 1] ?? null;
   /** The plan for the record that plays, what it was made for, and whether somebody said yes to it. */
   let plan = null, key = "", yes = false, aim = null, passed = [];
+  /** How playful it is (0 by the book, 1 anything for the fun of it); the level it holds, if any; whether it keeps to the
+      kind of music that plays; and the ways over that somebody did not want for this record. */
+  const PLAYS = "klangy:dj-play";
+  let play = 0.55, level = null, keep = false, refused = [];
+  try { const p = localStorage.getItem(PLAYS); if (p !== null && Number(p) >= 0 && Number(p) <= 1) play = Number(p); } catch { /* then as it is for everybody */ }
+  /** What Klangy did by itself, the last first, so that it can say so. */
+  const did = [];
+  const note = (x) => { did.unshift({ ...x, at: Date.now() }); did.splice(5); };
+  /** What it means to do to the record that plays, and what of that is done. */
+  let tricks = { key: "", list: [], done: new Set() };
   /** The ways that were gone, the last one first; the effect that is still on; the side it was made for. */
   const ways = [];
   let touched = null;
@@ -24,7 +34,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   // ---- the plan
   const options = (a) => {
     const s = st(a), before = gone();
-    return { matcher: matcher(), odds: odds(), before: before.slice(0, 3), ways, rate: s.rate, shift: s.transpose, from: came.at, now: s.position, stay: set?.stops[stop]?.stays, without: [...before.slice(0, 24), ...passed].map((x) => x.id), ...(aim && { aim }) };
+    return { matcher: matcher(), odds: odds(), before: before.slice(0, 3), ways, rate: s.rate, shift: s.transpose, from: came.at, now: s.position, stay: set?.stops[stop]?.stays, without: [...before.slice(0, 24), ...passed].map((x) => x.id), play, cannot: refused, ...(aim && { aim }), ...(level !== null && { level }), ...(keep && { keep }) };
   };
   /** One that somebody chose, or that is next in the list. */
   function chosen(a, x) {
@@ -46,9 +56,9 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     if (on && on.id === came.after) { plan = null; key = ""; return; } // the old one is only fading away there
     // the place to leave went by, and nobody had said yes: there will be another one, or the end
     const late = plan?.of === x && !willing() && st(a).position > plan.leave.at ? plan.leave.at : 0;
-    const now = [x.id, on?.id, !!side[o].heard, ahead()?.track.id, aim, passed.length, late || (plan?.of === x ? plan.late : 0)].join("/");
+    const now = [x.id, on?.id, !!side[o].heard, ahead()?.track.id, aim, passed.length, late || (plan?.of === x ? plan.late : 0), play, level, keep, refused.length].join("/");
     if (now === key) return;
-    if (!key.startsWith(`${x.id}/`)) { yes = false; aim = null; passed = []; }
+    if (!key.startsWith(`${x.id}/`)) { yes = false; aim = null; passed = []; refused = []; }
     const was = plan, opts = options(a);
     key = now;
     const then = ahead(), theirs = on ?? then?.track, mine = !theirs ? null : then?.track === theirs && then.feel ? then : was?.next.track === on ? was.next : null;
@@ -71,6 +81,19 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   }
   function touch(i, p) { sound().desk.pads.set(i, p.pad, p.much); touched = { i, pad: p.pad }; }
   function untouch() { if (touched) sound().desk.pads.set(touched.i, touched.pad, 0); touched = null; }
+  /** Something for the fun of it, at a place the record gives: only where Klangy mixes by itself and nobody has a hand on it. */
+  function playWith(a) {
+    const s = st(a), h = side[a].heard, id = side[a].track.id;
+    if (touched?.until && (s.position >= touched.until || s.position < touched.from)) untouch();
+    const now = `${id}/${play}/${Math.round(plan.leave.at)}`;
+    if (tricks.key !== now) tricks = { key: now, list: sk.tricksFor(h, { from: came.at, to: plan.leave.at - takes(a, plan.way), play }), done: tricks.key.startsWith(`${id}/`) ? tricks.done : new Set() };
+    if (mode !== "auto" || touched || held(a)) return;
+    const x = tricks.list.find((y) => !tricks.done.has(y.at) && s.position >= y.at - 0.05 && s.position < y.at + 0.4);
+    if (!x || sound().desk.pads.on(a)[x.pad]) return;
+    tricks.done.add(x.at);
+    touch(a, x); Object.assign(touched, { from: x.at - 1, until: x.at + (x.beats * 60) / (h.bpm || 120) });
+    note({ what: "trick", why: x.why }); tell();
+  }
   /** Asked again and again while something plays. */
   function steer() {
     const { desk } = sound(), { going, building } = desk.state();
@@ -83,6 +106,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     think();
     if (!plan) return;
     const { a, to: o, way, touch: effect } = plan, on = side[o], wait = left();
+    playWith(a);
     if (!on.track && !on.next) {
       if (wait > LOADS) return;
       load(o, plan.next.track);
@@ -96,6 +120,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     if (way.why === "breath") on.placed = true; // from its first note
     if (!go(way.style, o, { bars: way.bars })) return;
     ways.unshift(way.style); ways.splice(4);
+    if (touched?.until) untouch();
+    note({ what: "over", why: way.why, title: plan.next.track.title });
   }
 
   // ---- what somebody says to it
@@ -108,7 +134,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     tell();
   }
   /** A whole set, by whom it is mixed, and what it is called. It begins at once. */
-  function play(stops, to, name = "") {
+  function playSet(stops, to, name = "") {
     set = { stops: stops.slice(), name }; stop = -1; came = { id: "", at: 0, after: "" };
     setMode(to);
     if (to !== "auto") begin(ahead().track);
@@ -132,12 +158,36 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     }
     aim = to; think(); tell();
   }
+  /** "Another way over": this one is not wanted for this record; when none is left, all of them are back. */
+  function another() {
+    if (!plan) return;
+    refused = plan.ways.length ? [...refused, plan.way.style] : [];
+    think(); tell();
+  }
+  const again = () => { key = ""; think(); tell(); };
+  /** How playful it is from now on. */
+  function setPlay(v) {
+    play = Math.min(1, Math.max(0, Number(v) || 0));
+    try { localStorage.setItem(PLAYS, String(play)); } catch { /* it is only for now, then */ }
+    again();
+  }
+  /** Hold the room as awake as the record that plays is, or let the set breathe again. */
+  function hold(on) { const a = air(); level = on && a >= 0 && side[a].track ? sk.energyOf(side[a].track) : null; again(); }
+  /** Keep to the kind of music that plays, or go wherever it fits. */
+  function keepTo(on) {
+    keep = !!on;
+    // what was proposed left it: that one is passed over
+    if (keep && plan?.next.crosses && !side[plan.to].track) passed.push(plan.next.track);
+    again();
+  }
 
   return {
-    steer, setMode, play, take, instead, mode: () => mode, modes: MODES,
+    steer, setMode, play: playSet, take, instead, another, setPlay, hold, keep: keepTo, mode: () => mode, modes: MODES,
+    /** What Klangy did by itself, the last first: { what: "over" | "trick", why, title?, at }. */
+    did: () => did.slice(),
     /** The set that is played: its stops, what it is called, and at which stop it is. */
     set: () => (set ? { ...set, stop } : null),
     /** The plan as it stands, in how many seconds it is carried out, and whether it will be without another word. */
-    plan: () => (plan && mode !== "hand" && !sound()?.desk.state().going ? { ...plan, left: left(plan.leave.at), sure: willing(), aim } : null),
+    plan: () => (plan && mode !== "hand" && !sound()?.desk.state().going ? { ...plan, left: left(plan.leave.at), sure: willing(), aim, play, held: level !== null, keep, did: did.slice() } : null),
   };
 };

@@ -6,6 +6,21 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Klangy has more than one idea of how to go from one record to the next.** Eleven ways now,
+  three of them new: the drums change hands first and the music after, so there are never two
+  drummers and never two tunes at once; for two bars it is a beat of the one and a beat of the
+  other; and where two beats cannot walk in step, the old record runs down like one whose
+  power is cut. Under what it proposes, "Another way over" asks for the next best. {#ways-over}
+- **How playful Klangy mixes is yours to say: by the book, playful, wild.** When it mixes by
+  itself it also plays with the record: it lets it stumble into the part that breaks loose,
+  leaves a last stroke ringing into a quiet part, lets air in where nothing has changed for
+  long. Only at places the music itself gives, and it says what it did. {#playful}
+- **"Hold this level" keeps the room as awake as it is,** where a set would otherwise go up
+  and come down again. {#hold-level}
+- **A change of the kind of music is said before it happens.** "This leaves Techno for
+  Dubstep", with a button to stay where you are. {#says-crossing}
+- **Ask Klangy "why?", "what was that?" or "what comes next?"** and it answers from its own
+  plan and from what it just did, in your language. {#asks-dj}
 - **Say which way the next record should go, with one tap.** Above what Klangy offers beside
   a record there are six buttons: more upbeat, calmer, darker, lighter, more synths, more
   acoustic. The lists below then hold only pieces that are so, compared with what plays, and
