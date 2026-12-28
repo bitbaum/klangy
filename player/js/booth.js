@@ -817,6 +817,14 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     return true;
   }
   /** Quieter and quieter for so many seconds, then all of it stands still. Gives what takes that back. */
+  /** The end: all of it is silent, and each record is at its beginning again. */
+  function end() {
+    if (!E) return;
+    stop(); rested = null;
+    [0, 1].forEach((i) => { if (side[i].track) { E.decks[i].seek(0); side[i].placed = false; } });
+    tell();
+  }
+
   function hush(long) {
     const { gain } = E.loud, full = gain.value, loud = () => { gain.cancelScheduledValues(E.now()); gain.setTargetAtTime(full, E.now(), 0.1); };
     gain.setValueAtTime(full, E.now()); gain.linearRampToValueAtTime(0, E.now() + long);
@@ -826,7 +834,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
   signal.addEventListener("abort", () => { stop(); E?.ctx.close().catch(() => {}); });
 
   return {
-    able, engine, load, pick, clear, free, air, beats, takeOver, handing: () => handing, stop, goOn,
+    able, engine, load, pick, clear, free, air, beats, takeOver, handing: () => handing, stop, goOn, end,
     hush,
     subscribe(fn) { hears.add(fn); return () => hears.delete(fn); },
     side: (i) => side[i],

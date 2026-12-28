@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { ENTERED, frontDoor, isPlayer } from "./lib/player";
+import { ENTERED, FRONT_DOOR, frontDoor, isPlayer } from "./lib/player";
 import { contentSecurityPolicy, newNonce, PLAYER_POLICY } from "./lib/security";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -45,9 +45,8 @@ export default function proxy(request: NextRequest) {
     widget: Boolean(process.env.NEXT_PUBLIC_FC_WIDGET_TOKEN),
   });
 
-  const response = first
-    ? NextResponse.rewrite(new URL(`/${first}/about`, request.url))
-    : handleI18nRouting(request);
+  // At the front door the address stays as it is; next.config.ts shows the page (see FRONT_DOOR).
+  const response = first ? NextResponse.next() : handleI18nRouting(request);
 
   const overridden = response.headers.get("x-middleware-override-headers");
   const names = new Set(overridden ? overridden.split(",") : []);
@@ -59,10 +58,12 @@ export default function proxy(request: NextRequest) {
       response.headers.set(`x-middleware-request-${key}`, value);
     });
   }
-  for (const [key, value] of [
+  const forwarded: [string, string][] = [
     ["content-security-policy", csp],
     ["x-nonce", nonce],
-  ] as const) {
+  ];
+  if (first) forwarded.push([FRONT_DOOR, first]);
+  for (const [key, value] of forwarded) {
     names.add(key);
     response.headers.set(`x-middleware-request-${key}`, value);
   }

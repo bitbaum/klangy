@@ -30,6 +30,14 @@ export function isPlayer(pathname: string): boolean {
  */
 export const ENTERED = "klangy_in";
 
+/**
+ * How proxy.ts tells next.config.ts that this request is at the front door. The
+ * page is shown by a rule there and not by a rewrite from the proxy: behind the
+ * web server Next takes a proxy's rewrite for a call to another machine, and
+ * fails (a 500 for every first visit, 28 December 2026).
+ */
+export const FRONT_DOOR = "x-klangy-door";
+
 /** The language of the page to show instead of the player, or null to let the player through. */
 export function frontDoor(at: {
   pathname: string;

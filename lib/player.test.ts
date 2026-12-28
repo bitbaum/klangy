@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
@@ -121,6 +122,13 @@ it.each(readdirSync(new URL("../player/css/", import.meta.url)).filter((f) => f.
 );
 
 describe("the front door", () => {
+  it("is shown by a rule in next.config.ts, never by a rewrite from the proxy", () => {
+    // Behind the web server Next takes a proxy's rewrite for a call to another machine and
+    // answers 500: every first visit did, on 28 December 2026. Nothing on a laptop shows it.
+    const read = (name: string) => readFileSync(join(process.cwd(), name), "utf8");
+    expect(read("proxy.ts")).not.toContain("NextResponse.rewrite(");
+    expect(read("next.config.ts")).toContain("key: FRONT_DOOR");
+  });
   const door = (pathname: string, search = "", entered = false) =>
     frontDoor({ pathname, search, entered });
   it("shows what it is to whoever comes for the first time, in their language", () => {

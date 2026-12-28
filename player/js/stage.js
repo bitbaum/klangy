@@ -76,10 +76,12 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
         <svg class="rec-arm" viewBox="0 0 70 150" aria-hidden="true"><circle cx="54" cy="16" r="11"/><path d="M54 16v78l-26 38"/><path class="arm-head" d="M31 125l-11 15 8 6 11-15z"/></svg>
         <span class="rec-left" aria-hidden="true"></span>
         <button type="button" class="corner sd-choose">${icon("M5 7h14M5 12h14M5 17h9")}<span>${esc(t("Choose"))}</span></button>
+        <button type="button" class="corner sd-start">${icon("M7 6v12M18 6.5v11L9.5 12z")}<span>${esc(t("To the start"))}</span></button>
         <button type="button" class="corner sd-next">${icon("M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5")}<span>${esc(t("Another"))}</span></button>
       </div>
       <div class="aps" role="group" aria-label="${spoken(t("What is in it"), i)}">${inItHtml(i)}</div>
       <div class="p8s" role="group" aria-label="${spoken(t("What to do to the sound"), i)}">${padHtml(i)}</div>
+      <div class="hows" role="group" aria-label="${spoken(t("How much of each"), i)}"></div>
       ${moreHtml(i)}
       <div class="pick"></div>
       <form class="sd-say"><input type="text" id="say-${i}" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(i ? t("Say what the right record should be, or do") : t("Say what the left record should be, or do"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button><div class="sd-ideas" role="group" aria-label="${spoken(t("What can be said"), i)}" hidden></div></form>
@@ -91,7 +93,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   const grooveHtml = Object.keys(sk.GROOVES).map((g) => `<button type="button" class="chip" data-groove="${esc(g)}" aria-pressed="false">${esc(g[0].toUpperCase() + g.slice(1))}</button>`).join("");
   host.innerHTML = `
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
-      <div class="st-acts"><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
+      <div class="st-acts"><button type="button" class="btn small st-go" data-mix-go aria-pressed="false"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button><button type="button" class="btn small st-go" data-mix-end aria-label="${esc(t("Stop, and back to the start"))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg></button><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
       <div class="modes" role="radiogroup" aria-label="${esc(t("Who mixes?"))}">${Object.entries(MODE).map(([m, [label, d]]) => `<button type="button" role="radio" data-mode="${m}" aria-checked="false">${icon(d)}<span>${esc(label)}</span></button>`).join("")}</div></header>
     ${sideHtml(0)}
     <div class="mid">
@@ -104,7 +106,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       <button type="button" class="btn small quiet st-all-below">${esc(t("More controls"))}</button>
     </div>
     ${sideHtml(1)}`;
-  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
+  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), hows: $(".hows", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
   const coach = $("#st-coach"), fade = $("#st-fade"), steps = $$(".drum-disc > svg > circle", host); let stepsNow = sk.STEPS;
   // the letters as this keyboard prints them
   const letters = () => $$("[data-key]", host).forEach((k) => { k.textContent = keys[k.dataset.key] || ""; });
@@ -594,12 +596,37 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     const end = (e) => { if (!held) return; const h = held; held = null; plate.classList.remove("held"); if (h.on) B.letGo(i); else if (e.type === "pointerup") press(i); };
     on(plate, "pointerup", end); on(plate, "pointercancel", end);
     on($(".rec-play", el), "click", () => press(i));
+    on($(".sd-start", el), "click", () => { active = i; B.seek(i, 0); });
     const goTo = (e) => { const r = rim.getBoundingClientRect(), a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) + Math.PI / 2; return (((a / (2 * Math.PI)) % 1) + 1) % 1; };
     on(rim, "pointerdown", (e) => { const s = B.state(i); if (!s.loaded) return; e.preventDefault(); active = i; B.seek(i, goTo(e) * s.seconds); });
     on(rim, "keydown", (e) => { const by = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key], s = B.state(i); if (!by || !s.loaded) return; e.preventDefault(); e.stopPropagation(); B.seek(i, Math.max(0, Math.min(s.seconds - 1, s.position + by))); });
   });
   const quietPilot = () => { if (B.pilot()) B.setPilot(false); };
   function press(i) { active = i; if (B.side(i).track) B.toggle(i); }
+  /**
+   * What is done to a record's sound, each with a slider as wide as the record: how much of it there is can be seen
+   * there and moved with one finger. The round ones above put it on and off; these say how far.
+   */
+  function paintHows(i, pads) {
+    const el = parts[i].hows, on2 = sk.PADS.filter((p) => pads[p] > 0), is = on2.join(" ");
+    if (el.dataset.is !== is) {
+      el.dataset.is = is;
+      el.innerHTML = on2.map((p) => `<div class="how" data-how="${p}"><label>${icon(PAD[p][1])}<span>${esc(PAD[p][0])}</span><input type="range" min="0.05" max="1" step="0.01" aria-label="${spoken(PAD[p][0], i)}"></label><output></output><button type="button" class="how-off" aria-label="${spoken(t("Take it off"), i)}">×</button></div>`).join("");
+    }
+    for (const row of el.children) {
+      const v = pads[row.dataset.how] || 0, input = $("input", row), says = `${Math.round(100 * v)} %`;
+      if (Math.abs(Number(input.value) - v) > 0.005) input.value = String(v);
+      row.style.setProperty("--much", `${Math.round(100 * (v - 0.05) / 0.95)}%`);
+      const out = $("output", row); if (out.textContent !== says) out.textContent = says;
+    }
+  }
+  /** Everything at once: what sounds falls silent where it is, and goes on from there. */
+  function pressAll() {
+    if (B.sounding()) return B.stop();
+    if (B.goOn()) return;
+    const i = [active, 1 - active].find((k) => B.side(k).track);
+    if (i !== undefined) { quietOthers(); press(i); }
+  }
 
   /** How long ago a finger did this: a busy page hears of it late, and a tap is not a hold for that. */
   const ago = (e) => Math.max(0, performance.now() - e.timeStamp) / 1000;
@@ -646,6 +673,8 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       up: (b, e) => B.release(i, of(b), ago(e)),
       tap: (b) => B.setPad(i, of(b), B.pads(i)[of(b)] ? 0 : 0.6),
     });
+    on(parts[i].hows, "input", (e) => { const pad = e.target.closest(".how")?.dataset.how; if (pad) { active = i; B.setPad(i, pad, Number(e.target.value)); } });
+    on(parts[i].hows, "click", (e) => { const pad = e.target.closest(".how-off")?.closest(".how").dataset.how; if (pad) B.setPad(i, pad, 0); });
     // more controls
     on(el, "input", (e) => {
       const k = e.target.dataset.knob; if (!k) return;
@@ -782,6 +811,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       p.rim.setAttribute("aria-valuemax", String(Math.round(st.seconds)));
       const pads = B.pads(i);
       $$("[data-pad]", el).forEach((b) => { const v = pads[b.dataset.pad] || 0; KlangyDial.paint(b, v); b.classList.toggle("stays", B.stays(i, b.dataset.pad)); b.disabled = !x; });
+      paintHows(i, pads);
       const beat = B.beat(), loud = B.shares(i);
       $$("[data-part]", el).forEach((b) => {
         const { part } = b.dataset, lent = lends(i, part), v = lent ? (beat?.playing() ? beat.level() : 0) : loud[part];
@@ -934,7 +964,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   for (const type of ["keydown", "keyup"]) window.addEventListener(type, (e) => {
     if (!mine() || e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
     const down = type === "keydown";
-    if (e.code === "Space") { if (e.target.closest?.("button,a,summary,label")) return; e.preventDefault(); e.stopImmediatePropagation(); if (down && !e.repeat) { const a = B.air(); if (a >= 0) { for (const i of [0, 1]) if (B.state(i).playing) B.toggle(i); } else press(active); } return; }
+    if (e.code === "Space") { if (e.target.closest?.("button,a,summary,label")) return; e.preventDefault(); e.stopImmediatePropagation(); if (down && !e.repeat) pressAll(); return; }
     if (e.code === "Enter" && e.target.closest?.("button,a,summary,label,[role=slider]")) return;
     const m = sk.keyMove(e.code, down, e.shiftKey);
     if (!m || (e.target.type === "range" && /^Arrow/.test(e.code))) return;
@@ -1003,21 +1033,29 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   letters();
   parts.forEach((p) => window.KlangySay?.add(p.say)); // on the web each sentence can be spoken
 
-  // while one looks around elsewhere in the app the mix goes on, and the bar below says so
+  // The bar below is where all of it is paused, gone on with and ended: in the mix, and while one looks around
+  // elsewhere in the app, where the mix goes on.
   const bar = document.createElement("section");
   bar.className = "mixing-bar"; bar.setAttribute("aria-label", t("The mix that is playing"));
-  const pause = icon("M8.5 6v12M15.5 6v12");
-  bar.innerHTML = `<button type="button" class="mstage-play" data-stop aria-label="${esc(t("Stop the mix"))}">${pause}</button><span class="covers"></span><p></p>
+  bar.innerHTML = `<button type="button" class="mstage-play" data-mix-go aria-pressed="false"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+    <button type="button" class="mstage-play bar-end" data-mix-end aria-label="${esc(t("Stop, and back to the start"))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg></button>
+    <span class="covers"></span><p></p><output class="bar-left" aria-hidden="true"></output>
     <button type="button" class="btn small" data-back>${esc(t("Back to the mix"))}</button>`;
   app.append(bar);
-  on(bar, "click", (e) => { if (e.target.closest("[data-stop]")) B.stop(); else if (e.target.closest("[data-back]")) open("decks"); });
+  // on a computer the two stand at the top of the mix, where they are always in sight; a phone has them in the bar
+  const alls = $$("[data-mix-go]", app), barLeft = $(".bar-left", bar);
+  [bar, $(".st-acts", host)].forEach((el) => on(el, "click", (e) => { if (e.target.closest("[data-mix-go]")) pressAll(); else if (e.target.closest("[data-mix-end]")) B.end(); else if (e.target.closest("[data-back]")) open("decks"); }));
   B.subscribe((what) => {
-    if (what === "time" || what === "step") return;
-    const on2 = [0, 1].filter((i) => B.state(i).playing).map((i) => B.side(i).track).filter(Boolean);
-    app.classList.toggle("mixing", on2.length > 0);
-    const is = on2.map((x) => x.id).join("+");
+    const a = B.air();
+    if (what === "time" || what === "step") { const left = a >= 0 ? parts[a].left.textContent : ""; if (barLeft.textContent !== left) barLeft.textContent = left; return; }
+    const lying = [0, 1].filter((i) => B.side(i).track), on2 = lying.filter((i) => B.state(i).playing);
+    app.classList.toggle("mixing", on2.length > 0); app.classList.toggle("mix-laid", lying.length > 0);
+    alls.forEach((all) => { all.setAttribute("aria-pressed", String(a >= 0)); all.setAttribute("aria-label", a >= 0 ? t("Pause everything") : t("Play")); });
+    if (a < 0) barLeft.textContent = "";
+    // what sounds; where nothing does, what lies there and would
+    const shown = (on2.length ? on2 : lying).map((i) => B.side(i).track), is = shown.map((x) => x.id).join("+");
     if (bar.dataset.is === is) return;
-    bar.dataset.is = is; $(".covers", bar).innerHTML = on2.map((x) => C.html(x)).join(""); $("p", bar).textContent = on2.map((x) => x.title).join(" + ");
+    bar.dataset.is = is; $(".covers", bar).innerHTML = shown.map((x) => C.html(x)).join(""); $("p", bar).textContent = shown.map((x) => x.title).join(" + ");
   });
   return {
     booth: B,

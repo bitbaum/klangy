@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { PLAYER_LANGUAGES, RECORDINGS } from "./lib/player";
+import { FRONT_DOOR, PLAYER_LANGUAGES, RECORDINGS } from "./lib/player";
 import { SECURITY_HEADERS } from "./lib/security";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // whoever comes for the first time sees what Klangy is (proxy.ts says who that is)
+        ...["en", ...PLAYER_LANGUAGES].map((code) => ({
+          source: code === "en" ? "/" : `/${code}`,
+          has: [{ type: "header" as const, key: FRONT_DOOR }],
+          destination: `/${code}/about`,
+        })),
         { source: "/", destination: "/index.html" },
         ...PLAYER_LANGUAGES.map((code) => ({
           source: `/${code}`,
