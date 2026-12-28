@@ -161,7 +161,8 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     e.preventDefault(); e.stopPropagation();
     const to = dropAt(e.clientX, e.clientY, true), side = to >= 0 ? to : B.free();
     B.engine().catch(() => {});
-    void own.dropped(e.dataTransfer).then(own.add).then(([x]) => { if (x) put(side, x); else parts[side].did.textContent = own.says(); });
+    const says = () => { parts[side].did.textContent = own.says(); };
+    void own.dropped(e.dataTransfer).then((files) => { const added = own.add(files); says(); return added; }).then(([x]) => { if (x) { parts[side].did.textContent = ""; put(side, x); } else says(); });
   });
 
   // ---- a sentence for one side
