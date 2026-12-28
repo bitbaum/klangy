@@ -677,7 +677,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       if (!s.synced && Math.abs(off) > 1e-4) e.decks[a].setRate(s.rate + Math.max(-0.002, Math.min(0.002, off)));
     }
     under.keepTime();
-    steer();
+    mixer.steer();
     tell("time");
   }
 
@@ -750,46 +750,12 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     return undo();
   }
 
-  // ---- by itself: Klangy chooses the next one, makes it fit and goes over, until somebody takes it back
-  const pilot = { on: false, list: null, step: 0 };
-  /** What comes after what is on air: the next of a playlist, else what fits, each time of another kind. */
-  function following(a) {
-    if (pilot.list) return pilot.list.shift() ?? null;
-    const x = side[a].track, not = [...gone.slice(0, 24), side[0].track, side[1].track].filter(Boolean).map((y) => y.id);
-    const kinds = sk.partnersFor(x, cat.tracks, { cost: rec.matcher.cost, odds: odds(), without: not, rate: st(a).rate, shift: st(a).transpose, each: 4 });
-    const of = (kind) => kinds.find((k) => k.kind === kind)?.list ?? [], next = of("next"), plain = next.filter((p) => p.kind === "next");
-    // it goes on in step where it can, and every fourth time somewhere nobody would expect
-    const list = [pilot.step++ % 4 === 3 ? next.filter((p) => p.kind === "turn") : of("step"), plain, next, ...kinds.map((k) => k.list)].find((l) => l.length) ?? [];
-    return list[Math.floor(Math.random() * Math.min(2, list.length))]?.track ?? null;
-  }
-  function steer() {
-    if (!pilot.on || !E || E.desk.state().going) return;
-    const a = air();
-    if (a < 0) return;
-    const o = other(a), s = st(a), x = side[a].track;
-    const end = Math.min(s.seconds, x.sound?.to ?? Infinity), left = (end - s.position) / (s.rate || 1);
-    // what has a beat is mixed on like in a set, after two minutes; what was composed with an ending is left to end
-    const long = beats(a) ? Math.min(left, 125 - (E.now() - side[a].since)) : left;
-    if (!side[o].track && !side[o].next) {
-      if (long > 34) return;
-      const y = following(a);
-      if (y) load(o, y); else setPilot(false);
-      return;
-    }
-    if (side[o].next || st(o).playing || hand[a].on) return;
-    const both = beats(a) && beats(o), over = both || x.era === "Contemporary";
-    if (long > (both ? 1 : over ? 11 : 0.6)) return;
-    const f = enters(o);
-    E.desk.go(o, { style: over ? "blend" : "cut", bars: 8, ...(f ? { from: over ? f.from : 0, apart: over && fitting && f.comes === "after" } : {}) });
-  }
-  function setPilot(on, list = null) {
-    Object.assign(pilot, { on, list: list ? list.slice() : null });
-    if (on && air() < 0) {
-      const x = pilot.list ? pilot.list.shift() : P.track() ?? cat.tracks[Math.floor(Math.random() * cat.tracks.length)];
-      if (x) pick(x, 0);
-    }
-    tell();
-  }
+  // ---- who mixes, and what comes next: js/dj.js
+  const mixer = KlangyDj({
+    sk, cat, sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, tell: () => tell(),
+    begin: (x = P.track() ?? cat.tracks[Math.floor(Math.random() * cat.tracks.length)]) => pick(x, 0),
+  });
+  const setPilot = (on, list) => mixer.setMode(on ? "auto" : "together", list), pilot = { get on() { return mixer.mode() === "auto"; } };
 
   // ---- a set kept as a file, as it is heard, with the names of whoever made what is in it
   let taking = null;
@@ -822,8 +788,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     E.desk.build(0, { bars: 0 });
     const on = [0, 1].filter((i) => st(i).playing || hand[i].on?.back);
     on.forEach((i) => still(i));
-    if (on.length) rested = { on, fader: E.desk.value("fader"), beat: E.beat.playing(), pilot: pilot.on };
-    pilot.on = false; E.beat.stop();
+    if (on.length) rested = { on, fader: E.desk.value("fader"), beat: E.beat.playing() };
+    E.beat.stop();
     [0, 1].forEach((i) => { hand[i].on = null; E.nodes[i].hand({ stop: true }); E.decks[i].pause(); });
     tell();
   }
@@ -835,7 +801,6 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     was.on.forEach(toggle);
     E.desk.set("fader", was.fader);
     if (was.beat) { E.beat.start(); under.keepTime(); }
-    pilot.on = was.pilot;
     tell();
     return true;
   }
@@ -883,7 +848,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     move(m) { engine().then((e) => { if ("down" in m && m.down) quietOthers(); e.desk.move(m); }).catch(() => {}); },
     // drums, words, by itself, kept
     beat: () => E?.beat ?? null, drums: under.play, under, change, settled, since, keepTime: under.keepTime,
-    pilot: () => pilot.on, setPilot,
+    pilot: () => pilot.on, setPilot, dj: mixer,
     record, recording: () => taking, now: () => E?.now() ?? 0,
   };
 };

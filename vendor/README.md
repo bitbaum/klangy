@@ -1,11 +1,11 @@
 # A package carried along for a while
 
-`bitbaum-soundkit-0.29.0.tgz` is `@bitbaum/soundkit` 0.29.0, packed from
-[bitbaum/kits](https://github.com/bitbaum/kits) at `0cdda1f` the way its release
+`bitbaum-soundkit-0.30.0.tgz` is `@bitbaum/soundkit` 0.30.0, packed from
+[bitbaum/kits](https://github.com/bitbaum/kits) at `356f630` the way its release
 does it (`pnpm pack`). Its publishing runs on GitLab's free minutes, and those
 were used up on 28 December 2026 until the new year. The fixes in it could not wait.
 
-Once `npm view @bitbaum/soundkit version` says 0.29.0 or later, take it from there
+Once `npm view @bitbaum/soundkit version` says 0.30.0 or later, take it from there
 again and delete this folder:
 
-    pnpm add @bitbaum/soundkit@^0.29.0
+    pnpm add @bitbaum/soundkit@^0.30.0

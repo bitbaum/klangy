@@ -12,6 +12,14 @@
 .st-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem 1.25rem; min-height: 3.4rem; }
 .st-coach { flex: 1; min-width: 0; margin: 0; font: 400 clamp(1.35rem, 0.7rem + 1.35vw, 2rem)/1.15 var(--font-serif); font-style: italic; text-wrap: balance; }
 .st-acts { display: flex; gap: 0.4rem; }
+/* who mixes: Klangy, both, or you. The one that is on is written out; the others are where there is room */
+.modes { order: 1; flex: none; display: flex; gap: 0.15rem; padding: 0.2rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
+.st-acts { order: 2; } .guide-tab { order: 3; }
+.modes button { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 2.75rem; min-height: 2.4rem; padding: 0 0.85rem; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
+.modes button:hover { color: var(--color-text); }
+.modes [aria-checked="true"] { background: rgba(var(--fg-rgb), 0.14); color: var(--color-text); }
+.modes .ic { flex: none; width: 1.2rem; height: 1.2rem; }
+@media (max-width: 1160px) { .modes [aria-checked="false"] { padding: 0; } .modes [aria-checked="false"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .stage .btn .ic, .stage .btn .dot { flex: none; width: 1.15rem; height: 1.15rem; }
 .stage .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.75rem; white-space: nowrap; }
 .stage .ic { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -188,6 +196,17 @@
 .pk-body { flex: 1; min-height: 0; margin-inline: -0.5rem; padding-inline: 0.5rem; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .pk-kind { margin: 0.7rem 0 0.15rem; font: 500 var(--step--1)/1.2 var(--font-sans); color: var(--color-text-muted); }
 .pk-kind:first-child { margin-top: 0.35rem; }
+/* what the DJ proposes: the piece, why this one, and how it would go over */
+.dj { display: grid; gap: 0.45rem; margin: 0.35rem 0 0.9rem; padding: 0.85rem 0.9rem 0.9rem; border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.dj p { margin: 0; }
+.dj-k { display: flex; justify-content: space-between; gap: 0.75rem; font-size: var(--step--2); color: var(--color-accent); }
+.dj-when { font-variant-numeric: tabular-nums; }
+.dj-x { display: grid; grid-template-columns: 2.9rem minmax(0, 1fr); align-items: center; gap: 0.7rem; line-height: 1.3; }
+.dj-x .cover { width: 2.9rem; }
+.dj-x b { font-weight: 600; }
+.dj-why, .dj-how { font-size: var(--step--1); line-height: 1.45; }
+.dj-how { color: var(--color-text-muted); }
+.dj-do { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
 .pk-list { list-style: none; margin: 0; padding: 0; }
 .pk { width: 100%; min-height: 3.5rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.3rem 0.5rem; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; transition: background 0.12s; }
 .pk:hover, .pk:focus-visible { background: rgba(var(--fg-rgb), 0.07); }
@@ -258,6 +277,8 @@
 .way .ic { width: 1.5rem; height: 1.5rem; }
 @container (max-width: 20.5rem) { .ways-row { gap: 0.2rem; } .way { padding-inline: 0; font-size: 0.7rem; letter-spacing: -0.02em; } }
 .ways[data-to="0"] .way .ic { scale: -1 1; }
+.way.tip:not(:disabled) { border-color: var(--color-accent); }
+.way-why { margin: 0.45rem 0 0; font-size: var(--step--2); line-height: 1.35; color: var(--color-text-muted); }
 .way:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.1); }
 .way:active:not(:disabled) { scale: 0.95; }
 .way:disabled { opacity: 0.35; cursor: default; }
@@ -329,7 +350,7 @@
   .p8s { flex: 1 1 15rem; max-height: 26rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .p8 { --dial: 2.5rem; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 0.5rem; padding: 0.3rem 0.6rem; min-height: 3.1rem; } .p8 span { text-align: start; }
 }
-@media (min-width: 760.02px) and (max-width: 1240px) { .st-acts > .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts > .btn { padding: 0 0.8rem; } }
+@media (min-width: 760.02px) and (max-width: 1600px) { .st-acts > .btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts > .btn { padding: 0 0.8rem; } }
 @media (max-width: 1600px) { .st-acts > .ends span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .st-acts .ends b { display: inline; } }
 @media (max-height: 760px) and (min-width: 1080.02px) { .stage { gap: 0.5rem var(--gap); min-height: 36rem; } .sd { gap: 0.5rem; padding: 0.6rem 0.8rem 0.8rem; } .p8 { min-height: 2.9rem; } .pk { min-height: 3.1rem; } .fit3 { gap: 0.3rem; } }
 
@@ -349,6 +370,7 @@
   .stage { height: auto; min-height: 100%; grid-template: none / minmax(0, 1fr) minmax(0, 1fr); align-content: start; gap: 0.5rem 0.7rem; padding: 0.5rem 0.8rem 1.25rem; }
   .st-top { gap: 0.25rem; min-height: 3.1rem; }
   .st-coach { padding-bottom: 0.1em; font-size: 1.2rem; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .st-top { flex-wrap: wrap; } .modes { order: 4; flex: 1 0 100%; } .modes button { flex: 1 1 auto; gap: 0.35rem; min-height: 2.6rem; padding: 0 0.5rem; font-size: 0.82rem; } .modes button[aria-checked="false"] { padding: 0 0.3rem; } .modes button[aria-checked="false"] span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
   .st-acts { gap: 0; }
   .st-acts > .btn, .guide-tab { width: 2.75rem; padding: 0 !important; justify-content: center; border-color: transparent; }
   .st-acts > .btn span, .guide-tab > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

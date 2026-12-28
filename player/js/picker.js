@@ -2,7 +2,7 @@
 // It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
 // would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
 // has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
-window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions }) {
+window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top }) {
   const C = window.KlangyCover, byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const files = []; // somebody's own, for as long as the page is open
@@ -114,9 +114,9 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
         + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map(withPartner(i)).map(line(i)))).join("");
     }
     const all = offered(i);
-    if (!all.length) return anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
+    if (!all.length) return (top?.(i) ?? "") + anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to your file. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
     const [first, ...rest] = all.map((k) => group(k.label, k.list.map(line(i))));
-    return (beside(i) ? "" : showMe()) + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
+    return (beside(i) ? top?.(i) ?? "" : showMe()) + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}</div>`;
   }
   const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ...extra(i), ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
 

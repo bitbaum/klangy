@@ -531,10 +531,17 @@ async function look(tab, state, sizes, to) {
       await writeFile(join(pictures, file), Buffer.from(await picture(), "base64"));
     }
     await tab.run(faded);
-    const found = await tab.run(wordsInSight);
-    await tab.run(words, false);
-    const bare = await picture();
-    await tab.run(words, true);
+    // where something moved meanwhile, the picture does not show what was behind the words: once more
+    let found, bare;
+    for (let go = 0, before = ""; go < 4; go++) {
+      found = await tab.run(wordsInSight);
+      const now = JSON.stringify(found.map((f) => [f.words, f.points[0]]));
+      if (bare && now === before) break;
+      before = now;
+      await tab.run(words, false);
+      bare = await picture();
+      await tab.run(words, true);
+    }
     for (const what of [...seen, ...(await tab.run(hardToRead, bare, found))]) tab.fault(what);
     looks++;
   }

@@ -27,6 +27,11 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     stutter: [t("Stutter"), "M4 7v10M7.5 7v10M11 7v10M14.5 7l5.5 5-5.5 5z"],
     slow: [t("Slow down"), "M4 6c7 0 11 3 11 11M11 13.5l4 4 4-4"],
   };
+  const MODE = {
+    auto: [t("Klangy mixes"), "M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z"],
+    together: [t("Together"), "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 19c0-3 2.3-5 5.5-5s5.5 2 5.5 5M15.5 14c3.3-.2 6 1.8 6 5"],
+    hand: [t("You mix"), "M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 6.5-5.5 6.5S6.5 18.5 5 15l-1.3-2.8c-.5-1.3 1.2-2 2-.9L8 14"],
+  };
   const WAY = {
     blend: [t("Blend"), "M3 7c9 0 9 10 18 10M3 17c9 0 9-10 18-10"],
     cut: [t("Drop"), "M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"],
@@ -86,13 +91,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
   const grooveHtml = Object.keys(sk.GROOVES).map((g) => `<button type="button" class="chip" data-groove="${esc(g)}" aria-pressed="false">${esc(g[0].toUpperCase() + g.slice(1))}</button>`).join("");
   host.innerHTML = `
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
-      <div class="st-acts"><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-pilot" aria-pressed="false">${icon("M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z")}<span>${esc(t("Mix by itself"))}</span></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div></header>
+      <div class="st-acts"><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
+      <div class="modes" role="radiogroup" aria-label="${esc(t("Who mixes?"))}">${Object.entries(MODE).map(([m, [label, d]]) => `<button type="button" role="radio" data-mode="${m}" aria-checked="false">${icon(d)}<span>${esc(label)}</span></button>`).join("")}</div></header>
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
         <ul class="fit3">${fitLine("notes", t("Notes"), "M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z")}${fitLine("beat", t("Beat"), "M4 9v6M8 6v12M12 9v6M16 6v12M20 9v6")}${fitLine("room", t("Room"), "M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z")}</ul></section>
       <div class="fade"><input type="range" id="st-fade" min="0" max="1" step="0.005" value="0" aria-label="${esc(t("Slide from the left record to the right one"))}"><div class="fade-stops"><button type="button" data-x="0">${esc(t("Left"))}</button><button type="button" data-x="0.5">${esc(t("Both"))}</button><button type="button" data-x="1">${esc(t("Right"))}</button></div></div>
-      <section class="ways" aria-labelledby="ways-title"><h3 id="ways-title"></h3><div class="ways-row">${wayHtml}</div></section>
+      <section class="ways" aria-labelledby="ways-title"><h3 id="ways-title"></h3><div class="ways-row">${wayHtml}</div><p class="way-why" hidden></p></section>
       <section class="drum" aria-label="${esc(t("Drums under it"))}"><button type="button" class="drum-disc" id="drum-on" aria-pressed="false" aria-label="${esc(t("Drums on or off"))}"><svg viewBox="0 0 100 100" aria-hidden="true">${Array.from({ length: sk.STEPS }, (_, s) => { const a = (2 * Math.PI * s) / sk.STEPS - Math.PI / 2; return `<circle cx="${(50 + 41 * Math.cos(a)).toFixed(1)}" cy="${(50 + 41 * Math.sin(a)).toFixed(1)}" r="2.6"/>`; }).join("")}</svg>${icon("M5 9.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 9.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6")}</button><div class="drum-what"><b></b><button type="button" class="drum-kinds" aria-expanded="false" aria-controls="drum-list">${esc(t("Other drums"))}</button></div><p class="drum-why"></p><div class="drum-dials" role="group" aria-label="${esc(t("How the drums sound"))}">${Object.entries(DRUM).map(([k, [label, d]]) => KlangyDial.html({ of: `data-drum="${k}"`, face: icon(d), label: esc(label) })).join("")}</div><div class="mf-chips" id="drum-list" hidden>${grooveHtml}</div></section>
       <section class="wires" aria-label="${esc(t("A controller"))}"><button type="button" class="btn small" id="st-midi">${esc(t("Connect a controller"))}</button><button type="button" class="btn small" id="st-learn" aria-pressed="false" hidden>${esc(t("Teach it"))}</button><p id="st-wire" aria-live="polite"></p></section>
       <button type="button" class="btn small quiet st-all-below">${esc(t("More controls"))}</button>
@@ -107,7 +113,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
 
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) } });
+  const card = KlangyDjCard({ C, clock, cut: (x) => cut(x) });
+  /** What the DJ proposes for side `i`: nothing where a record lies already, or nobody wants proposals. */
+  const proposed = (i) => { const p = B.dj.plan(); return p && p.to === i && !B.side(i).track && !B.side(i).next ? p : null; };
+  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) }, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; } });
   const arriving = [null, null];
   /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
   const has = (i) => !!(B.side(i).track || B.side(i).next) && !choosing[i];
@@ -656,7 +665,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     turn: (b, v) => { if (B.beat()) DRUM[b.dataset.drum][3](B.beat(), v); later(); },
     tap: (b) => { const beat = B.beat(), [, , get, set, press] = DRUM[b.dataset.drum]; if (beat) set(beat, press(get(beat))); later(); },
   });
-  on($("#st-pilot"), "click", () => { B.engine().catch(() => {}); B.setPilot(!B.pilot()); });
+  on($(".modes", host), "click", (e) => { const b = e.target.closest("[data-mode]"); if (!b) return; B.engine().catch(() => {}); B.dj.setMode(b.dataset.mode); });
+  on(host, "click", (e) => { const what = e.target.closest("[data-dj]")?.dataset.dj; if (what) what === "yes" ? B.dj.take() : B.dj.instead(what === "else" ? null : what); });
   on($("#st-tape"), "click", () => B.record(!B.recording()));
   [$("#st-all"), $(".st-all-below", host)].forEach((b, _, both) => on(b, "click", () => { const all = host.classList.toggle("all"); both.forEach((x) => x.setAttribute("aria-pressed", String(all))); later(); }));
 
@@ -687,7 +697,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
     if (going && B.fitting() && B.fit()?.now.comes === "after") return t("{title} takes over: both at once would be noise.", { title: cut(B.side(going.to).track?.title || "") });
     if (going) return t("Going over to {title}.", { title: cut(B.side(going.to).track?.title || "") });
-    if (B.pilot()) return t("Klangy is mixing. Touch anything and it is yours again.");
+    if (B.pilot()) { const p = B.dj.plan(); return p && p.left < 90 ? t("{title} comes {when}.", { title: card.title(p), when: card.when(p) }) : t("Klangy is mixing. Touch anything and it is yours again."); }
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
     const free = other(at), x = B.side(at).track;
     if (!B.side(free).track) return B.gone().length ? t("{title} has the floor. What comes next?", { title: cut(x.title) }) : free ? t("Now tap something on the right, and hear both.") : t("Now tap something on the left, and hear both.");
@@ -783,9 +793,10 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
       const { way } = b.dataset;
       b.disabled = way === "rise" ? at < 0 || (!!going && going.style !== "join") : !ready || !!going;
       if (way === "rise") b.dataset.over = ready ? "1" : "0";
-      b.classList.toggle("now", way === "rise" && building ? true : !!going && (going.style === way || (way === "blend" && /^(bass|fade)$/.test(going.style))));
+      b.classList.toggle("now", way === "rise" && building ? true : !!going && way === buttonOf(going.style));
     });
     $(".ways", host).dataset.to = String(to);
+    paintDj();
     const b = B.beat(), live = !!b?.playing();
     $("#drum-on").setAttribute("aria-pressed", String(live)); host.classList.toggle("drums", live);
     $(".drum-what b", host).textContent = live && b.groove() ? `${b.groove()[0].toUpperCase()}${b.groove().slice(1)} · ${Math.round(b.bpm())}` : t("Drums under it");
@@ -796,13 +807,23 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     const three = b?.metre() === 3, many = three ? 24 : sk.STEPS, own = b?.groove() ? sk.GROOVES[b.groove()] : null, g = own && three ? sk.inThree(own) : own;
     if (stepsNow !== many) { stepsNow = many; steps.forEach((c, s) => { const a = (2 * Math.PI * s) / many - Math.PI / 2; c.setAttribute("cx", (50 + 41 * Math.cos(a)).toFixed(1)); c.setAttribute("cy", (50 + 41 * Math.sin(a)).toFixed(1)); c.style.display = s < many ? "" : "none"; }); }
     steps.forEach((c, s) => c.classList.toggle("hit", !!g && live && (sk.grooveHit(g, "kick", s) > 0.5 || sk.grooveHit(g, "snare", s) > 0.5 || sk.grooveHit(g, "clap", s) > 0.5)));
-    $("#st-pilot").setAttribute("aria-pressed", String(B.pilot())); $("#st-tape").setAttribute("aria-pressed", String(!!B.recording())); $("#st-tape > span").textContent = B.recording() ? t("Stop and keep it") : t("Record");
+    $$("[data-mode]", host).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === B.dj.mode()))); $("#st-tape").setAttribute("aria-pressed", String(!!B.recording())); $("#st-tape > span").textContent = B.recording() ? t("Stop and keep it") : t("Record");
     if (document.activeElement !== fade || going) fade.value = String(B.fader());
     host.dataset.air = String(at);
     host.dataset.both = B.side(0).track && B.side(1).track ? "1" : "0"; host.dataset.any = [0, 1].some((i) => B.side(i).track || B.side(i).next) ? "1" : "0"; // one on its way has its place already
     [0, 1].forEach((i) => host.style.setProperty(i ? "--r" : "--l", B.side(i).track ? C.colour(C.feels(B.side(i).track)[0]) : "rgba(255, 255, 255, 0.22)"));
     frame();
     document.dispatchEvent(new CustomEvent("klangy:decks"));
+  }
+  /** Which of the buttons a way over belongs to. */
+  const buttonOf = (style) => (/^(bass|fade)$/.test(style) ? "blend" : style);
+  /** Once the next record lies there: how the DJ goes over, or would, and why. And how long it is until then. */
+  function paintDj() {
+    const p = B.dj.plan(), ready = p && B.side(p.to).track && !B.state(p.to).playing, line = $(".way-why", host), text = ready ? card.how(p) : "";
+    line.hidden = !ready; if (line.textContent !== text) line.textContent = text;
+    $$("[data-way]", host).forEach((b) => b.classList.toggle("tip", !!ready && b.dataset.way === buttonOf(p.way.style)));
+    lists();
+    const when = $(".dj-when", host); if (p && when) when.textContent = card.when(p);
   }
   /** What the drums do just now and why, in a line that counts down until all of them are there. */
   function paintWhy() {
@@ -864,13 +885,14 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
       if (step !== litStep) { steps[litStep]?.classList.remove("now"); steps[step]?.classList.add("now"); litStep = step; }
       if (step >= 0) moving = true;
       if (often && step >= 0) paintWhy();
+      if (often) paintDj();
       if (moving) frame();
     });
   }
   /** The lists change when a record changes or the sound begins, not with every turn of it. */
   let shownFor = "";
   function lists() {
-    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}`).join("|");
+    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}/${card.key(proposed(i))}`).join("|");
     if (now === shownFor || !seen()) return;
     shownFor = now;
     [0, 1].forEach((i) => { if (!parts[i].pick.hidden) pick.paint(i); });
