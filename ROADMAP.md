@@ -11,6 +11,7 @@ described as built unless it is.
 - [x] tlonix.com's music page leads here and brings a listener's playlists along {#from-tlonix}
 - [x] The player, the decks and the studio, in five languages {#player}
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
+- [x] Your own music is kept on your device, listened to there, and offered in the mix {#your-music}
 - [x] Signing in from the player {#account-door}
 - [x] Listening on a record you can touch, where every piece is a light {#listen-is-new}
 - [x] Playlists on every device, for people who sign in {#playlists-everywhere}

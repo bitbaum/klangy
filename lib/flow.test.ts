@@ -18,6 +18,8 @@ type User = {
   sound(ctx: unknown, from: number, to: number): Promise<Float32Array[]>;
   close(): void;
 };
+/** What the player knows of somebody's own files (player/js/own.js). */
+type Own = { about(id: string): Promise<unknown>; file(id: string): Blob | undefined };
 type Flow = {
   mapOf(id: string): Promise<Mp3Map | null>;
   open(id: string, map: Mp3Map): User;
@@ -69,7 +71,12 @@ type Line = {
   thrifty?: boolean;
 };
 /** The player's own file, on that line. `asked` is every request for a recording. */
-function start(files: Record<string, Uint8Array>, line: Line = {}, maps = files) {
+function start(
+  files: Record<string, Uint8Array>,
+  line: Line = {},
+  maps = files,
+  mine: Record<string, Blob> = {},
+) {
   const { speed = 400_000, wait = 80, breaks = Infinity, whole = false } = line;
   const asked: { id: string; from: number; to: number }[] = [];
   let free = 0;
@@ -124,13 +131,16 @@ function start(files: Record<string, Uint8Array>, line: Line = {}, maps = files)
         ok(new Response(body, range && !whole ? { status: 206, headers: said } : { headers }));
       }, wait);
     });
-  const window: { KlangyFlow?: (o: { signal: AbortSignal; sk: typeof soundkit }) => Flow } = {};
+  const window: {
+    KlangyFlow?: (o: { signal: AbortSignal; sk: typeof soundkit; own: Own }) => Flow;
+  } = {};
   const page = { baseURI: "https://klangy.example/" };
   const navigator = { onLine: true, connection: { saveData: !!line.thrifty } };
   const code = new Function("window", "document", "navigator", "fetch", file("js/flow.js"));
   code(window, page, navigator, fetch);
   const leave = new AbortController();
-  const flow = window.KlangyFlow?.({ signal: leave.signal, sk: soundkit }) as Flow;
+  const own: Own = { about: async () => null, file: (id) => mine[id] };
+  const flow = window.KlangyFlow?.({ signal: leave.signal, sk: soundkit, own }) as Flow;
   return { flow, asked, leave: () => leave.abort() };
 }
 
@@ -170,6 +180,18 @@ describe("a recording on its way", () => {
     expect(asked.length).toBeLessThan(5);
     expect(asked.reduce((n, a) => n + a.to - a.from, 0)).toBeLessThan(1.2 * song.length + 2e5);
     expect(same((await u.sound(ears(), 180 * RATE, 200 * RATE))[0], 180 * RATE)).toBe(true);
+  });
+
+  it("is read from this device where it is somebody's own, and asked of nobody", async () => {
+    const id = "own:1";
+    const { flow, asked } = start({}, {}, {}, { [id]: new Blob([song.slice()]) });
+    const u = flow.open(id, mapOf(song));
+    u.want([[0, song.length]], 0);
+    vi.useRealTimers(); // a file is read by the machine itself, which no pretend clock moves on
+    await vi.waitFor(() => expect(u.has([0, song.length])).toBe(true), 5000);
+    expect(same((await u.sound(ears(), 100 * RATE, 103 * RATE))[0], 100 * RATE)).toBe(true);
+    expect(new Uint8Array(await flow.whole(id))).toEqual(song);
+    expect(asked).toEqual([]);
   });
 
   it("lets one that is wanted sooner go first, and asks for nothing twice", async () => {

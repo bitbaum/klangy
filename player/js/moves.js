@@ -43,7 +43,7 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     if (!was.length && plays(0) && plays(1)) B.glide(0.5);
     muted.fill(null); lent = false;
   }
-  let lent = false; // the drums under them began for "only the drums"
+  let lent = false; // the drums under them began for that wish alone
   /** As it was before "only the drums": whatever fell silent for them is heard again, and drums that began for it go. Gives how that is taken back, or null. */
   function whole() {
     const was = [0, 1].filter((k) => muted[k] !== null && !B.level(k)); if (!was.length) return null;

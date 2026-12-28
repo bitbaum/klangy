@@ -4,7 +4,7 @@
 .ma { transition: background-color 0.7s var(--ease); }
 .ma[data-now="decks"] .ma-bar { display: none; }
 .cover { flex: none; display: block; width: 2.75rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 26%, var(--c1), var(--c2) 80%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
-.cover svg { display: block; width: 100%; height: 100%; }
+.cover :is(svg, img) { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .cover path { fill: rgba(255, 255, 255, 0.72); }
 
 .stage-view { height: 100%; }
@@ -232,6 +232,13 @@
 .pk-foot { padding: 0.5rem 0 0.2rem; }
 .pk-none, .pk-note { margin: 0.6rem 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .pk-note { font-size: var(--step--2); }
+/* what adds somebody's own music (js/own.js) */
+.own-add { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.own-in { cursor: pointer; }
+.own-in:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.own-places { margin: 0.5rem 0 0; padding: 0; list-style: none; color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.5; }
+.own-places li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; padding-bottom: 0.35rem; }
+.own-places a { padding-block: 0.55rem 0.2rem; color: var(--color-text); }
 .pk-file { position: relative; margin-top: 0.6rem; cursor: pointer; }
 .pk-file:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .pk-more { display: block; height: 2rem; }

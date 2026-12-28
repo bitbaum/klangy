@@ -282,10 +282,11 @@ window.KlangyOwn = function own({ sk, cat, scale }) {
   // a phone has no folders to choose from
   const folders = "webkitdirectory" in HTMLInputElement.prototype && matchMedia("(hover: hover)").matches;
   /** What adds music. `more`: other kinds of files that place takes. */
-  const addHtml = (more = "") => `<div class="own-add"><label class="btn small own-in">${esc(t("Add music"))}<input type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.wav${more}" multiple class="sr" data-own></label>${folders ? `<label class="btn small own-in">${esc(t("Add a folder"))}<input type="file" webkitdirectory class="sr" data-own></label>` : ""}</div>`;
+  const picks = (label, how) => `<label class="btn small own-in">${esc(label)}<input type="file" ${how} class="sr" data-own></label>`;
+  const addHtml = (more = "") => `<div class="own-add">${picks(t("Add music"), `accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.wav${more}" multiple`)}${folders ? picks(t("Add a folder"), "webkitdirectory") : ""}</div>`;
   const PLACES = [["https://bandcamp.com/", "Bandcamp", t("You buy it from the people who made it, and the files are yours.")], ["https://freemusicarchive.org/", "Free Music Archive", t("Free to download, and each piece says what may be done with it.")],
     ["https://dig.ccmixter.org/", "ccMixter", t("Free music made for mixing, and voices without music.")], ["https://archive.org/details/netlabels", "Internet Archive", t("Free records from small electronic labels.")]];
-  const whereHtml = () => `<p class="pk-note">${esc(t("Music you bought as files, downloaded or copied from a CD. What Spotify or Apple Music streams is locked and plays only there."))}</p><ul class="own-places">${PLACES.map(([href, name, what]) => `<li><a href="${href}" target="_blank" rel="noopener">${esc(name)}</a> ${esc(what)}</li>`).join("")}</ul>`;
+  const whereHtml = () => `<p class="pk-note">${esc(t("Music you bought as files, downloaded or copied from a CD. What Spotify or Apple Music streams is locked and plays only there."))}</p><ul class="own-places">${PLACES.map(([href, name, what]) => `<li><a href="${href}" target="_blank" rel="noopener">${esc(name)}</a> <span>${esc(what)}</span></li>`).join("")}</ul>`;
 
   const ready = new Promise((ok) => setTimeout(() => load().then(ok, ok), 0));
   return {

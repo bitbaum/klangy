@@ -209,9 +209,11 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
     if (o.play !== false && !was) await st.play(other ? from : undefined);
     keep(); listenIn().catch(fail); tell("project");
   }
+  /** Sound is asked for while a press still counts as one: a browser gives it only then. */
+  const wake = async () => { outLoud(); await st.context().resume?.(); };
   async function made(words, fn, o) {
     const me = ++turn;
-    outLoud(); st.context().resume?.(); // while the press still counts as one: a browser gives sound only then
+    void wake();
     say(words); tasks++; working(0.08);
     try {
       const p = await fn();
@@ -658,6 +660,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   st.subscribe(() => { const m = st.state().making; if (m && !rendering) work = 0.2 + (0.8 * m.done) / (m.of || 1); else if (!m && !tasks) work = null; tell("state"); });
   signal.addEventListener("abort", () => { mic?.stop(); clearTimeout(saveTimer); keep(); st.close(); worker?.terminate(); });
   return {
+    wake,
     st, STYLE, PART, PLAY, DRUM, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
     now, commit, undo, redo, can, said: () => said, say, work: () => work, busy: () => work != null, fail, mine,
     remix, invent, write, surprise, restyle, another, retake, easyFor, sentence, opened, heard, source, titleOf, madeFrom, allIn, peaks,

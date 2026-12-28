@@ -9,6 +9,14 @@
 .lib-search input::placeholder { color: var(--color-text-muted); opacity: 1; }
 
 .lib-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.25rem; }
+/* somebody's own music: how it comes here, and what is happening to it */
+.lib-own { margin-top: 1.25rem; padding: 1.1rem 1.25rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-card, 1rem); }
+.lib-own h3 { margin: 1.25rem 0 0; font: italic 400 var(--step-1)/1.2 var(--font-serif); }
+.lib-own .pk-note { font-size: var(--step--1); line-height: 1.55; max-width: 46rem; }
+.lib-own > .pk-note:first-of-type:last-child { margin-bottom: 0; }
+.lib.empty :is(.lib-line, .lib-cols, .lib-list) { display: none; }
+/* files held over the page */
+.ma.own-over::after { content: ""; position: fixed; inset: 0.5rem; z-index: 60; border: 2px dashed var(--color-accent); border-radius: 1.25rem; pointer-events: none; }
 details.lib-f { position: relative; }
 .lib-f > summary, button.lib-f { display: inline-flex; align-items: center; gap: 0.35rem; max-width: 15rem; min-height: 2.5rem; padding: 0 0.7rem 0 0.95rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); cursor: pointer; list-style: none; -webkit-user-select: none; user-select: none; }
 button.lib-f { padding-inline: 0.95rem; }

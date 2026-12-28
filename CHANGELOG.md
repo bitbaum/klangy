@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Your own music stays.** Add files or a whole folder under "Your music" in All music, in
+  Mix, in Make, or by dropping them on the page. They stay on this device and are sent
+  nowhere. Klangy listens to each one: beat, notes, how loud it is where. From then on it
+  offers them in the mix, plans them into a set, and makes new versions of
+  them. {#your-music-stays}
 - **What Klangy is, on a page of its own.** "What is Klangy?" shows Listen, Mix and Make,
   who mixes, and answers the first questions. {#what-is-klangy}
 - **How it works.** Nine short articles: what is measured in a recording, when two pieces

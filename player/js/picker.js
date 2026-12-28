@@ -116,7 +116,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
     const tab = extra(i).find(([id]) => id === l.tab);
     if (tab) return tab[2]();
     if (l.tab === "mine") {
-      const loved = (P.queue().liked || []).map((id) => byId.get(id)).filter(Boolean), kept = playlists(), mine = own.tracks().map(withPartner(i));
+      const loved = (P.queue().liked || []).map((id) => byId.get(id)).filter(Boolean), kept = playlists(), mine = own.tracks().filter((x) => x.id !== beside(i)?.id).map(withPartner(i));
       // what fits best stands first, once there is something it could fit
       if (beside(i)?.sound?.notes) mine.sort((p, q) => (q.p?.suits ?? 0) - (p.p?.suits ?? 0));
       return own.addHtml(more?.files) + `<p class="pk-note" data-own-says aria-live="polite">${esc(own.says() || t("It stays on this device and is sent nowhere. Klangy listens to it here, so it can say what fits."))}</p>`
@@ -201,7 +201,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
   /** Files are taken in: a single one goes onto the record at once, and of many one is chosen. */
   async function addFiles(i, given) {
     if (given.length === 1 && more?.file && /\.json$/i.test(given[0].name)) return more.file(given[0]);
-    B.engine?.().catch(() => {}); // a browser gives sound only in the press itself
+    B.engine().catch(() => {}); // a browser gives sound only in the press itself
     const added = await own.add(given);
     if (given.length === 1 && added.length === 1) return choose(i, added[0]);
     Object.assign(look[i], { tab: "mine", words: "", found: null }); paint(i);
