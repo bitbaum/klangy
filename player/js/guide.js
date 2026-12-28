@@ -31,7 +31,7 @@ onPage((signal) => {
     ["made-anew", ".pk-as", t("The same piece in another style, on a second record. Both are made of the same notes, so they go together.")],
     ["what-goes-with-it", ".pick", t("What goes with the other record, and why. Tap a piece and you hear both.")],
     ["notes", '[data-f="notes"]', t("When the notes of two pieces lie right beside each other they rub. Moving one of them a few notes up or down makes nearly any two agree.")],
-    ["beat", '[data-f="beat"]', t("Two beats have to walk in step, so one runs a little faster or slower. A piece without a beat has nothing to fall out of step: it floats.")],
+    ["beat", '[data-f="beat"]', t("Two beats have to walk in step, so one runs a little faster or slower, and somebody who plays is drawn along, beat by beat. Soft music floats. What can do neither comes afterwards.")],
     ["room-for-both", '[data-f="room"]', t("Two basses sound like mud, two voices like noise. So one of them makes room while both are heard.")],
     ["make-them-fit", ".sw", t("On: Klangy moves the notes, the speed and the bass so that the two fit. Off: both as they were recorded. Switch it to hear the difference.")],
     ["slider", ".fade", t("Left you hear the left record, right the right one, in the middle both. Sliding it is mixing.")],

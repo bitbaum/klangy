@@ -57,6 +57,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
         <p class="whl-tip" id="mk-tip" hidden></p></div>
       <form class="sd-say" id="mk-ask"><input type="text" id="mk-say" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(t("Say what it should be, or what should change"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button></form>
       <div class="mf-chips mk-mean" id="mk-mean" hidden></div>
+      <div class="mf-chips mk-mean mk-ideas" id="mk-ideas" role="group" aria-label="${esc(t("Things you can say"))}"></div>
       <div class="mk-along" id="mk-along"><div class="keys notes" role="group" aria-label="${esc(t("Notes"))}"></div><div class="keys drums" role="group" aria-label="${esc(t("Drums"))}"></div>
         <div class="keys-more"><button type="button" class="btn small" id="mk-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record what I play"))}</span></button><button type="button" class="btn small quiet" id="mk-sing" aria-pressed="false">${esc(t("Record my voice"))}</button><button type="button" class="btn small quiet" id="mk-midi">${esc(t("Plug in a keyboard"))}</button></div></div>
     </section>
@@ -202,7 +203,18 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
   function suggest(list, style) {
     el("mean").hidden = !list.length;
     el("mean").innerHTML = list.length ? `<span class="mf-label">${esc(t("Or did you mean"))}</span>${list.slice(0, 3).map((x) => `<button type="button" class="chip" data-mean="${esc(x.id)}" data-as="${esc(style || "")}">${esc(cut(x.title, 30))}</button>`).join("")}` : "";
+    ideas();
   }
+  // what one can say is there to be pressed: whole wishes first, and beside a record what could become of it
+  const WISHES = [t("Für Elise like Burial"), t("Clair de Lune like Boards of Canada, distorted"), t("The Swan as jungle")];
+  const BECOMES = [["night garage", t("like Burial")], ["jungle", t("as jungle")], [sk.STYLE_NAMES.find((s) => /strings/.test(s)), t("for strings")], ["faded tape", t("like Boards of Canada")]];
+  function ideas() {
+    const p = S.now(), say = p ? BECOMES.filter(([s]) => s !== p.style).slice(0, 3).map(([, words]) => words) : WISHES, key = `${el("mean").hidden}/${say}`;
+    if (el("ideas").dataset.is === key) return;
+    el("ideas").dataset.is = key; el("ideas").hidden = !el("mean").hidden;
+    el("ideas").innerHTML = say.map((words) => `<button type="button" class="chip">${esc(words)}</button>`).join("");
+  }
+  on(el("ideas"), "click", (e) => { const b = e.target.closest("button"); if (!b || S.busy()) return; box.value = b.textContent; el("ask").requestSubmit(); });
   on(el("mean"), "click", (e) => { const b = e.target.closest("[data-mean]"); if (!b) return; el("mean").hidden = true; S.remix([b.dataset.mean], b.dataset.as || S.now()?.style || plan.style, S.anySeed(), fresh); });
 
   // ---- the right: its parts. A row is one thing to touch: a tap takes the part out or brings it back, a drag is how loud,
@@ -385,6 +397,7 @@ window.KlangyMake = function make({ signal, sk, cat, rec, P, S, ends, word, cloc
     el("tape").disabled = el("sing").disabled = !p;
     el("was").setAttribute("aria-pressed", String(!!p?.from && P.playing() && P.track().id === p.from));
     wheelEl.style.setProperty("--work", String(S.work() ?? 0)); box.placeholder = p ? t("slower, for strings, drums like jungle…") : t("Für Elise like Satie, something dark…");
+    ideas();
     const line = advice(); if (coach.textContent !== line) coach.textContent = line;
   }
   let painted = false;

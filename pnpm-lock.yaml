@@ -22,17 +22,17 @@ importers:
         specifier: ^1.7.31
         version: 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.6))(jose@6.2.12)(kysely@0.29.6)(nanostores@1.5.5))(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15))))(better-call@1.4.6(zod@4.6.6))(nanostores@1.5.5)
       '@bitbaum/accountkit':
-        specifier: ^0.41.1
-        version: 0.41.1(18e157d83f71a362509daefeccfc6aca)
+        specifier: ^0.45.0
+        version: 0.45.0(18e157d83f71a362509daefeccfc6aca)
       '@bitbaum/ai-kit':
-        specifier: ^1.43.0
-        version: 1.43.0(react@19.3.0)
+        specifier: ^1.44.1
+        version: 1.44.1(react@19.3.0)
       '@bitbaum/bip-kit':
-        specifier: ^0.15.0
-        version: 0.15.0(react@19.3.0)
+        specifier: ^0.17.0
+        version: 0.17.0(react@19.3.0)
       '@bitbaum/chatkit':
-        specifier: ^0.61.0
-        version: 0.61.0(react@19.3.0)
+        specifier: ^0.67.1
+        version: 0.67.1(react@19.3.0)
       '@bitbaum/design-tokens':
         specifier: ^1.9.2
         version: 1.9.2
@@ -43,11 +43,11 @@ importers:
         specifier: ^0.4.1
         version: 0.4.1
       '@bitbaum/sitekit':
-        specifier: ^0.13.6
-        version: 0.13.6(react@19.3.0)
+        specifier: ^0.14.0
+        version: 0.14.0(react@19.3.0)
       '@bitbaum/soundkit':
-        specifier: file:vendor/bitbaum-soundkit-0.26.0.tgz
-        version: file:vendor/bitbaum-soundkit-0.26.0.tgz(react@19.3.0)
+        specifier: file:vendor/bitbaum-soundkit-0.27.0.tgz
+        version: file:vendor/bitbaum-soundkit-0.27.0.tgz(react@19.3.0)
       better-auth:
         specifier: ^1.7.16
         version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)))
@@ -275,8 +275,8 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@bitbaum/accountkit@0.41.1':
-    resolution: {integrity: sha512-OkOusTqZPl9VNhr5RoDiOmUclmXQ9sHhXXmOc0+91sNLYN4iMA43II/b6ChYJcEflONQSCxc5b2ot8zTF106fw==}
+  '@bitbaum/accountkit@0.45.0':
+    resolution: {integrity: sha512-JFWP6IY9SQK/YR2w6N2hW6/8D9iubPmiERyemXZSRtThnFmzhvriYaFhDh05UgUw2TrDh6wmsL5higOgtiQOtg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -298,8 +298,8 @@ packages:
       next:
         optional: true
 
-  '@bitbaum/ai-kit@1.43.0':
-    resolution: {integrity: sha512-qmMttuLNtR0Sd8cvokTYL21PyZQN5RIMcWZhMbzOR35GUDXF+tc6Nxr+39u0IJFJ5qJad4hFBBhVdCg54epA9w==}
+  '@bitbaum/ai-kit@1.44.1':
+    resolution: {integrity: sha512-BXUsQS2tzWcGJGzPHDgjM2DHgSfzqZTQ3gO75rC+sVL03yj4k5HcngmDDJz8R+zzrC0cjfURR0U+U/HXsOEggg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -308,9 +308,10 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/bip-kit@0.15.0':
-    resolution: {integrity: sha512-WeKbNDFEigj2wfQx5y842/+bAfbxuSDWxUoBXYtdcjnx8v6+IbC2OOitz2fL156r4wPyJHxFsZJCXuJRAQ7pxg==}
+  '@bitbaum/bip-kit@0.17.0':
+    resolution: {integrity: sha512-Aa2yw3CoDNT5VhC8Gqcbf6SZJ+t0VAanq6gtZGlg+et9luaDcLN2rjfJLv8ZhazTD6X7I+LRMYXZ3dwpdSfbXA==}
     engines: {node: '>=20'}
+    hasBin: true
     peerDependencies:
       katex: '>=0.16'
       mermaid: '>=10'
@@ -324,8 +325,8 @@ packages:
       shiki:
         optional: true
 
-  '@bitbaum/chatkit@0.61.0':
-    resolution: {integrity: sha512-hHBq2KFHlGv9onUJkGudiMhp2v+rfi0flQLNVJRZpLvzFVbXnqu5/91vFP0Pqrepxf/PzNIQDqUjRjOC/2vVMw==}
+  '@bitbaum/chatkit@0.67.1':
+    resolution: {integrity: sha512-QRvzz1JNPDpWAaWPIyvzwJF4DU25bjB5+GLyY4KEVE9paVVpTDMlItSa6varBplqNjwC17oRpojax5bHCUdtMg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -367,15 +368,15 @@ packages:
       react:
         optional: true
 
-  '@bitbaum/sitekit@0.13.6':
-    resolution: {integrity: sha512-hBli8MV7wRUI48VoTE4nnhFhLEvP23ibIdyY1t/IVwYnKUUMJf8CCasy4THDt1D8HJvZzpZZHT634vpTy22xug==}
+  '@bitbaum/sitekit@0.14.0':
+    resolution: {integrity: sha512-b5uLnkPrO3NtbeQALo170dYHisHHixfx8w09p9RbBa/2KfwdX/2GwEzvJ37N4PJyQe0JUZvEFoPgUN0Uq8dJPQ==}
     engines: {node: '>=20'}
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.26.0.tgz':
-    resolution: {integrity: sha512-6+MOalnhVodubuUMfrf5yh3vjHSvEhdLpD8c9y+xEAU9STCq+Ux2qjn3QVMQMDDmYle5t3UzHsu8iQYE46/P6w==, tarball: file:vendor/bitbaum-soundkit-0.26.0.tgz}
-    version: 0.26.0
+  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.27.0.tgz':
+    resolution: {integrity: sha512-YgcXxLmX4Ddxuqw0ZbksfWi+i3bOtcef5Xt/XH6h2umDrvEOAq/icyDgAIYIMs0yIFREmXBFL6r9PJvUb6jwuQ==, tarball: file:vendor/bitbaum-soundkit-0.27.0.tgz}
+    version: 0.27.0
     engines: {node: '>=20'}
 
   '@bitbaum/threadkit@0.1.3':
@@ -3980,7 +3981,7 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@bitbaum/accountkit@0.41.1(18e157d83f71a362509daefeccfc6aca)':
+  '@bitbaum/accountkit@0.45.0(18e157d83f71a362509daefeccfc6aca)':
     dependencies:
       '@noble/curves': 2.4.0
       '@scure/base': 2.4.0
@@ -3995,7 +3996,7 @@ snapshots:
       drizzle-orm: 0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1)
       next: 16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
 
-  '@bitbaum/ai-kit@1.43.0(react@19.3.0)':
+  '@bitbaum/ai-kit@1.44.1(react@19.3.0)':
     dependencies:
       '@mozilla/readability': 0.6.0
       ai-forms: 0.1.3(react@19.3.0)
@@ -4005,11 +4006,11 @@ snapshots:
     transitivePeerDependencies:
       - canvas
 
-  '@bitbaum/bip-kit@0.15.0(react@19.3.0)':
+  '@bitbaum/bip-kit@0.17.0(react@19.3.0)':
     dependencies:
       react: 19.3.0
 
-  '@bitbaum/chatkit@0.61.0(react@19.3.0)':
+  '@bitbaum/chatkit@0.67.1(react@19.3.0)':
     dependencies:
       '@bitbaum/threadkit': 0.1.3
       pdfjs-dist: 6.4.299
@@ -4034,12 +4035,12 @@ snapshots:
     optionalDependencies:
       react: 19.3.0
 
-  '@bitbaum/sitekit@0.13.6(react@19.3.0)':
+  '@bitbaum/sitekit@0.14.0(react@19.3.0)':
     dependencies:
       react: 19.3.0
       zod: 4.6.7
 
-  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.26.0.tgz(react@19.3.0)':
+  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.27.0.tgz(react@19.3.0)':
     dependencies:
       '@bitbaum/listkit': 0.2.3
       '@bitbaum/searchkit': 0.2.5(react@19.3.0)

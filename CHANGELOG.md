@@ -4,8 +4,33 @@ What changed for the people who use Klangy, newest first.
 
 ## 2026-12-28
 
+### Added
+
+- **Things you can say, to press.** Under the box in Make there are wishes ready:
+  "Für Elise like Burial", "Clair de Lune like Boards of Canada, distorted", "The
+  Swan as jungle". Beside a piece of yours: "like Burial", "for strings". {#to-press}
+
+### Changed
+
+- **Two records no longer get in each other's way.** Klangy decides what of the new
+  one is heard: all of it, only its drums, or all of it quietly underneath. Two that
+  would be noise together come one after the other, and it says so. {#one-in-front}
+- **A pianist and a beat keep time.** Somebody who plays by hand is drawn along the
+  beat, stroke by stroke, whether it comes from a record or from Klangy's drums.
+  Waltzes and nocturnes get a beat in three. {#drawn-along}
+- **The suggestions are more different from each other**, with new kinds: "Lies
+  quietly under it" and "Comes well after it". {#kinds-of-fit}
+- **The drums are as loud as the music, not louder**, and stay behind somebody who
+  plays alone. {#drums-behind}
+
 ### Fixed
 
+- **"Dubstep version of Für Elise à la Burial"** forgot Burial. Now it sounds like
+  Burial, with the drums of dubstep. {#a-la-burial}
+- **Klangy counts Bach right.** In a dozen pieces where one note is as long as the
+  next it took the wrong ones for the beat. {#counts-right}
+- **What happens to your words** is told exactly: a sentence Klangy cannot read by
+  itself goes to a language model that another company runs. {#your-words}
 - **A record sounds like its recording.** In Mix every record went through a device
   that can change its speed and its pitch, and it blurred the music even when nothing
   was changed. What you have not touched is now played exactly as it was recorded.

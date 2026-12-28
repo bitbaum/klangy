@@ -5,7 +5,8 @@
 //   AUDIO=<folder> … analyse.mjs --tunes [ids]           reads only the tunes again, all or some
 //   AUDIO=<folder> … analyse.mjs --drums [ids]           measures only again how much of them is drums, all or some
 //   AUDIO=<folder> … analyse.mjs --files [ids]           reads only the files again: where in them which second is
-//   node player/tools/music/analyse.mjs --keys           decides only the keys again, from what is kept: no recordings needed
+//   AUDIO=<folder> … analyse.mjs --beats [ids]           hears only the beats and the harmony again, all or some
+//   node player/tools/music/analyse.mjs --keys           decides only the keys and the metre again, from what is kept: no recordings needed
 // The recordings are not in this repository (lib/player.ts says where they are served from). WORKERS=2 leaves the
 // computer to whoever is using it. Only pieces that are in data/music.json are measured.
 // Per piece: motion (0-1, how much happens), bright (0-1, dull to brilliant), range (0-1, even to wide), timbre (twelve
@@ -14,7 +15,7 @@
 // (its outline, 96 letters, a = silent, z = loudest), notesIn and notesOut (its first and last 20 seconds as twelve notes,
 // 0-99), enters and leaves (how loud it begins and ends against its usual level, dB). And from hear(): steady (0-1; from
 // 0.6 on it runs on a machine's grid), bpm (only then, and exact), tempo (as somebody plays it, only where every beat is
-// surely known, so that it can be drawn along another one), hard (dB, how far its strokes rise: under 7 nothing in it can fall out of time), notes (all of it as twelve notes), tonal (0-1, how much
+// surely known, so that it can be drawn along another one), metre (3, only where a bar has three beats), hard (dB, how far its strokes rise: under 7 nothing in it can fall out of time), notes (all of it as twelve notes), tonal (0-1, how much
 // of it is notes and not drums), punch (0-1, how hard it strikes), low (0-1, how much bass). drums (0-1) is how much of it
 // drums are, which hasDrums() reads: whether they can be taken out of it.
 // "ear" is what a music model heard (tools/ear); it is kept from the file that is there.
@@ -39,10 +40,10 @@ const withTune = (id, h, x, rate) => ({ ...h, tune: tuneOf([x], rate, h, { solo:
 const HEARD = (id) => join(ROOT, "data/heard", `${id}.json`), keep = (id, all) => writeFileSync(HEARD(id), JSON.stringify(all) + "\n");
 const keepHeard = (id, h, file = null) => { const { mp3, rim } = file ?? JSON.parse(readFileSync(HEARD(id), "utf8")); keep(id, { ...packHeard(h), ...(mp3 && { mp3 }), rim }); };
 
-// beats to a bar, and the key, where the score is known; arrangements and performances at another pitch have no key here
-const SCORES = Object.fromEntries(`bach-goldberg-aria 3 G; satie-gymnopedie-1 3 D; satie-gymnopedie-3 3 Am; chopin-nocturne-op9-2 4 Eb; debussy-clair-de-lune 3 C#; bach-wtc-prelude-1 4 C;
+// beats to a bar as they are heard (the eighths of a nocturne in twelve go in threes), and the key, where the score is known; arrangements and performances at another pitch have no key here
+const SCORES = Object.fromEntries(`bach-goldberg-aria 3 G; satie-gymnopedie-1 3 D; satie-gymnopedie-3 3 Am; chopin-nocturne-op9-2 3 Eb; debussy-clair-de-lune 3 C#; bach-wtc-prelude-1 4 C;
 satie-gnossienne-1 4 Fm; satie-gnossienne-3 4 Am; satie-gnossienne-4 4 Dm; satie-gnossienne-5 4 G; chopin-nocturne-op37-1 4 Gm; debussy-arabesque-1 4 E; bach-goldberg-variation-13 3 G; bach-goldberg-variation-15 4 Gm;
-bach-goldberg-variation-21 4 Gm; bach-wtc-prelude-8 3 Ebm; chopin-nocturne-op72-1 4 Em; chopin-nocturne-op27-1 4 C#m; chopin-nocturne-c-sharp-minor 4 C#m; chopin-prelude-op28-15 4 C#; debussy-cathedrale-engloutie 3 C;
+bach-goldberg-variation-21 4 Gm; bach-wtc-prelude-8 3 Ebm; chopin-nocturne-op72-1 3 Em; chopin-nocturne-op27-1 3 C#m; chopin-nocturne-c-sharp-minor 4 C#m; chopin-prelude-op28-15 4 C#; debussy-cathedrale-engloutie 3 C;
 grieg-morning-mood 3 E; grieg-holberg-air 3 Gm; schubert-sonata-d664-andante 3 D; debussy-reflets-dans-l-eau 4 C#; ravel-oiseaux-tristes 4 Ebm; ravel-valses-nobles-assez-lent 3 -; ravel-le-gibet 4 Ebm; bach-cello-suite-1-prelude 4 G;
 haydn-lark-adagio 3 A; borodin-notturno 3 A; dvorak-song-to-the-moon 3 F#; handel-ombra-mai-fu 3 F; mendelssohn-scottish-adagio 4 A; dvorak-american-lento 3 Dm; bach-air-usaf 4 D; haydn-87-adagio 3 D; brahms-3-poco-allegretto 3 Cm;
 beethoven-pathetique-adagio 4 Ab; saint-saens-swan 3 G; tchaikovsky-andante-cantabile 4 Bb; marcello-shakuhachi-adagio 3 -;
@@ -133,6 +134,7 @@ function analyse(id) {
 /** The key of a piece by its name: the one of its score, or, where that is not known, the one that is clear to the ear. */
 const keyOfAll = (id, h) => (SCORES[id] && SCORES[id].key !== "-" ? writtenKey(`${NAME[h.key.root]} ${h.key.minor ? "minor" : "major"}`) : clearKey(h));
 
+const inThree = (h) => h.metre === 3 && (h.steady >= LOCKS || h.sure >= KNOWN) && { metre: 3 };
 // beats, harmony and phrases for the studio, and the two ends for what follows what
 function listen(id, low, x, rate, lev, usual) {
   const score = SCORES[id], known = {};
@@ -151,7 +153,7 @@ function listen(id, low, x, rate, lev, usual) {
   const notes = (a, z) => { const s = Array(12).fill(0); h.beats.forEach((b, i) => { if (b >= a && b <= z) h.chroma[i].forEach((v, k) => (s[k] += v * (0.3 + h.loud[i]))); }); const top = Math.max(...s) || 1; return s.map((v) => Math.round((99 * v) / top)); };
   const level = (l) => round(10 * Math.log10(mean(l.map((v) => 10 ** (v / 10)))) - usual, 1);
   return { key: keyOfAll(id, h), notesIn: notes(begin, begin + 20), notesOut: notes(end - 20, end), enters: level(lev.slice(0, 20)), leaves: level(lev.slice(-20)),
-    steady: round(h.steady), ...(h.steady >= LOCKS ? { bpm: round(h.bpm, 3) } : h.sure >= KNOWN && { tempo: round(h.bpm, 1) }), hard: round(h.hard, 1), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
+    steady: round(h.steady), ...(h.steady >= LOCKS ? { bpm: round(h.bpm, 3) } : h.sure >= KNOWN && { tempo: round(h.bpm, 1) }), ...inThree(h), hard: round(h.hard, 1), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
 }
 
 const write = (tracks) => writeFileSync(OUT, `{\n"made": "tools/music/analyse.mjs",\n"tracks": {\n${Object.entries(tracks).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
@@ -167,6 +169,16 @@ if (process.argv.includes("--worker")) {
   for (const id of some.length ? some : ids) { const { from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, drums: drumsIn(id), from, to, wave, ...(ear && { ear }) }; }
   write(tracks);
   console.log(`data/music-sound.json: the drums of ${some.length || ids.length} recordings`);
+} else if (process.argv.includes("--beats")) {
+  const some = process.argv.slice(process.argv.indexOf("--beats") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
+  for (const id of some.length ? some : ids) {
+    const file = join(AUDIO, `${id}.mp3`), { enters: _, leaves: __, ...now } = listen(id, decode(file, 11025), decode(file, 22050), 22050, [0], 0), { motion, bright, range, timbre, key: ___, keyIn, keyOut, ...old } = tracks[id];
+    const { key, ...beats } = now;
+    for (const k of ["bpm", "tempo", "metre"]) delete old[k];
+    tracks[id] = { motion, bright, range, timbre, ...(key && { key }), ...(keyIn && { keyIn }), ...(keyOut && { keyOut }), ...old, ...beats };
+  }
+  write(tracks);
+  console.log(`data/heard and data/music-sound.json: the beats of ${some.length || ids.length} recordings`);
 } else if (process.argv.includes("--files")) {
   const some = process.argv.slice(process.argv.indexOf("--files") + 1);
   for (const id of some.length ? some : ids) { const { mp3: _, rim: __, ...heard } = JSON.parse(readFileSync(HEARD(id), "utf8")), { mp3, rim } = filed(id); keep(id, { ...heard, ...(mp3 && { mp3 }), rim }); }
@@ -176,8 +188,8 @@ if (process.argv.includes("--worker")) {
   for (const id of ids) {
     const kept = JSON.parse(readFileSync(HEARD(id), "utf8")), h = unpackHeard(kept), told = SCORES[id] && SCORES[id].key !== "-", { root, minor } = told ? h.key : keysOf(h.chroma, h.low)[0];
     keep(id, { ...kept, k: `${root}${minor ? "m" : ""}` });
-    const { motion, bright, range, timbre, key: _, ...rest } = tracks[id], key = keyOfAll(id, { ...h, key: { root, minor } });
-    tracks[id] = { motion, bright, range, timbre, ...(key && { key }), ...rest };
+    const { motion, bright, range, timbre, key: _, keyIn, keyOut, bpm, tempo, metre: __, ...rest } = tracks[id], key = keyOfAll(id, { ...h, key: { root, minor } });
+    tracks[id] = { motion, bright, range, timbre, ...(key && { key }), ...(keyIn && { keyIn }), ...(keyOut && { keyOut }), ...(bpm && { bpm }), ...(tempo && { tempo }), ...inThree(h), ...rest };
   }
   write(tracks);
   console.log(`the keys of ${ids.length} recordings; ${ids.filter((id) => !tracks[id].key).length} have none that is clear`);
@@ -201,7 +213,7 @@ if (process.argv.includes("--worker")) {
   const scale = (get) => { const v = raw.map(get), lo = quantile(v, 0.05), hi = quantile(v, 0.95); return (t) => round(clamp((get(t) - lo) / (hi - lo || 1))); };
   const motion = scale((t) => t.attacks), bright = scale((t) => Math.log2(t.centroid)), range = scale((t) => t.spread);
   const m = raw[0].cep.map((_, i) => mean(raw.map((t) => t.cep[i]))), sd = m.map((v, i) => Math.sqrt(mean(raw.map((t) => (t.cep[i] - v) ** 2))) || 1);
-  const tracks = Object.fromEntries(raw.map((t) => [t.id, { motion: motion(t), bright: bright(t), range: range(t), timbre: t.cep.map((v, i) => round((v - m[i]) / sd[i], 1)), ...(t.key && { key: t.key }), ...(t.keyIn && { keyIn: t.keyIn }), ...(t.keyOut && { keyOut: t.keyOut }), ...(t.bpm && { bpm: t.bpm }), ...(t.tempo && { tempo: t.tempo }), steady: t.steady, hard: t.hard, notes: t.notes, tonal: t.tonal, punch: t.punch, low: t.low, notesIn: t.notesIn, notesOut: t.notesOut, enters: t.enters, leaves: t.leaves, drums: t.drums, from: t.from, to: t.to, wave: t.wave, ...(before[t.id]?.ear && { ear: before[t.id].ear }) }]));
+  const tracks = Object.fromEntries(raw.map((t) => [t.id, { motion: motion(t), bright: bright(t), range: range(t), timbre: t.cep.map((v, i) => round((v - m[i]) / sd[i], 1)), ...(t.key && { key: t.key }), ...(t.keyIn && { keyIn: t.keyIn }), ...(t.keyOut && { keyOut: t.keyOut }), ...(t.bpm && { bpm: t.bpm }), ...(t.tempo && { tempo: t.tempo }), ...(t.metre && { metre: t.metre }), steady: t.steady, hard: t.hard, notes: t.notes, tonal: t.tonal, punch: t.punch, low: t.low, notesIn: t.notesIn, notesOut: t.notesOut, enters: t.enters, leaves: t.leaves, drums: t.drums, from: t.from, to: t.to, wave: t.wave, ...(before[t.id]?.ear && { ear: before[t.id].ear }) }]));
   for (const f of readdirSync(join(ROOT, "data/heard"))) if (!ids.includes(f.slice(0, -5))) unlinkSync(join(ROOT, "data/heard", f)); // made here, of a recording that is gone
   write(tracks);
   console.log(`wrote data/music-sound.json: ${raw.length} recordings`);
