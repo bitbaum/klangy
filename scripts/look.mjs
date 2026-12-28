@@ -148,8 +148,18 @@ const browser = spawn(
     "--remote-debugging-port=0",
     "about:blank",
   ],
-  { stdio: ["ignore", "ignore", "pipe"] },
+  { stdio: ["ignore", "ignore", "pipe"], detached: true },
 );
+/** Ends it whole. What was started may be a script that starts the browser: ending that alone leaves the browser behind. */
+function endBrowser() {
+  try {
+    process.kill(-browser.pid);
+  } catch {
+    // it has ended already
+  }
+}
+process.on("exit", endBrowser);
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(1));
 const address = await new Promise((found, failed) => {
   let heard = "";
   browser.on("error", failed);
@@ -572,6 +582,17 @@ async function visit(language, part, sizes) {
     await see(`${by}listen, a set is on`);
     await press("#mset-more summary");
     await seeToo(`${by}listen, what one can do with a set`);
+    await press("#mset-more summary");
+    // on a phone what plays is the whole screen when it is pressed
+    for (const size of sizes.filter(([w, h]) => w <= 760 || h <= 500)) {
+      await look(tab, `${language} ${by}listen, the bar`, [size]);
+      await press("#nw-open");
+      await nap(600);
+      await look(tab, `${language} ${by}the player as the whole screen`, [size]);
+      await press("#nw-shut");
+      await nap(600);
+    }
+    await tab.send("Emulation.setDeviceMetricsOverride", wide);
     await press('[data-show="all"]');
     await see(`${by}all music`);
     await write("#ms-q", "like Aphex Twin"); // nobody here is called so: what comes nearest
@@ -673,7 +694,6 @@ async function visit(language, part, sizes) {
 const started = performance.now();
 const limit = setTimeout(() => {
   say("look: gave up after ten minutes");
-  browser.kill();
   process.exit(1);
 }, 600_000);
 if (pictures) mkdirSync(pictures, { recursive: true });
@@ -699,7 +719,7 @@ await Promise.all(
   }),
 );
 clearTimeout(limit);
-browser.kill();
+endBrowser();
 server.close();
 await nap(300);
 rmSync(profile, { recursive: true, force: true, maxRetries: 5 });

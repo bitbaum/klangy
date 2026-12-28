@@ -7,6 +7,8 @@
 <meta name="description" content="Say what you feel and hear it: free recordings from Gesualdo to ambient, sets made from your words, two decks to mix them, a studio that remixes any piece from one sentence, and the source of every piece.">
 <meta name="theme-color" content="#040405">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klangy">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
@@ -38,6 +40,7 @@
 <link rel="stylesheet" href="css/atlas.css">
 <link rel="stylesheet" href="css/library.css">
 <link rel="stylesheet" href="css/formula.css">
+<link rel="stylesheet" href="css/pocket.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -45,6 +48,7 @@
 <script src="js/vendor/langkit-format.js" defer></script>
 <script src="js/arrive.js" defer></script>
 <script src="js/base.js" defer></script>
+<script src="js/odds.js" defer></script>
 <script src="js/music.js" defer></script>
 <script src="js/cover.js" defer></script>
 <script src="js/sky-data.js" defer></script>
@@ -69,6 +73,7 @@
 <script src="js/make.js" defer></script>
 <script src="js/formula.js" defer></script>
 <script src="js/library.js" defer></script>
+<script src="js/pocket.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/you.js" defer></script>
 </head>
@@ -238,6 +243,7 @@
       <h2 class="you-title" id="you-title">You and the music</h2>
       <p class="you-lead" id="you-lead"></p>
       <button type="button" class="btn small" id="you-new" hidden>Play what I have not heard</button>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Put Klangy on the home screen</button><p>To have Klangy as an app: press Share in Safari, then “Add to Home Screen”.</p></div>
     </div>
     <div class="li-disc"><div id="you-atlas"></div></div>
     <div class="li-rest">
@@ -265,12 +271,16 @@
 <p class="tip" id="tip" role="tooltip" hidden></p>
 </main>
 
-<section class="ma-bar mstage" id="music-stage" aria-label="Now playing">
+<section class="ma-bar mstage" id="music-stage" aria-label="Now playing" tabindex="-1">
+  <button type="button" class="nw-open" id="nw-open" aria-label="Open the player"></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="Put the player away"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
   <div class="ma-keys">
     <button type="button" class="ma-ic" id="ms-prev" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
     <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="Play or pause"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
     <button type="button" class="ma-ic" id="ms-next" aria-label="Next piece"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
     <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="I love this piece" title="I love this piece"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-add" aria-label="Put into a playlist"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
   </div>
   <span class="cover" id="ms-face" aria-hidden="true"></span>
   <div class="mstage-info">

@@ -20,11 +20,13 @@ onPage((signal) => {
   }
   /** The page that the address names. */
   const placeAt = () => Object.keys(PLACES).find((v) => PLACES[v] && PLACES[v] === location.hash) || (new URLSearchParams(location.search).get("made") ? "make" : "listen");
+  const order = (name) => Object.keys(PLACES).indexOf(name);
   /** `there`: the address says so already (at the start, "back", a link), so it is no new step. */
   function open(name, there) {
     if (app.dataset.now === name) return;
     if (!there) step(name === "all" && library ? library.address() : root + PLACES[name]);
     titled($(`.ma-tabs [data-show="${name}"]`).textContent.trim());
+    app.dataset.way = order(name) > order(app.dataset.now) ? "on" : "back"; // on a phone the page comes from that side
     app.dataset.now = name;
     $$("[data-view]", app).forEach((v) => { v.hidden = v.dataset.view !== name; });
     $$("[data-show]", app).forEach((b) => { if (b.dataset.show === name) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
@@ -93,6 +95,7 @@ onPage((signal) => {
 
     // ---- now playing
     const posEl = $("#ms-pos"), durEl = $("#ms-dur");
+    const inHand = window.KlangyPocket({ signal, P, C, app, stage, add: (id, from) => lists.ask(id, from) });
     const bar = wave($("#ms-bar"), { track: () => P.track(), position: () => P.position(), duration: () => P.duration(), seek: (s) => P.seek(s),
       time: (at, dur) => { posEl.textContent = clock(at); durEl.textContent = clock(dur); } });
     function paintStage() {
@@ -104,7 +107,7 @@ onPage((signal) => {
       $("#ms-play").setAttribute("aria-pressed", String(play));
       $("#ms-play").setAttribute("aria-label", play ? t("Pause (M): {title}", tk) : t("Play (M): {title}", tk));
       $("#ms-title").innerHTML = pieceLink(tk);
-      if (stage.dataset.face !== tk.id) { stage.dataset.face = tk.id; $("#ms-face").outerHTML = C.html(tk).replace("<span", '<span id="ms-face"'); }
+      if (stage.dataset.face !== tk.id) { stage.dataset.face = tk.id; inHand.tint(); $("#ms-face").outerHTML = C.html(tk).replace("<span", '<span id="ms-face"'); }
       $("#ms-love").setAttribute("aria-pressed", String(q.liked.includes(tk.id)));
       $("#ms-sub").innerHTML = [artistLink(tk.composer), tk.performer && tk.performer !== tk.composer ? artistLink(tk.performer) : ""].filter(Boolean).join(" · ");
       $("#ms-why").textContent = at >= 0 ? t("{n} of {all} in this set", { n: at + 1, all: list.length }) : q.manual ? "" : q.why ? t("Chosen {why}", { why: q.why }) : "";
@@ -511,7 +514,14 @@ onPage((signal) => {
 
     // ---- asked from outside the page: the desktop's command and Virgil (bitbaum/tlonix, music/shell)
     const quiet = () => { studio.pause(); stage2.stop(); P.pause(); };
-    const ASKS = { play: (a) => { if (sleep.take(a.words) || pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (sleep.take(a.words)) return; if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
+    /** This very piece from this second on: another player on this computer hands over what it plays. */
+    const take = ({ id, at }) => {
+      if (!byId.has(id)) return;
+      studio.pause(); stage2.stop(); P.pick(id);
+      const go = () => { if (at > 0) P.seek(at); };
+      if (P.track().id === id && audio.readyState > 0) go(); else audio.addEventListener("loadedmetadata", go, { once: true });
+    };
+    const ASKS = { take, play: (a) => { if (sleep.take(a.words) || pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (sleep.take(a.words)) return; if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => { if (a?.words) hearing.ready().then(() => ASKS[a.do]?.(a)); else ASKS[a?.do]?.(a); } };
 

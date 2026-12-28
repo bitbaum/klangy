@@ -13,6 +13,7 @@
 //   public/img/record.svg              the record with all the music on it (scripts/record.mjs)
 //   public/data/habits.json            what can be counted in every recording: for the formula of a
 //                                      piece or a person, and for new music after them
+//   public/data/by-hour.json           what to play in each World of the Tlonix desktop (scripts/worlds.mjs)
 // Runs before `dev` and `build`. public/ is made here and never committed.
 import {
   cpSync,
@@ -28,6 +29,7 @@ import { fileURLToPath } from "node:url";
 import { habitsOf, unpackHeard } from "@bitbaum/soundkit";
 import { build } from "esbuild";
 import { drawRecord } from "./record.mjs";
+import { byHour } from "./worlds.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const from = join(root, "player");
@@ -87,3 +89,5 @@ for (const file of readdirSync(join(from, "data/heard"))) {
   if (counted) habits[basename(file, ".json")] = counted; // none where it is over in a few bars
 }
 writeFileSync(join(to, "data/habits.json"), JSON.stringify(habits));
+const catalogue = JSON.parse(readFileSync(join(from, "data/music.json"), "utf8"));
+writeFileSync(join(to, "data/by-hour.json"), JSON.stringify(byHour(catalogue)));

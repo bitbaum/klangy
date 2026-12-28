@@ -8,6 +8,8 @@
 <meta name="description" content="Sag, was du fühlst, und hör es: freie Aufnahmen von Gesualdo bis Ambient, Sets aus deinen Worten, zwei Decks zum Mixen, ein Studio, das jedes Stück aus einem Satz remixt, und die Quelle jedes Stücks.">
 <meta name="theme-color" content="#040405">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klangy">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
@@ -39,6 +41,7 @@
 <link rel="stylesheet" href="css/atlas.css">
 <link rel="stylesheet" href="css/library.css">
 <link rel="stylesheet" href="css/formula.css">
+<link rel="stylesheet" href="css/pocket.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -47,6 +50,7 @@
 <script src="js/arrive.js" defer></script>
 <script src="de/messages.js" defer></script>
 <script src="js/base.js" defer></script>
+<script src="js/odds.js" defer></script>
 <script src="js/music.js" defer></script>
 <script src="js/cover.js" defer></script>
 <script src="js/sky-data.js" defer></script>
@@ -71,6 +75,7 @@
 <script src="js/make.js" defer></script>
 <script src="js/formula.js" defer></script>
 <script src="js/library.js" defer></script>
+<script src="js/pocket.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/you.js" defer></script>
 </head>
@@ -240,6 +245,7 @@
       <h2 class="you-title" id="you-title">Du und die Musik</h2>
       <p class="you-lead" id="you-lead"></p>
       <button type="button" class="btn small" id="you-new" hidden>Spiel, was ich noch nicht gehört habe</button>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Klangy auf den Startbildschirm legen</button><p>Klangy als App: Tippe in Safari auf Teilen, dann auf „Zum Home-Bildschirm“.</p></div>
     </div>
     <div class="li-disc"><div id="you-atlas"></div></div>
     <div class="li-rest">
@@ -267,12 +273,16 @@
 <p class="tip" id="tip" role="tooltip" hidden></p>
 </main>
 
-<section class="ma-bar mstage" id="music-stage" aria-label="Es läuft">
+<section class="ma-bar mstage" id="music-stage" aria-label="Es läuft" tabindex="-1">
+  <button type="button" class="nw-open" id="nw-open" aria-label="Player öffnen"></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="Player schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
   <div class="ma-keys">
     <button type="button" class="ma-ic" id="ms-prev" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
     <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="Abspielen oder Pause"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
     <button type="button" class="ma-ic" id="ms-next" aria-label="Nächstes Stück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
     <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="I love this piece" title="Ich liebe dieses Stück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-add" aria-label="In eine Playlist legen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
   </div>
   <span class="cover" id="ms-face" aria-hidden="true"></span>
   <div class="mstage-info">

@@ -12,7 +12,7 @@ window.KlangySleep = function sleep({ signal, sk, P, mix, own }) {
   function paint() {
     const on = !!at || last, says = at ? t("Stops at {time}", { time: time(at) }) : last ? t("Stops after this one") : t("Stop in {n} minutes", { n: sk.SLEEPY });
     for (const b of $$(".ends")) {
-      b.hidden = !on && !(sleepy && b.dataset.offer && sounding());
+      b.hidden = !on && !b.dataset.always && !(sleepy && b.dataset.offer && sounding());
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", String(on));
       if (b.dataset.says === says) continue;
