@@ -12,10 +12,10 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
   const beside = (i) => B.side(i ? 0 : 1).track;
 
   // ---- why a piece is offered, in a few words: what it brings, and what is changed for it
-  const KIND = { beat: t("Gives it a beat"), tune: t("Puts a tune on top"), step: t("Stays in step"), alike: t("Sounds like it"), turn: t("Nobody would expect it") };
+  const KIND = { beat: t("Gives it a beat"), ground: t("Lies quietly under it"), tune: t("Puts a tune on top"), step: t("Stays in step"), next: t("Comes well after it") };
   const notesWord = (n) => (n > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n }) : t("{n, plural, one {# note} other {# notes}} down", { n: -n }));
   function brings(x, kind, rate, a) {
-    const s = x.sound || {}, bpm = Math.round(s.bpm || 0);
+    const s = x.sound || {}, bpm = Math.round(s.bpm || s.tempo || 0);
     if (kind === "beat") {
       // a beat at 174 is felt at 87: how fast it is said to be is how one would nod to it
       const nod = bpm > 135 ? bpm / 2 : bpm, soft = (s.punch ?? 0.5) < 0.42, hard = (s.punch ?? 0.5) > 0.85;
@@ -25,21 +25,20 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     }
     if (kind === "step") { const by = Math.round(Math.abs(rate - 1) * 100); return !by ? t("the same step") : rate > 1 ? t("in step, {n}% faster", { n: by }) : t("in step, {n}% slower", { n: by }); }
     if (kind === "tune") { const what = (x.instruments || [])[0]; return what && what !== "synthesizer" ? t("{what} over the beat", { what: word(what) }) : t("floats over the beat"); }
-    if (kind === "turn") return t("nothing like it");
+    if (kind === "turn") return t("nobody would expect it");
     const both = (x.vibes || []).filter((v) => a?.vibes?.includes(v));
     return both.length ? t("also {what}", { what: both.map((v) => word(v).toLowerCase()).join(", ") }) : t("a sound close to it");
   }
   const exact = new Map(); // how two pieces were found to fit, by both and by how the first is played
   const keyOf = (i, x) => { const o = i ? 0 : 1, s = B.state(o); return `${beside(i)?.id}/${x.id}/${s.transpose}/${s.rate.toFixed(2)}`; };
-  /** What it would take: from its measurements at once, from its beats and harmony when those are here. */
+  /** What of it is heard and what it takes: from its measurements at once, from its beats and harmony when those are here. */
   function why(i, x, p) {
     const laid = B.fit(), f = (laid?.to === i && B.side(i).track === x ? laid.now : null) ?? exact.get(keyOf(i, x)), n = f ? f.notes.semitones - B.state(i ? 0 : 1).transpose : p?.semitones ?? 0;
-    const beat = f?.beat.is ?? p?.beat;
-    if (beat === "apart") return sk.hasDrums(x.sound) && B.fitting() ? t("walks in another step: comes in without its drums") : t("walks in another step: better after it than over it");
-    const notes = f?.notes.is === "rub" ? t("the notes rub a little") : n ? t("{moved} and it fits", { moved: notesWord(n) }) : t("the notes agree");
-    return [p ? brings(x, p.kind, f?.beat.rate ?? p.rate, beside(i)) : "", notes].filter(Boolean).join(" · ");
+    const comes = f?.comes ?? p?.comes, first = p ? brings(x, p.kind, f?.beat.rate ?? p.rate, beside(i)) : "";
+    const how = comes === "after" ? (p?.kind === "next" || p?.kind === "turn" ? "" : t("one after the other")) : comes === "drums" ? t("only its drums") : f?.notes.is === "rub" ? t("the notes rub a little") : n ? t("{moved} and it fits", { moved: notesWord(n) }) : t("the notes agree");
+    return [first, how].filter(Boolean).join(" · ");
   }
-  const facts = (x) => [x.sound?.bpm ? t("{n} beats a minute", { n: Math.round(x.sound.bpm) }) : t("no beat"), ...(x.vibes || []).slice(0, 2).map((v) => word(v).toLowerCase())].join(" · ");
+  const facts = (x) => [x.sound?.bpm || x.sound?.tempo ? t("{n} beats a minute", { n: Math.round(x.sound.bpm || x.sound.tempo) }) : t("no beat"), ...(x.vibes || []).slice(0, 2).map((v) => word(v).toLowerCase())].join(" · ");
   const options = (i) => { const o = i ? 0 : 1, s = B.state(o); return { cost: rec.matcher.cost, odds: odds(), without: [B.side(0).track, B.side(1).track, ...B.gone().slice(0, 6)].filter(Boolean).map((x) => x.id), rate: s.rate, shift: s.transpose }; };
 
   // ---- the lists
@@ -55,10 +54,10 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     const from = (list, salt) => list.map((x, k) => [x === was ? Infinity : sk.seeded(day * 131 + k * 17 + salt) * o(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 3).map((p) => p[1]);
     return { calm: from(CALM, 1), beats: from(BEATS, 2) };
   }
-  // The one press that shows what mixing is. Of all the pieces with a beat this one agrees with the nocturne best: its
-  // bass and drums are all it has, so the tune stays Chopin's, and one note up is what it takes.
-  const TWO = ["chopin-nocturne-op9-2", "microfluid-morning-monochrome"].map((id) => byId.get(id)).filter(Boolean);
-  const SHOW = show === undefined ? (TWO.length < 2 ? null : { covers: TWO, title: t("Show me how it sounds"), words: t("Chopin, and a beat under it that was made to fit"), go: () => both(...TWO) }) : show;
+  // The one press that shows what mixing is: a piece everybody knows, in fours, and a beat of nearly its own speed. Only
+  // the drums of the second are heard, and the first is drawn along them: every note of Bach's falls on their steps.
+  const TWO = ["bach-wtc-prelude-1", "massju-korikon-limping-eyes"].map((id) => byId.get(id)).filter(Boolean);
+  const SHOW = show === undefined ? (TWO.length < 2 ? null : { covers: TWO, title: t("Show me how it sounds"), words: t("Bach, and a beat under it that was made to fit"), go: () => both(...TWO) }) : show;
   const showMe = () => (SHOW ? `<button type="button" class="pk pk-show" data-show-me><span class="covers">${SHOW.covers.map((x) => C.html(x)).join("")}</span><span class="pk-what"><span class="pk-name"><b>${esc(SHOW.title)}</b></span><span class="pk-why">${esc(SHOW.words)}</span></span><svg class="ic pk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg></button>` : "");
   /** What the place that shows this has beside the music: tabs of its own, and something of one's own. */
   const extra = (i) => more?.tabs?.(i) || [];
@@ -146,7 +145,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
         if (turn !== looking[i] || signal.aborted || !B.side(o).heard) return;
         if (!h) continue;
         const s = B.state(o);
-        exact.set(key, sk.fitOver({ heard: B.side(o).heard, at: s.position + 1, rate: s.rate, shift: s.transpose, sings: B.side(o).track.vocals === true }, { heard: h, sings: x.vocals === true }, { apart: sk.hasDrums(x.sound) }));
+        exact.set(key, sk.fitOver({ ...asHeard(sk, B.side(o).track, B.side(o).heard), at: s.position + 1, rate: s.rate, shift: s.transpose }, asHeard(sk, x, h)));
         if (exact.size > 400) exact.delete(exact.keys().next().value);
       }
       const b = $(`[data-pick="${CSS.escape(id)}"] .pk-why`, el), p = beside(i)?.sound?.notes && x.sound?.notes ? partner(i, id) : null;

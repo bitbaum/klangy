@@ -129,7 +129,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
       <p>${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(", ") }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`);
   }
   // what goes on top of a piece, or under it, by what each would bring: the same offers as on the empty side in Mix
-  const BRINGS = { beat: t("gives it a beat"), tune: t("puts a tune on top"), step: t("stays in step"), alike: t("sounds like it"), turn: t("nobody would expect it") };
+  const BRINGS = { beat: t("gives it a beat"), ground: t("lies quietly under it"), tune: t("puts a tune on top"), step: t("stays in step"), next: t("comes well after it"), turn: t("nobody would expect it") };
   const besideRow = (x, y, why) => `<li data-piece="${esc(y.id)}"><button type="button" class="moffer-play" data-mpick="${esc(y.id)}" aria-label="${esc(t("Play {title}", y))}">${C.html(y)}${C.icon}</button><span class="mtrack-body"><a class="mtrack-title" href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a><span class="mtrack-meta">${esc(why)} · ${esc(y.composer)}</span></span><button type="button" class="btn small" data-hear="${esc(x.id)} ${esc(y.id)}">${esc(t("Hear both"))}</button><button type="button" class="mset-x" data-both="${esc(x.id)} ${esc(y.id)}" aria-label="${esc(t("Make one track of them"))}" title="${esc(t("Make one track of them"))}">${ICON.remix}</button></li>`;
 
   const FORMULA = `<section class="you-part fx" hidden></section>`; // js/formula.js fills it

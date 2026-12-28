@@ -91,7 +91,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     </div>
     ${sideHtml(1)}`;
   const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
-  const coach = $("#st-coach"), fade = $("#st-fade"), steps = $$(".drum-disc > svg > circle", host);
+  const coach = $("#st-coach"), fade = $("#st-fade"), steps = $$(".drum-disc > svg > circle", host); let stepsNow = sk.STEPS;
   // the letters as this keyboard prints them
   const letters = () => $$("[data-key]", host).forEach((k) => { k.textContent = keys[k.dataset.key] || ""; });
   letters();
@@ -673,6 +673,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     if (coming >= 0) return at >= 0 ? t("{title} is on its way, made to fit.", { title: cut(B.side(coming).next.title) }) : t("{title} is on its way.", { title: cut(B.side(coming).next.title) });
     if (B.building()) return t("It builds up. Hold your breath…");
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
+    if (going && B.fitting() && B.fit()?.now.comes === "after") return t("{title} takes over: both at once would be noise.", { title: cut(B.side(going.to).track?.title || "") });
     if (going) return t("Going over to {title}.", { title: cut(B.side(going.to).track?.title || "") });
     if (B.pilot()) return t("Klangy is mixing. Touch anything and it is yours again.");
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
@@ -687,21 +688,32 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     box.classList.toggle("off", !B.fitting()); $("#fit-on").checked = B.fitting();
     if (!f) {
       set("notes", "", t("two pieces agree when their notes do not rub; a few notes up or down is often enough"));
-      set("beat", "", t("two beats must walk in step; a piece without a beat floats over one that has it"));
-      set("room", "", t("two basses are mud and two voices are noise; one of them makes room"));
+      set("beat", "", t("two beats must walk in step; where they cannot, one comes after the other"));
+      set("room", "", t("only one of them stands in front; the other lies below, or gives its drums"));
       return;
     }
     const n = f.now, on = B.fitting(), up = n.notes.semitones - B.state(other(f.to)).transpose, who = f.to ? t("the right one") : t("the left one"), whom = f.to ? t("the left one") : t("the right one");
-    const rubs = n.notes.before > sk.AGREE * 1.25;
-    set("notes", !on ? (rubs ? "bad" : "good") : n.notes.is === "rub" ? "soso" : up ? "made" : "good",
-      !on ? (rubs ? t("they rub") : t("they agree")) : n.notes.is === "rub" ? t("they rub a little here; {who} steps back", { who }) : up ? t("{who} is {moved}: now they agree", { who, moved: up > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n: up }) : t("{n, plural, one {# note} other {# notes}} down", { n: -up }) }) : t("they agree as they are"));
-    const by = Math.round((n.beat.rate - 1) * 100), b = n.beat.is;
-    const without = on && b === "apart" && n.make[1].drums < 0; // its drums can be taken out of it
-    set("beat", without ? "made" : b === "apart" ? "bad" : b === "step" ? (on ? (by ? "made" : "good") : by ? "bad" : "good") : "good",
-      b === "step" ? (!on && by ? t("not in step") : by ? t("{who} runs {n}% {way}: now in step", { who, n: Math.abs(by), way: by > 0 ? t("faster") : t("slower") }) : t("in step")) : b === "brings" ? t("{who} brings it, {whom} floats on top", { who, whom }) : b === "floats" ? t("{whom} has it, {who} floats on top", { who, whom }) : without ? t("too far apart to walk in step: {who} leaves its drums out until you go over", { who }) : b === "apart" ? t("too far apart to walk in step: go over with a drop or an echo") : t("neither has one, so nothing can fall out of step"));
+    const rubs = n.notes.before > sk.AGREE * 1.25, comes = on ? n.comes : "whole", b = n.beat, by = Math.round((b.rate - 1) * 100);
+    if (comes === "after") {
+      set("notes", "", t("not heard together, so nothing can rub"));
+      set("beat", "bad", t("two beats that cannot be brought together"));
+      set("room", "made", t("one after the other: both at once would be noise"));
+      return;
+    }
+    set("notes", !on ? (rubs ? "bad" : "good") : comes === "drums" ? "good" : n.notes.is === "rub" ? "soso" : up ? "made" : "good",
+      !on ? (rubs ? t("they rub") : t("they agree")) : comes === "drums" ? t("drums have none, so nothing can rub") : n.notes.is === "rub" ? t("they rub a little here; {who} steps back", { who }) : up ? t("{who} is {moved}: now they agree", { who, moved: up > 0 ? t("{n, plural, one {# note} other {# notes}} up", { n: up }) : t("{n, plural, one {# note} other {# notes}} down", { n: -up }) }) : t("they agree as they are"));
+    const follows = b.leads === 1 ? whom : who;
+    if (b.is === "apart") set("beat", "bad", t("not in step"));
+    else if (b.is === "floats") set("beat", "good", t("one of them is soft and floats: nothing can fall out of step"));
+    else if (!on) set("beat", by || b.is === "drawn" ? "bad" : "good", by || b.is === "drawn" ? t("not in step") : t("in step"));
+    else if (b.is === "drawn") set("beat", "made", t("{who} is drawn along, beat by beat", { who: follows }));
+    else set("beat", by ? "made" : "good", by ? t("{who} runs {n}% {way}: now in step", { who, n: Math.abs(by), way: by > 0 ? t("faster") : t("slower") }) : t("in step"));
     const r = n.room.is;
-    set("room", r === "voices" ? "bad" : r === "clear" ? "good" : on ? "made" : "soso",
-      r === "voices" ? t("two voices at once: better one after the other") : r === "basses" ? (on ? t("both have a bass; one waits until you go over") : t("both have a bass")) : r === "middles" ? (on ? t("both play in the middle; one steps back a little") : t("both play in the middle")) : t("each has its own place"));
+    if (comes === "drums") set("room", "made", t("only the drums of the new one are heard until you go over"));
+    else if (comes === "under") set("room", "made", t("{who} lies quietly below", { who }));
+    else if (comes === "over") set("room", "made", t("{who} stands in front", { who }));
+    else set("room", r === "voices" ? "bad" : r === "clear" ? "good" : on ? "made" : "soso",
+      r === "voices" ? t("two voices at once: better one after the other") : r === "basses" ? (on ? t("both have a bass; one waits until you go over") : t("both have a bass")) : t("each has its own place"));
   }
   function paint() {
     if (signal.aborted) return;
@@ -769,7 +781,9 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     $("#drum-on").setAttribute("aria-pressed", String(live)); host.classList.toggle("drums", live);
     $(".drum-what b", host).textContent = live && b.groove() ? `${b.groove()[0].toUpperCase()}${b.groove().slice(1)} · ${Math.round(b.bpm())}` : t("Drums under it");
     $$("[data-groove]", host).forEach((c) => c.setAttribute("aria-pressed", String(live && b.groove() === c.dataset.groove)));
-    const g = b?.groove() ? sk.GROOVES[b.groove()] : null;
+    // in three the loop is a quarter shorter, and its steps stand wider apart
+    const three = b?.metre() === 3, many = three ? 24 : sk.STEPS, own = b?.groove() ? sk.GROOVES[b.groove()] : null, g = own && three ? sk.inThree(own) : own;
+    if (stepsNow !== many) { stepsNow = many; steps.forEach((c, s) => { const a = (2 * Math.PI * s) / many - Math.PI / 2; c.setAttribute("cx", (50 + 41 * Math.cos(a)).toFixed(1)); c.setAttribute("cy", (50 + 41 * Math.sin(a)).toFixed(1)); c.style.display = s < many ? "" : "none"; }); }
     steps.forEach((c, s) => c.classList.toggle("hit", !!g && live && (sk.grooveHit(g, "kick", s) > 0.5 || sk.grooveHit(g, "snare", s) > 0.5 || sk.grooveHit(g, "clap", s) > 0.5)));
     $("#st-pilot").setAttribute("aria-pressed", String(B.pilot())); $("#st-tape").setAttribute("aria-pressed", String(!!B.recording())); $("#st-tape > span").textContent = B.recording() ? t("Stop and keep it") : t("Record");
     if (document.activeElement !== fade || going) fade.value = String(B.fader());

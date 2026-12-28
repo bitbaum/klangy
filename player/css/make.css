@@ -119,6 +119,8 @@
 .corners.br { right: var(--edge); bottom: -0.2rem; }
 .whl-tip { position: absolute; z-index: 4; left: 0; top: 0; margin: 0.95rem 0 0 0.95rem; padding: 0.35rem 0.6rem; border-radius: 8px; background: var(--color-text); color: var(--color-ground); font: 500 0.78rem/1.2 var(--font-sans); white-space: nowrap; pointer-events: none; }
 .mk-mean { align-items: center; }
+.mk-ideas { justify-content: center; }
+.busy .mk-ideas { opacity: 0.5; }
 
 /* playing along */
 .mk-along { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.45rem 0.8rem; }

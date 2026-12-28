@@ -51,3 +51,5 @@ const page = { ctl: new AbortController() };
 function onPage(fn) {
   try { fn(page.ctl.signal); } catch (e) { window.reportError?.(e); }
 }
+/** What of a piece decides whether another one can be heard with it. `drums`: how much of it they are, where they can be taken out of it. */
+const asHeard = (sk, x, heard) => { const drums = x.parts ? (x.told?.drums ? x.sound?.drums ?? 0.5 : 0) : sk.beatIn(x.sound); return { heard, sings: x.vocals === true, ...(drums ? { drums } : {}) }; };
