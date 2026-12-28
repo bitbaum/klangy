@@ -55,6 +55,7 @@ described as built unless it is.
 ### More music, in more places {#more}
 
 - [ ] Many more recordings that may be shared
-- [ ] Android and iOS
+- [x] On a phone it is an app: the player as the whole screen, menus from below, on the home screen {#in-the-hand}
+- [ ] Android and iOS, in their shops
 - [x] The Tlonix desktop takes its music app from here {#tlonix-window}
 - [x] Opens without a network, and a playlist can be kept on the device {#offline}

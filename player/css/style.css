@@ -4,7 +4,7 @@
 @font-face { font-family: "Site Mono"; src: url("../fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Site Serif"; src: url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 /* Over the records the lights are down, whatever the hour: the colours of the music are the light there. */
-.ma:is([data-now="decks"], [data-now="make"]) {
+.ma:is([data-now="decks"], [data-now="make"]), .ma-bar.whole {
   --ground: #050507; --ground-2: #08080b; --surface-1: #0d0d12; --surface-2: #13131a; --surface-3: #1a1a22; --ground-rgb: 5, 5, 7; --fg-rgb: 255, 255, 255;
   --ink-1: #ededf0; --ink-2: #c4c4cc; --ink-3: #a4a4ae; --ink-4: #8b8b95; --ink-5: #7a7a84; --accent: #e8c07a; --accent-ink: #e8c07a; --phosphor: #7fe0d0;
   --color-ground: var(--ground); --color-surface: var(--surface-1); --color-surface-raised: var(--surface-2);

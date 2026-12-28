@@ -9,6 +9,12 @@ What changed for the people who use Klangy, newest first.
 - **Things you can say, to press.** Under the box in Make there are wishes ready:
   "Für Elise like Burial", "Clair de Lune like Boards of Canada, distorted", "The
   Swan as jungle". Beside a piece of yours: "like Burial", "for strings". {#to-press}
+- **On the phone Klangy is an app.** What plays is one line above the menu. Tap it or
+  push it up and it fills the screen: a turning record, the wave, love it, put it into
+  a playlist, fall asleep to it. Pull it down to put it away, push it to the side for
+  the next piece. Menus come up from below, and Make fits on one screen. {#in-the-hand}
+- **Klangy on your home screen**, from the page You, on Android and on the iPhone.
+  {#home-screen}
 
 ### Changed
 
