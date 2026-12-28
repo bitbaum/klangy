@@ -507,7 +507,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     quietOthers();
     engine();
     const o = other(i);
-    if (!st(o).playing) e.desk.set("fader", i);
+    // alone it is heard in full; but not in the middle of a way over that only waited: that one goes on
+    if (!st(o).playing && !e.desk.state().going) e.desk.set("fader", i);
     e.decks[i].play();
     inStep();
     side[i].since = e.now();
@@ -798,6 +799,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
   function stop() {
     if (!E) return;
     E.desk.build(0, { bars: 0 });
+    // a way over that is being gone waits where it is, and goes on when a record plays again
+    E.desk.hold();
     const on = [0, 1].filter((i) => st(i).playing || hand[i].on?.back);
     on.forEach((i) => still(i));
     if (on.length) rested = { on, fader: E.desk.value("fader"), beat: E.beat.playing() };
@@ -811,7 +814,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     if (!was || air() >= 0 || !was.on.every((i) => side[i].track)) return false;
     rested = null;
     was.on.forEach(toggle);
-    E.desk.set("fader", was.fader);
+    // the slider is where the way over left it: putting it anywhere would end that way
+    if (!E.desk.state().going) E.desk.set("fader", was.fader);
     if (was.beat) { E.beat.start(); under.keepTime(); }
     tell();
     return true;

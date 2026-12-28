@@ -17,11 +17,13 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   let plan = null, key = "", yes = false, aim = null, passed = [];
   /** How playful it is (0 by the book, 1 anything for the fun of it); the level it holds, if any; whether it keeps to the
       kind of music that plays; and the ways over that somebody did not want for this record. */
-  const PLAYS = "klangy:dj-play";
-  let play = 0.55, level = null, keep = false, refused = [];
+  const PLAYS = "klangy:dj-play-2"; // -2: by the book became the rule, and what was kept before was never chosen
+  let play = 0, level = null, keep = false, refused = [];
   try { const p = localStorage.getItem(PLAYS); if (p !== null && Number(p) >= 0 && Number(p) <= 1) play = Number(p); } catch { /* then as it is for everybody */ }
   /** What Klangy did by itself, the last first, so that it can say so. */
   const did = [];
+  /** The way over that is being gone right now: { why, title, to }. */
+  let doing = null;
   const note = (x) => { did.unshift({ ...x, at: Date.now() }); did.splice(5); };
   /** What it means to do to the record that plays, and what of that is done. */
   let tricks = { key: "", list: [], done: new Set() };
@@ -79,7 +81,15 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     const s = st(plan.a);
     return (at - s.position) / (s.rate || 1);
   }
-  function touch(i, p) { sound().desk.pads.set(i, p.pad, p.much); touched = { i, pad: p.pad }; }
+  /**
+   * An effect that Klangy turns on is turned off by Klangy, whatever happens in between: at the latest after `most`
+   * seconds, also where nothing asks any more (a way over began, the plan changed, the page was in the background).
+   */
+  function touch(i, p, most) {
+    sound().desk.pads.set(i, p.pad, p.much);
+    const mine = (touched = { i, pad: p.pad });
+    setTimeout(() => { if (touched === mine) untouch(); }, 1000 * most);
+  }
   function untouch() { if (touched) sound().desk.pads.set(touched.i, touched.pad, 0); touched = null; }
   /** Something for the fun of it, at a place the record gives: only where Klangy mixes by itself and nobody has a hand on it. */
   function playWith(a) {
@@ -91,8 +101,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     const x = tricks.list.find((y) => !tricks.done.has(y.at) && s.position >= y.at - 0.05 && s.position < y.at + 0.4);
     if (!x || sound().desk.pads.on(a)[x.pad]) return;
     tricks.done.add(x.at);
-    touch(a, x); Object.assign(touched, { from: x.at - 1, until: x.at + (x.beats * 60) / (h.bpm || 120) });
-    note({ what: "trick", why: x.why }); tell();
+    touch(a, x, (x.beats * 60) / (h.bpm || 120) + 0.1); Object.assign(touched, { from: x.at - 1, until: x.at + (x.beats * 60) / (h.bpm || 120) });
+    note({ what: "trick", why: x.why, pad: x.pad, side: a, until: Date.now() + (1000 * x.beats * 60) / (h.bpm || 120) }); tell();
   }
   /** Asked again and again while something plays. */
   function steer() {
@@ -115,7 +125,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     }
     if (on.next || st(o).playing || held(a)) return;
     // an effect somebody turned on already is theirs
-    if (effect && !touched && wait < (effect.beats * 60) / (st(a).bpm || 60) && !desk.pads.on(a)[effect.pad]) touch(a, effect);
+    if (effect && !touched && wait < (effect.beats * 60) / (st(a).bpm || 60) && !desk.pads.on(a)[effect.pad]) touch(a, effect, wait + takes(a, way) + 2);
     // what goes over on the bar is asked for a little before it
     if (wait > (way.why === "breath" ? 0.6 : 1)) return;
     if (way.why === "breath") on.placed = true; // from its first note
@@ -123,6 +133,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     ways.unshift(way.style); ways.splice(4);
     if (touched?.until) untouch();
     note({ what: "over", why: way.why, title: plan.next.track.title });
+    doing = { why: way.why, title: plan.next.track.title, to: o };
   }
 
   // ---- what somebody says to it
@@ -135,8 +146,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     tell();
   }
   /** A whole set, by whom it is mixed, and what it is called. It begins at once. */
-  function playSet(stops, to, name = "", { open = false } = {}) {
-    set = { stops: stops.slice(), name, rev: 0, open }; stop = -1; came = { id: "", at: 0, after: "" };
+  function playSet(stops, to, name = "", { open = false, about = "" } = {}) {
+    set = { stops: stops.slice(), name, rev: 0, open, about }; stop = -1; came = { id: "", at: 0, after: "" };
     setMode(to);
     if (to !== "auto") begin(ahead().track);
   }
@@ -206,6 +217,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     did: () => did.slice(),
     /** The set that is played: its stops, what it is called, and at which stop it is. */
     set: () => (set ? { ...set, stop } : null),
+    /** What Klangy's hand is on right now: a way over that is being gone, or an effect it holds; else null. */
+    doing: () => (sound()?.desk.state().going ? doing && { ...doing, what: "over" } : did[0]?.what === "trick" && did[0].until > Date.now() && mode === "auto" ? did[0] : null),
     /** The plan as it stands, in how many seconds it is carried out, and whether it will be without another word. */
     plan: () => (plan && mode !== "hand" && !sound()?.desk.state().going ? { ...plan, left: left(plan.leave.at), sure: willing(), aim, play, held: level !== null, keep, did: did.slice() } : null),
   };

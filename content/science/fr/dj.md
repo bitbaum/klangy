@@ -38,6 +38,8 @@ Les chemins sont dans un seul tableau. Chacun a ce qu’il lui faut (deux beats 
 
 Certains DJ passent des disques, d’autres jouent avec. Vous dites à quel point : dans les règles, joueur, débridé. Klangy fait alors trois petites choses, et seulement là où la musique elle-même donne une place. Là où une phrase est plus forte d’au moins 2 décibels que la précédente, il y fait trébucher le disque. Là où une phrase est plus faible d’autant, il laisse résonner le dernier coup. Là où rien n’a changé pendant seize mesures, il laisse entrer de l’air. Rien n’est fait au hasard, et il dit ce qu’il a fait.
 
+Dans les règles, et c’est ainsi que Klangy mixe tant qu’on ne lui demande rien d’autre, un disque est joué tel qu’il a été fait et personne ne remarque le passage. Tout ce qui précède doit être demandé : « Joueur » fait une seule chose dans tout un disque, là où la musique le demande, et seul « Débridé » en fait plus.
+
 ## Garder un niveau, et changer de genre
 
 Laissé à lui-même, un set respire, à petits pas, et il reste sur le genre de musique qui joue tant qu’il en reste. « Garder ce niveau » garde la salle aussi éveillée qu’elle l’est maintenant. Et quand le disque suivant quitte un genre pour un autre, la techno pour le dubstep, Klangy le dit avant que cela arrive, et vous pouvez lui dire de rester.

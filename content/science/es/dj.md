@@ -38,6 +38,8 @@ Los caminos están en una sola tabla. Cada uno tiene lo que necesita (dos ritmos
 
 Algunos DJ solo ponen discos y otros juegan con ellos. Tú dices cuánto: según el manual, juguetón, salvaje. Klangy hace entonces tres cosas pequeñas, y solo donde la propia música da un lugar. Donde una frase es al menos 2 decibelios más fuerte que la anterior, hace que el disco tropiece al entrar en ella. Donde una frase es otro tanto más suave, deja resonando el último golpe. Donde nada ha cambiado en dieciséis compases, deja entrar aire. Nada se hace al azar, y dice lo que hizo.
 
+Según el manual, que es como mezcla Klangy mientras no se le pida otra cosa, un disco suena tal como se hizo y nadie nota el paso. Todo lo anterior hay que pedirlo: «Juguetón» hace una sola cosa en todo un disco, donde la música lo pide, y solo «Salvaje» hace más.
+
 ## Mantener un nivel, y cambiar de tipo de música
 
 Si se le deja, un set respira, a pasos pequeños, y sigue con el tipo de música que suena mientras quede algo de él. «Mantener este nivel» mantiene la sala tan despierta como está ahora. Y cuando el siguiente disco deja un tipo de música por otro, techno por dubstep, Klangy lo dice antes de que ocurra, y puedes decirle que se quede.

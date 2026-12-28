@@ -357,6 +357,8 @@
 .st-acts > .st-go[aria-pressed="true"] .i-play { display: none; }
 .st-acts > .st-go[aria-pressed="true"] .i-pause { display: block; }
 .st-acts > .st-go[data-mix-go] { border-color: var(--color-accent); color: var(--color-accent-text); }
+/* while it plays the button is filled with the accent: its sign has to be dark on it, not the accent again */
+.st-acts > .st-go[data-mix-go][aria-pressed="true"] { color: var(--on-colour); }
 .ma[data-now="decks"] .mixing-bar { padding-block: 0.4rem max(0.4rem, env(safe-area-inset-bottom)); }
 .ma[data-now="decks"] .mixing-bar [data-back], .ma:not([data-now="decks"]) .mixing-bar .bar-end { display: none; }
 .mixing-bar .mstage-play { flex: none; }
@@ -575,3 +577,28 @@
 .nc-edit button:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.08); color: var(--color-text); }
 .nc-edit button:disabled { opacity: 0.25; cursor: default; }
 .nc-edit .ic { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* what Klangy is doing, will do and why: three rows that can be folded away */
+.dj-says { grid-column: 1 / -1; border: 1px solid rgba(var(--fg-rgb), 0.12); border-radius: 14px; padding: 0 0.8rem 0.3rem; background: rgba(var(--fg-rgb), 0.03); }
+.dj-says summary { cursor: pointer; font-size: 0.8rem; line-height: 2.75rem; min-height: 2.75rem; color: var(--color-text-muted); }
+.dj-says dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 0.7rem; margin: 0 0 0.3rem; font-size: 0.88rem; line-height: 1.35; }
+.dj-says dt { color: var(--color-accent); font-weight: 600; }
+.dj-says dd { margin: 0; }
+.aps-h { grid-column: 1 / -1; margin: 0; font-size: 0.72rem; line-height: 1.25; color: var(--color-text-muted); }
+/* Klangy's own hand on the control it moves */
+.kl-hand { position: fixed; left: 0; top: 0; z-index: 40; display: flex; align-items: flex-start; gap: 0.15rem; pointer-events: none; transition: transform 0.18s linear; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); }
+.kl-hand[hidden] { display: none; }
+.kl-hand svg { width: 1.5rem; height: 1.5rem; margin: -0.2rem 0 0 -0.35rem; fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 1.2; stroke-linejoin: round; }
+.kl-hand span { margin-top: 0.9rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--color-accent); color: var(--color-surface); font-size: 0.7rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .kl-hand { transition: none; } }
+/* a whole mix, said in words */
+.pk-setask { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pk-setask input { flex: 1; min-width: 0; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--color-text); font: inherit; }
+.pk-setask input::placeholder { color: var(--color-text-muted); font-style: italic; }
+.pk-setask .btn { min-height: 2.75rem; }
+.pk-setask output { flex-basis: 100%; font-size: 0.82rem; color: var(--color-text-muted); }
+.pk-setask output:empty { display: none; }
+/* where the whole desk is one screen there is no room in it: the caption is a tooltip there, and what Klangy says floats in the corner, over the end of the list */
+@media (min-width: 700px) and (min-height: 600px) {
+  .aps-h { display: none; }
+  .dj-says { position: fixed; right: 1rem; bottom: 5.75rem; z-index: 30; width: min(23rem, 42vw); background: var(--color-surface-raised); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+}

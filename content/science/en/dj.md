@@ -38,6 +38,8 @@ The ways stand in one table. Each has what it needs (two beats in step, or two c
 
 Some DJs only play records, and some play with them. You say how much: by the book, playful, wild. Klangy then does three small things, and only where the music itself gives a place. Where a phrase is at least 2 decibels louder than the one before, it lets the record stumble into it. Where a phrase is as much quieter, it leaves the last stroke ringing. Where nothing has changed for sixteen bars, it lets air in. Nothing is done at random, and it says what it did.
 
+By the book, which is how Klangy mixes unless it is asked otherwise, a record is played as it was made and a way over is one nobody notices. All of the above has to be asked for: “Playful” does one thing in a whole record, at the place where the music asks for it, and only “Wild” does more.
+
 ## Holding a level, and changing the kind of music
 
 Left alone, a set breathes, in small steps, and it stays with the kind of music that plays for as long as there is any of it. "Hold this level" keeps the room as awake as it is now. And when the next record leaves one kind of music for another, techno for dubstep, Klangy says so before it happens, and you can tell it to stay.
