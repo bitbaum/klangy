@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **One tap starts a mix.** An empty Mix now offers "Let Klangy play a set" with the kinds of
+  music there is enough of: techno, drum and bass, dubstep, IDM, ambient, piano, classical.
+  One tap, and Klangy plays a set of only that kind and mixes it. {#one-tap-set}
+- **The set ahead lies open, and is yours to change.** Under "Your set" every record that is
+  still to come can be played earlier or later, or taken out. {#edit-set}
 - **What you say in Make stays, with what came of it.** Above the box you write in there is
   now the conversation: your words, and what Klangy made or changed for them, or what it
   could not do and what to try. Before, a sentence was gone the moment you sent it.
@@ -109,6 +114,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **Klangy no longer drifts from techno into dubstep.** Mixing by itself it changed the kind
+  of music every third or fourth record and jolted the energy up and down. It now stays with
+  the kind that plays as long as there is any of it, takes small steps in how awake the next
+  record is, and says so before it does change. {#stays-with-its-kind}
 - **A duduk is no longer offered over drum and bass.** What kind of music a piece is now
   counts before whether its notes agree: beside an electronic record come electronic and
   ambient ones, and the one surprise is a piece that still has something in common with it.

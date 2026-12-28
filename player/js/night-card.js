@@ -15,13 +15,15 @@ window.KlangyNightCard = function nightCard({ C, clock, sk, card }) {
     const at = stops.map((s, i) => [((s.at + s.stays / 2) / seconds) * 300, 44 - 36 * ((e[i] - low) / (high - low || 1))].map((v) => v.toFixed(1)));
     return `<svg class="nc-shape" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><path d="M${at.map((p) => p.join(" ")).join("L")}"/></svg>`;
   }
-  /** The stops: when, what and why. `pick`: a press puts one on. */
-  function list({ stops, stop = -1 }, { pick = false, most = Infinity } = {}) {
+  const EDIT = [["move", -1, t("Play it earlier"), "M12 19V6M6.5 11.5 12 6l5.5 5.5"], ["move", 1, t("Play it later"), "M12 5v13M6.5 12.5 12 18l5.5-5.5"], ["out", 0, t("Take it out of the set"), "M6.5 6.5l11 11M17.5 6.5l-11 11"]];
+  /** The stops: when, what and why. `pick`: a press puts one on. `edit`: one that is still to come can be moved and taken out. */
+  function list({ stops, stop = -1 }, { pick = false, most = Infinity, edit = false } = {}) {
+    const hands = (i) => (!edit || i <= stop ? "" : `<span class="nc-edit">${EDIT.map(([what, by, label, d]) => `<button type="button" data-set-${what}="${by}" data-i="${i}" aria-label="${esc(label)}" title="${esc(label)}"${(what === "move" && (i + by <= stop || i + by >= stops.length)) || (what === "out" && stops.length - stop <= 2) ? " disabled" : ""}><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`).join("")}</span>`);
     let at = 0;
     const rows = stops.slice(0, most).map((s, i) => {
       const x = s.track, when = clock(s.at ?? at), now = i === stop, tag = pick ? "button" : "div";
       at += s.stays ?? x.seconds;
-      return `<li${now ? ' aria-current="true"' : i < stop ? ' class="was"' : ""}><${tag} class="nc-row"${pick ? ` type="button" data-pick="${esc(x.id)}"` : ""}><span class="nc-at">${esc(when)}</span>${C.html(x)}<span class="pk-what"><span class="pk-name"><b>${esc(x.title)}</b> ${esc(x.composer)}</span>${s.because?.length ? `<span class="pk-why">${esc(card.reasons(s.because))}</span>` : ""}</span></${tag}></li>`;
+      return `<li${now ? ' aria-current="true"' : i < stop ? ' class="was"' : ""}><${tag} class="nc-row"${pick ? ` type="button" data-pick="${esc(x.id)}"` : ""}><span class="nc-at">${esc(when)}</span>${C.html(x)}<span class="pk-what"><span class="pk-name"><b>${esc(x.title)}</b> ${esc(x.composer)}</span>${s.because?.length ? `<span class="pk-why">${esc(card.reasons(s.because))}</span>` : ""}</span></${tag}>${hands(i)}</li>`;
     });
     return `<ol class="nc-list">${rows.join("")}</ol>`;
   }

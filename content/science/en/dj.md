@@ -40,7 +40,7 @@ Some DJs only play records, and some play with them. You say how much: by the bo
 
 ## Holding a level, and changing the kind of music
 
-Left alone, a set breathes. "Hold this level" keeps the room as awake as it is now. And when the next record leaves one kind of music for another, techno for dubstep, Klangy says so before it happens, and you can tell it to stay.
+Left alone, a set breathes, in small steps, and it stays with the kind of music that plays for as long as there is any of it. "Hold this level" keeps the room as awake as it is now. And when the next record leaves one kind of music for another, techno for dubstep, Klangy says so before it happens, and you can tell it to stay.
 
 ## Three ways to share the work
 

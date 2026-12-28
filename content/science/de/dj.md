@@ -40,7 +40,7 @@ Manche DJs spielen Platten nur ab, andere spielen mit ihnen. Du sagst, wie sehr:
 
 ## Eine Stärke halten, und die Art der Musik wechseln
 
-Sich selbst überlassen, atmet ein Set. «Diese Stärke halten» hält den Raum so wach, wie er jetzt ist. Und wenn die nächste Platte eine Art Musik für eine andere verlässt, Techno für Dubstep, sagt Klangy es, bevor es geschieht, und du kannst ihm sagen, dass es bleiben soll.
+Sich selbst überlassen, atmet ein Set, in kleinen Schritten, und es bleibt bei der Art Musik, die läuft, solange es davon noch etwas gibt. «Diese Stärke halten» hält den Raum so wach, wie er jetzt ist. Und wenn die nächste Platte eine Art Musik für eine andere verlässt, Techno für Dubstep, sagt Klangy es, bevor es geschieht, und du kannst ihm sagen, dass es bleiben soll.
 
 ## Drei Arten, sich die Arbeit zu teilen
 
