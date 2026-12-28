@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Say which way the next record should go, with one tap.** Above what Klangy offers beside
+  a record there are six buttons: more upbeat, calmer, darker, lighter, more synths, more
+  acoustic. The lists below then hold only pieces that are so, compared with what plays, and
+  each says it. {#which-way}
 - **Mix has a bar to pause, go on and stop.** One button pauses everything where it is and
   goes on from there, one stops it and puts both records back at their beginning; the space
   bar does the same as the first. Each record has "To the start", and how long it still plays
@@ -86,6 +90,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **A duduk is no longer offered over drum and bass.** What kind of music a piece is now
+  counts before whether its notes agree: beside an electronic record come electronic and
+  ambient ones, and the one surprise is a piece that still has something in common with it.
+  {#of-a-kind}
+- **"Others" and the feeling buttons in Mix do something again.** Every tap in the box of
+  suggestions was taken for a change of tab, so they showed the same list. {#others-works}
 - **Two records together no longer break up.** On a busy computer the sound stopped and
   started many times a second as soon as a second record was made to fit. Klangy now listens
   to its own sound, and where it breaks a record runs as a real one does: made faster it also
