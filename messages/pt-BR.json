@@ -14,7 +14,8 @@
     "account": "Sua conta",
     "signIn": "Entrar",
     "language": "Idioma",
-    "beta": "Beta"
+    "beta": "Beta",
+    "about": "Sobre"
   },
   "Footer": {
     "label": "Sobre este site",
@@ -22,7 +23,10 @@
     "roadmap": "O que vem a seguir",
     "journal": "Diário",
     "source": "Código-fonte",
-    "note": "Cada gravação daqui pode ser compartilhada, e o código é aberto."
+    "note": "Cada gravação daqui pode ser compartilhada, e o código é aberto.",
+    "about": "O que é o {site}?",
+    "science": "Como funciona",
+    "compare": "Ao lado dos outros"
   },
   "NotFound": {
     "silent": "Aqui não toca nada.",
@@ -103,5 +107,17 @@
     "lead": "Notas, decisões e novidades de quem faz este produto.",
     "empty": "Ainda não há nada publicado.",
     "back": "Voltar ao diário"
+  },
+  "Words": {
+    "sources": "Fontes"
+  },
+  "Science": {
+    "all": "Todos os artigos",
+    "minutes": "{n, plural, one {# minuto} other {# minutos}}",
+    "try": "Ouça",
+    "next": "Próximo",
+    "paper": "O white paper",
+    "paperSecond": "Tudo numa página, para ler ou imprimir.",
+    "paperLead": "O {site} encontra, mixa e cria música, e dá um motivo para cada passo. Este documento descreve como: o que se mede numa gravação, como uma frase vira um desejo, quando duas peças combinam, como um set é planejado, como uma versão nova é escrita, e o que de tudo isso ainda é uma suposição."
   }
 }

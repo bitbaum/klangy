@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
   // The box's launch.sh starts the standalone server.js.
   output: "standalone",
   reactStrictMode: true,
-  outputFileTracingIncludes: { "/*": ["./content/blog/**/*", "./CHANGELOG.md", "./ROADMAP.md"] },
+  outputFileTracingIncludes: { "/*": ["./content/**/*", "./CHANGELOG.md", "./ROADMAP.md"] },
   // Nothing to gain from telling the internet which framework this is.
   poweredByHeader: false,
   // app/global-not-found.tsx: the layout belongs to a language, so no single one could frame a 404.

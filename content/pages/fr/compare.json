@@ -1,0 +1,175 @@
+{
+  "title": "Klangy à côté des autres",
+  "first": "Ce que les autres font mieux.",
+  "second": "Et à quoi sert Klangy.",
+  "lead": [
+    "Klangy est jeune et petit. Pour beaucoup de choses, un autre programme est le bon, et cette page dit lequel. Vérifié le 28 décembre 2026."
+  ],
+  "actions": [],
+  "sections": [
+    {
+      "kind": "table",
+      "anchor": "table",
+      "heading": "En un coup d’œil",
+      "columns": [
+        "Quoi",
+        "Klangy",
+        "Spotify, Apple Music, SoundCloud",
+        "djay, rekordbox, Serato",
+        "Ableton Live, Logic Pro",
+        "Suno"
+      ],
+      "rows": [
+        [
+          "Musique incluse",
+          "185 enregistrements, tous libres à remixer",
+          "plus de 100 millions de titres",
+          "vos fichiers et les services de streaming",
+          "vos enregistrements, beaucoup de sons",
+          "des chansons faites avec lui"
+        ],
+        [
+          "Une liste à partir d’une phrase",
+          "oui, en cinq langues",
+          "Spotify : oui, avec Premium dans certains pays",
+          "–",
+          "–",
+          "–"
+        ],
+        [
+          "Passe seul d’un titre à l’autre",
+          "oui, et dit pourquoi",
+          "Spotify et Apple Music : oui",
+          "djay : oui",
+          "–",
+          "–"
+        ],
+        [
+          "Mixer à la main",
+          "deux disques",
+          "Spotify : transitions dans une playlist",
+          "ce qu’utilisent les clubs",
+          "Live : sur scène",
+          "non"
+        ],
+        [
+          "Batterie, basse et voix séparées",
+          "la batterie seulement",
+          "non",
+          "oui",
+          "oui ; Live seulement en Suite",
+          "de ses propres chansons"
+        ],
+        [
+          "Une nouvelle version d’un morceau",
+          "d’une phrase, en 32 styles",
+          "non",
+          "en direct, à la main",
+          "à la main, exactement à votre idée",
+          "d’une phrase, avec un modèle"
+        ],
+        [
+          "Chant",
+          "seulement dans les enregistrements",
+          "oui",
+          "oui",
+          "vous l’enregistrez",
+          "oui, il chante"
+        ],
+        [
+          "Contrôleur DJ",
+          "oui, mais pas encore essayé avec un vrai",
+          "non",
+          "un très grand nombre",
+          "oui",
+          "non"
+        ],
+        [
+          "Prix",
+          "rien",
+          "gratuit avec limites, ou abonnement",
+          "gratuit pour commencer, puis payant",
+          "payant",
+          "gratuit pour commencer, puis abonnement"
+        ]
+      ],
+      "note": "Les prix et les fonctions changent. Les liens en bas de cette page mènent à l’état le plus récent."
+    },
+    {
+      "kind": "cards",
+      "columns": 2,
+      "anchor": "which",
+      "heading": "Lequel est pour vous ?",
+      "cards": [
+        {
+          "title": "Spotify, Apple Music, SoundCloud",
+          "body": "Prenez-les pour la musique que vous connaissez. Ils ont presque tout, et ils connaissent des millions d’auditeurs. Spotify compose une playlist à partir d’une phrase, Apple Music fond un titre dans le suivant. Leurs titres ne sont faits que pour écouter : vous ne pouvez pas les remixer et les partager. Ici, vous le pouvez, avec chaque morceau."
+        },
+        {
+          "title": "djay, rekordbox, Serato",
+          "body": "Prenez-les pour une nuit en club. N’importe quel titre, voix et batterie séparées, préécoute au casque, et du matériel qui marche dès qu’on le branche. Klangy est l’endroit où découvrir ce qu’est le mix : dans le navigateur, dès la première minute, chaque étape expliquée."
+        },
+        {
+          "title": "Ableton Live, Logic Pro",
+          "body": "Prenez-les quand un morceau doit devenir exactement ce que vous entendez dans votre tête. Autant de pistes que vous voulez, de vrais instruments, chaque détail entre vos mains. Il faut des semaines pour les apprendre. Klangy commence par l’autre bout : il y a d’abord un morceau entier, puis vous le changez."
+        },
+        {
+          "title": "Suno",
+          "body": "Prenez-le pour une chanson finie, avec paroles et chant. Ses modèles les plus récents ont appris de titres sous licence de maisons de disques. Klangy n’a pas de tel modèle. Il écrit selon des règles que vous pouvez regarder, part d’un vrai enregistrement que vous reconnaissez encore, et vous laisse chaque note ouverte."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "missing",
+      "heading": "Ce que Klangy ne sait pas encore faire",
+      "paragraphs": [
+        "Il n’a pas de titres que vous connaissez de la radio. Il ne peut pas isoler la voix d’un enregistrement. Vous ne pouvez pas préécouter au casque. Il ne sait pas chanter. Il n’est pas dans les magasins d’applications. Et personne ne l’a encore essayé avec un contrôleur DJ.",
+        "Une partie vient ensuite, une autre est difficile. La page « Ce qui vient ensuite » dit laquelle est laquelle."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Spotify: Prompted Playlists",
+      "href": "https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/"
+    },
+    {
+      "label": "Spotify: Mix",
+      "href": "https://techcrunch.com/2025/08/19/spotifys-latest-feature-lets-you-add-your-own-transitions-to-playlists"
+    },
+    {
+      "label": "Spotify: About",
+      "href": "https://newsroom.spotify.com/company-info/"
+    },
+    {
+      "label": "Apple Music: AutoMix",
+      "href": "https://www.macrumors.com/2025/06/12/ios-26-automix-apple-music/"
+    },
+    {
+      "label": "SoundCloud: About",
+      "href": "https://soundcloud.com/company/about-us"
+    },
+    {
+      "label": "djay",
+      "href": "https://www.algoriddim.com/djay-pro-mac/releasenotes"
+    },
+    {
+      "label": "rekordbox: Stems",
+      "href": "https://rekordbox.com/en/2025/12/rekordbox-v728-release-information/"
+    },
+    {
+      "label": "Ableton Live: Stem Separation",
+      "href": "https://www.ableton.com/en/stem-separation-in-ableton-live/"
+    },
+    {
+      "label": "Logic Pro",
+      "href": "https://apple.com/newsroom/2024/05/logic-pro-takes-music-making-to-the-next-level-with-new-ai-features"
+    },
+    {
+      "label": "Suno",
+      "href": "https://thenextweb.com/news/suno-v6-warner-bmg-believe-licensed-models"
+    }
+  ],
+  "description": "Klangy est jeune et petit. Pour beaucoup de choses, un autre programme est le bon, et cette page dit lequel. Vérifié le 28 décembre 2026."
+}

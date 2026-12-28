@@ -10,6 +10,10 @@ export const ROUTES = {
   blog: "/blog",
   roadmap: "/roadmap",
   changelog: "/changelog",
+  about: "/about",
+  compare: "/compare",
+  science: "/science",
+  paper: "/science/paper",
 } as const;
 
 export type Route = (typeof ROUTES)[keyof typeof ROUTES];

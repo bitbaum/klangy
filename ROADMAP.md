@@ -16,6 +16,7 @@ described as built unless it is.
 - [x] Playlists on every device, for people who sign in {#playlists-everywhere}
 - [x] A page with its own address for every piece, composer and player {#addresses}
 - [x] The back button leads to where you were {#back-goes-back}
+- [x] Pages that say what it is, how it works, and what others do better {#what-it-is}
 
 ### It hears what music feels like {#ear}
 
