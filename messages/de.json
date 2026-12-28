@@ -14,7 +14,8 @@
     "account": "Dein Konto",
     "signIn": "Anmelden",
     "language": "Sprache",
-    "beta": "Beta"
+    "beta": "Beta",
+    "about": "Über"
   },
   "Footer": {
     "label": "Über diese Website",
@@ -22,7 +23,10 @@
     "roadmap": "Was als Nächstes kommt",
     "journal": "Journal",
     "source": "Quellcode",
-    "note": "Jede Aufnahme hier darf geteilt werden, und der Code ist offen."
+    "note": "Jede Aufnahme hier darf geteilt werden, und der Code ist offen.",
+    "about": "Was ist {site}?",
+    "science": "Wie es funktioniert",
+    "compare": "Neben den anderen"
   },
   "NotFound": {
     "silent": "Hier spielt nichts.",
@@ -103,5 +107,17 @@
     "lead": "Notizen, Entscheidungen und Neuigkeiten der Menschen, die dieses Produkt entwickeln.",
     "empty": "Es wurden noch keine Beiträge veröffentlicht.",
     "back": "Zurück zum Journal"
+  },
+  "Words": {
+    "sources": "Quellen"
+  },
+  "Science": {
+    "all": "Alle Artikel",
+    "minutes": "{n, plural, one {# Minute} other {# Minuten}}",
+    "try": "Hör es dir an",
+    "next": "Weiter",
+    "paper": "Das Whitepaper",
+    "paperSecond": "Alles auf einer Seite, zum Lesen oder Drucken.",
+    "paperLead": "{site} findet, mischt und macht Musik und nennt für jeden Schritt einen Grund. Dieses Dokument beschreibt, wie: was an einer Aufnahme gemessen wird, wie aus einem Satz ein Wunsch wird, wann zwei Stücke zusammenpassen, wie ein Set geplant und eine neue Version geschrieben wird, und was davon noch eine Vermutung ist."
   }
 }

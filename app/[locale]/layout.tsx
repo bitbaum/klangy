@@ -92,7 +92,10 @@ export default async function LocaleLayout({
           <SiteMasthead
             appearance="application"
             chrome={chrome}
-            navItems={PLACES.map(([place, hash]) => ({ path: home + hash, label: nav(place) }))}
+            navItems={[
+              ...PLACES.map(([place, hash]) => ({ path: home + hash, label: nav(place) })),
+              { path: ROUTES.about, label: nav("about", { site: SITE.title }) },
+            ]}
             currentPath=""
             mainId="main"
             skipLabel={nav("skip")}
@@ -129,6 +132,9 @@ export default async function LocaleLayout({
             brandHref={home}
             label={footer("label")}
             links={[
+              { href: ROUTES.about, label: footer("about", { site: SITE.title }) },
+              { href: ROUTES.science, label: footer("science") },
+              { href: ROUTES.compare, label: footer("compare") },
               { href: ROUTES.changelog, label: footer("changelog") },
               { href: ROUTES.roadmap, label: footer("roadmap") },
               // a journal nobody has written in yet is no place to send anybody

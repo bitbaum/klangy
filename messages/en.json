@@ -14,7 +14,8 @@
     "account": "Your account",
     "signIn": "Sign in",
     "language": "Language",
-    "beta": "Beta"
+    "beta": "Beta",
+    "about": "About"
   },
   "Footer": {
     "label": "About this site",
@@ -22,7 +23,10 @@
     "roadmap": "What comes next",
     "journal": "Journal",
     "source": "Source code",
-    "note": "Every recording here may be shared, and the code is open."
+    "note": "Every recording here may be shared, and the code is open.",
+    "about": "What is {site}?",
+    "science": "How it works",
+    "compare": "Beside the others"
   },
   "NotFound": {
     "silent": "Nothing plays here.",
@@ -103,5 +107,17 @@
     "lead": "Notes, decisions and updates from the people building this product.",
     "empty": "No posts have been published yet.",
     "back": "Back to the journal"
+  },
+  "Words": {
+    "sources": "Sources"
+  },
+  "Science": {
+    "all": "All articles",
+    "minutes": "{n, plural, one {# minute} other {# minutes}}",
+    "try": "Hear it",
+    "next": "Next",
+    "paper": "The white paper",
+    "paperSecond": "Everything on one page, to read or to print.",
+    "paperLead": "{site} finds, mixes and makes music, and gives a reason for each step. This paper describes how: what is measured in a recording, how a sentence becomes a wish, when two pieces fit, how a set is planned, how a new version is written, and what of all this is still a guess."
   }
 }

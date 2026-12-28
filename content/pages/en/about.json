@@ -1,0 +1,151 @@
+{
+  "title": "What is Klangy?",
+  "first": "The music app",
+  "second": "you can talk to.",
+  "lead": [
+    "Say what you feel, and it plays. Say what a night should be, and it mixes it. Say what a piece should become, and it makes it."
+  ],
+  "actions": [
+    {
+      "label": "Open Klangy",
+      "href": "/#listen"
+    },
+    {
+      "label": "Plan an hour of techno",
+      "href": "/#ask=An hour-long DJ set for a techno club"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "feature",
+      "anchor": "listen",
+      "heading": "Listen",
+      "paragraphs": [
+        "A feeling, an hour, a place, a name: one sentence is enough. Klangy plays what fits and tells you why.",
+        "What you play to the end teaches it what you like. That stays in your browser."
+      ],
+      "cta": {
+        "label": "“a rainy night, no singing”",
+        "href": "/#ask=a rainy night, no singing"
+      },
+      "image": {
+        "src": "/img/about/en/listen.webp",
+        "alt": "The page Listen: a box for a sentence, and all music as lights on a record"
+      }
+    },
+    {
+      "kind": "feature",
+      "anchor": "mix",
+      "heading": "Mix",
+      "paragraphs": [
+        "Two records, and somebody who knows how. Klangy picks what comes next, makes the two fit, goes over at the right moment, and says what it does and why.",
+        "Watch it, do it together, or take over. Every tool is there, for the mouse, the keyboard and a controller."
+      ],
+      "cta": {
+        "label": "Put two records on",
+        "href": "/#mix"
+      },
+      "image": {
+        "src": "/img/about/en/mix.webp",
+        "alt": "The page Mix: two records side by side, and what comes next with its reason"
+      }
+    },
+    {
+      "kind": "feature",
+      "anchor": "make",
+      "heading": "Make",
+      "paragraphs": [
+        "“Für Elise as dubstep”, and you have a new piece. Open every part of it, change it, play along. Every note you press fits.",
+        "When it is done, you send a link, and whoever opens it can go on from there."
+      ],
+      "cta": {
+        "label": "“Für Elise as dubstep”",
+        "href": "/#ask=Für Elise as dubstep"
+      },
+      "image": {
+        "src": "/img/about/en/make.webp",
+        "alt": "The page Make: a piece as rings on a record, with its parts and styles"
+      }
+    },
+    {
+      "kind": "definitions",
+      "anchor": "who-mixes",
+      "heading": "Who mixes?",
+      "items": [
+        {
+          "term": "Klangy mixes",
+          "detail": "For whoever has never done it. It does everything, and you hear and read what a DJ is thinking."
+        },
+        {
+          "term": "Together",
+          "detail": "For whoever is learning. It proposes the next step with its reason, and you decide."
+        },
+        {
+          "term": "You mix",
+          "detail": "For whoever can. It keeps quiet. Loops, cues, bass, effects and tempo are yours."
+        }
+      ]
+    },
+    {
+      "kind": "cards",
+      "columns": 3,
+      "anchor": "closer",
+      "heading": "Look closer",
+      "cards": [
+        {
+          "title": "How it works",
+          "body": "What was measured, what is known about music and sleep, about beats and notes. And what nobody knows yet.",
+          "action": {
+            "label": "To the science",
+            "href": "/science"
+          }
+        },
+        {
+          "title": "Beside the others",
+          "body": "Spotify, djay, Ableton, Suno: what they do better, and when Klangy is the better choice.",
+          "action": {
+            "label": "Compare",
+            "href": "/compare"
+          }
+        },
+        {
+          "title": "Where it is going",
+          "body": "Klangy is in beta and changes nearly every day. See what is new and what comes next.",
+          "action": {
+            "label": "What comes next",
+            "href": "/roadmap"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "faq",
+      "anchor": "questions",
+      "heading": "Questions",
+      "items": [
+        {
+          "question": "Does it cost anything?",
+          "answer": "No. It also works without an account. With one, your playlists are on every device."
+        },
+        {
+          "question": "Which music is in it?",
+          "answer": "185 recordings that may be shared, from Gesualdo and Chopin to techno and drum and bass. The songs from the radio are not among them. You can put files of your own on the records."
+        },
+        {
+          "question": "May I use what I make?",
+          "answer": "Yes, under the licence of the recording it is made from. It stands beside every piece, and sometimes it asks you to name the artist. What Klangy writes without any recording is yours, for anything."
+        },
+        {
+          "question": "Is this an AI?",
+          "answer": "For the most part it is rules and measurements, on your own device. A language model reads the sentences they do not understand, and answers questions. No model makes the music."
+        },
+        {
+          "question": "Does it work on a phone?",
+          "answer": "Yes, in the browser, and you can put it on your home screen. Apps for Android and iPhone are planned."
+        }
+      ]
+    }
+  ],
+  "sources": [],
+  "description": "Say what you feel, and it plays. Say what a night should be, and it mixes it. Say what a piece should become, and it makes it."
+}

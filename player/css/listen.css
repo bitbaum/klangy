@@ -90,6 +90,11 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .about-parts p { color: var(--color-text-muted); font-size: var(--step--1); line-height: 1.6; text-wrap: pretty; }
 .about-links { color: var(--color-text-muted); font-size: var(--step--1); }
 .about-links a { display: inline-block; padding-block: 0.6rem; }
+/* the pages that tell about it */
+.li-about, .about-more { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.about-more { margin-top: 1.25rem; }
+.li-about { margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--color-line); }
+.about-more a { font: italic 400 var(--step-1)/1.4 var(--font-serif); color: var(--color-text); }
 /* what is playing */
 .ma-bar.mstage { grid-area: bar; display: grid; grid-template-columns: auto auto minmax(10rem, 1fr) minmax(12rem, 2fr) auto; align-items: center; gap: 1.25rem; padding: 0.6rem max(1.25rem, env(safe-area-inset-right, 0px)) max(0.6rem, env(safe-area-inset-bottom, 0px)) max(1.25rem, env(safe-area-inset-left, 0px)); border: 0; border-top: 1px solid var(--color-line-strong); border-radius: 0; background: var(--color-surface); }
 .ma-keys { display: flex; align-items: center; gap: 0.35rem; }

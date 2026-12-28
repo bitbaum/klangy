@@ -1,0 +1,17 @@
+{
+  "title": "Wie Klangy funktioniert",
+  "first": "Wie es funktioniert.",
+  "second": "Und was noch niemand weiss.",
+  "lead": [
+    "Klangy sagt dir, warum es etwas tut. Hier stehen die Gründe hinter den Gründen: was wir gemessen haben, was andere herausgefunden haben, und wo wir raten."
+  ],
+  "actions": [
+    {
+      "label": "Alles in einem Dokument",
+      "href": "/science/paper"
+    }
+  ],
+  "sections": [],
+  "sources": [],
+  "description": "Klangy sagt dir, warum es etwas tut. Hier stehen die Gründe hinter den Gründen: was wir gemessen haben, was andere herausgefunden haben, und wo wir raten."
+}

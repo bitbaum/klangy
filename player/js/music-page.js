@@ -45,7 +45,7 @@ onPage((signal) => {
   // the name leads home in the same language, and what plays goes on
   $(".ma-home").href = root;
   on($(".ma-home"), "click", (e) => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); $('.ma-tabs [data-show="listen"]').click(); });
-  $$("[data-more]").forEach((x) => { x.href = `${WEB}/${LANG}/${x.dataset.more}`; });
+  $$("[data-more]").forEach((x) => { x.href = `${OWN_PAGES ? "" : WEB}/${LANG}/${x.dataset.more}`; });
   const C = window.KlangyCover;
   let library = null; // all the music as a table (js/library.js), further down
 

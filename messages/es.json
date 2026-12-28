@@ -14,7 +14,8 @@
     "account": "Tu cuenta",
     "signIn": "Iniciar sesión",
     "language": "Idioma",
-    "beta": "Beta"
+    "beta": "Beta",
+    "about": "Acerca de"
   },
   "Footer": {
     "label": "Sobre este sitio",
@@ -22,7 +23,10 @@
     "roadmap": "Lo que viene",
     "journal": "Diario",
     "source": "Código fuente",
-    "note": "Cada grabación de aquí se puede compartir, y el código es abierto."
+    "note": "Cada grabación de aquí se puede compartir, y el código es abierto.",
+    "about": "¿Qué es {site}?",
+    "science": "Cómo funciona",
+    "compare": "Junto a los demás"
   },
   "NotFound": {
     "silent": "Aquí no suena nada.",
@@ -103,5 +107,17 @@
     "lead": "Notas, decisiones y novedades de quienes hacen este producto.",
     "empty": "Todavía no se ha publicado nada.",
     "back": "Volver al diario"
+  },
+  "Words": {
+    "sources": "Fuentes"
+  },
+  "Science": {
+    "all": "Todos los artículos",
+    "minutes": "{n, plural, one {# minuto} other {# minutos}}",
+    "try": "Escúchalo",
+    "next": "Siguiente",
+    "paper": "El libro blanco",
+    "paperSecond": "Todo en una página, para leer o imprimir.",
+    "paperLead": "{site} encuentra, mezcla y crea música, y da una razón para cada paso. Este documento describe cómo: qué se mide en una grabación, cómo una frase se vuelve un deseo, cuándo dos piezas van juntas, cómo se planea un set, cómo se escribe una versión nueva, y qué de todo esto es todavía una suposición."
   }
 }

@@ -1,0 +1,17 @@
+{
+  "title": "Cómo funciona Klangy",
+  "first": "Cómo funciona.",
+  "second": "Y lo que nadie sabe todavía.",
+  "lead": [
+    "Klangy te dice por qué hace algo. Aquí están las razones detrás de las razones: lo que medimos, lo que otros han averiguado y dónde suponemos."
+  ],
+  "actions": [
+    {
+      "label": "Todo en un documento",
+      "href": "/science/paper"
+    }
+  ],
+  "sections": [],
+  "sources": [],
+  "description": "Klangy te dice por qué hace algo. Aquí están las razones detrás de las razones: lo que medimos, lo que otros han averiguado y dónde suponemos."
+}
