@@ -714,7 +714,12 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     tap: (b) => { const beat = B.beat(), [, , get, set, press] = DRUM[b.dataset.drum]; if (beat) set(beat, press(get(beat))); later(); },
   });
   on($(".modes", host), "click", (e) => { const b = e.target.closest("[data-mode]"); if (!b) return; B.engine().catch(() => {}); B.dj.setMode(b.dataset.mode); });
-  on(host, "click", (e) => { const what = e.target.closest("[data-dj]")?.dataset.dj; if (what) what === "yes" ? B.dj.take() : B.dj.instead(what === "else" ? null : what); });
+  on(host, "click", (e) => {
+    const b = e.target.closest("[data-dj]"), what = b?.dataset.dj, off = b?.getAttribute("aria-pressed") === "true";
+    if (!what) return;
+    if (what === "yes") B.dj.take(); else if (what === "way") B.dj.another(); else if (what === "level") B.dj.hold(!off); else if (what === "keep") B.dj.keep(!off);
+    else if (what.startsWith("play:")) B.dj.setPlay(what.slice(5)); else B.dj.instead(what === "else" ? null : what);
+  });
   on($("#st-tape"), "click", () => B.record(!B.recording()));
   [$("#st-all"), $(".st-all-below", host)].forEach((b, _, both) => on(b, "click", () => { const all = host.classList.toggle("all"); both.forEach((x) => x.setAttribute("aria-pressed", String(all))); later(); }));
 
@@ -1081,6 +1086,12 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     /** A set from elsewhere: Klangy mixes it, in its order. */
     playSet: (list) => playNight(list.map((track) => ({ track }))),
     playNight, sets,
+    /** What the DJ answers about its own work: why this, what it just did ("did"), what comes next. "" where it has nothing in mind. */
+    told(about) {
+      const p = B.dj.plan(), did = B.dj.did();
+      if (about === "did" && did.length) return did.slice(0, 2).map(card.deed).join(" ");
+      return p ? card.say(p, about) : did.length ? card.deed(did[0]) : "";
+    },
     styles: () => studio().styleNames,
     /** Said somewhere else in the app about what plays now. Gives what is to be said about it. */
     async say(words) {

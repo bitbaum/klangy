@@ -24,8 +24,23 @@ Am Anfang einer Phrase, am liebsten dort, wo die Musik dünner wird und Platz l�
 - **Die neue ist sofort da,** auf dem ersten Schlag. Ein Ruck, mit Absicht.
 - **Die alte wird zurückgeworfen.** Niemand erwartet es, also nicht zu oft.
 - **Sie geht in ihrem eigenen Echo.** Können zwei Beats nicht im Schritt gehen, geht der eine, bevor der andere kommt.
+- **Erst wechseln die Trommeln, dann die Musik.** Acht Takte lang liegt die Musik der alten Platte über den Trommeln der neuen. Es gibt nie zwei Schlagzeuger und nie zwei Melodien zugleich, also hört man Töne, die sich reiben würden, nie zusammen.
+- **Schlag um Schlag.** Zwei Takte lang ist es ein Schlag von der einen und ein Schlag von der anderen, bis nur die neue übrig ist. Nur wenn du es verspielt haben wolltest.
+- **Sie läuft aus.** Können zwei Beats nicht im Schritt gehen, wird die alte Platte langsamer wie eine, der man den Strom nimmt, und die neue beginnt in der Stille.
 
 Zweimal hintereinander derselbe Weg ist eine Gewohnheit und keine Idee, darum meidet Klangy das.
+
+## Welcher Weg genommen wird
+
+Die Wege stehen in einer Tabelle. Jeder hat, was er braucht (zwei Beats im Schritt, zwei Uhren, oder gar keinen Beat), was überall für ihn spricht, und was heute Abend für ihn spricht: ob der Wechsel hebt, ruhen lässt, weiterträgt oder abbiegt; ob beide Platten eine eigene Harmonie haben; ob die Art der Musik wechselt. Der Weg, für den am meisten spricht, wird genommen, und «Ein anderer Übergang» gibt dir den nächsten.
+
+## Mit einer Platte spielen
+
+Manche DJs spielen Platten nur ab, andere spielen mit ihnen. Du sagst, wie sehr: nach Lehrbuch, verspielt, wild. Klangy tut dann drei kleine Dinge, und nur dort, wo die Musik selbst eine Stelle gibt. Wo eine Phrase mindestens 2 Dezibel lauter ist als die davor, lässt es die Platte hineinstolpern. Wo eine Phrase um so viel leiser ist, lässt es den letzten Schlag nachklingen. Wo sich sechzehn Takte lang nichts geändert hat, lässt es Luft herein. Nichts geschieht zufällig, und es sagt, was es getan hat.
+
+## Eine Stärke halten, und die Art der Musik wechseln
+
+Sich selbst überlassen, atmet ein Set. «Diese Stärke halten» hält den Raum so wach, wie er jetzt ist. Und wenn die nächste Platte eine Art Musik für eine andere verlässt, Techno für Dubstep, sagt Klangy es, bevor es geschieht, und du kannst ihm sagen, dass es bleiben soll.
 
 ## Drei Arten, sich die Arbeit zu teilen
 

@@ -24,8 +24,23 @@ At the beginning of a phrase, best where the music thins out and leaves room. A 
 - **The new one is there at once,** on the first beat. A jolt, on purpose.
 - **The old one is thrown back.** Nobody expects it, so not too often.
 - **It leaves in its own echo.** When the two beats cannot walk in step, one goes before the other comes.
+- **The drums change hands first, the music after.** For eight bars it is the old record's music over the new one's drums. There are never two drummers and never two tunes at once, so notes that would rub are never heard together.
+- **Beat for beat.** For two bars it is a beat of the one and a beat of the other, until only the new one is left. Only where you asked for playful.
+- **It runs down.** When the two beats cannot walk in step, the old record slows like one whose power is cut, and the new one starts in the silence.
 
 The same way twice in a row is a habit and not an idea, so Klangy avoids it.
+
+## Which way is taken
+
+The ways stand in one table. Each has what it needs (two beats in step, or two clocks, or no beat at all), what speaks for it anywhere, and what speaks for it tonight: whether the change lifts, rests, carries on or turns; whether both records have a harmony of their own; whether the kind of music changes. The one with the most in its favour is taken, and "Another way over" gives you the next.
+
+## Playing with a record
+
+Some DJs only play records, and some play with them. You say how much: by the book, playful, wild. Klangy then does three small things, and only where the music itself gives a place. Where a phrase is at least 2 decibels louder than the one before, it lets the record stumble into it. Where a phrase is as much quieter, it leaves the last stroke ringing. Where nothing has changed for sixteen bars, it lets air in. Nothing is done at random, and it says what it did.
+
+## Holding a level, and changing the kind of music
+
+Left alone, a set breathes. "Hold this level" keeps the room as awake as it is now. And when the next record leaves one kind of music for another, techno for dubstep, Klangy says so before it happens, and you can tell it to stay.
 
 ## Three ways to share the work
 

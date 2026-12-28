@@ -74,6 +74,9 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
       if (sk.isYes(words, LANG) && dj.plan()) { const { next } = dj.plan(); dj.take(); return { answer: t("{title} comes next.", next.track) }; }
       // everything, not only the record it would be said to
       if (sk.commandIn(words, LANG) === "stop") { asks.pause(); return { answer: t("Done.") }; }
+      // about its own mixing it answers from the plan itself: that is what really happens, and no model has to guess
+      const about = sk.asksDj(said, LANG), told = about && stage.told(about);
+      if (told) return { answer: told };
       if (sk.isQuestion(said, LANG) && !sk.commandIn(words, LANG)) return null;
       if (sk.nightIn(words, LANG)) return offered(words);
       await hearing.ready();

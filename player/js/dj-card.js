@@ -14,13 +14,28 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
     sink: t("The old one sinks away under a filter, as if a door closed."), hit: t("The new one is there at once, on the first beat: a jolt, on purpose."),
     throw: t("The old one is thrown back, and the new one is there. Nobody expects it."), trail: t("Their beats cannot walk in step, so the old one leaves in its own echo."),
     veil: t("One melts into the other: nothing in it can fall out of time."), breath: t("It was written with an ending, so it may end. Then the next one begins."),
+    stems: t("First the drums change hands, then the music: never two drummers and never two tunes at once."),
+    chase: t("For two bars it is a beat of this one, a beat of that one, until only the new one is left."),
+    brake: t("Their beats cannot walk in step, so the old one runs down like a record whose power is cut. The new one starts in the silence."),
   };
+  // what Klangy did to a record for the fun of it, said after it happened
+  const TRICK = {
+    into: t("It let the record stumble into the part that breaks loose."), rings: t("It left the last stroke ringing into the quiet part."),
+    air: t("Nothing had changed for a while, so it let some air in."),
+  };
+  const PLAYS = [[0.2, t("By the book")], [0.55, t("Playful")], [1, t("Wild")]];
+  const deed = (d) => (d.what === "over" ? `${t("It went over to {title}.", d)} ${WAY[d.why] ?? ""}` : TRICK[d.why] ?? "");
   const TOUCH = { hangs: t("Its last notes hang in a big room."), trips: t("It stumbles over its last beat.") };
   const where = ({ at, why }) => why === "ending" ? t("At its end.") : why === "thins" ? t("At {at}, where the music thins out and leaves room.", { at: clock(at) }) : t("At {at}, where a new phrase begins.", { at: clock(at) });
   const big = (s) => s.charAt(0).toLocaleUpperCase(LANG) + s.slice(1);
   const reasons = (l) => (l.length > 1 ? t("{one}, and {two}.", { one: big(BECAUSE[l[0]]), two: BECAUSE[l[1]] }) : l.length ? `${big(BECAUSE[l[0]])}.` : "");
   const when = (p) => (!Number.isFinite(p.left) ? "" : p.left > 1 ? t("in {time}", { time: clock(p.left) }) : t("now"));
-  const chip = (what, label, p) => `<button type="button" class="chip" data-dj="${what}" aria-pressed="${p.aim === what}">${esc(label)}</button>`;
+  const chip = (what, label, p, on = p.aim === what) => `<button type="button" class="chip" data-dj="${what}" aria-pressed="${on}">${esc(label)}</button>`;
+  /** How it mixes: how playful, whether it holds the level, and another way over than the one it has in mind. */
+  const manner = (p) => `<div class="dj-do dj-manner" role="group" aria-label="${esc(t("How Klangy mixes"))}">${PLAYS.map(([v, label]) => chip(`play:${v}`, label, p, Math.abs(p.play - v) < 0.18)).join("")}${chip("level", t("Hold this level"), p, p.held)}${p.ways?.length || p.sure ? chip("way", t("Another way over"), p, false) : ""}</div>`;
+  /** A change of the kind of music is said before it happens, and can be refused. */
+  const cross = (p) => (p.next.crosses ? `<p class="dj-cross">${esc(t("This leaves {from} for {to}.", p.next.crosses))} ${chip("keep", t("Stay with {from}", p.next.crosses), p, false)}</p>` : p.keep ? `<p class="dj-cross">${chip("keep", t("Staying with this kind of music"), p, true)}</p>` : "");
+  const deeds = (p) => (p.did?.length ? `<ul class="dj-did" aria-label="${esc(t("What Klangy just did"))}">${p.did.slice(0, 2).map((d) => `<li>${esc(deed(d))}</li>`).join("")}</ul>` : "");
 
   const yes = () => `<button type="button" class="btn small primary" data-dj="yes">${esc(t("Yes, do that"))}</button>`;
 
@@ -31,16 +46,24 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
       const x = p.next.track, sure = p.sure ? t("Klangy plays next") : t("Klangy would play next");
       return `<section class="dj" aria-label="${esc(sure)}"><p class="dj-k"><span>${esc(sure)}</span> <span class="dj-when">${esc(when(p))}</span></p>
         <div class="dj-x">${C.html(x)}<p><b>${esc(x.title)}</b> ${esc(x.composer)}</p></div>
-        <p class="dj-why">${esc(`${reasons(p.next.because)} ${FEEL[p.next.feel] ?? ""}`.trim())}</p>
+        <p class="dj-why">${esc(`${reasons(p.next.because)} ${FEEL[p.next.feel] ?? ""}`.trim())}</p>${cross(p)}
         <p class="dj-how">${esc([where(p.leave), WAY[p.way.why], p.touch ? TOUCH[p.touch.why] : "", p.sure || p.leave.why === "ending" ? "" : t("If you say nothing, it comes at the end.")].filter(Boolean).join(" "))}</p>
-        <div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div></section>`;
+        <div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div>${manner(p)}${deeds(p)}</section>`;
     },
     /** Why one follows another, in a line; and how it comes in. */
     reasons, way: (w) => WAY[w.why],
     /** The next one lies there: how it will go over, or how Klangy would. */
     how: (p) => (p.sure ? t("Goes over {when}. {why}", { when: when(p), why: WAY[p.way.why] }) : WAY[p.way.why]),
     /** What makes one card another: with it, it is drawn anew. */
-    key: (p) => (p ? [p.next.track.id, p.sure, p.aim, p.way.why, p.leave.at].join("/") : ""),
+    key: (p) => (p ? [p.next.track.id, p.sure, p.aim, p.way.why, p.leave.at, p.play, p.held, p.keep, p.did?.[0]?.at].join("/") : ""),
+    /** What Klangy did, in a sentence. */
+    deed,
+    /** The plan as an answer: what comes next and how, or first of all why. */
+    say(p, about) {
+      const what = t("Next comes {title} by {composer}.", p.next.track), why = `${reasons(p.next.because)} ${FEEL[p.next.feel] ?? ""}`.trim();
+      const cross = p.next.crosses ? t("This leaves {from} for {to}.", p.next.crosses) : "", how = `${where(p.leave)} ${WAY[p.way.why]}`;
+      return (about === "why" ? [what, why, cross, how] : [what, how, cross]).filter(Boolean).join(" ");
+    },
     title: (p) => cut(p.next.track.title),
   };
 };

@@ -24,8 +24,23 @@ Au début d’une phrase, de préférence là où la musique s’éclaircit et l
 - **Le nouveau est là d’un coup,** sur le premier temps. Une secousse, exprès.
 - **L’ancien est rejeté en arrière.** Personne ne s’y attend, donc pas trop souvent.
 - **Il part dans son propre écho.** Quand deux beats ne peuvent pas marcher au pas, l’un s’en va avant que l’autre arrive.
+- **La batterie change de main d’abord, la musique ensuite.** Pendant huit mesures, on entend la musique de l’ancien disque sur la batterie du nouveau. Il n’y a jamais deux batteurs ni deux mélodies à la fois, donc des notes qui frotteraient ne s’entendent jamais ensemble.
+- **Temps par temps.** Pendant deux mesures, c’est un temps de l’un et un temps de l’autre, jusqu’à ce qu’il ne reste que le nouveau. Seulement si vous l’avez demandé joueur.
+- **Il ralentit et s’arrête.** Quand deux beats ne peuvent pas marcher au pas, l’ancien disque ralentit comme si on lui coupait le courant, et le nouveau commence dans le silence.
 
 Deux fois de suite la même manière, c’est une habitude et pas une idée, alors Klangy l’évite.
+
+## Quel chemin est pris
+
+Les chemins sont dans un seul tableau. Chacun a ce qu’il lui faut (deux beats au pas, deux horloges, ou pas de beat du tout), ce qui parle pour lui partout, et ce qui parle pour lui ce soir : si le changement soulève, repose, prolonge ou tourne ; si les deux disques ont chacun leur harmonie ; si le genre de musique change. Celui qui a le plus en sa faveur est pris, et « Une autre transition » vous donne le suivant.
+
+## Jouer avec un disque
+
+Certains DJ passent des disques, d’autres jouent avec. Vous dites à quel point : dans les règles, joueur, débridé. Klangy fait alors trois petites choses, et seulement là où la musique elle-même donne une place. Là où une phrase est plus forte d’au moins 2 décibels que la précédente, il y fait trébucher le disque. Là où une phrase est plus faible d’autant, il laisse résonner le dernier coup. Là où rien n’a changé pendant seize mesures, il laisse entrer de l’air. Rien n’est fait au hasard, et il dit ce qu’il a fait.
+
+## Garder un niveau, et changer de genre
+
+Laissé à lui-même, un set respire. « Garder ce niveau » garde la salle aussi éveillée qu’elle l’est maintenant. Et quand le disque suivant quitte un genre pour un autre, la techno pour le dubstep, Klangy le dit avant que cela arrive, et vous pouvez lui dire de rester.
 
 ## Trois façons de partager le travail
 

@@ -24,8 +24,23 @@ No começo de uma frase, de preferência onde a música fica mais leve e deixa e
 - **O novo está ali de uma vez,** no primeiro tempo. Um solavanco, de propósito.
 - **O antigo é jogado para trás.** Ninguém espera, então não com muita frequência.
 - **Ele sai no próprio eco.** Quando duas batidas não conseguem andar no mesmo passo, uma sai antes de a outra chegar.
+- **Primeiro a bateria muda de mãos, depois a música.** Por oito compassos se ouve a música do disco antigo sobre a bateria do novo. Nunca há dois bateristas nem duas melodias ao mesmo tempo, então notas que se atritariam nunca são ouvidas juntas.
+- **Tempo a tempo.** Por dois compassos é um tempo de um e um tempo do outro, até ficar só o novo. Só se você pediu brincalhão.
+- **Ele vai parando.** Quando duas batidas não conseguem andar no mesmo passo, o disco antigo desacelera como um de que cortaram a energia, e o novo começa no silêncio.
 
 O mesmo jeito duas vezes seguidas é um hábito e não uma ideia, então o Klangy evita.
+
+## Qual caminho é escolhido
+
+Os caminhos ficam em uma única tabela. Cada um tem o que precisa (duas batidas no mesmo passo, dois relógios, ou nenhuma batida), o que fala a favor dele sempre, e o que fala a favor dele hoje: se a mudança levanta, descansa, continua ou vira; se os dois discos têm cada um a sua harmonia; se o tipo de música muda. O que tem mais a seu favor é escolhido, e “Outra transição” dá o seguinte.
+
+## Brincar com um disco
+
+Alguns DJs só tocam discos, outros brincam com eles. Você diz quanto: pelo manual, brincalhão, selvagem. O Klangy faz então três coisas pequenas, e só onde a própria música dá um lugar. Onde uma frase é pelo menos 2 decibéis mais forte que a anterior, ele faz o disco tropeçar para dentro dela. Onde uma frase é outro tanto mais fraca, deixa a última batida ressoando. Onde nada mudou por dezesseis compassos, deixa entrar ar. Nada é feito ao acaso, e ele diz o que fez.
+
+## Manter um nível, e mudar de tipo de música
+
+Deixado por conta própria, um set respira. “Manter este nível” mantém a sala tão acordada quanto está agora. E quando o próximo disco deixa um tipo de música por outro, techno por dubstep, o Klangy diz antes de acontecer, e você pode pedir que ele fique.
 
 ## Três jeitos de dividir o trabalho
 
