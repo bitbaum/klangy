@@ -12,9 +12,9 @@ import {
 import { limits, tooMany } from "@/lib/limits";
 
 /**
- * POST /api/guide — { question, page, before? } in, { answer, point? } out:
+ * POST /api/guide — { question, page, before? } in, { answer, point?, do? } out:
  * a question from somebody who has never mixed or made music, answered in a few plain
- * sentences (lib/guide.ts). Open to anybody and rationed by address; nothing is
+ * sentences, or a wish, turned into orders the player carries out (lib/guide.ts). Open to anybody and rationed by address; nothing is
  * stored or logged; no usable answer is `{ answer: null }`.
  */
 export const dynamic = "force-dynamic";

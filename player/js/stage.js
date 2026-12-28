@@ -114,9 +114,11 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
   // ---- choosing: a side without a record shows what could go there; one with a record shows it when asked to
   const choosing = [false, false];
   const card = KlangyDjCard({ C, clock, cut: (x) => cut(x) });
+  const sets = window.KlangyNightCard({ C, clock, sk, card });
   /** What the DJ proposes for side `i`: nothing where a record lies already, or nobody wants proposals. */
   const proposed = (i) => { const p = B.dj.plan(); return p && p.to === i && !B.side(i).track && !B.side(i).next ? p : null; };
-  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) }, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; } });
+  const pick = window.KlangyPicker({ signal, sk, cat, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, versions: { list: (x, take) => studio().manners(x, take), make: (x, style) => studio().version(x, style) }, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; },
+    more: { tabs: () => (B.dj.set() ? [["set", t("Your set"), () => sets.list(B.dj.set(), { pick: true })]] : []) } });
   const arriving = [null, null];
   /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
   const has = (i) => !!(B.side(i).track || B.side(i).next) && !choosing[i];
@@ -136,6 +138,13 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     return on;
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
+  /** A whole set, mixed by Klangy, together, or by hand: then it lies open beside the record. */
+  function playNight(stops, mode = "auto", name = "") {
+    if (!stops.length) return;
+    quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear);
+    B.dj.play(stops, mode, name);
+    if (mode === "hand") pick.tab(1, "set");
+  }
   async function both(a, b) { quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.near(1, b, a); if (await B.pick(a, 0)) put(1, b); }
   /** The side under a point, lit up while something is held over it; with `end` the light goes out. */
   function dropAt(x, y, end) {
@@ -340,7 +349,8 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     parts[i].ideas.hidden = true;
     giveUp();
     const now = () => carryOut(i, words, known);
-    if (AT_ONCE.has(sk.commandIn(words, LANG))) now(); else line = line.then(now).catch((e) => window.reportError?.(e));
+    if (AT_ONCE.has(sk.commandIn(words, LANG))) return now();
+    return line = line.then(now).catch((e) => window.reportError?.(e));
   }
   /** What was said to side `i`: one thing after the other, on the side each is about, a move of the hand or something for `one`. */
   async function carryOut(i, words, known) {
@@ -892,7 +902,7 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
   /** The lists change when a record changes or the sound begins, not with every turn of it. */
   let shownFor = "";
   function lists() {
-    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}/${card.key(proposed(i))}`).join("|");
+    const now = [0, 1].map((i) => `${B.side(i).track?.id}/${!!B.side(i).track?.sound}/${B.side(i).next?.id}/${choosing[i]}/${card.key(proposed(i))}/${B.dj.set()?.stop}`).join("|");
     if (now === shownFor || !seen()) return;
     shownFor = now;
     [0, 1].forEach((i) => { if (!parts[i].pick.hidden) pick.paint(i); });
@@ -1018,14 +1028,18 @@ window.KlangyStage = function stage({ signal, sk, cat, rec, P, flow, word, clock
     /** Two pieces from elsewhere, the second laid over the first. */
     both,
     /** A set from elsewhere: Klangy mixes it, in its order. */
-    playSet(list) { open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear); B.setPilot(true, list); },
-    /** Said somewhere else in the app about what plays now. */
+    playSet: (list) => playNight(list.map((track) => ({ track }))),
+    playNight, sets,
+    styles: () => studio().styleNames,
+    /** Said somewhere else in the app about what plays now. Gives what is to be said about it. */
     async say(words) {
       const was = B.air();
       open("decks");
       if (was < 0 && P.started()) { if (P.playing()) await B.takeOver(); else await B.pick(P.track(), 0); }
       active = Math.max(0, B.air()); // a phone shows one side: this one, where what was said is answered
-      ask(active, words);
+      const at = active;
+      await ask(at, words);
+      return parts[at].did.textContent;
     },
   };
 };

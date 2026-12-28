@@ -248,6 +248,8 @@ window.KlangyPicker = function picker({ signal, sk, cat, rec, P, B, word, lexico
     paint, another, answer, addFiles, find,
     why: (i, x) => { const a = beside(i); return a?.sound?.notes && x.sound?.notes ? why(i, x, sk.partnerOf(a, x, options(i))) : ""; },
     type(i, words) { look[i].words = words.trim(); if (words.trim()) look[i].found = null; paint(i); },
+    /** Opens one of its tabs. */
+    tab(i, id) { Object.assign(look[i], { tab: id, words: "", found: null }); paint(i); },
     fresh(i) { Object.assign(look[i], { tab: "fit", take: 0, words: "", found: null, more: 40 }); },
     /** The best of what is offered on this side now. */
     best: (i) => offered(i).flatMap((k) => k.list)[0]?.x ?? null,

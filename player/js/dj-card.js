@@ -1,6 +1,6 @@
 // What the DJ in js/dj.js has in mind, in words: what comes next, why, what it does to whoever listens, and how it goes over.
 // `html` is the proposal where the next record is missing; `how` is the line below the ways over, once it lies there.
-window.KlangyDjCard = function djCard({ C, clock, cut, odd = (x) => x }) {
+window.KlangyDjCard = function djCard({ C, clock, cut }) {
   const BECAUSE = {
     together: t("both run in one step"), notes: t("their notes agree"), step: t("they have the same colour of sound"),
     tags: t("the mood is the same"), pace: t("it moves as fast"), enters: t("it begins where this one ends"),
@@ -35,6 +35,8 @@ window.KlangyDjCard = function djCard({ C, clock, cut, odd = (x) => x }) {
         <p class="dj-how">${esc([where(p.leave), WAY[p.way.why], p.touch ? TOUCH[p.touch.why] : "", p.sure || p.leave.why === "ending" ? "" : t("If you say nothing, it comes at the end.")].filter(Boolean).join(" "))}</p>
         <div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div></section>`;
     },
+    /** Why one follows another, in a line; and how it comes in. */
+    reasons, way: (w) => WAY[w.why],
     /** The next one lies there: how it will go over, or how Klangy would. */
     how: (p) => (p.sure ? t("Goes over {when}. {why}", { when: when(p), why: WAY[p.way.why] }) : WAY[p.way.why]),
     /** What makes one card another: with it, it is drawn anew. */

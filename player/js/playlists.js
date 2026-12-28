@@ -113,6 +113,8 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     if (!stay) openKept(p.id);
     if (!ids.length) { nameEl.focus({ preventScroll: true }); nameEl.select(); } else say(t("Put into “{name}”.", { name }), true, stay && p.id);
   }
+  /** A list that was made elsewhere, kept under its name. */
+  function keep(name, ids) { let p; change(set, "", () => { p = kept.save({ name, ids }); }); say(t("Kept as “{name}”.", { name }), true, p.id); }
   // put pieces into a kept list (or the one on the table), where they disturb least
   function put(ids, id) {
     const here = !id || set?.kept === id, name = here ? set.name : kept.get(id)?.name, now = here ? set.ids : kept.get(id)?.ids || [];
@@ -282,5 +284,5 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   on($("#mfor-list"), "click", (e) => { const b = e.target.closest("[data-offer]"); if (b) ask(b.dataset.offer, b); });
   on($("#mfor-forget"), "click", () => { taste.forget(); P.queue().liked.slice().forEach((id) => P.like(id)); paintKept(); paintFor(); say(t("Forgotten. Your playlists are still here.")); });
 
-  return { show, renew, ask, paintKept, paintFor, paintSet: paint, now: () => set, kept: () => kept.all(), undo };
+  return { show, renew, keep, ask, paintKept, paintFor, paintSet: paint, now: () => set, kept: () => kept.all(), undo };
 };

@@ -755,7 +755,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     sk, cat, sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, tell: () => tell(),
     begin: (x = P.track() ?? cat.tracks[Math.floor(Math.random() * cat.tracks.length)]) => pick(x, 0),
   });
-  const setPilot = (on, list) => mixer.setMode(on ? "auto" : "together", list), pilot = { get on() { return mixer.mode() === "auto"; } };
+  const setPilot = (on) => mixer.setMode(on ? "auto" : "together"), pilot = { get on() { return mixer.mode() === "auto"; } };
 
   // ---- a set kept as a file, as it is heard, with the names of whoever made what is in it
   let taking = null;
