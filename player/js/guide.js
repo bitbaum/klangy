@@ -10,7 +10,7 @@ onPage((signal) => {
   const here = () => (app.dataset.now === "make" ? "make" : "decks");
   const on = (node, type, fn, o) => node.addEventListener(type, fn, { signal, ...o });
   // ---- what each thing does: [name, where it is, what it does]. The first that fits is said.
-  const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold.");
+  const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold. Pull it to the right for more.");
   const pad = (name, what) => [name, `[data-pad="${name}"]`, `${what} ${HOLD}`];
   const MIX = [
     ["stop-or-start", ".rec-play", t("Stops or starts this record.")],
@@ -24,7 +24,9 @@ onPage((signal) => {
     pad("echo", t("Repeats the sound in time, fading away.")), pad("distort", t("Makes it rough and dirty.")), pad("water", t("As if it played under water.")),
     pad("room", t("Puts it into a huge hall.")), pad("radio", t("As if it came out of a small old radio.")), pad("chop", t("Cuts the sound open and shut in time: it gives a calm piece a pulse.")),
     pad("stutter", t("Repeats a tiny piece over and over, then plays on as if nothing had happened.")), pad("slow", t("Pulls the record down: slower and lower.")),
-    ["how-much", ".sd-much", t("How much of the last thing you switched on.")],
+    ["drums-loud", '[data-drum="loud"]', t("How loud the drums are. They go with the music by themselves: softer where it is soft.")],
+    ["drums-many", '[data-drum="full"]', t("How many of the drums play. In the middle Klangy decides, by how full the music is.")],
+    ["drums-speed", '[data-drum="speed"]', t("Half as fast, as the music goes, or twice as fast.")],
     ["ideas", ".sd-ideas", t("Things to say. Press one, and it happens.")],
     ["say-it", ".sd-say", t("Say or type what should come onto this side, or what should happen to what is on it: “something with a beat”, “loop this”, “build it up”, “as a tango”. Any language.")],
     ["what-you-changed", ".sd-on", t("What you have changed on this record. Press one to take it back.")],
@@ -114,7 +116,7 @@ onPage((signal) => {
   }
   // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played.
   // The record in Make says by itself what is under the mouse.
-  const PLAYED = ".p8, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
+  const PLAYED = ".dial, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
   // Who has just pressed something is doing, not asking: nothing is said until the mouse has left that place.
   let pressed = null;
   const over = (e) => { if (e.target.closest(TELLS)) hideTip(); else explain(e.target, 700); };

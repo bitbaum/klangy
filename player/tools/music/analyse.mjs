@@ -6,6 +6,7 @@
 //   AUDIO=<folder> … analyse.mjs --drums [ids]           measures only again how much of them is drums, all or some
 //   AUDIO=<folder> … analyse.mjs --files [ids]           reads only the files again: where in them which second is
 //   AUDIO=<folder> … analyse.mjs --sudden [ids]         measures only again how far its sounds stand out, which is what wakes
+//   AUDIO=<folder> … analyse.mjs --trust [ids]          measures only again where along it its beats are sure, and whether they are counted in threes
 //   AUDIO=<folder> … analyse.mjs --beats [ids]           hears only the beats and the harmony again, all or some
 //   node player/tools/music/analyse.mjs --keys           decides only the keys and the metre again, from what is kept: no recordings needed
 // The recordings are not in this repository (lib/player.ts says where they are served from). WORKERS=2 leaves the
@@ -31,7 +32,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlin
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const { clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, suddenOf, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
+const { clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, suddenOf, trustOf, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
 
 const SELF = fileURLToPath(import.meta.url), ROOT = join(dirname(SELF), "../.."), OUT = join(ROOT, "data/music-sound.json"), AUDIO = process.env.AUDIO || join(ROOT, "audio");
 const TRACKS = JSON.parse(readFileSync(join(ROOT, "data/music.json"), "utf8")).tracks, ids = TRACKS.map((x) => x.id).sort();
@@ -175,6 +176,13 @@ if (process.argv.includes("--worker")) {
   for (const id of some.length ? some : ids) { const { drums, from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, sudden: suddenOf(decode(join(AUDIO, `${id}.mp3`), 22050), 22050), drums, from, to, wave, ...(ear && { ear }) }; }
   write(tracks);
   console.log(`data/music-sound.json: how sudden ${some.length || ids.length} recordings are`);
+} else if (process.argv.includes("--trust")) {
+  const some = process.argv.slice(process.argv.indexOf("--trust") + 1);
+  for (const id of some.length ? some : ids) {
+    const { thirds: _, ...h } = unpackHeard(JSON.parse(readFileSync(HEARD(id), "utf8")));
+    keepHeard(id, { ...h, ...trustOf(h, decode(join(AUDIO, `${id}.mp3`), 22050), 22050) });
+  }
+  console.log(`data/heard: where the beats of ${some.length || ids.length} recordings are sure`);
 } else if (process.argv.includes("--beats")) {
   const some = process.argv.slice(process.argv.indexOf("--beats") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
   for (const id of some.length ? some : ids) {
