@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Mix has a bar to pause, go on and stop.** One button pauses everything where it is and
+  goes on from there, one stops it and puts both records back at their beginning; the space
+  bar does the same as the first. Each record has "To the start", and how long it still plays
+  stands on the record itself. {#mix-transport}
+- **How much of an effect, as a slider.** Whatever is on under a record (echo, under water…)
+  gets a slider as wide as the record, with its number and a way to take it off: made for a
+  thumb on a phone. The other controls there are larger too. {#effect-sliders}
 - **The address now opens with what Klangy is.** Whoever comes for the first time sees the
   three things it does, with a way in beside each. Whoever has been in before, or comes for a
   piece, a search or a shared set, lands in the player as before, and so does the installed
