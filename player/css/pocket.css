@@ -1,0 +1,129 @@
+/* The player in the hand (js/pocket.js): what plays is one line above the menu and the whole screen when it is opened, menus
+   come from below, and everything answers the finger at once. Wider windows see nothing of it. */
+.nw-open, #nw-shut, #ms-add, #nw-ends { display: none; }
+.shade[hidden] { display: none; }
+.you-app { display: grid; justify-items: start; gap: 0.5rem; margin: 0 0 1rem; }
+.you-app[hidden] { display: none; }
+
+@media (max-width: 760px), (max-height: 500px) {
+  html, body { overscroll-behavior: none; }
+  .ma-main { overscroll-behavior: contain; }
+  button, summary, a, label, .ma-bar, .ma-nav { -webkit-tap-highlight-color: transparent; }
+  button, summary, .ma-nav, .ma-bar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  button:not(.nw-open, .rec-play):active, summary:active { scale: 0.96; }
+  button { transition-property: scale, color, background-color, border-color, opacity; transition-duration: 0.12s; }
+  /* an app has the whole glass: the clock and the camera are above the page, not over it */
+  .ma { padding-top: env(safe-area-inset-top, 0px); }
+  /* a page comes from the side its sign in the menu lies on */
+  .ma[data-way] > .ma-main > .ma-view:not([hidden]) { animation: comes 0.24s var(--ease); }
+  .ma[data-way="on"] { --from: 1.1rem; }
+  .ma[data-way="back"] { --from: -1.1rem; }
+  @keyframes comes { from { opacity: 0; translate: var(--from) 0; } }
+
+  /* ---- menus from below */
+  .ma.sheeted > .ma-main { position: relative; z-index: 46; }
+  .shade { position: fixed; inset: 0; z-index: 45; background: rgba(5, 5, 7, 0.55); animation: dims 0.2s linear; }
+  @keyframes dims { from { opacity: 0; } }
+  .madd, .lib-f[open] .lib-pop, .mset-more[open] .mmenu { position: fixed; z-index: 50; inset: auto 0 0 !important; width: auto; max-width: none; max-height: 72svh; overflow-y: auto; overscroll-behavior: contain; padding: 1.4rem 0.75rem calc(0.9rem + env(safe-area-inset-bottom, 0px)); border: 0; border-radius: 22px 22px 0 0; background: var(--color-surface); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); animation: rises 0.28s var(--ease); }
+  :is(.madd, .lib-pop, .mset-more .mmenu)::before { content: ""; position: absolute; top: 0.55rem; left: 50%; width: 2.4rem; height: 0.28rem; margin-left: -1.2rem; border-radius: 99px; background: var(--color-line-strong); }
+  .madd[hidden] { display: none; }
+  :is(.madd, .mset-more .mmenu) button, .mmenu label, .lib-opt { min-height: 3.1rem; font-size: var(--step-0); }
+  @keyframes rises { from { translate: 0 100%; } }
+}
+
+/* ---- what plays, as one line */
+@media (max-width: 760px) {
+  .ma-bar.mstage:not(.whole) { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.7rem; min-height: 3.9rem; padding: 0.4rem 0.35rem 0.4rem 0.75rem; touch-action: none; }
+  .ma-bar:not(.whole) .mstage-info { order: 0; }
+  .ma-bar:not(.whole) :is(#ms-prev, #ms-love, .ma-more) { display: none; }
+  .ma-bar:not(.whole):not(.lost) .mstage-scrub { position: absolute; inset: 0 0 auto; min-height: 0; height: 2px; pointer-events: none; }
+  .ma-bar:not(.whole):not(.lost) .mstage-scrub > .mstage-time { display: none; }
+  .ma-bar:not(.whole) .wave { height: 2px; border-radius: 0; background: linear-gradient(to right, var(--color-accent) calc(var(--p) * 100%), transparent 0); }
+  .ma-bar:not(.whole) .wave svg { display: none; }
+  .ma-bar:not(.whole).lost .mstage-info { display: none; }
+  .ma-bar:not(.whole).lost .mstage-scrub { order: 1; grid-column: auto; }
+  .ma-bar:not(.whole) .mstage-play { width: 2.75rem; height: 2.75rem; border-color: transparent; background: none; }
+  .ma-bar:not(.whole) .mstage-play .ic { width: 1.7rem; height: 1.7rem; }
+  .ma-bar:not(.whole) .mstage-title { font-size: 1.08rem; line-height: 1.25; }
+  .ma-bar:not(.whole) .mstage-sub { margin: 0.05rem 0 0; }
+  .msay { bottom: calc(8.4rem + env(safe-area-inset-bottom, 0px)); }
+  .mixing-bar { padding-bottom: 0.6rem; }
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .ma-bar:not(.whole) .nw-open { display: block; position: absolute; inset: 0 6.6rem 0 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+  .ma-bar:not(.whole) .nw-open:focus-visible { outline-offset: -3px; }
+}
+@media (max-height: 500px) { .ma-bar.mstage:not(.whole) { position: relative; touch-action: none; } .ma-bar:not(.whole) .nw-open { inset: 0 auto 0 0; width: 40%; margin-inline-start: 13rem; } }
+
+/* ---- what plays, as the whole screen */
+@media (max-width: 760px), (max-height: 500px) {
+  .ma-bar.whole {
+    position: fixed; inset: 0; z-index: 40; display: grid; align-content: stretch; align-items: center; justify-items: center; overflow: hidden; touch-action: none;
+    grid-template: 3rem minmax(0, 1fr) auto auto auto auto / 3rem minmax(0, 1fr) 3rem; gap: clamp(0.5rem, 1.7svh, 1.1rem) 0.25rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 0.5rem) calc(env(safe-area-inset-right, 0px) + 1.25rem) calc(env(safe-area-inset-bottom, 0px) + 1.1rem) calc(env(safe-area-inset-left, 0px) + 1.25rem);
+    border: 0; background: color-mix(in oklab, var(--c1) 34%, var(--color-ground)) linear-gradient(to bottom, color-mix(in oklab, var(--c1) 34%, var(--color-ground)), color-mix(in oklab, var(--c2) 13%, var(--color-ground)) 62%, var(--color-ground)); color: var(--color-text);
+  }
+  .whole #nw-shut { display: grid; grid-area: 1 / 1; justify-self: start; margin-inline-start: -0.6rem; color: var(--color-text); }
+  .whole #nw-shut .ic { width: 1.7rem; height: 1.7rem; }
+  .whole #ms-why { display: block; position: absolute; inset: calc(env(safe-area-inset-top, 0px) + 0.5rem) 4.5rem auto; min-height: 3rem; align-content: center; max-width: none; margin: 0; text-align: center; color: var(--color-text-muted); }
+  .whole #nw-ends:not([hidden]) { display: grid; grid-area: 1 / 3; justify-self: end; margin-inline-end: -0.6rem; }
+  .whole #nw-ends .ic { width: 1.5rem; height: 1.5rem; }
+  .whole #nw-ends :is(span, b) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .whole #nw-ends.on { color: var(--color-accent-text); }
+  /* it says when it stops, where otherwise the reason for the piece stands */
+  .whole #nw-ends { position: static; }
+  .whole #nw-ends.on span { inset: calc(env(safe-area-inset-top, 0px) + 0.5rem) 4.5rem auto; width: auto; height: 3rem; display: grid; place-content: center; font: 500 var(--step--1) var(--font-sans); clip-path: none; pointer-events: none; }
+  .whole:has(#nw-ends.on) #ms-why { visibility: hidden; }
+  /* the record itself: its label is the piece, and it turns while it plays */
+  .whole .cover { grid-area: 2 / 1 / 3 / 4; width: min(80vw, 44svh, 24rem); border: clamp(2.2rem, 11vw, 3.4rem) solid transparent; background: radial-gradient(circle at 30% 26%, var(--c1), var(--c2) 80%) padding-box, conic-gradient(from 300deg, transparent, rgba(255, 255, 255, 0.09) 7%, transparent 15% 50%, rgba(255, 255, 255, 0.06) 57%, transparent 65%) border-box, repeating-radial-gradient(circle closest-side, var(--vinyl) 0 2%, var(--vinyl-groove) 2.6%, var(--vinyl) 3.2%) border-box; box-shadow: 0 1.6rem 4rem rgba(0, 0, 0, 0.45); animation: turns 14s linear infinite paused; }
+  .whole.playing .cover { animation-play-state: running; }
+  @keyframes turns { to { rotate: 1turn; } }
+  .whole .mstage-info { grid-area: 3 / 1 / 4 / 4; width: 100%; text-align: center; }
+  .whole .mstage-title { font-size: clamp(1.5rem, 3.6svh, 2.1rem); line-height: 1.15; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .whole .mstage-title a { display: inline; }
+  .whole .mstage-sub { margin-top: 0.4rem; font-size: var(--step--1); color: var(--ink-2); }
+  .whole .mstage-scrub { grid-area: 4 / 1 / 5 / 4; width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0; min-height: 5rem; }
+  .whole .mstage-lost { grid-column: 1 / -1; text-align: center; }
+  .whole .wave { grid-area: 1 / 1 / 2 / 3; width: 100%; height: clamp(2.75rem, 7svh, 4rem); }
+  .whole .mstage-time { grid-row: 2; } .whole #ms-dur { text-align: end; }
+  .whole .ma-keys { display: flex; align-items: center; justify-content: space-between; grid-area: 5 / 1 / 6 / 4; width: min(100%, 24rem); }
+  .whole .ma-keys .ma-ic { width: 3.4rem; height: 3.4rem; color: var(--color-text); }
+  .whole .ma-keys .ma-ic .ic { width: 1.9rem; height: 1.9rem; }
+  .whole .ma-keys .mstage-play { width: 4.6rem; height: 4.6rem; border: 0; background: var(--color-text); color: var(--color-ground); }
+  .whole .ma-keys .mstage-play .ic { width: 2.1rem; height: 2.1rem; }
+  .whole #ms-add { display: grid; }
+  .whole #ms-love { order: -1; }
+  .whole .ma-more { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0.4rem; grid-area: 6 / 1 / 7 / 4; max-width: 100%; }
+  .whole .ma-more .btn { display: inline-flex; min-height: 2.75rem; padding: 0 1rem; font-size: 0.9rem; }
+  .ma-bar.whole:focus { outline: none; }
+  .whole.mstage #ms-remix { display: inline-flex; }
+  /* what it says stands where nothing is to be pressed */
+  .ma:has(.whole) ~ .msay { bottom: auto; top: calc(env(safe-area-inset-top, 0px) + 3.75rem); }
+}
+/* on its side: the record on the left, the rest on the right */
+@media (max-height: 500px) {
+  .ma-bar.whole { grid-template: 2.75rem auto minmax(0, 1fr) auto auto / min(46svw, 88svh) 2.75rem minmax(0, 1fr) 2.75rem; column-gap: 0.75rem; }
+  .whole .cover { grid-area: 1 / 1 / 6 / 2; width: min(42svw, 82svh); }
+  .whole #nw-shut { grid-area: 1 / 2; } .whole #nw-ends:not([hidden]) { grid-area: 1 / 4; } .whole :is(#ms-why, #nw-ends.on span) { inset-inline-start: 58%; }
+  .whole .mstage-info { grid-area: 2 / 2 / 3 / 5; } .whole .mstage-scrub { grid-area: 3 / 2 / 4 / 5; min-height: 0; }
+  .whole .wave { height: 2.5rem; }
+  .whole .ma-keys { grid-area: 4 / 2 / 5 / 5; } .whole .ma-more { grid-area: 5 / 2 / 6 / 5; }
+  .whole .ma-keys .mstage-play { width: 3.6rem; height: 3.6rem; }
+}
+
+/* ---- Make: everything on one screen. The ideas and the manners are strips one pushes along */
+@media (max-width: 760px), (max-height: 500px) {
+  .mk-ideas { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none; margin-inline: -0.8rem; padding-inline: 0.8rem; }
+  .mk-ideas .chip { flex: none; }
+}
+@media (max-width: 760px) and (min-height: 500.02px) {
+  .whl { width: min(100%, 27svh); }
+  .mk-music:has(.mu-add) { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .mu-add { width: auto; } .mu-add span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .making[data-is="plan"] .mk-out { display: none; } /* there is nothing to keep yet */
+  .mk-from-where { display: none; }
+  .mk-manners:not([hidden]) { display: grid; grid-auto-flow: column; grid-template: repeat(2, 3.35rem) / none; grid-auto-columns: 9.6rem; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -0.8rem; padding-inline: 0.8rem; scroll-padding-inline: 0.8rem; }
+  .mk-manners .mn { min-height: 0; scroll-snap-align: start; }
+  .ma[data-now="make"] > .ma-main { scrollbar-width: none; } /* it would lie over the strips */
+  .mn:last-child:nth-child(odd) { grid-column: auto; }
+}

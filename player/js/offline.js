@@ -7,7 +7,7 @@ onPage((signal) => {
   navigator.serviceWorker.register(new URL("/sw.js", location.origin).href, { scope: "/" }).catch(() => {});
   if (!keep) return;
   const KEPT = "klangy-kept", urlOf = (id) => new URL(`/audio/${id}.mp3`, location.origin).href, heardOf = (id) => new URL(`/data/heard/${id}.json`, location.origin).href;
-  const ids = () => $$("#mset-list [data-row]").map((li) => li.dataset.row);
+  const ids = () => $$("#mset-list [data-row]").map((li) => li.dataset.row).filter((id) => !id.startsWith("own:")); // what is somebody's own is here already (js/own.js)
   const said = $("#mset-kept-say");
   let busy = false;
   async function have() { const cache = await caches.open(KEPT), keys = new Set((await cache.keys()).map((r) => r.url)); return ids().filter((id) => keys.has(urlOf(id))); }

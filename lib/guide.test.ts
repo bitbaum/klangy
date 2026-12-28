@@ -6,6 +6,7 @@ const page: Page = {
   left: "Clair de lune (Claude Debussy), playing",
   right: "",
   step: "Tap something on the right.",
+  words: ["Techno", "Dark"],
   controls: [
     { name: "slider", what: "On the left you hear A, on the right B." },
     { name: "blend-now", what: "Goes over to the other deck now." },
@@ -28,6 +29,28 @@ describe("readModelGuide", () => {
     });
   });
 
+  it("keeps the orders there are, and nothing else", () => {
+    const answer = JSON.stringify({
+      answer: "Here is an hour of techno.",
+      do: [
+        { act: "set", words: "dark techno for a club", minutes: 60, shape: "peaks" },
+        { act: "set", words: "house", minutes: "an hour", shape: "sideways" },
+        { act: "delete", words: "everything" },
+        { act: "open", to: "https://example.com" },
+        { act: "play", words: "  " },
+        { act: "who", to: "auto", also: "this" },
+        { act: "stop" },
+        { act: "play", words: "one too many" },
+      ],
+    });
+    expect(readModelGuide(answer, page)?.do).toEqual([
+      { act: "set", words: "dark techno for a club", minutes: 60, shape: "peaks" },
+      { act: "set", words: "house" },
+      { act: "who", to: "auto" },
+    ]);
+    expect(readModelGuide('{"answer": "Yes.", "do": "play"}', page)).toEqual({ answer: "Yes." });
+  });
+
   it("is null without words", () => {
     expect(readModelGuide('{"point": "slider"}', page)).toBeNull();
     expect(readModelGuide('{"answer": "   "}', page)).toBeNull();
@@ -47,7 +70,7 @@ describe("guidePrompt", () => {
     );
     expect(prompt).toContain("The page itself says to them now: Tap something on the right.");
     expect(prompt).toContain("They: <<<hello>>>");
-    expect(prompt.trimEnd().endsWith("The question: <<<Was ist ein Takt?>>>")).toBe(true);
+    expect(prompt.trimEnd().endsWith("They write now: <<<Was ist ein Takt?>>>")).toBe(true);
   });
 
   it("says of each record what is on it", () => {
@@ -63,6 +86,15 @@ describe("guidePrompt", () => {
     expect(make).toContain("They are making: nothing yet.");
     expect(make).toContain("answer only that you help with making music here");
     expect(make).not.toContain("records are");
+  });
+
+  it("says which orders there are and by which words the music is sorted", () => {
+    const listen = guidePrompt("a set for a club", { ...page, on: "listen", controls: [] });
+    for (const act of ["set", "play", "mix", "make", "change", "who", "stop", "open"])
+      expect(listen).toContain(`{"act":"${act}"`);
+    expect(listen).toContain("sorted by: Techno, Dark.");
+    expect(listen).not.toContain("undefined");
+    expect(listen).not.toContain("What is on the page (name");
   });
 
   it("is short enough to be asked with everything the page can send", () => {

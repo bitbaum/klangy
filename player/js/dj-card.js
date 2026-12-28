@@ -1,0 +1,46 @@
+// What the DJ in js/dj.js has in mind, in words: what comes next, why, what it does to whoever listens, and how it goes over.
+// `html` is the proposal where the next record is missing; `how` is the line below the ways over, once it lies there.
+window.KlangyDjCard = function djCard({ C, clock, cut }) {
+  const BECAUSE = {
+    together: t("both run in one step"), notes: t("their notes agree"), step: t("they have the same colour of sound"),
+    tags: t("the mood is the same"), pace: t("it moves as fast"), enters: t("it begins where this one ends"),
+  };
+  const FEEL = {
+    lifts: t("It lifts the room: more happens in it than in this one."), rests: t("It lets everybody breathe, so that the next one can lift again."),
+    flows: t("It keeps the mood and carries it on."), turns: t("It turns somewhere new, before it gets dull."),
+  };
+  const WAY = {
+    swap: t("Half way the basses change hands: two at once would be mud."), climb: t("It builds up and breaks loose. The waiting is what makes it big."),
+    sink: t("The old one sinks away under a filter, as if a door closed."), hit: t("The new one is there at once, on the first beat: a jolt, on purpose."),
+    throw: t("The old one is thrown back, and the new one is there. Nobody expects it."), trail: t("Their beats cannot walk in step, so the old one leaves in its own echo."),
+    veil: t("One melts into the other: nothing in it can fall out of time."), breath: t("It was written with an ending, so it may end. Then the next one begins."),
+  };
+  const TOUCH = { hangs: t("Its last notes hang in a big room."), trips: t("It stumbles over its last beat.") };
+  const where = ({ at, why }) => why === "ending" ? t("At its end.") : why === "thins" ? t("At {at}, where the music thins out and leaves room.", { at: clock(at) }) : t("At {at}, where a new phrase begins.", { at: clock(at) });
+  const big = (s) => s.charAt(0).toLocaleUpperCase(LANG) + s.slice(1);
+  const reasons = (l) => (l.length > 1 ? t("{one}, and {two}.", { one: big(BECAUSE[l[0]]), two: BECAUSE[l[1]] }) : l.length ? `${big(BECAUSE[l[0]])}.` : "");
+  const when = (p) => (!Number.isFinite(p.left) ? "" : p.left > 1 ? t("in {time}", { time: clock(p.left) }) : t("now"));
+  const chip = (what, label, p) => `<button type="button" class="chip" data-dj="${what}" aria-pressed="${p.aim === what}">${esc(label)}</button>`;
+
+  const yes = () => `<button type="button" class="btn small primary" data-dj="yes">${esc(t("Yes, do that"))}</button>`;
+
+  return {
+    when,
+    /** The proposal: the piece, why this one, what it does, and how it would go over. */
+    html(p) {
+      const x = p.next.track, sure = p.sure ? t("Klangy plays next") : t("Klangy would play next");
+      return `<section class="dj" aria-label="${esc(sure)}"><p class="dj-k"><span>${esc(sure)}</span> <span class="dj-when">${esc(when(p))}</span></p>
+        <div class="dj-x">${C.html(x)}<p><b>${esc(x.title)}</b> ${esc(x.composer)}</p></div>
+        <p class="dj-why">${esc(`${reasons(p.next.because)} ${FEEL[p.next.feel] ?? ""}`.trim())}</p>
+        <p class="dj-how">${esc([where(p.leave), WAY[p.way.why], p.touch ? TOUCH[p.touch.why] : "", p.sure || p.leave.why === "ending" ? "" : t("If you say nothing, it comes at the end.")].filter(Boolean).join(" "))}</p>
+        <div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div></section>`;
+    },
+    /** Why one follows another, in a line; and how it comes in. */
+    reasons, way: (w) => WAY[w.why],
+    /** The next one lies there: how it will go over, or how Klangy would. */
+    how: (p) => (p.sure ? t("Goes over {when}. {why}", { when: when(p), why: WAY[p.way.why] }) : WAY[p.way.why]),
+    /** What makes one card another: with it, it is drawn anew. */
+    key: (p) => (p ? [p.next.track.id, p.sure, p.aim, p.way.why, p.leave.at].join("/") : ""),
+    title: (p) => cut(p.next.track.title),
+  };
+};

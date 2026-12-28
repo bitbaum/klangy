@@ -148,8 +148,18 @@ const browser = spawn(
     "--remote-debugging-port=0",
     "about:blank",
   ],
-  { stdio: ["ignore", "ignore", "pipe"] },
+  { stdio: ["ignore", "ignore", "pipe"], detached: true },
 );
+/** Ends it whole. What was started may be a script that starts the browser: ending that alone leaves the browser behind. */
+function endBrowser() {
+  try {
+    process.kill(-browser.pid);
+  } catch {
+    // it has ended already
+  }
+}
+process.on("exit", endBrowser);
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => process.exit(1));
 const address = await new Promise((found, failed) => {
   let heard = "";
   browser.on("error", failed);
@@ -521,10 +531,17 @@ async function look(tab, state, sizes, to) {
       await writeFile(join(pictures, file), Buffer.from(await picture(), "base64"));
     }
     await tab.run(faded);
-    const found = await tab.run(wordsInSight);
-    await tab.run(words, false);
-    const bare = await picture();
-    await tab.run(words, true);
+    // where something moved meanwhile, the picture does not show what was behind the words: once more
+    let found, bare;
+    for (let go = 0, before = ""; go < 4; go++) {
+      found = await tab.run(wordsInSight);
+      const now = JSON.stringify(found.map((f) => [f.words, f.points[0]]));
+      if (bare && now === before) break;
+      before = now;
+      await tab.run(words, false);
+      bare = await picture();
+      await tab.run(words, true);
+    }
     for (const what of [...seen, ...(await tab.run(hardToRead, bare, found))]) tab.fault(what);
     looks++;
   }
@@ -566,12 +583,34 @@ async function visit(language, part, sizes) {
     await until("#mset:not([hidden]) .mset-item");
     await nap(1200);
     await seeToo(`${by}listen, a set for a sentence`);
+    // the chat, with a whole DJ set in it, planned from the first of its examples
+    if (!option("site")) {
+      await press("#ma-chat");
+      await until("#guide-chat .ck-starters button");
+      await see(`${by}the chat`);
+      await press("#guide-chat .ck-starters button");
+      await until("#guide-chat .nc-row");
+      await nap(600);
+      await seeToo(`${by}the chat, a set for a club`);
+      await press("#chat-x");
+    }
     await press("#ask-now [data-say]");
     await until('#ask-now [data-say][aria-pressed="true"]');
     await nap(700);
     await see(`${by}listen, a set is on`);
     await press("#mset-more summary");
     await seeToo(`${by}listen, what one can do with a set`);
+    await press("#mset-more summary");
+    // on a phone what plays is the whole screen when it is pressed
+    for (const size of sizes.filter(([w, h]) => w <= 760 || h <= 500)) {
+      await look(tab, `${language} ${by}listen, the bar`, [size]);
+      await press("#nw-open");
+      await nap(600);
+      await look(tab, `${language} ${by}the player as the whole screen`, [size]);
+      await press("#nw-shut");
+      await nap(600);
+    }
+    await tab.send("Emulation.setDeviceMetricsOverride", wide);
     await press('[data-show="all"]');
     await see(`${by}all music`);
     await write("#ms-q", "like Aphex Twin"); // nobody here is called so: what comes nearest
@@ -624,18 +663,24 @@ async function visit(language, part, sizes) {
     await until('.sd[data-side="1"].playing');
     await nap(800);
     await see("mix, both on");
+    // drums under it bring dials and a line of words into the middle, where there is the least room
+    await press("#drum-on");
+    await until(".stage.drums .drum-why:not(:empty)");
+    await nap(500);
+    await see("mix, drums under it");
+    await press("#drum-on");
     if (!option("site")) {
       await press("#guide-tab");
-      await until("#guide .ck-composer-wrap textarea");
+      await until("#guide-chat .ck-composer-wrap textarea");
       await tab.run(async () => {
-        const box = document.querySelector("#guide .ck-composer-wrap textarea");
+        const box = document.querySelector("#guide-chat .ck-composer-wrap textarea");
         const value = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
         value.set.call(box, "How do I make it sound as if it were under water?");
         box.dispatchEvent(new Event("input", { bubbles: true }));
         await new Promise((done) => setTimeout(done, 250));
-        [...document.querySelectorAll("#guide .ck-composer-wrap button")].at(-1).click();
+        [...document.querySelectorAll("#guide-chat .ck-composer-wrap button")].at(-1).click();
       });
-      await until("#guide .ck-turn-answer");
+      await until("#guide-chat .ck-turn-answer");
       await nap(400);
       await see("the guide's answer");
     }
@@ -673,7 +718,6 @@ async function visit(language, part, sizes) {
 const started = performance.now();
 const limit = setTimeout(() => {
   say("look: gave up after ten minutes");
-  browser.kill();
   process.exit(1);
 }, 600_000);
 if (pictures) mkdirSync(pictures, { recursive: true });
@@ -699,7 +743,7 @@ await Promise.all(
   }),
 );
 clearTimeout(limit);
-browser.kill();
+endBrowser();
 server.close();
 await nap(300);
 rmSync(profile, { recursive: true, force: true, maxRetries: 5 });

@@ -1,16 +1,16 @@
-// Help in Mix and in Make. The screen says by itself what can be done next (the line at its top, js/stage.js and js/make.js);
+// Help in Mix and in Make, and the chat that is one press away on every page. The screen says by itself what can be done next (the line at its top, js/stage.js and js/make.js);
 // this is for whoever wants to know more:
 //  - what a thing does, said beside it when it is pointed at, held for a moment with a finger or reached with Tab;
-//  - a box to ask anything. On the web a model answers (/api/guide) and may point at a control; the thread and the box
-//    are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
+//  - a chat to say or ask anything. js/chat.js does what was said; what it does not understand a model reads (/api/guide), on
+//    the web only. The thread and the box are @bitbaum/chatkit's (js/vendor/islands.js, from web/guide.tsx).
 // Whether things are explained is kept in this browser.
 onPage((signal) => {
   const el = $("#guide"), tip = $("#tip"), app = $("#ma"), views = { decks: $('[data-view="decks"]'), make: $('[data-view="make"]') };
   if (!el || !views.decks || !views.make) return;
-  const here = () => (app.dataset.now === "make" ? "make" : "decks");
+  const here = () => (app.dataset.now === "make" ? "make" : "decks"), tool = () => /^(make|decks)$/.test(app.dataset.now);
   const on = (node, type, fn, o) => node.addEventListener(type, fn, { signal, ...o });
   // ---- what each thing does: [name, where it is, what it does]. The first that fits is said.
-  const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold.");
+  const HOLD = t("Tap: it stays on until you tap again. Hold: only as long as you hold. Pull it to the right for more.");
   const pad = (name, what) => [name, `[data-pad="${name}"]`, `${what} ${HOLD}`];
   const MIX = [
     ["stop-or-start", ".rec-play", t("Stops or starts this record.")],
@@ -24,14 +24,16 @@ onPage((signal) => {
     pad("echo", t("Repeats the sound in time, fading away.")), pad("distort", t("Makes it rough and dirty.")), pad("water", t("As if it played under water.")),
     pad("room", t("Puts it into a huge hall.")), pad("radio", t("As if it came out of a small old radio.")), pad("chop", t("Cuts the sound open and shut in time: it gives a calm piece a pulse.")),
     pad("stutter", t("Repeats a tiny piece over and over, then plays on as if nothing had happened.")), pad("slow", t("Pulls the record down: slower and lower.")),
-    ["how-much", ".sd-much", t("How much of the last thing you switched on.")],
+    ["drums-loud", '[data-drum="loud"]', t("How loud the drums are. They go with the music by themselves: softer where it is soft.")],
+    ["drums-many", '[data-drum="full"]', t("How many of the drums play. In the middle Klangy decides, by how full the music is.")],
+    ["drums-speed", '[data-drum="speed"]', t("Half as fast, as the music goes, or twice as fast.")],
     ["ideas", ".sd-ideas", t("Things to say. Press one, and it happens.")],
     ["say-it", ".sd-say", t("Say or type what should come onto this side, or what should happen to what is on it: “something with a beat”, “loop this”, “build it up”, “as a tango”. Any language.")],
     ["what-you-changed", ".sd-on", t("What you have changed on this record. Press one to take it back.")],
     ["made-anew", ".pk-as", t("The same piece in another style, on a second record. Both are made of the same notes, so they go together.")],
     ["what-goes-with-it", ".pick", t("What goes with the other record, and why. Tap a piece and you hear both.")],
     ["notes", '[data-f="notes"]', t("When the notes of two pieces lie right beside each other they rub. Moving one of them a few notes up or down makes nearly any two agree.")],
-    ["beat", '[data-f="beat"]', t("Two beats have to walk in step, so one runs a little faster or slower. A piece without a beat has nothing to fall out of step: it floats.")],
+    ["beat", '[data-f="beat"]', t("Two beats have to walk in step, so one runs a little faster or slower, and somebody who plays is drawn along, beat by beat. Soft music floats. What can do neither comes afterwards.")],
     ["room-for-both", '[data-f="room"]', t("Two basses sound like mud, two voices like noise. So one of them makes room while both are heard.")],
     ["make-them-fit", ".sw", t("On: Klangy moves the notes, the speed and the bass so that the two fit. Off: both as they were recorded. Switch it to hear the difference.")],
     ["slider", ".fade", t("Left you hear the left record, right the right one, in the middle both. Sliding it is mixing.")],
@@ -43,7 +45,11 @@ onPage((signal) => {
     ["build-up", '[data-way="rise"]', t("Thinner and higher, shorter and shorter loops, one beat of silence, and the new one drops. With one record on, that one drops.")],
     ["when-it-ends", ".ends", t("The music stops by itself then. Press to let it play on.")],
     ["drums", ".drum", t("Drums and a bass under what plays, in its tempo and its key. Press the small record to hear them.")],
-    ["mix-by-itself", "#st-pilot", t("Klangy chooses the next piece, makes it fit and goes over, again and again, until you touch something.")],
+    ["klangy-mixes", '[data-mode="auto"]', t("Klangy chooses the next piece, makes it fit and goes over, again and again, until you touch something. It says what it does, and why.")],
+    ["together", '[data-mode="together"]', t("Klangy proposes what comes next and how to go over, and says why. One press does it. If you do nothing, it comes at the end.")],
+    ["you-mix", '[data-mode="hand"]', t("Klangy proposes nothing and does nothing by itself. All the tools are yours.")],
+    ["proposal", ".dj", t("What Klangy would play next, why this one, and how it would go over.")],
+    ["why-this-way", ".way-why", t("The way over that Klangy would take here, marked above, and why.")],
     ["record-it", "#st-tape", t("Records what you hear into a file you can keep.")],
     ["more-controls", "#st-all", t("Speed, notes, bass, loops, places to come back to, and a controller. You can mix without them.")],
     ["speed", '[data-knob="speed"]', t("Faster or slower; it sounds no higher or lower.")],
@@ -114,7 +120,7 @@ onPage((signal) => {
   }
   // with a mouse after a moment of rest; a finger that plays is not asking, so it has to stay on something that is not played.
   // The record in Make says by itself what is under the mouse.
-  const PLAYED = ".p8, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
+  const PLAYED = ".dial, .rec-plate, input[type=range], .whl-host, .pt-bar, .bend, .key", TELLS = ".whl-host";
   // Who has just pressed something is doing, not asking: nothing is said until the mouse has left that place.
   let pressed = null;
   const over = (e) => { if (e.target.closest(TELLS)) hideTip(); else explain(e.target, 700); };
@@ -134,13 +140,21 @@ onPage((signal) => {
   on(tipsBox, "change", () => { kept.tips = tipsBox.checked; keep(); hideTip(); });
 
   // its button stands with the others at the top of the page that is open, as soon as that is drawn
-  const move = () => { const acts = $(".st-acts", views[here()]); if (!acts || el.parentNode === acts) return; hideTip(); show(false); acts.append(el); document.dispatchEvent(new Event("klangy:guide")); };
+  const move = () => { const acts = $(".st-acts", views[here()]); if (acts && el.parentNode !== acts) acts.append(el); if (was !== app.dataset.now) { was = app.dataset.now; hideTip(); help.hidden = !tool(); document.dispatchEvent(new Event("klangy:guide")); } };
+  let was = "";
+  const body = $("#chat"), tab = $("#guide-tab"), opener = $("#ma-chat"), help = $("#guide-help");
   for (const [id, o] of [["#ma", { attributes: true, attributeFilter: ["data-now"] }], ["#stage", { childList: true }], ["#make", { childList: true }]]) { const w = new MutationObserver(move); w.observe($(id), o); signal.addEventListener("abort", () => w.disconnect()); }
-  const body = $("#guide-body"), tab = $("#guide-tab");
-  function show(open) { el.classList.toggle("open", open); body.hidden = !open; tab.setAttribute("aria-expanded", String(open)); }
+  let from = tab; // the button it was opened with
+  function show(open) {
+    el.classList.toggle("open", open); body.hidden = !open;
+    for (const b of [tab, opener]) b.setAttribute("aria-expanded", String(open));
+    // with a finger the keyboard would cover what can be pressed
+    if (open && matchMedia("(pointer: fine)").matches) $("textarea, input:not([type=checkbox])", $("#guide-chat"))?.focus();
+  }
   move();
-  on(tab, "click", () => show(body.hidden));
-  on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); tab.focus(); } });
+  for (const b of [tab, opener]) on(b, "click", () => { from = b; show(body.hidden); });
+  on($("#chat-x"), "click", () => { show(false); from.focus(); });
+  on(document, "keydown", (e) => { if (e.key === "Escape" && !body.hidden) { show(false); from.focus(); } });
   /** Brings a thing into view and rings it. */
   function point(sel) {
     const at = $$(sel, views[here()]).find((n) => n.offsetParent !== null);
@@ -152,20 +166,29 @@ onPage((signal) => {
     return true;
   }
 
-  // ---- ask anything (the web only: a model answers)
+  // ---- say or ask anything (the web only: a model answers what the page cannot)
   const chat = $("#guide-chat");
   if (OWN_PAGES && chat) {
-    chat.hidden = false;
+    chat.hidden = false; opener.hidden = false;
+    const said = { listen: [t("An hour-long DJ set for a techno club"), t("Something calm for a rainy night"), t("Für Elise as dubstep"), t("What can you do?")], decks: [t("An hour-long DJ set for a techno club"), t("What do I do first?"), t("How do I make two pieces fit together?"), t("Build it up and drop")], make: [t("What do I do first?"), t("How do I make it sound like a real track?"), t("What is a bass, a chord, a tune?")] };
     window.KlangyGuide = {
       slot: chat,
       askUrl: "/api/guide",
       transcribeUrl: "/api/transcribe",
       language: LANG,
-      labels: { send: t("Ask"), failed: t("No answer came. Try again."), title: t("Or ask") },
-      /** What stands in the box and what one could ask, on the page that is open; "klangy:guide" says that it is another one. */
-      asks: () => (here() === "make" ? { placeholder: t("Ask anything about making music"), starters: [t("What do I do first?"), t("How do I make it sound like a real track?"), t("What is a bass, a chord, a tune?")] } : { placeholder: t("Ask anything about mixing"), starters: [t("What do I do first?"), t("How do I make two pieces fit together?"), t("What is a beat, a bar, a key?")] }),
-      /** What the model is told about the page: what is on it, and what the page itself advises next. */
-      context: () => { const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }; return { on: here() === "make" ? "make" : "mix", left: now.left, right: now.right, step: now.next, controls: HELP[here()].map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) }; },
+      labels: { send: t("Send"), failed: t("No answer came. Try again."), title: t("Say what you want to hear, or ask. For example:") },
+      /** What stands in the box and what one could say, on the page that is open; "klangy:guide" says that it is another one. */
+      asks: () => ({ placeholder: t("Say or ask anything"), starters: tool() ? said[here()] : said.listen }),
+      /** What the model is told about the page: what is on it, what the page itself advises next, and by which words the music is sorted. */
+      context: () => {
+        const now = window.KlangyNow?.() ?? { left: "", right: "", next: "" }, words = window.KlangyActs?.words ?? [];
+        return { on: tool() ? (here() === "make" ? "make" : "mix") : "listen", left: now.left, right: now.right, step: tool() ? now.next : "", words, controls: tool() ? HELP[here()].map((h) => ({ name: h[0], what: h[2].replace(HOLD, "").trim() })) : [] };
+      },
+      say: async (words) => (await window.KlangyActs?.say(words)) ?? null,
+      anyway: async (words) => (await window.KlangyActs?.anyway(words)) ?? null,
+      carryOut: (orders, answer) => window.KlangyActs.carryOut(orders, answer),
+      /** Once a set begins, the records are what one wants to see. */
+      draw: (host, night, act) => window.KlangyActs.draw(host, night, (next) => { if (next) act(next); else show(false); }),
       point: (name) => { const h = HELP[here()].find((x) => x[0] === name); return h ? point(h[1]) : false; },
     };
   }

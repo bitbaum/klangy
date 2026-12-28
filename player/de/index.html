@@ -8,6 +8,8 @@
 <meta name="description" content="Sag, was du fühlst, und hör es: freie Aufnahmen von Gesualdo bis Ambient, Sets aus deinen Worten, zwei Decks zum Mixen, ein Studio, das jedes Stück aus einem Satz remixt, und die Quelle jedes Stücks.">
 <meta name="theme-color" content="#040405">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klangy">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
@@ -35,10 +37,12 @@
 <link rel="stylesheet" href="css/vendor/chat.css">
 <link rel="stylesheet" href="css/listen.css">
 <link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/chat.css">
 <link rel="stylesheet" href="css/make.css">
 <link rel="stylesheet" href="css/atlas.css">
 <link rel="stylesheet" href="css/library.css">
 <link rel="stylesheet" href="css/formula.css">
+<link rel="stylesheet" href="css/pocket.css">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="js/tz-places.js"></script>
 <script src="js/astro.js"></script>
@@ -47,6 +51,7 @@
 <script src="js/arrive.js" defer></script>
 <script src="de/messages.js" defer></script>
 <script src="js/base.js" defer></script>
+<script src="js/odds.js" defer></script>
 <script src="js/music.js" defer></script>
 <script src="js/cover.js" defer></script>
 <script src="js/sky-data.js" defer></script>
@@ -59,11 +64,17 @@
 <script src="js/guide.js" defer></script>
 <script src="js/account.js" defer></script>
 <script src="js/flow.js" defer></script>
+<script src="js/drums.js" defer></script>
+<script src="js/dj.js" defer></script>
+<script src="js/dj-card.js" defer></script>
+<script src="js/night-card.js" defer></script>
+<script src="js/chat.js" defer></script>
 <script src="js/booth.js" defer></script>
 <script src="js/picker.js" defer></script>
 <script src="js/moves.js" defer></script>
 <script src="js/sleep.js" defer></script>
 <script src="js/ear.js" defer></script>
+<script src="js/dial.js" defer></script>
 <script src="js/stage.js" defer></script>
 <script src="js/studio.js" defer></script>
 <script src="js/wheel.js" defer></script>
@@ -71,6 +82,7 @@
 <script src="js/make.js" defer></script>
 <script src="js/formula.js" defer></script>
 <script src="js/library.js" defer></script>
+<script src="js/pocket.js" defer></script>
 <script src="js/music-page.js" defer></script>
 <script src="js/you.js" defer></script>
 </head>
@@ -87,8 +99,15 @@
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>Über</span></button>
   </div>
   <div class="mkept"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
+  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>Frag Klangy</span></button>
   <div class="ma-acct" id="ma-acct" hidden></div>
 </nav>
+<aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
+  <div class="chat-top"><h2 id="chat-title">Frag Klangy</h2><button type="button" class="ma-ic" id="chat-x" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="guide-help" id="guide-help"><p class="guide-say">Zeig auf etwas oder halte einen Finger darauf, und es wird erklärt.</p>
+    <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> Erklären, worauf ich zeige</label></div>
+  <div class="guide-chat" id="guide-chat" hidden></div>
+</aside>
 
 <main id="main" class="ma-main">
 <section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
@@ -186,12 +205,7 @@
   <div class="stage" id="stage"></div>
   <aside class="guide" id="guide" aria-labelledby="guide-title">
     <div class="guide-card">
-      <button type="button" class="guide-tab" id="guide-tab" aria-expanded="false" aria-controls="guide-body"><span id="guide-title">Hilfe</span></button>
-      <div class="guide-body" id="guide-body" hidden>
-        <p class="guide-say">Zeig auf irgendetwas, oder halt den Finger darauf, und es wird erklärt. Oder frag.</p>
-        <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> Erklären, worauf ich zeige</label>
-        <div class="guide-chat" id="guide-chat" hidden></div>
-      </div>
+      <button type="button" class="guide-tab" id="guide-tab" aria-expanded="false" aria-controls="chat"><span id="guide-title">Hilfe</span></button>
     </div>
   </aside>
 </section>
@@ -240,6 +254,7 @@
       <h2 class="you-title" id="you-title">Du und die Musik</h2>
       <p class="you-lead" id="you-lead"></p>
       <button type="button" class="btn small" id="you-new" hidden>Spiel, was ich noch nicht gehört habe</button>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Klangy auf den Startbildschirm legen</button><p>Klangy als App: Tippe in Safari auf Teilen, dann auf „Zum Home-Bildschirm“.</p></div>
     </div>
     <div class="li-disc"><div id="you-atlas"></div></div>
     <div class="li-rest">
@@ -255,7 +270,7 @@
     <h2 class="you-title" id="how-title">Es kennt die Musik. Was es über dich lernt, bleibt bei dir.</h2>
     <div class="about-parts">
       <section><h3>Von einem Programm gehört</h3><p>Jede Aufnahme wurde einmal gemessen: wie viel darin geschieht, wie hell und wie weit sie ist, ihre Farbe, die Tonarten an Anfang und Ende, ein Takt, wenn es einen gibt. So findet er, was zusammenpasst, und sagt warum.</p></section>
-      <section><h3>Von Hand beschrieben</h3><p>Die Gefühle wurden Stück für Stück nach dem gesetzt, was über jedes Werk bekannt ist. Wenn eines falsch ist, <a href="https://github.com/bitbaum/klangy/issues">sag es uns</a>. Deine Worte liest eine einfache Wortliste auf dieser Seite; im Web liest ein Modell einen Satz, den sie nicht kennt oder den du sprichst, und behält ihn nicht. Was du spielst, lehrt sie, was sie anbieten soll; das bleibt in diesem Browser, wird nirgendwohin gesendet, und ein Druck auf „Vergiss es“ leert es.</p></section>
+      <section><h3>Von Hand beschrieben</h3><p>Die Gefühle wurden Stück für Stück nach dem gesetzt, was über jedes Werk bekannt ist. Wenn eines falsch ist, <a href="https://github.com/bitbaum/klangy/issues">sag es uns</a>. Deine Worte liest eine einfache Wortliste auf dieser Seite; im Web geht ein Satz, den sie nicht kennt oder den du sprichst, an ein Sprachmodell, das eine andere Firma betreibt, mit den Namen der aufgelegten Platten, wenn du danach fragst; Klangy behält ihn nicht. Was du spielst, lehrt sie, was sie anbieten soll; das bleibt in diesem Browser, wird nirgendwohin gesendet, und ein Druck auf „Vergiss es“ leert es.</p></section>
       <section><h3>Frei zum Weiterverwenden</h3><p>Alles ist gemeinfrei oder steht unter einer Lizenz, mit der du es teilen und neu mischen darfst, die Quelle steht daneben. Der Player, die Sets und die Decks sind Open Source: <a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>.</p></section>
       <section><h3>Beta</h3><p>Klangy läuft, und es ändert sich fast jeden Tag. Als Nächstes: mehr Aufnahmen, die Stimme eines Stücks für sich, und eine App fürs Telefon.</p></section>
     </div>
@@ -267,12 +282,16 @@
 <p class="tip" id="tip" role="tooltip" hidden></p>
 </main>
 
-<section class="ma-bar mstage" id="music-stage" aria-label="Es läuft">
+<section class="ma-bar mstage" id="music-stage" aria-label="Es läuft" tabindex="-1">
+  <button type="button" class="nw-open" id="nw-open" aria-label="Player öffnen"></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="Player schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
   <div class="ma-keys">
     <button type="button" class="ma-ic" id="ms-prev" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
     <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="Abspielen oder Pause"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
     <button type="button" class="ma-ic" id="ms-next" aria-label="Nächstes Stück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
     <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="I love this piece" title="Ich liebe dieses Stück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-add" aria-label="In eine Playlist legen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
   </div>
   <span class="cover" id="ms-face" aria-hidden="true"></span>
   <div class="mstage-info">

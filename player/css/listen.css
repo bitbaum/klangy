@@ -187,7 +187,10 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 @media (max-width: 760px) { .ma-tabs [data-show="about"] { display: none; } }
 .guide-tips { display: flex; gap: 0.5rem; align-items: center; color: var(--color-text-muted); font-size: var(--step--1); min-height: 2.5rem; }
 /* the thread scrolls, the box to ask in stays in view */
-.guide-chat { border-top: 1px solid var(--color-line); padding-top: 0.75rem; flex: 0 1 auto; min-height: 15rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--step--1); }
+.guide-help { display: grid; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-line); }
+.guide-help[hidden] { display: none; }
+.guide-say { margin: 0; font-size: var(--step--1); color: var(--color-text-muted); }
+.guide-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--step--1); }
 .guide-chat .ck-thread { scrollbar-width: thin; overscroll-behavior: contain; }
 .guide-chat[hidden] { display: none; }
 .guide-ring { outline: 2px solid var(--color-accent) !important; outline-offset: 4px; border-radius: 0.6rem; animation: guide-ring 1.2s ease-in-out 3; }

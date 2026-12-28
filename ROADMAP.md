@@ -41,6 +41,8 @@ described as built unless it is.
 - [x] Two decks in time: loops, places to come back to, the same pitch at another speed {#desk-decks}
 - [x] Two records to touch, on one screen, with what fits and why beside them {#mix-is-new}
 - [x] Two pieces are made to fit: notes, beat and bass {#do-they-fit}
+- [x] A DJ that says what it does and why, and three ways to share the work with it {#who-mixes}
+- [x] A whole set for a place and an hour, from one sentence {#a-whole-set}
 - [x] The same piece in another style as the second record: "make it a tango" {#same-piece-anew}
 - [x] The drums of a recording by themselves, or everything but the drums {#drums-apart}
 - [x] Say what a DJ does with two hands: a loop, a scratch, the bass handed over, a build-up and the drop {#say-it-like-a-dj}
@@ -49,12 +51,14 @@ described as built unless it is.
 - [x] Search that forgives typing, from the shared search {#search}
 - [x] A microphone on every box where you say something, from the shared chat {#say}
 - [x] A model reads what the player does not understand, in any language {#wish}
+- [x] One chat on every page that does what you say {#ask-klangy}
 
 ## Next
 
 ### More music, in more places {#more}
 
 - [ ] Many more recordings that may be shared
-- [ ] Android and iOS
+- [x] On a phone it is an app: the player as the whole screen, menus from below, on the home screen {#in-the-hand}
+- [ ] Android and iOS, in their shops
 - [x] The Tlonix desktop takes its music app from here {#tlonix-window}
 - [x] Opens without a network, and a playlist can be kept on the device {#offline}

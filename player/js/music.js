@@ -28,18 +28,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     const time = alt < -6 ? "night" : alt < 14 ? (d.getHours() < 13 ? "morning" : "evening") : "day", m = (d.getMonth() + (place.lat < 0 ? 6 : 0)) % 12;
     return { time, season: m === 11 || m < 2 ? "winter" : m < 5 ? "spring" : m < 8 ? "summer" : "autumn" };
   }
-  function weigh(tk, c) {
-    let w = 1;
-    const mood = (m, k) => { if (tk.mood === m) w *= k; };
-    if (c.time === "night") { mood("Night", 2.6); mood("Deep", 2); }
-    if (c.time === "evening") { mood("Night", 1.7); mood("Deep", 1.6); }
-    if (c.time === "morning") mood("Morning", 3);
-    if (c.time === "day") { mood("Morning", 1.8); mood("Rain", 1.2); }
-    if (c.season === "winter") { mood("Deep", 1.3); mood("Night", 1.2); }
-    if (c.season === "autumn") mood("Rain", 1.3);
-    if (c.season === "spring" || c.season === "summer") mood("Morning", 1.25);
-    return w;
-  }
+  const weigh = (tk, c) => KlangyOdds(tk.mood, c); // js/odds.js
   // the quiet reason, in a few words, naming only what tilted the odds toward this piece
   function reason(tk, c) {
     if (tk.mood === "Night" && (c.time === "night" || c.time === "evening")) return c.season === "winter" ? t("for a winter night") : c.time === "night" ? t("for the night") : t("for the evening");

@@ -2,6 +2,78 @@
 
 What changed for the people who use Klangy, newest first.
 
+## 2026-12-28
+
+### Added
+
+- **Say it, and Klangy does it.** "Ask Klangy" is on every page now. Say what you want to
+  hear, what should happen to it, or who should mix, and it happens. Ask a question, and
+  you get an answer. {#ask-klangy}
+- **A whole DJ set from one sentence.** "An hour-long DJ set for a techno club": Klangy
+  picks the records, puts them into an order that climbs, peaks and lands, and says why each
+  one follows. Let Klangy mix it, mix it together, or take the list and mix it
+  yourself. {#a-whole-set}
+- **Who mixes: Klangy, both of you, or you.** "Klangy mixes" does all of it by itself.
+  "Together" proposes, and one press does it. "You mix" keeps quiet: every tool is
+  yours. {#who-mixes}
+- **What comes next, and why.** While a record plays, Klangy proposes the next one, says
+  why this one, what it does to the room, where it would leave the old one and how it
+  would go over. Ask for something livelier, calmer, or a surprise. If you say nothing, it
+  comes at the end, so it never falls silent. {#next-and-why}
+- **Every effect in Mix is a dial.** Press for on and off, hold for only as long as you
+  hold, pull to the right to turn it. The ring shows how far. {#dials}
+- **The drums have dials of their own**: how loud, how many of them, how fast, in how big
+  a room, how rough. {#drum-dials}
+- **Klangy says what its drums are doing**: when all of them come in, how fast they go,
+  and why they fit the piece or do not. {#drums-say-why}
+- **Things you can say, to press.** Under the box in Make there are wishes ready:
+  "Für Elise like Burial", "Clair de Lune like Boards of Canada, distorted", "The
+  Swan as jungle". Beside a piece of yours: "like Burial", "for strings". {#to-press}
+- **On the phone Klangy is an app.** What plays is one line above the menu. Tap it or
+  push it up and it fills the screen: a turning record, the wave, love it, put it into
+  a playlist, fall asleep to it. Pull it down to put it away, push it to the side for
+  the next piece. Menus come up from below, and Make fits on one screen. {#in-the-hand}
+- **Klangy on your home screen**, from the page You, on Android and on the iPhone.
+  {#home-screen}
+
+### Changed
+
+- **Two records no longer get in each other's way.** Klangy decides what of the new
+  one is heard: all of it, only its drums, or all of it quietly underneath. Two that
+  would be noise together come one after the other, and it says so. {#one-in-front}
+- **A pianist and a beat keep time.** Somebody who plays by hand is drawn along the
+  beat, stroke by stroke, whether it comes from a record or from Klangy's drums.
+  Waltzes and nocturnes get a beat in three. {#drawn-along}
+- **The suggestions are more different from each other**, with new kinds: "Lies
+  quietly under it" and "Comes well after it". {#kinds-of-fit}
+- **Drums that fit the piece.** Klangy now listens to the whole recording before the
+  first stroke. The drums begin softly on the next bar and all of them come in where the
+  music turns; where it is soft, few of them play. Their bass moves with the chords, and
+  where nobody can say where the beat is, they wait. {#drums-that-fit}
+- **Better drums**: eight kits in place of one, no two strokes alike. {#better-drums}
+- **The drums are no longer louder than the music.** Behind somebody who plays alone they
+  follow every passage up and down. {#drums-behind}
+
+- **Music to fall asleep to does not wake you.** Klangy has measured in every recording
+  how far and how fast its sounds jump out of the quiet. For sleeping it takes only what
+  stays even, begins with the liveliest and ends with the stillest. It gets slowly
+  quieter (not on an iPhone, which forbids it) and stops after 45 minutes; a press lets
+  it play on. {#falling-asleep}
+
+### Fixed
+
+- **"Dubstep version of Für Elise à la Burial"** forgot Burial. Now it sounds like
+  Burial, with the drums of dubstep. {#a-la-burial}
+- **Klangy counts Bach right.** In a dozen pieces where one note is as long as the
+  next it took the wrong ones for the beat. {#counts-right}
+- **What happens to your words** is told exactly: a sentence Klangy cannot read by
+  itself goes to a language model that another company runs. {#your-words}
+- **A record sounds like its recording.** In Mix every record went through a device
+  that can change its speed and its pitch, and it blurred the music even when nothing
+  was changed. What you have not touched is now played exactly as it was recorded.
+  Faster, slower, higher and lower are clean as well: strokes stay sharp, and chords
+  stay in tune. {#clean-sound}
+
 ## 2026-12-26
 
 ### Added
