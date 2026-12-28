@@ -5,7 +5,30 @@
 window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top }) {
   const C = window.KlangyCover, { byId } = own;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
-  const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", words: "", found: null, more: 40, next: [] }));
+  const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", lean: "", words: "", found: null, more: 40, next: [] }));
+  // ---- which way: one tap says what the next one should have more of than what plays. What it is called on the
+  // button, and what is then said of a piece that is so.
+  const LEAN = {
+    up: [t("More upbeat"), t("livelier")], calm: [t("Calmer"), t("calmer")], dark: [t("Darker"), t("darker")], light: [t("Lighter"), t("lighter")],
+    synth: [t("More synths"), t("synthesizers")], hand: [t("More acoustic"), t("played by hand")],
+  };
+  /** How much further that way a piece is than the one that plays, from −1 to 1: by what was measured in both, and by what is written about it. */
+  function leans(way, a, x) {
+    const c = (v) => Math.max(-1, Math.min(1, v)), awake = sk.energyOf(x) - sk.energyOf(a), is = (...vibes) => vibes.some((v) => x.vibes?.includes(v));
+    const brighter = c(((x.sound?.bright ?? 0.5) - (a.sound?.bright ?? 0.5)) / 0.3), synth = !!x.instruments?.includes("synthesizer");
+    if (way === "up") return c(awake / 0.2);
+    if (way === "calm") return c(-awake / 0.2);
+    if (way === "dark") return c((is("Dark") ? 1 : is("Playful", "Serene") ? -1 : 0) - 0.5 * brighter);
+    if (way === "light") return c((is("Playful", "Serene", "Tender") ? 1 : is("Dark") ? -1 : 0) + 0.5 * brighter);
+    if (way === "synth") return synth ? 1 : -1;
+    if (way === "hand") return synth ? -1 : 1;
+    return 0;
+  }
+  /** The pieces that are that way, where one was asked for. */
+  const leaning = (i, list) => { const a = beside(i), way = wayOf(i); return way && a ? list.filter((x) => leans(way, a, x) > 0.15) : list; };
+  /** The way that was asked for. Where Klangy proposes the next record itself, its own card has these buttons, and they steer it. */
+  const wayOf = (i) => (beside(i)?.sound?.notes && !top?.(i) ? look[i].lean : "");
+  const leanHtml = (i) => `<div class="pk-lean" role="group" aria-label="${esc(t("Which way it should go"))}">${Object.entries(LEAN).map(([way, [label]]) => `<button type="button" class="chip" data-lean="${way}" aria-pressed="${look[i].lean === way}">${esc(label)}</button>`).join("")}</div>`;
   const find = (id) => byId.get(id);
   /** What everything on side `i` is measured against: the piece on the other side. */
   const beside = (i) => B.side(i ? 0 : 1).track;
@@ -74,7 +97,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
     const list = theirs(i), mine = list.length ? [{ label: t("From your music"), list }] : [];
     if (!a) { const o = openers(l.take); return [...mine, { label: t("Something calm"), list: o.calm.map((x) => ({ x })) }, { label: t("Something with a beat"), list: o.beats.map((x) => ({ x })) }]; }
     const low = innerHeight < 820 && innerWidth > 900;
-    return [...mine, ...sk.partnersFor(a, cat.tracks, { ...options(i), each: 3, take: l.take }).map((k, n) => ({ label: KIND[k.kind], list: k.list.slice(0, n && low ? 2 : 3).map((p) => ({ x: p.track, p })) }))];
+    return [...mine, ...sk.partnersFor(a, leaning(i, cat.tracks), { ...options(i), each: 3, take: l.take }).map((k, n) => ({ label: KIND[k.kind], list: k.list.slice(0, n && low ? 2 : 3).map((p) => ({ x: p.track, p })) }))];
   }
   /** The piece beside this place itself, in another manner: made from the same notes, so it always fits. */
   function anew(i) {
@@ -96,7 +119,11 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
     return sk.answerFind(find, find.mine ? cat : own.all(), { own: own.tracks(), suits: (x) => (a?.sound?.notes ? sk.partnerOf(a, x, o)?.suits ?? 0.4 : 0.5), beside: here ?? a, without: [a?.id, here?.id].filter(Boolean), limit: 9 });
   }
   const withPartner = (i) => (x) => ({ x, p: beside(i)?.sound?.notes && x.sound?.notes ? sk.partnerOf(beside(i), x, options(i)) : null });
-  const says = (i, x, p) => (beside(i) && (p || exact.has(keyOf(i, x))) ? why(i, x, p) : own.why(x) || facts(x));
+  /** What is said of a piece in a list; where a way was asked for and the piece is so, that comes first. */
+  const says = (i, x, p) => {
+    const a = beside(i), way = wayOf(i), said = a && (p || exact.has(keyOf(i, x))) ? why(i, x, p) : own.why(x) || facts(x);
+    return way && a && look[i].tab === "fit" && leans(way, a, x) > 0.15 ? [LEAN[way][1], said].filter(Boolean).join(" · ") : said;
+  };
   const line = (i) => ({ x, p }) => row(i, x, says(i, x, p));
 
   function body(i) {
@@ -124,10 +151,11 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
         + (more?.mine?.(i) || "") + group(t("Loved"), loved.slice(0, 40).map(withPartner(i)).map(line(i)))
         + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map(withPartner(i)).map(line(i)))).join("");
     }
-    const all = offered(i);
+    const all = offered(i), ways = beside(i)?.sound?.notes && !top?.(i) ? leanHtml(i) : "";
+    if (!all.length && wayOf(i)) return (top?.(i) ?? "") + ways + none(t("Nothing here goes further that way and still fits. Tap it again to see everything."));
     if (!all.length) return (top?.(i) ?? "") + anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to it. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
     const [first, ...rest] = all.map((k) => group(k.label, k.list.map(line(i))));
-    return (beside(i) ? top?.(i) ?? "" : showMe()) + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}${small('data-tab="mine"', t("Your own music"))}</div>`;
+    return (beside(i) ? top?.(i) ?? "" : showMe()) + ways + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}${small('data-tab="mine"', t("Your own music"))}</div>`;
   }
   const tabs = (i) => { const l = look[i], a = beside(i), names = [["fit", a ? t("Goes with it") : t("To begin with")], ["all", t("All music")], ...extra(i), ["mine", t("Yours")]]; return `<div class="pk-tabs" role="tablist">${names.map(([id, label]) => `<button type="button" role="tab" data-tab="${id}" aria-selected="${!l.found && l.words.length < 2 && l.tab === id}">${esc(label)}</button>`).join("")}</div>`; };
 
@@ -160,7 +188,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
         if (exact.size > 400) exact.delete(exact.keys().next().value);
       }
       const b = $(`[data-pick="${CSS.escape(id)}"] .pk-why`, el), p = beside(i)?.sound?.notes && x.sound?.notes ? partner(i, id) : null;
-      if (b && p) b.textContent = why(i, x, p);
+      if (b && p) b.textContent = says(i, x, p);
     }
   }
   /** The kind a piece was offered as, or the one it is most plainly. */
@@ -227,7 +255,8 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
   for (const i of [0, 1]) {
     const el = place(i);
     on(el, "click", (e) => {
-      const at = (s) => e.target.closest(s), l = look[i], b = at("[data-pick]");
+      // what was pressed, inside this place: the place itself says which tab it shows (data-tab), and is no button
+      const at = (s) => { const b = e.target.closest(s); return b && b !== el && el.contains(b) ? b : null; }, l = look[i], b = at("[data-pick]");
       if (b) { if (!drag) take(i, b.dataset.pick); return; }
       if (at("[data-show-me]")) return SHOW.go();
       if (at("[data-anew]")) { const x = versions.make(beside(i), at("[data-anew]").dataset.anew); if (x) choose(i, x); return; }
@@ -236,7 +265,8 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
       else if (at("[data-feel]")) l.feel = l.feel === at("[data-feel]").dataset.feel ? "" : at("[data-feel]").dataset.feel;
       else if (at("[data-beat]")) l.beat = l.beat === at("[data-beat]").dataset.beat ? "" : at("[data-beat]").dataset.beat;
       else if (at("[data-others]")) l.take++;
-      if (at("[data-tab],[data-feel],[data-beat],[data-others]")) paint(i);
+      else if (at("[data-lean]")) Object.assign(l, { lean: l.lean === at("[data-lean]").dataset.lean ? "" : at("[data-lean]").dataset.lean, take: 0 });
+      if (at("[data-tab],[data-feel],[data-beat],[data-others],[data-lean]")) paint(i);
     });
     on(el, "change", (e) => { if (!e.target.matches("[data-own]")) return; const given = [...e.target.files]; e.target.value = ""; if (given.length) void addFiles(i, given); });
     // a hand that rests on a piece is about to press it: a moment that is enough to have its first seconds here

@@ -248,6 +248,10 @@
 .pk-as { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0 0.5rem; }
 .stage .pk-as .chip { color: var(--color-text); }
 .pk-foot { padding: 0.5rem 0 0.2rem; }
+/* which way the next one should go: one tap, and the lists below are other ones */
+.pk-lean { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.55rem 0 0.35rem; }
+.stage .pk-lean .chip { min-height: 2.25rem; color: var(--color-text); }
+.stage .pk-lean .chip[aria-pressed="true"] { background: var(--color-text); border-color: transparent; color: var(--color-ground); }
 .pk-none, .pk-note { margin: 0.6rem 0; font-size: var(--step--1); color: var(--color-text-muted); }
 .pk-note { font-size: var(--step--2); }
 /* what adds somebody's own music (js/own.js) */
