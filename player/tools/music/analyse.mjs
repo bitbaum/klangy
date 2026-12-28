@@ -5,6 +5,7 @@
 //   AUDIO=<folder> … analyse.mjs --tunes [ids]           reads only the tunes again, all or some
 //   AUDIO=<folder> … analyse.mjs --drums [ids]           measures only again how much of them is drums, all or some
 //   AUDIO=<folder> … analyse.mjs --files [ids]           reads only the files again: where in them which second is
+//   AUDIO=<folder> … analyse.mjs --sudden [ids]         measures only again how far its sounds stand out, which is what wakes
 //   AUDIO=<folder> … analyse.mjs --beats [ids]           hears only the beats and the harmony again, all or some
 //   node player/tools/music/analyse.mjs --keys           decides only the keys and the metre again, from what is kept: no recordings needed
 // The recordings are not in this repository (lib/player.ts says where they are served from). WORKERS=2 leaves the
@@ -30,7 +31,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlin
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const { clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
+const { clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, suddenOf, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
 
 const SELF = fileURLToPath(import.meta.url), ROOT = join(dirname(SELF), "../.."), OUT = join(ROOT, "data/music-sound.json"), AUDIO = process.env.AUDIO || join(ROOT, "audio");
 const TRACKS = JSON.parse(readFileSync(join(ROOT, "data/music.json"), "utf8")).tracks, ids = TRACKS.map((x) => x.id).sort();
@@ -153,7 +154,7 @@ function listen(id, low, x, rate, lev, usual) {
   const notes = (a, z) => { const s = Array(12).fill(0); h.beats.forEach((b, i) => { if (b >= a && b <= z) h.chroma[i].forEach((v, k) => (s[k] += v * (0.3 + h.loud[i]))); }); const top = Math.max(...s) || 1; return s.map((v) => Math.round((99 * v) / top)); };
   const level = (l) => round(10 * Math.log10(mean(l.map((v) => 10 ** (v / 10)))) - usual, 1);
   return { key: keyOfAll(id, h), notesIn: notes(begin, begin + 20), notesOut: notes(end - 20, end), enters: level(lev.slice(0, 20)), leaves: level(lev.slice(-20)),
-    steady: round(h.steady), ...(h.steady >= LOCKS ? { bpm: round(h.bpm, 3) } : h.sure >= KNOWN && { tempo: round(h.bpm, 1) }), ...inThree(h), hard: round(h.hard, 1), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
+    sudden: suddenOf(x, rate), steady: round(h.steady), ...(h.steady >= LOCKS ? { bpm: round(h.bpm, 3) } : h.sure >= KNOWN && { tempo: round(h.bpm, 1) }), ...inThree(h), hard: round(h.hard, 1), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
 }
 
 const write = (tracks) => writeFileSync(OUT, `{\n"made": "tools/music/analyse.mjs",\n"tracks": {\n${Object.entries(tracks).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
@@ -169,6 +170,11 @@ if (process.argv.includes("--worker")) {
   for (const id of some.length ? some : ids) { const { from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, drums: drumsIn(id), from, to, wave, ...(ear && { ear }) }; }
   write(tracks);
   console.log(`data/music-sound.json: the drums of ${some.length || ids.length} recordings`);
+} else if (process.argv.includes("--sudden")) {
+  const some = process.argv.slice(process.argv.indexOf("--sudden") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
+  for (const id of some.length ? some : ids) { const { drums, from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, sudden: suddenOf(decode(join(AUDIO, `${id}.mp3`), 22050), 22050), drums, from, to, wave, ...(ear && { ear }) }; }
+  write(tracks);
+  console.log(`data/music-sound.json: how sudden ${some.length || ids.length} recordings are`);
 } else if (process.argv.includes("--beats")) {
   const some = process.argv.slice(process.argv.indexOf("--beats") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
   for (const id of some.length ? some : ids) {

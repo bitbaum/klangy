@@ -46,8 +46,8 @@ importers:
         specifier: ^0.14.0
         version: 0.14.0(react@19.3.0)
       '@bitbaum/soundkit':
-        specifier: file:vendor/bitbaum-soundkit-0.27.0.tgz
-        version: file:vendor/bitbaum-soundkit-0.27.0.tgz(react@19.3.0)
+        specifier: file:vendor/bitbaum-soundkit-0.28.0.tgz
+        version: file:vendor/bitbaum-soundkit-0.28.0.tgz(react@19.3.0)
       better-auth:
         specifier: ^1.7.16
         version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@types/pg@8.23.1)(kysely@0.29.6)(pg@8.23.1))(next@16.5.1(@babel/core@7.29.7)(@types/node@26.6.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(pg@8.23.1)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@types/node@26.6.5)(vite@8.4.4(@types/node@26.6.5)(esbuild@0.25.12)(jiti@2.7.0)(tsx@4.23.15)))
@@ -374,9 +374,9 @@ packages:
     peerDependencies:
       react: '>=18'
 
-  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.27.0.tgz':
-    resolution: {integrity: sha512-YgcXxLmX4Ddxuqw0ZbksfWi+i3bOtcef5Xt/XH6h2umDrvEOAq/icyDgAIYIMs0yIFREmXBFL6r9PJvUb6jwuQ==, tarball: file:vendor/bitbaum-soundkit-0.27.0.tgz}
-    version: 0.27.0
+  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.28.0.tgz':
+    resolution: {integrity: sha512-3cFlQ0V4KjMmxE0Mlh+KIMD7JWZ1/emyPjwxKCYdfUSisCe11EXJdmRKkECklTcbXhRL8TXmw0iyjrMDKzWOcw==, tarball: file:vendor/bitbaum-soundkit-0.28.0.tgz}
+    version: 0.28.0
     engines: {node: '>=20'}
 
   '@bitbaum/threadkit@0.1.3':
@@ -4040,7 +4040,7 @@ snapshots:
       react: 19.3.0
       zod: 4.6.7
 
-  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.27.0.tgz(react@19.3.0)':
+  '@bitbaum/soundkit@file:vendor/bitbaum-soundkit-0.28.0.tgz(react@19.3.0)':
     dependencies:
       '@bitbaum/listkit': 0.2.3
       '@bitbaum/searchkit': 0.2.5(react@19.3.0)
