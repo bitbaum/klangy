@@ -22,7 +22,11 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   const ears = new Set();
   const tell = (what) => { if (!signal.aborted) for (const f of [...ears]) f(what); };
   let said = "", work = null;
-  const say = (words = "") => { said = words; tell("say"); };
+  /** What was said here and what came of it, the oldest first: { who: "you" | "klangy", words }. It stays for as long as the page does. */
+  const talk = [];
+  const keepSaid = (who, words) => { const last = talk[talk.length - 1]; if (!words || (last?.who === who && last.words === words)) return; talk.push({ who, words }); if (talk.length > 40) talk.shift(); };
+  /** What Klangy says. `passes`: only that it is working ("One moment…"), which is not worth keeping. */
+  const say = (words = "", passes = false) => { said = words; if (!passes) keepSaid("klangy", words); tell("say"); };
   const working = (v) => { work = v; tell("work"); };
   function fail(e) {
     // a word of ours is shown, what a browser says to a programmer is not
@@ -214,13 +218,13 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   async function made(words, fn, o) {
     const me = ++turn;
     void wake();
-    say(words); tasks++; working(0.08);
+    say(words, true); tasks++; working(0.08);
     try {
       const p = await fn();
       if (me !== turn) return false;
       working(0.2);
       await take(p, o);
-      if (me === turn) { working(null); say(o.said || ""); }
+      if (me === turn) { working(null); say(o.said || ""); if (!o.said && p?.name && talk[talk.length - 1]?.who === "you") keepSaid("klangy", t("Made: {name}.", p)); }
       return me === turn;
     } catch (e) { if (me === turn) fail(e); return false; } finally { tasks--; }
   }
@@ -412,6 +416,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   async function sentence(text, o = {}) {
     const words = text.trim(), p = o.anew ? null : now();
     if (!words) return {};
+    if (!o.of && !o.heard && !o.read) keepSaid("you", words); // as it was said, not as it was read a second time
     const by = p && !o.of && !o.heard && !o.read ? sk.onwardIn(words, LANG) : null;
     if (by !== null && (await onward(by, words))) return {};
     const button = p && sk.commandIn(words, LANG);
@@ -483,7 +488,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
     if (!OWN_PAGES) return null;
     const me = ++asked, key = `${p ? 1 : 0}/${words.toLowerCase()}`;
     if (!read.has(key)) {
-      say(t("One moment…"));
+      say(t("One moment…"), true);
       const late = new AbortController(), stop = setTimeout(() => late.abort(), 9500);
       signal.addEventListener("abort", () => late.abort(), { once: true });
       const a = await fetch("/api/idea", { method: "POST", headers: { "content-type": "application/json" }, signal: late.signal, body: JSON.stringify({ words: words.slice(0, 300), choices: { styles: sk.STYLE_NAMES, feelings: sk.FEELINGS }, ...(p ? { parts: [...new Set(p.tracks.map((x) => x.role))] } : {}) }) }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -503,7 +508,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   /** Something that takes a while, one at a time. */
   async function long(words, fn) {
     if (rendering || !now()) return;
-    rendering = true; tasks++; say(words); working(0);
+    rendering = true; tasks++; say(words, true); working(0);
     try { await fn(working, now()); say(); } catch (e) { fail(e); } finally { rendering = false; tasks--; working(null); }
   }
   const save = () => long(t("Writing the file…"), async (told, p) => { const b = await render(p, told); down(new Blob([sk.toWav(b, { title: p.name, comment: p.credits.join(" ") })], { type: "audio/" + "wav" }), `${p.name}.wav`); });
@@ -547,7 +552,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
     const p = now();
     if (!p) return "";
     if (mineIn(p)) { say(t("A piece made from your own recording cannot have a link: the recording never left this device.")); return ""; }
-    say(t("Making a link…"));
+    say(t("Making a link…"), true);
     try {
       const r = await fetch(new URL("/api/made", location.origin), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ project: p }), signal });
       if (!r.ok) throw r.status === 429 ? mine(t("That is many links for one hour. Try again later.")) : new Error(`made ${r.status}`);
@@ -662,7 +667,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   return {
     wake,
     st, STYLE, PART, PLAY, DRUM, sectionName, inside, on: (f) => { ears.add(f); return () => ears.delete(f); },
-    now, commit, undo, redo, can, said: () => said, say, work: () => work, busy: () => work != null, fail, mine,
+    now, commit, undo, redo, can, said: () => said, talk: () => talk, say, work: () => work, busy: () => work != null, fail, mine,
     remix, invent, write, surprise, restyle, another, retake, easyFor, sentence, opened, heard, source, titleOf, madeFrom, allIn, peaks,
     awake, kept, openKept, save, saveParts, saveProject, openFile, link, openLink, asTrack, version, manners, styleNames,
     record, sing, singing: () => !!mic, tidy: (v) => { tidy = v; }, anySeed,
