@@ -2,7 +2,7 @@
 // @bitbaum/soundkit; here it is handed to whatever carries it out: a set for a club (js/dj.js), who mixes, the records in
 // Mix, Make, the player. What nobody here understands, and every question, a model reads on the web (/api/guide): it
 // answers in words and may give orders, in the few kinds there are (ORDERS). The thread itself is @bitbaum/chatkit's (web/guide.tsx).
-window.KlangyChat = function chat({ signal, sk, cat, rec, lexicon, hearing, odds, hidden, day, stage, asks, keep, open, now }) {
+window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing, odds, hidden, day, stage, asks, keep, open, now }) {
   const DONE = { auto: t("I mix. Touch anything, and it is yours again."), together: t("We mix together: I propose, you decide."), hand: t("You mix. I keep quiet until you ask.") };
   const length = (min) => (min >= 90 && min % 60 === 0 ? t("{n} hours", { n: min / 60 }) : t("{n} minutes", { n: min }));
 
@@ -10,7 +10,7 @@ window.KlangyChat = function chat({ signal, sk, cat, rec, lexicon, hearing, odds
   /** Plans it. `take` counts "another one". Null where there is nothing. */
   function planned(words, { shape, minutes, take = 0 } = {}) {
     const brief = sk.nightIn(words, LANG) ?? { words }, form = shape ?? brief.shape;
-    const night = sk.planNight(cat, brief.words, { matcher: rec.matcher, lexicon: lexicon(brief.words), odds: odds(), hidden: hidden(), day, take, ...(form && { shape: form }), ...(minutes && { minutes }) });
+    const night = sk.planNight(own.all(), brief.words, { matcher: rec.matcher, lexicon: lexicon(brief.words), odds: odds(), hidden: hidden(), day, take, ...(form && { shape: form }), ...(minutes && { minutes }) });
     return night && { ...night, asked: { words, shape: form, minutes }, take, name: words.trim().slice(0, 60) };
   }
   /** What there is to say about it: how long, how it goes, and where it is not quite what was asked for. */
@@ -31,8 +31,8 @@ window.KlangyChat = function chat({ signal, sk, cat, rec, lexicon, hearing, odds
     if (sk.stepsIn(words, LANG).some((s) => s.move)) return true;
     const said = sk.readWish(words, cat, lexicon(words));
     if (!sk.isEmptyWish(said) && !said.unknown.length) return true;
-    if (sk.readVersion(words, cat, { lang: LANG, styles: stage.styles(), loaded: !!now().heard })) return true;
-    const change = now().page !== "listen" && sk.readSay(words, cat, { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded: true });
+    if (sk.readVersion(words, own.all(), { lang: LANG, styles: stage.styles(), loaded: !!now().heard })) return true;
+    const change = now().page !== "listen" && sk.readSay(words, own.all(), { ...sk.saidIn(sk.langOf(words, LANG)), lexicon: lexicon(words), loaded: true });
     return !!change?.change && !change.unknown.length;
   }
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));

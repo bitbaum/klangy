@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula }) {
+window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -18,7 +18,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
 
   // ---- the table
   const lib = $("#lib"), filtersEl = $("#ms-filters"), qEl = $("#ms-q"), listEl = $("#ms-list"), headEl = $("#ms-head"), sortEl = $("#ms-sort");
-  let sel = {}, q = "", visible = cat.tracks, view = {}, sort = "", down = false;
+  let sel = {}, q = "", ours = false, visible = cat.tracks, view = {}, sort = "", down = false;
   // where a piece lies on the record is the order of the feelings
   const ring = () => new Map(sk.atlasOf(cat).places.map((p) => [p.track.id, ((Math.atan2(p.x, -p.y) / (2 * Math.PI)) + 1) % 1]));
   let turns = null;
@@ -31,6 +31,8 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     key: [t("Key"), (x, y) => parseInt(wheel(x)) - parseInt(wheel(y)) || text(wheel(x), wheel(y)), wheel],
     length: [t("Length"), (x, y) => x.seconds - y.seconds],
   };
+  /** What the table is of: everything, or only what somebody added (js/own.js). */
+  const among = () => (ours ? own.only() : own.all());
   function sorted(list) {
     const by = SORTS[sort];
     if (!by) return list;
@@ -44,7 +46,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   on(headEl, "click", (e) => { const b = e.target.closest("[data-sort]"); if (b) sortBy(b.dataset.sort); });
   on(sortEl, "change", () => { sort = sortEl.value; down = false; paintList(); });
 
-  filtersEl.innerHTML = FIELDS.map(([f, label, values]) => values.length < 2 ? "" : `<details class="lib-f" data-field="${f}"><summary><span class="lib-f-is">${esc(label)}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary><div class="lib-pop" role="group" aria-label="${esc(label)}">${values.map((v) => `<button type="button" class="lib-opt" data-mf="${f}" data-mv="${esc(v)}" aria-pressed="false">${f === "vibe" ? `<i style="--c:${C.colour(v)}"></i>` : ""}<span>${esc(say(f, v))}</span><span class="n"></span></button>`).join("")}</div></details>`).join("")
+  filtersEl.innerHTML = `<button type="button" class="lib-f" data-ours aria-pressed="false">${esc(t("Your music"))}</button>` + FIELDS.map(([f, label, values]) => values.length < 2 ? "" : `<details class="lib-f" data-field="${f}"><summary><span class="lib-f-is">${esc(label)}</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary><div class="lib-pop" role="group" aria-label="${esc(label)}">${values.map((v) => `<button type="button" class="lib-opt" data-mf="${f}" data-mv="${esc(v)}" aria-pressed="false">${f === "vibe" ? `<i style="--c:${C.colour(v)}"></i>` : ""}<span>${esc(say(f, v))}</span><span class="n"></span></button>`).join("")}</div></details>`).join("")
     + `<button type="button" class="lib-f" data-mf="instrumental" data-mv="1" aria-pressed="false">${esc(t("No singing"))}</button>`;
   const groups = $$("details", filtersEl), shut = (but) => groups.forEach((d) => { if (d !== but) d.open = false; });
   groups.forEach((d) => on(d, "toggle", () => { if (d.open) shut(d); }));
@@ -56,23 +58,24 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     remix: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c.7 4.3 3.2 6.8 7.5 7.5-4.3.7-6.8 3.2-7.5 7.5-.7-4.3-3.2-6.8-7.5-7.5 4.3-.7 6.8-3.2 7.5-7.5z"/></svg>`,
     add: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>`,
     about: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 11.5v4M12 8.4v.1"/></svg>`,
+    away: `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>`,
   };
   const act = (kind, attr, x, long, short) => `<button type="button" class="mset-x lib-${kind}" ${attr}="${esc(x.id)}" aria-label="${esc(long)}" title="${esc(short)}">${ICON[kind]}</button>`;
   let rows = null; // 185 rows nobody sees yet can wait until there is nothing else to do
-  const build = () => { listEl.innerHTML = cat.tracks.map((x) => {
+  const build = () => { listEl.innerHTML = own.all().tracks.map((x) => {
     const a = keyName(x.sound?.keyIn), b = keyName(x.sound?.keyOut);
-    return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(keyName(keyOf(x)))}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${clock(x.seconds)}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a></li>`;
+    return `<li class="mtrack" data-row="${esc(x.id)}"><button type="button" class="mtrack-btn" data-mpick="${esc(x.id)}"><span class="mtrack-state">${C.html(x)}${C.icon}</span><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc([x.composer, x.performer !== x.composer ? x.performer : ""].filter(Boolean).join(" · "))}</span></span>${feels(x.vibes, 2)}<span class="mtrack-n mtrack-bpm">${bpm(x) || ""}</span><span class="mtrack-n mtrack-key"${a && b && a !== b ? ` title="${esc(t("begins in {a}, ends in {b}", { a, b }))}"` : ""}>${esc(keyName(keyOf(x)))}${wheel(x) ? `<small>${wheel(x)}</small>` : ""}</span><span class="mtrack-n mtrack-right">${x.seconds ? clock(x.seconds) : ""}</span></button>${act("mix", "data-mixit", x, t("Mix {title}", x), t("Mix it"))}${act("remix", "data-remix", x, t("Remix {title}", x), t("Remix it"))}${act("add", "data-add", x, t("Add {title} to a playlist", x), t("Put into"))}${x.own ? act("away", "data-away", x, t("Take {title} away", x), t("Take away")) : `<a class="mset-x mtrack-src" href="${pageOf("piece", esc(x.id))}" data-go aria-label="${esc(t("About {title}", x))}" title="${esc(t("About"))}">${ICON.about}</a>`}</li>`;
   }).join("");
   rows = new Map($$("[data-row]", listEl).map((li) => [li.dataset.row, li])); };
   let standing = "", meant = "";
   /** What was typed: what is called so, an instrument, a genre. Where nothing is, what the words ask for ("dinner", "dark and slow"), the best first. */
   function searched() {
-    const found = sk.findTracks(cat, q, sel);
+    const here = among(), found = sk.findTracks(here, q, sel);
     meant = "";
-    if (q.trim().length < 3 || sk.tracksCalled(cat, q).length) return found;
+    if (q.trim().length < 3 || sk.tracksCalled(here, q).length) return found;
     const wish = sk.readWish(bare(q), cat, lexicon(q));
     if (sk.isEmptyWish(wish)) return found;
-    const { tracks, relaxed } = sk.answerWish(cat, wish), among = new Set(sk.selectTracks(cat, sel).map((x) => x.id)), list = tracks.filter((x) => among.has(x.id));
+    const { tracks, relaxed } = sk.answerWish(here, wish), left = new Set(sk.selectTracks(here, sel).map((x) => x.id)), list = tracks.filter((x) => left.has(x.id));
     meant = understood({ wish, relaxed, ids: list.map((x) => x.id) });
     return list;
   }
@@ -80,25 +83,67 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
     const who = people.get(view.artist), mine = who && new Set([...who.wrote, ...who.plays].map((x) => x.id));
     visible = sorted(searched().filter((x) => !mine || mine.has(x.id)));
     if (!rows) { if (lib.closest("[hidden]")) return; build(); }
-    const counts = sk.selectionCounts(cat, sel);
+    const here = among(), counts = sk.selectionCounts(here, sel);
+    paintOwn();
     $$("[data-mf]", filtersEl).forEach((b) => {
-      const { mf, mv } = b.dataset, pressed = !!sel[mf]?.includes(mv), n = mf === "instrumental" ? sk.selectTracks(cat, { ...sel, instrumental: ["1"] }).length : counts[mf]?.[mv] ?? 0;
+      const { mf, mv } = b.dataset, pressed = !!sel[mf]?.includes(mv), n = mf === "instrumental" ? sk.selectTracks(here, { ...sel, instrumental: ["1"] }).length : counts[mf]?.[mv] ?? 0;
       b.setAttribute("aria-pressed", String(pressed)); b.hidden = !pressed && !n;
       const nEl = $(".n", b); if (nEl) nEl.textContent = String(n);
     });
-    // a filter that is on says what it lets through, in place of its name
-    groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(", ") : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
+    // a filter that is on says what it lets through, in place of its name; one with nothing to choose is not there
+    lib.classList.toggle("empty", !here.tracks.length);
+    groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); d.hidden = !$("[data-mf]:not([hidden])", d); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(", ") : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
     const now = new Set(visible.map((x) => x.id)), order = visible.map((x) => x.id).join();
     rows.forEach((li, id) => { li.hidden = !now.has(id); });
     if (order !== standing) { standing = order; listEl.append(...visible.map((x) => rows.get(x.id))); }
     $$("[data-sort]", headEl).forEach((b) => { const me = b.dataset.sort === sort; b.classList.toggle("by", me); b.classList.toggle("down", me && down); b.setAttribute("aria-pressed", String(me)); });
     sortEl.value = sort;
     $("#ms-clear").hidden = !sk.isNarrowed(sel) && !q;
-    $("#ms-none").hidden = visible.length > 0; $("#ms-playall").disabled = !visible.length;
+    $("#ms-none").hidden = visible.length > 0 || !here.tracks.length; $("#ms-playall").disabled = !visible.length;
     const vibes = sel.vibe || [];
     $("#ms-read").hidden = !vibes.length; $("#ms-read").href = `https://tlonix.com${LANG === "en" ? "/" : HOME}library.html${vibes.length ? `?vibe=${vibes.join(",")}` : ""}`;
-    $("#ms-count").textContent = visible.length === cat.tracks.length ? t("{n} recordings, free to hear", { n: visible.length }) : [t("{n} of {total} recordings", { n: visible.length, total: cat.tracks.length }), meant].filter(Boolean).join(". ");
+    $("#ms-count").textContent = visible.length === here.tracks.length ? (ours ? "" : t("{n} recordings, free to hear", { n: visible.length })) : [t("{n} of {total} recordings", { n: visible.length, total: here.tracks.length }), meant].filter(Boolean).join(". ");
   }
+
+  // ---- somebody's own music (js/own.js): added here, listened to here, and taken away here
+  const ownEl = $("#ms-own");
+  let shownAs = "";
+  function paintOwn() {
+    $("[data-ours]", filtersEl).setAttribute("aria-pressed", String(ours));
+    ownEl.hidden = !ours;
+    const as = `${ours}/${!own.tracks().length}`;
+    if (ours && as !== shownAs) ownEl.innerHTML = `${own.addHtml()}<p class="pk-note"><span data-own-says aria-live="polite"></span> <button type="button" class="btn small" data-own-undo hidden>${esc(t("Undo"))}</button></p>${own.tracks().length ? "" : `<h3>${esc(t("Where do I find music?"))}</h3>${own.whereHtml()}`}`;
+    shownAs = as;
+    ownSays();
+  }
+  function ownSays() {
+    if (!ours || !ownEl.firstChild) return;
+    $("[data-own-says]", ownEl).textContent = own.says() || t("It stays on this device and is sent nowhere. Klangy listens to it here, so it can say what fits.");
+    $("[data-own-undo]", ownEl).hidden = !own.undoable();
+  }
+  /** Shows only what is somebody's own. */
+  function showOurs() {
+    view = {}; sel = {}; q = qEl.value = ""; ours = true;
+    writeAddress(true); open("all", true); paintList(); paintProfile(); onShown();
+    $("#main").scrollTop = 0;
+  }
+  const adds = (files) => { if (!ours || !prof.hidden || $("#ma").dataset.now !== "all") showOurs(); void own.add(files); };
+  on(ownEl, "change", (e) => { if (!e.target.matches("[data-own]")) return; const given = [...e.target.files]; e.target.value = ""; if (given.length) adds(given); });
+  on(ownEl, "click", (e) => { if (e.target.closest("[data-own-undo]")) own.undo(); });
+  on(listEl, "click", (e) => { const b = e.target.closest("[data-away]"); if (b) own.remove([b.dataset.away]); });
+  on(document, "klangy:own", showOurs);
+  // files from a folder can be let go anywhere on the pages without records; the records take their own (js/stage.js, js/make.js)
+  const brings = (e) => [...(e.dataTransfer?.types || [])].includes("Files") && !["decks", "make"].includes($("#ma").dataset.now), over = (yes) => $("#ma").classList.toggle("own-over", yes);
+  on(document, "dragover", (e) => { if (brings(e)) { e.preventDefault(); over(true); } });
+  on(document, "dragleave", (e) => { if (!e.relatedTarget) over(false); });
+  on(document, "drop", (e) => { over(false); if (brings(e)) { e.preventDefault(); void own.dropped(e.dataTransfer).then((files) => { if (files.length) adds(files); }); } });
+  // many files say many things at once: the table follows a few times a second
+  let soon = 0;
+  signal.addEventListener("abort", own.on((what) => {
+    ownSays();
+    if (what === "says" || soon) return;
+    soon = setTimeout(() => { soon = 0; rows = null; standing = ""; paintList(); }, 300);
+  }));
 
   // ---- in numbers: what the program that heard every recording measured, said plainly. For a person it is
   // the middle of their recordings here.
@@ -179,23 +224,24 @@ window.KlangyLibrary = function library({ signal, sk, cat, P, rec, taste, word, 
   function readAddress(again) {
     const p = new URLSearchParams(location.search), raw = {};
     for (const f of [...FIELDS.map((x) => x[0]), "instrumental"]) { const v = p.get(f); if (v) raw[f] = v.split(","); }
-    sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q;
+    sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q; ours = p.get("yours") === "1";
     view = pageAt(location.href);
     const shared = !again && sk.setFromParams(p, cat);
     if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
-    else open(view.piece || view.artist || q || sk.isNarrowed(sel) ? "all" : placeAt(), true);
+    else open(view.piece || view.artist || q || ours || sk.isNarrowed(sel) ? "all" : placeAt(), true);
     paintList(); paintProfile(); onShown();
   }
   function address() {
     const p = new URLSearchParams();
     for (const [f, v] of Object.entries(sel)) if (v?.length) p.set(f, v.join(","));
     if (q) p.set("q", q);
+    if (ours) p.set("yours", "1");
     const own = !OWN_PAGES ? "" : view.piece ? pageOf("piece", view.piece) : view.artist ? pageOf("by", view.artist) : "";
     if (!OWN_PAGES) for (const [k, v] of Object.entries(view)) if (v) p.set(k, v);
     return `${own || root}${p.size ? `?${p}` : own ? "" : "#all"}`;
   }
   const writeAddress = (push) => (push ? step(address()) : history.replaceState(history.state, "", address()));
-  on(filtersEl, "click", (e) => { const b = e.target.closest("[data-mf]"); if (b) { sel = sk.toggle(sel, b.dataset.mf, b.dataset.mv); writeAddress(false); paintList(); } });
+  on(filtersEl, "click", (e) => { if (e.target.closest("[data-ours]")) { ours = !ours; sel = {}; writeAddress(true); return paintList(); } const b = e.target.closest("[data-mf]"); if (b) { sel = sk.toggle(sel, b.dataset.mf, b.dataset.mv); writeAddress(false); paintList(); } });
   on(qEl, "input", () => { q = qEl.value.trim(); writeAddress(false); paintList(); });
   on($("#ms-clear"), "click", () => { sel = {}; q = qEl.value = ""; writeAddress(true); paintList(); });
   /** A link to a piece, a person or the table, followed without loading the page. */

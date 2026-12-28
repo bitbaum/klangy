@@ -629,6 +629,11 @@ async function visit(language, part, sizes) {
     await seeToo(`${by}a person`);
     await until("#prof-rest .fx svg");
     await seeToo(`${by}a person, the formula`, "#prof-rest .fx");
+    await press('[data-show="all"]');
+    await press("[data-ours]");
+    await until("#ms-own .own-places");
+    await seeToo(`${by}your music, none yet`);
+    await press("[data-ours]");
     await press('[data-show="you"]');
     await see(`${by}you`);
     // somebody who has listened for a while

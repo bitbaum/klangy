@@ -6,9 +6,8 @@
 // together and says when something has changed.
 //
 // The one gesture everything here serves is pick(): put a piece beside the one that plays, made to fit, and hear both.
-window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quietOthers }) {
+window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, quietOthers }) {
   const hears = new Set(), tell = (what = "change") => { if (!signal.aborted) hears.forEach((fn) => fn(what)); };
-  const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const other = (i) => (i ? 0 : 1);
   const able = !!window.AudioWorklet;
   /** What lies on each side. `next` is a piece that is on its way there; `pace` how fast somebody wants it, 1 as recorded; `placed` that somebody said where it is to begin; `said` which knobs were turned by a word. */
@@ -68,55 +67,28 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   const under = KlangyDrums({ sk, engine, sound: () => E, side, st, air, beats, breathes, fitting: () => fitting, quietOthers });
 
   // ---- getting a recording: its bytes, and what was heard in it
-  /** Every beat, harmony and phrase of a piece: from its file, or, for somebody's own, worked out here. */
-  const heardOf = async (x) => x.heard ?? (x.mine ? null : (await flow.about(x.id))?.heard ?? null);
-  /** A few seconds of it from `from` on, fetched before they are asked for. */
-  function warm(x, from = 0) { if (x && !x.file && !x.parts) flow.ahead(x.id, from); }
+  /** Every beat, harmony and phrase of a piece, where somebody has listened to it already. */
+  const heardOf = async (x) => x.heard ?? (x.parts ? null : (await flow.about(x.id))?.heard ?? null);
+  /** A few seconds of it from `from` on, fetched before they are asked for: from where the part of it begins that `from` lies in (`reelOf`). */
+  function warm(x, from = 0) { if (x && !x.parts) flow.ahead(x.id, Math.max(0, from - PART / 44100), 7 + PART / 44100); }
   /** This piece may be put on side `i` next: what would be heard of it first is fetched already. `beside`: a piece that will just have begun on the other side. */
   async function near(i, x, beside = null) {
-    if (!x || x.file || x.parts || side.some((s) => (s.next ?? s.track) === x)) return;
+    if (!x || x.parts || side.some((s) => (s.next ?? s.track) === x)) return;
     const a = beside && (await heardOf(beside)), h = a || st(other(i)).playing ? await heardOf(x) : null;
     const at = h && a ? sk.fitOver({ ...asHeard(sk, beside, a), at: 0.45, rate: 1, shift: 0 }, asHeard(sk, x, h)) : h && st(other(i)).playing ? over(i, x, h) : null;
     warm(x, at?.from ?? 0);
   }
-  /** Heavy arithmetic, away from the page so that nothing on it stutters. Gives how something is asked of it; null is the answer where it could not. */
-  function helper(file) {
-    let thread = null, n = 0;
-    const waits = new Map(), answer = (k, out) => { waits.get(k)?.(out); waits.delete(k); };
-    return (m, move = []) => {
-      if (!thread) {
-        thread = new Worker(new URL(file, document.baseURI), { type: "module" });
-        thread.onmessage = ({ data }) => answer(data.n, data.error ? null : data.out ?? true);
-        thread.onerror = () => { for (const k of waits.keys()) answer(k, null); };
-        signal.addEventListener("abort", () => thread.terminate());
-      }
-      return new Promise((ok) => { waits.set(++n, ok); thread.postMessage({ ...m, n }, move); });
-    };
-  }
-  const ear = helper("js/studio-worker.js"), splitter = helper("js/apart-worker.js");
-  /** What is heard in somebody's own file: worked out on their own device. */
-  async function listen(mono, rate, told) {
-    const ask = (m, move) => ear({ id: "mine", ...m }, move);
-    await ask({ job: "source", channels: [mono], rate }, [mono.buffer]);
-    const h = await ask({ job: "hear", beside: true, told });
-    ask({ job: "forget" });
-    return h;
-  }
-  /** What the catalogue says of its own pieces, for a file it does not know. */
-  function soundOf(h, wave) {
-    const key = sk.clearKey(h);
-    return { ...(key ? { key } : {}), motion: h.punch, bright: 0.5, range: 0.4, timbre: Array(12).fill(0), from: 0, to: Math.max(1, h.seconds - 4), wave, steady: h.steady, ...(h.steady >= sk.LOCKS ? { bpm: h.bpm } : (h.sure ?? 0) >= sk.KNOWN ? { tempo: h.bpm } : {}), ...(h.hard === undefined ? {} : { hard: h.hard }), ...(h.metre === 3 ? { metre: 3 } : {}), notes: sk.notesOf(h).map((v) => Math.round(99 * v)), tonal: h.tonal, punch: h.punch, low: h.bass.reduce((s, v) => s + v, 0) / h.bass.length };
-  }
+  const splitter = helper("js/apart-worker.js");
 
   const PART = sk.SPLIT_PART, REACH = sk.SPLIT_REACH; // a recording lies on its side in parts of some three seconds, and its drums are taken out of it in the same
   /**
    * The sound of a recording as it comes. `next()` gives one stretch of it after the other, [the sample it begins at, its two
-   * channels], and null after the last. One of ours comes as it is needed (js/flow.js): first what the needle is about to come to
+   * channels], and null after the last. A recording comes as it is needed (js/flow.js): first what the needle is about to come to
    * (`needle`: the sample it is at, and whether it goes backwards), then where a press jumps to (`aims`), the rest, and the
-   * beginning last. One that is still being made comes as it is made (js/studio.js), and somebody's own file all at once.
+   * beginning last. One that is still being made comes as it is made (js/studio.js), and a file that is no MP3 all at once.
    */
   async function reelOf(x, e, { needle, aims, told }) {
-    const map = x.file || x.parts ? null : await flow.mapOf(x.id);
+    const map = x.parts ? null : await flow.mapOf(x.id);
     if (!map) return allOf(x, e, told);
     const rate = e.ctx.sampleRate, tape = flow.open(x.id, map), total = Math.round(tape.seconds * rate), n = Math.ceil(total / PART), have = new Uint8Array(n);
     let given = 0, shut = false;
@@ -157,7 +129,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   /** One that is there as a whole, or comes in its order. */
   async function allOf(x, e, told) {
     const parts = x.parts ? x.parts(told) : null;
-    const buf = parts ? null : await e.ctx.decodeAudioData(await (x.file ? x.file.arrayBuffer() : flow.whole(x.id)));
+    const buf = parts ? null : await e.ctx.decodeAudioData(await flow.whole(x.id));
     let part = parts ? (await parts.next()).value : { channels: [0, buf.numberOfChannels > 1 ? 1 : 0].map((c) => buf.getChannelData(c)), rate: buf.sampleRate, seconds: buf.duration }, at = 0, shut = false;
     const { rate, seconds } = part;
     return { rate, total: Math.ceil(rate * seconds), close() { shut = true; }, async next() {
@@ -168,9 +140,9 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       return [from, now.channels];
     } };
   }
-  /** What is kept of a recording beside its sound: its outline, and what the ear needs. Filled as the recording comes; `rim` is its outline as we know it before. */
+  /** What is kept of a recording beside its sound: its outline, and what the ear needs of one that was made here. Filled as the recording comes; `rim` is its outline as we know it before. */
   function sketchOf(rate, total, rim, hears, told) {
-    const per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 11025)), loud = new Float32Array(Math.ceil(total / per)).fill(-1), ears = hears ? new Float32Array(Math.floor(total / by)) : null;
+    const per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 22050)), loud = new Float32Array(Math.ceil(total / per)).fill(-1), ears = hears ? new Float32Array(Math.floor(total / by)) : null;
     const [most, line] = rim ? rim.split(" ") : ["50", ""];
     let there = 0, top = Number(most) / 1000;
     return {
@@ -184,7 +156,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       },
       peaks: () => loud.map((v, k) => (v >= 0 ? v / top : line ? parseInt(line[Math.floor((k * line.length) / loud.length)], 36) / 35 : 0)),
       whole: () => there >= total - rate / 5,
-      hear: () => listen(ears.slice(0, Math.floor(there / by)), rate / by, told),
+      hear: () => own.listenTo(ears.slice(0, Math.floor(there / by)), rate / by, told),
     };
   }
 
@@ -198,7 +170,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     tell("load");
     let reel = null;
     try {
-      const going = engine();
+      const going = engine(), not = x.own ? await own.whyNot(x.id) : "";
+      if (not) throw new Error(not);
       const known = await heardOf(x);
       if (mine !== s.turn) return false;
       const starts = known ? Math.max(0, begins(known)) : 0;
@@ -209,19 +182,16 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       const first = await reel.next(), { rate, total } = reel;
       if (mine !== s.turn || !first) { reel.close(); return false; }
       // what was made here knows its own tempo (`told`)
-      const seconds = total / rate, sketch = sketchOf(rate, total, x.parts || x.file ? null : (await flow.about(x.id))?.rim, !known, x.told);
+      const sketch = sketchOf(rate, total, x.parts ? null : (await flow.about(x.id))?.rim, !!x.parts, x.told), seconds = total / rate;
       sketch.take(...first);
-      const soundFrom = (h) => {
-        const pk = sketch.peaks(), w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * pk.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * pk.length / 96)); let q = 0; for (let j = a; j < z; j++) q += pk[j]; return q / (z - a); }), most = Math.max(...w) || 1;
-        return soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join(""));
-      };
-      const learnt = (h) => (h && !signal.aborted ? Object.assign(x, { heard: h, seconds: h.seconds, sound: soundFrom(h) }).heard : null);
-      const grows = !sketch.whole(), listening = known ? null : sketch.hear();
+      // a file of somebody's own is listened to by js/own.js, which keeps what it heard; what was made here as far as it is there
+      const grows = !sketch.whole(), listening = known ? null : x.own ? own.heard(x.id).then((h) => h && { heard: h }) : sketch.hear();
+      const learnt = (got) => (!got || signal.aborted ? null : x.own ? got.heard : Object.assign(x, { heard: got.heard, seconds: got.heard.seconds, sound: got.sound }).heard);
       // beside one that plays it is to come in on the beat, so it is listened to first
-      const heard = known ?? (grows || st(other(i)).playing ? await listening : null);
-      if (listening && heard && !grows) learnt(heard);
+      const now = listening && ((grows && !x.own) || st(other(i)).playing) ? await listening : null, heard = known ?? now?.heard ?? null;
+      if (now && !grows) learnt(now);
       // its beginning is enough to say what goes with it; the rest is heard when it is there
-      if (listening && heard && grows) x.sound ??= soundFrom({ ...heard, seconds });
+      if (now && grows && !x.own) x.sound ??= now.sound;
       if (mine !== s.turn) { reel.close(); return false; }
       e.decks[i].unload(); hand[i].on = null;
       s.reel?.close(); s.reel = reel;
@@ -260,9 +230,9 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
         }
         if (s.holds !== mine) return;
         here.fill(1); // nothing more comes: a sample too few at its end is no hole
-        const h = listening && learnt(await sketch.hear());
-        // where it stands was decided when it came in: only its beats and its harmony are known better now
-        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); tell("load"); }
+        const h = listening && learnt(await (x.own ? listening : sketch.hear())), new_ = h && !s.heard;
+        // where it stands was decided when it came in, if it was known then: only its beats and its harmony are known better now
+        if (h && s.holds === mine) { s.heard = h; e.decks[i].regrid(sk.gridOf(h)); if (new_) refit(); tell("load"); }
         measure(i);
       })().catch((err) => { if (s.holds === mine) { mind = t("The rest of “{title}” does not come. Is the connection gone?", { title: x.title }); tell(); } if (x.parts) window.reportError?.(err); });
       else if (listening && !heard) listening.then(learnt).then((h) => {
@@ -275,7 +245,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     } catch {
       reel?.close();
       if (mine !== s.turn) return false;
-      s.next = null; if (E) mind = t("“{title}” would not play. Try another one.", { title: x.title });
+      const not = own.why(x);
+      s.next = null; if (E) mind = not ? `${x.title}: ${not}.` : t("“{title}” would not play. Try another one.", { title: x.title });
       tell("load");
       return false;
     }
@@ -752,7 +723,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
 
   // ---- who mixes, and what comes next: js/dj.js
   const mixer = KlangyDj({
-    sk, cat, sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, tell: () => tell(),
+    sk, pool: () => own.all().tracks.filter((x) => x.sound), sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, tell: () => tell(),
     begin: (x = P.track() ?? cat.tracks[Math.floor(Math.random() * cat.tracks.length)]) => pick(x, 0),
   });
   const setPilot = (on) => mixer.setMode(on ? "auto" : "together"), pilot = { get on() { return mixer.mode() === "auto"; } };
@@ -773,7 +744,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       const at = `Mix ${new Date().toISOString().slice(0, 16).replace("T", " ").replace(":", ".")}`;
       const save = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
       save(new Blob(bits, { type: r.mimeType }), `${at}.${/ogg/.test(r.mimeType) ? "ogg" : /mp4/.test(r.mimeType) ? "m4a" : "webm"}`);
-      const who = [...names].flatMap((x) => x.credits || (byId.has(x.id) ? sk.creditsFor(x) : []));
+      const who = [...names].flatMap((x) => x.credits || (x.own ? [[x.title, x.composer].filter(Boolean).join(", ")] : sk.creditsFor(x)));
       if (who.length) save(new Blob([[...new Set(who)].join("\n")], { type: "text/plain" }), `${at} CREDITS.txt`);
       tell();
     };

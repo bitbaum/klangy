@@ -49,9 +49,9 @@ onPage((signal) => {
   const C = window.KlangyCover;
   let library = null; // all the music as a table (js/library.js), further down
 
-  window.KlangySound.ready.then(({ P, sk, cat, audio, word, licence, clock, taste, rec, moment, hour }) => {
+  window.KlangySound.ready.then(({ P, sk, cat, own, audio, word, licence, clock, taste, rec, moment, hour }) => {
     if (signal.aborted) return;
-    const byId = new Map(cat.tracks.map((x) => [x.id, x]));
+    const { byId } = own;
     const people = new Set(sk.artistsOf(cat).map((a) => a.id));
     const day = sk.dayNumber(siteMoment().date);
     const say = (f, v) => f === "instrumental" ? t("No singing") : word(v);
@@ -466,7 +466,7 @@ onPage((signal) => {
     window.KlangyCounted = formula;
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula });
+    library = window.KlangyLibrary({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula });
     on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
@@ -492,15 +492,15 @@ onPage((signal) => {
     });
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
-    const flow = window.KlangyFlow({ signal, sk });
-    const stage2 = window.KlangyStage({ signal, sk, cat, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
+    const flow = window.KlangyFlow({ signal, sk, own });
+    const stage2 = window.KlangyStage({ signal, sk, cat, own, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
       ends: (words, lang) => sleep.take(words, lang), quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 
     // ---- Make: a record that is being made (js/studio.js), its screen (js/make.js) and every clip of it (js/timeline.js)
     const hush = () => { last = "own"; if (P.playing()) P.pause(); stage2.stop(); };
-    const studio = window.KlangyStudio({ signal, sk, cat, flow, word, lexicon, hearing, keyName, quiet: hush, habits: formula.habits });
-    const making = window.KlangyMake({ signal, sk, cat, rec, P, S: studio, ends: (words) => sleep.take(words), word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
+    const studio = window.KlangyStudio({ signal, sk, cat, own, flow, word, lexicon, hearing, keyName, quiet: hush, habits: formula.habits });
+    const making = window.KlangyMake({ signal, sk, cat, own, rec, P, S: studio, ends: (words) => sleep.take(words), word, clock, keyName, lexicon, odds, playlists: () => lists.kept(), open, quiet: hush,
       timeline: window.KlangyTimeline({ signal, sk, cat, S: studio, quiet: hush }),
       // a finished piece goes on a record like any other, so it can be mixed into another
       toDeck: (track) => stage2.put(track) });
@@ -523,7 +523,7 @@ onPage((signal) => {
     };
     const ASKS = { take, play: (a) => { if (sleep.take(a.words) || pressed(a.words)) return; askQ.value = a.words; stage2.stop(); answer(a.words); }, make: (a) => making.wish(a.words), change: (a) => { if (sleep.take(a.words)) return; if (studio.has() && (studio.playing() || app.dataset.now === "make")) return making.change(a.words); if (!pressed(a.words)) stage2.say(a.words); }, pause: quiet, resume: goOn };
     // ---- the chat (js/chat.js); js/guide.js puts it on the page
-    window.KlangyActs = window.KlangyChat({ signal, sk, cat, rec, lexicon, hearing, odds, day, stage: stage2, asks: ASKS, open, hidden: () => P.queue().hidden, keep: (name, ids) => lists.keep(name, ids),
+    window.KlangyActs = window.KlangyChat({ signal, sk, cat, own, rec, lexicon, hearing, odds, day, stage: stage2, asks: ASKS, open, hidden: () => P.queue().hidden, keep: (name, ids) => lists.keep(name, ids),
       now: () => ({ page: app.dataset.now, heard: heard(), mixing: stage2.sounding(), making: studio.has() }) });
     const waiting = window.roomAsks || [];
     window.roomAsks = { push: (a) => { if (a?.words) hearing.ready().then(() => ASKS[a.do]?.(a)); else ASKS[a?.do]?.(a); } };

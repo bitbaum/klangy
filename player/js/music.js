@@ -20,7 +20,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
 // repeats until everything has played. A piece chosen by hand sticks (then the list goes on in order) until "Surprise me".
 // The piece and the second it had reached come back after a reload, from sessionStorage.
 (function music() {
-  let P = null, sk = null, cat = null; // the player, the package and the catalogue, once they have arrived
+  let P = null, sk = null, cat = null, scale = null; // the player, the package, the catalogue and what is little and much in it, once they have arrived
 
   // ---- the odds (the app's; soundkit only multiplies them)
   function context() {
@@ -65,6 +65,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     const now = () => { const n = performance.now(); if (!ctx || n - ctxAt > 1000) { ctx = context(); ctxAt = n; } return ctx; };
     const audio = new Audio();
     audio.crossOrigin = "anonymous";
+    const own = window.KlangyOwn({ sk, cat, scale });
     // what this listener likes: learned from what is played, kept in this browser, sent nowhere
     const taste = sk.tasteStore(local, "klangy:taste"), rec = sk.recommender(cat.tracks);
     let odds = null, oddsAt = -1;
@@ -72,7 +73,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     P = sk.createPlayer({
       catalogue: cat, audio, key: "klangy", session, local,
       fadeMs: 250, // a press is heard at once; each recording has its own way in and out
-      src: (tk) => `audio/${tk.id}.mp3`,
+      src: (tk) => (tk.own ? own.url(tk) : `audio/${tk.id}.mp3`),
       now: () => siteMoment().date,
       weight: (tk) => weigh(tk, now()) * likes(tk),
       reason: (tk) => reason(tk, now()),
@@ -82,13 +83,15 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     // a narrowing kept from the time when the site's small player had filters: nothing here could show it or lift it
     if (sk.isNarrowed(P.selection())) P.setSelection({});
     P.cue(); // what the first press will play has its name on the button before it
-    resolveReady({ P, sk, cat, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()), hour: () => now().time });
+    // somebody's own pieces come a moment later: they can be picked and stand in a set, and never come by chance
+    own.on((what) => { if (what === "list") P.also(own.tracks()); });
+    resolveReady({ P, sk, cat, own, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()), hour: () => now().time });
     // a piece counts when it is left: how much of it was really heard, jumps not included
     let on = null;
     const listen = (e) => {
       const tk = P.track(), at = P.position();
       if (on && on.id !== tk.id) { if (!on.told) tell(); on = null; }
-      on ??= { id: tk.id, of: tk.seconds, heard: 0, at, chosen: P.queue().manual && !P.list().length };
+      on ??= { id: tk.id, of: tk.seconds || P.duration(), heard: 0, at, chosen: P.queue().manual && !P.list().length };
       if (e === "time") { const d = at - on.at; if (d > 0 && d < 1.5) on.heard += d; on.at = at; }
     };
     const tell = () => { taste.played(on.id, { heard: on.heard, of: on.of, chosen: on.chosen && on.heard >= 5, day: sk.dayNumber(siteMoment().date) }); on.told = true; };
@@ -96,7 +99,7 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     P.subscribe(listen);
     if ("mediaSession" in navigator) {
       const S = navigator.mediaSession, art = ["180", "512"].map((n) => ({ src: new URL(`img/icon-${n}.png`, document.baseURI).href, sizes: `${n}x${n}`, type: "image/png" }));
-      const tell2 = () => { const tk = P.track(); S.metadata = new MediaMetadata({ title: tk.title, artist: tk.composer, album: tk.performer || "", artwork: art }); };
+      const tell2 = () => { const tk = P.track(); S.metadata = new MediaMetadata({ title: tk.title, artist: tk.composer, album: tk.performer || tk.album || "", artwork: tk.cover ? [{ src: tk.big || tk.cover, type: "image/jpeg" }] : art }); };
       P.subscribe((e) => { if (e !== "time") tell2(); }); tell2();
       const keys = { play: () => P.play(), pause: () => audio.pause(), nexttrack: () => P.next(true), previoustrack: () => P.previous(), seekto: (d) => P.seek(d.seekTime) };
       for (const [k, fn] of Object.entries(keys)) try { S.setActionHandler(k, fn); } catch { /* older browsers */ }
@@ -110,5 +113,5 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     fetch(new URL("data/music.json", document.baseURI)).then((r) => { if (!r.ok) throw new Error(`data/music.json: ${r.status}`); return r.json(); }),
     // the measurements make sets and likeness better; the music plays without them
     fetch(new URL("data/music-sound.json", document.baseURI)).then((r) => r.ok ? r.json() : null).catch(() => null),
-  ]).then(([kit, data, sound]) => { sk = kit; cat = sk.defineCatalogue(data); if (sound) cat = sk.withSound(cat, sound.tracks); start(); }).catch((e) => window.reportError?.(e));
+  ]).then(([kit, data, sound]) => { sk = kit; cat = sk.defineCatalogue(data); if (sound) cat = sk.withSound(cat, sound.tracks); scale = sound?.scale ?? null; start(); }).catch((e) => window.reportError?.(e));
 })();

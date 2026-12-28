@@ -158,7 +158,7 @@ function listen(id, low, x, rate, lev, usual) {
     sudden: suddenOf(x, rate), steady: round(h.steady), ...(h.steady >= LOCKS ? { bpm: round(h.bpm, 3) } : h.sure >= KNOWN && { tempo: round(h.bpm, 1) }), ...inThree(h), hard: round(h.hard, 1), notes: notesOf(h).map((v) => Math.round(99 * v)), tonal: round(h.tonal), punch: round(h.punch), low: round(mean(h.bass)) };
 }
 
-const write = (tracks) => writeFileSync(OUT, `{\n"made": "tools/music/analyse.mjs",\n"tracks": {\n${Object.entries(tracks).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
+const write = (tracks, scale = JSON.parse(readFileSync(OUT, "utf8")).scale) => writeFileSync(OUT, `{\n"made": "tools/music/analyse.mjs",\n"scale": ${JSON.stringify(scale)},\n"tracks": {\n${Object.entries(tracks).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n")}\n}\n}\n`);
 
 if (process.argv.includes("--worker")) {
   for (const id of process.argv.slice(process.argv.indexOf("--worker") + 1)) console.log(JSON.stringify(analyse(id)));

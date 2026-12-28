@@ -41,7 +41,17 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     if (!was.length && !B.level(i)) B.setLevel(i, 1);
     // it may be there, only with the slider on the other side
     if (!was.length && plays(0) && plays(1)) B.glide(0.5);
-    muted.fill(null);
+    muted.fill(null); lent = false;
+  }
+  let lent = false; // the drums under them began for that wish alone
+  /** As it was before "only the drums": whatever fell silent for them is heard again, and drums that began for it go. Gives how that is taken back, or null. */
+  function whole() {
+    const was = [0, 1].filter((k) => muted[k] !== null && !B.level(k)); if (!was.length) return null;
+    const groove = lent && B.beat().playing() ? B.beat().groove() : null;
+    was.forEach((k) => B.setLevel(k, muted[k]));
+    muted.fill(null); lent = false;
+    if (groove) B.drums(false);
+    return () => { was.forEach(mute); if (groove) { B.drums(groove); lent = true; } };
   }
   let fading = null;
   /** Quieter and quieter, and then it stands still. The drums go with the last record. */
@@ -142,9 +152,11 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     /** Only the drums: of a record that has some its own, else those that are played under it. */
     drums(i) {
       if (B.drumsIn(i)) return changed(i, () => { B.setShare(i, "drums", 1); B.setShare(i, "music", 0); });
-      if (!B.beat().playing()) B.drums(true);
+      const under = B.beat().playing();
+      if (!under) B.drums(true);
       [0, 1].filter(plays).forEach(mute);
-      return { undo: () => unmute(i) };
+      lent = !under;
+      return { say: under ? "" : t("There are no drums in this recording, so these come from Klangy."), undo: whole };
     },
     /** Other drums, in the place of its own, and never the same twice in a row; without any, those that suit. */
     groove(i) {
@@ -189,6 +201,6 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
     muted: (i) => !B.level(i),
     /** Does something go on by itself there that somebody may have enough of? */
     busy: (i) => !!(B.building() || scratching || fading || B.going() || B.state(i).loop || B.backward(i)),
-    unmute,
+    unmute, whole,
   };
 };

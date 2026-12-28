@@ -2,8 +2,8 @@
 // plan: what comes next, where this one is left, how to go over, and why (djPlan in @bitbaum/soundkit). By itself Klangy
 // carries it out. Together it proposes, and one press does it; where nobody answers, the next one comes at the end, so that it
 // is never silent. By hand it says nothing. js/dj-card.js puts the plan into words.
-// `sound` gives the booth's engine, null until something was pressed; the rest are the booth's own questions and hands.
-window.KlangyDj = function dj({ sk, cat, sound, side, st, air, held, over, matcher, odds, gone, load, begin, go, tell }) {
+// `pool` gives all pieces it may choose from. `sound` gives the booth's engine, null until something was pressed; the rest are the booth's own questions and hands.
+window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matcher, odds, gone, load, begin, go, tell }) {
   const MODES = ["auto", "together", "hand"], KEPT = "klangy:dj";
   const LOADS = 34; // so many seconds before it is heard, the next one is put on
   const other = (i) => (i ? 0 : 1);
@@ -55,7 +55,7 @@ window.KlangyDj = function dj({ sk, cat, sound, side, st, air, held, over, match
     if (theirs) {
       const next = { ...chosen(a, theirs), ...(mine && { feel: mine.feel, because: mine.because }) };
       plan = { next, others: [], ...sk.howOver(x, side[a].heard, next, opts) };
-    } else plan = sk.djPlan(x, side[a].heard, cat.tracks, opts);
+    } else plan = sk.djPlan(x, side[a].heard, pool(), opts);
     if (!plan) return;
     Object.assign(plan, { a, of: x, late: late || (was?.of === x ? was.late : 0), to: o, mine: !on || !!mine, end: sk.leaveAt(x, side[a].heard, { ...opts, from: Infinity, way: plan.way, takes: takes(a, plan.way) }) });
   }

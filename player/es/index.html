@@ -52,6 +52,7 @@
 <script src="es/messages.js" defer></script>
 <script src="js/base.js" defer></script>
 <script src="js/odds.js" defer></script>
+<script src="js/own.js" defer></script>
 <script src="js/music.js" defer></script>
 <script src="js/cover.js" defer></script>
 <script src="js/sky-data.js" defer></script>
@@ -185,9 +186,10 @@
     <div class="lib-head">
       <h2 class="you-title" id="all-title">Toda la música</h2>
       <button type="button" class="btn small" id="ms-playall">Reproducir estas</button>
-      <label class="lib-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar" placeholder="Chopin, harp, a rainy night"></label>
+      <label class="lib-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar" placeholder="Chopin, arpa, una noche de lluvia"></label>
     </div>
     <div class="lib-filters" id="ms-filters" role="group" aria-label="Filtrar la música"></div>
+    <div class="lib-own" id="ms-own" hidden></div>
     <div class="lib-line">
       <p class="lib-count" id="ms-count" aria-live="polite"></p>
       <button type="button" class="btn small quiet" id="ms-clear" hidden>Quitar todo</button>
@@ -292,7 +294,7 @@
     <button type="button" class="ma-ic" id="ms-prev" aria-label="Atrás"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
     <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="Reproducir o pausar"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
     <button type="button" class="ma-ic" id="ms-next" aria-label="Siguiente pieza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
-    <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="I love this piece" title="Me encanta esta pieza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="Me encanta esta pieza" title="Me encanta esta pieza"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
     <button type="button" class="ma-ic" id="ms-add" aria-label="Añadir a una lista"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
   </div>
   <span class="cover" id="ms-face" aria-hidden="true"></span>
