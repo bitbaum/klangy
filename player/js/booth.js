@@ -64,6 +64,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   const beats = (i) => (side[i].heard?.steady ?? 0) >= sk.LOCKS;
   /** Somebody plays there whose beats are known: it can be drawn along a beat. */
   const breathes = (i) => !beats(i) && !!side[i].heard && sk.keepsTime(side[i].heard);
+  /** The drums under it (js/drums.js). */
+  const under = KlangyDrums({ sk, engine, sound: () => E, side, st, air, beats, breathes, fitting: () => fitting, quietOthers });
 
   // ---- getting a recording: its bytes, and what was heard in it
   /** Every beat, harmony and phrase of a piece: from its file, or, for somebody's own, worked out here. */
@@ -398,7 +400,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     const l = fit.now.beat.leads;
     if (l === null) return;
     const lead = l ? fit.to : other(fit.to), who = other(lead);
-    if (!st(who).synced || carried === who) { E.decks[who].sync(E.decks[lead], true); if (carried === who) carried = -1; }
+    if (!st(who).synced || under.carried() === who) { E.decks[who].sync(E.decks[lead], true); under.forget(who); }
   }
   function setFitting(on) {
     fitting = on;
@@ -417,7 +419,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (!E || !side[i].track) return;
     E.decks[i].unsync(); E.decks[i].setRate(rate);
     side[i].pace = st(i).rate;
-    if (carried === i) { carried = -1; carry(i, true); }
+    if (under.carried() === i) { under.forget(i); under.carry(i, true); }
     tell();
   }
   /** Until the drums are out of the first seconds of side `i`, of which only they are to be heard. A slow device is not waited for longer than anybody waits. */
@@ -552,7 +554,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     hand[i].on = null;
     E.nodes[i].hand({ run: speed, from, was: -speed, until: at + 0.02 });
     E.decks[i].start({ at, from: from + speed * (at - now - 0.1) }); // the turn itself takes about a tenth
-    if (st(i).synced && carried !== i) E.decks[i].sync(E.decks[other(i)], true);
+    if (st(i).synced && under.carried() !== i) E.decks[i].sync(E.decks[other(i)], true);
     tell();
     return true;
   }
@@ -603,7 +605,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     return E.desk.go(to, f ? { ...how, from: f.from, apart: fitting && f.comes === "after" } : how);
   }
   /** How a build-up is counted: in the beats of side `i`, four bars of them, or two where four would take longer than anybody holds their breath. */
-  function climbs(i) { const every = 60 / tempo(i); return { bars: every * 16 > 10 ? 2 : 4, every }; }
+  function climbs(i) { const every = 60 / under.tempo(i); return { bars: every * 16 > 10 ? 2 : 4, every }; }
   /** More and more on side `i`, and on the bar it breaks loose; a record that keeps no beat gets drums there. Called off with 0 bars. Gives the moment of the clock. */
   function build(i, how = {}) {
     if (!E || !side[i].track) return 0;
@@ -617,7 +619,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (!c) {
       riser.stop(); beat.stop();
       // called off, unless the next one has begun already or all is quiet
-      setTimeout(() => { if (breath.drums && !desk.state().building && air() >= 0) drums(true); });
+      setTimeout(() => { if (breath.drums && !desk.state().building && air() >= 0) under.play(true); });
       return;
     }
     const { building, going } = desk.state(), i = building.deck;
@@ -625,9 +627,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     breath = { at: c.at, drums: E.now() < breath.at ? breath.drums : beat.playing() };
     beat.stop();
     if (!breath.drums && (going || beats(i))) return; // it has a beat of its own, or the one that comes is to be heard as it is
-    drumsFor(going ? going.to : i, true);
-    beat.start(c.at);
-    carry(going ? going.to : i);
+    under.drop(going ? going.to : i, c.at);
   }
   /** The fader glides to the left (0), the middle or the right (1): a press instead of a pull. */
   let gliding = null;
@@ -669,74 +669,18 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (now - lately < 0.4) return;
     lately = now;
     const a = air(), o = a >= 0 ? other(a) : -1;
-    if (carried >= 0 && (!e.beat.playing() || !st(carried).playing)) { if (e.decks[carried]) e.decks[carried].unsync(); carried = -1; }
+    if (under.carried() >= 0 && (!e.beat.playing() || !st(under.carried()).playing)) under.letGo();
     // one that is left alone follows nobody, and goes back to its own speed, or to the one somebody chose for it, too slowly to be heard
-    if (a >= 0 && a !== carried && !st(o).playing && st(a).synced && !e.desk.state().going) e.decks[a].unsync();
+    if (a >= 0 && a !== under.carried() && !st(o).playing && st(a).synced && !e.desk.state().going) e.decks[a].unsync();
     if (a >= 0 && !st(o).playing && !hand[a].on && !e.desk.state().going) {
       const s = st(a), off = side[a].pace - s.rate;
       if (!s.synced && Math.abs(off) > 1e-4) e.decks[a].setRate(s.rate + Math.max(-0.002, Math.min(0.002, off)));
     }
-    keepTime();
+    under.keepTime();
     steer();
     tell("time");
   }
 
-  // ---- drums under it: in the tempo and on the bar of whichever record has a beat of its own
-  const leads = (i) => i >= 0 && st(i).playing && beats(i); // one in a hand, or running backwards, leads nobody
-  function leader() { const a = air(); return leads(a) ? a : a >= 0 && leads(other(a)) ? other(a) : -1; }
-  function keepTime() {
-    const b = E.beat, l = leader();
-    if (!b.playing() || l < 0 || E.desk.state().building) return;
-    const s = st(l), g = E.decks[l].grid(), groove = b.groove();
-    const bpm = groove ? sk.tempoFor(sk.GROOVES[groove], s.bpm) : { follows: false };
-    if (!bpm.follows) return;
-    if (Math.abs(b.bpm() - bpm.bpm) > 0.02) b.setBpm(bpm.bpm);
-    const at = E.decks[l].positionAt(E.now());
-    b.align(E.now() + (sk.nextBar(g, at) - at) / (s.bpm / g.bpm));
-  }
-  /** The side whose player is drawn along the drums, or -1. */
-  let carried = -1;
-  /** How fast somebody plays on side `i`, in beats a minute: their usual tempo there. */
-  const ownTempo = (i) => side[i].heard.bpm * side[i].pace;
-  /** The drums play for somebody whose beats are known, and nothing else gives the beat: their playing is drawn along. `again`: they are to be as fast as it is now. */
-  function carry(i, again = false) {
-    const b = E.beat, g = b.groove();
-    if (!fitting || i < 0 || leader() >= 0 || !breathes(i) || !st(i).playing || !b.playing() || carried === i) return;
-    const to = g ? sk.tempoFor(sk.GROOVES[g], ownTempo(i), sk.GIVES) : { follows: true, bpm: b.bpm() };
-    if (!to.follows) return;
-    if (again) b.setBpm(to.bpm);
-    if (E.decks[i].sync(b, true)) carried = i;
-  }
-  /** A groove by name, or true for one that suits side `a`: in the tempo of whatever leads, and in its key. Not started yet. */
-  function drumsFor(a, name) {
-    const b = E.beat, l = leader(), x = side[a].track, hand = l < 0 && breathes(a), groove = name === true ? b.groove() ?? sk.grooveFor(x) : name;
-    b.setGroove(groove, l >= 0 ? st(l).bpm : hand ? ownTempo(a) : undefined, hand ? sk.GIVES : 0);
-    b.setMetre(side[l >= 0 ? l : a].heard?.metre === 3 ? 3 : 4);
-    // under somebody who plays, or under what is soft, they stay behind it, unless somebody said how loud they are to be
-    const usual = [sk.BEAT_LEVEL, BEHIND], soft = st(a).playing && l < 0;
-    if (usual.some((v) => Math.abs(v - b.level()) < 1e-3)) b.setLevel(usual[soft ? 1 : 0]);
-    b.setKey(sk.keyOfTrack(x), st(a).transpose);
-    return l;
-  }
-  const BEHIND = 0.5 * sk.BEAT_LEVEL; // 6 dB
-  /** Beats a minute to count side `i` in: its own, or, where it keeps none, those of the drums that suit it. */
-  const tempo = (i) => (beats(i) && st(i).bpm) || (E.beat.playing() && E.beat.bpm()) || sk.tempoFor(sk.GROOVES[E.beat.groove() ?? sk.grooveFor(side[i].track)]).bpm;
-  /** A groove by name, true for one that suits, false for none. */
-  function drums(name) {
-    engine().then((e) => {
-      const b = e.beat;
-      if (name === false) return b.stop();
-      quietOthers();
-      const a = Math.max(0, air());
-      if (carried >= 0) { e.decks[carried].unsync(); carried = -1; }
-      const l = drumsFor(a, name), on = l < 0 && breathes(a) && st(a).playing ? a : l;
-      if (on < 0) return b.start();
-      // on the next bar of whatever plays
-      const at = e.decks[on].positionAt(e.now()), g = e.decks[on].grid();
-      b.start(e.now() + (sk.nextBar(g, at, 0.1) - at) / (l < 0 ? st(on).rate : st(on).bpm / g.bpm));
-      carry(on);
-    }).catch(() => {});
-  }
   const KNOBS = ["low", "mid", "high", "filter"], knob = (i, c) => `${i ? "b" : "a"}.${c}`;
   /** How loud a side is, 1 as it comes and up to twice that: past where the fader ends it is turned up before it. */
   const loudness = (i) => (E ? E.desk.value(knob(i, "level")) * E.into[i].value : 1);
@@ -757,12 +701,12 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       lent: [s.lent, (v) => { s.lent = v; }],
       fit: [fit, (v) => { fit = v; }],
       // two in step have one speed, the one of the record that leads
-      rate: [st(i).rate, (v) => { if (carried === i) return beat.setBpm((beat.bpm() * v) / st(i).rate); const l = st(i).synced ? o : i; decks[l].setRate((st(l).rate * v) / st(i).rate); }],
+      rate: [st(i).rate, (v) => { if (under.carried() === i) return beat.setBpm((beat.bpm() * v) / st(i).rate); const l = st(i).synced ? o : i; decks[l].setRate((st(l).rate * v) / st(i).rate); }],
       pace: [s.pace, (v) => { s.pace = v; }],
       theirs: [side[o].pace, (v) => { if (side[o].track === beside) side[o].pace = v; }],
-      beat: [JSON.stringify([beat.playing(), beat.groove(), beat.bass(), beat.bpm(), beat.level(), beat.pump()]), (v) => {
-        const [on, groove, bass, bpm, loud, pump] = JSON.parse(v);
-        beat.setLevel(loud); beat.setPump(pump);
+      beat: [JSON.stringify([beat.playing(), beat.groove(), beat.bass(), beat.bpm(), beat.level(), beat.pump(), beat.full(), beat.room(), beat.dirt()]), (v) => {
+        const [on, groove, bass, bpm, loud, pump, full, room, dirt] = JSON.parse(v);
+        beat.setLevel(loud); beat.setPump(pump); beat.setFull(full); beat.setRoom(room); beat.setDirt(dirt);
         if (!on) beat.stop();
         beat.setGroove(groove); beat.setBass(bass); beat.setBpm(bpm);
         if (on) beat.start();
@@ -782,7 +726,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     const x = side[i].track, was = sound(i);
     return () => {
       const is = sound(i), changed = Object.keys(was).filter((k) => was[k][0] !== is[k][0]);
-      return changed.length ? () => { if (side[i].track !== x) return; for (const k of changed) was[k][1](was[k][0]); keepTime(); tell(); tell("beat"); } : null;
+      return changed.length ? () => { if (side[i].track !== x) return; for (const k of changed) was[k][1](was[k][0]); under.keepTime(); tell(); tell("beat"); } : null;
     };
   }
   /** What a sentence about side `i` comes to as that record sounds now: "darker" said twice is darker still, "less echo" leaves some. For `change`. */
@@ -801,7 +745,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     else if (touch.reset || st(i).rate !== was[i]) side[i].pace = st(i).synced ? 1 : st(i).rate;
     KNOBS.forEach((c, n) => { if (e.desk.value(knob(i, c)) !== stood[n]) side[i].said.add(c); });
     if (touch.reset) { side[i].lent = 0; refit(); } // as it was, but still beside the other one
-    keepTime();
+    under.keepTime();
     tell("beat");
     return undo();
   }
@@ -890,7 +834,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     rested = null;
     was.on.forEach(toggle);
     E.desk.set("fader", was.fader);
-    if (was.beat) { E.beat.start(); keepTime(); }
+    if (was.beat) { E.beat.start(); under.keepTime(); }
     pilot.on = was.pilot;
     tell();
     return true;
@@ -918,14 +862,14 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     heardOf, near, place, loud: level, level: loudness, setLevel: setLoudness,
     drumsIn, shares, setShare: (i, part, v) => { if (E) E.desk.set(knob(i, part), v); },
     // made to fit
-    fit: () => fit, carried: () => carried, fitting: () => fitting, setFitting, refit,
+    fit: () => fit, carried: under.carried, fitting: () => fitting, setFitting, refit,
     // hands
     toggle, grab, turn, letGo, backwards, forwards, backward: (i) => !!hand[i].on?.back, setPace, pace: (i) => side[i].pace,
     seek(i, s) {
       if (!E) return;
       if (hand[i].on?.back) return backwards(i, Math.max(2, s));
       E.decks[i].seek(s); side[i].placed = !st(i).playing;
-      if (st(0).playing && st(1).playing) { if (st(i).synced && carried !== i) E.decks[i].sync(E.decks[other(i)], true); refit(); }
+      if (st(0).playing && st(1).playing) { if (st(i).synced && under.carried() !== i) E.decks[i].sync(E.decks[other(i)], true); refit(); }
       tell();
     },
     press: (i, pad, ago) => { if (side[i].track) E.desk.pads.press(i, pad, ago); },
@@ -938,7 +882,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     desk: () => E?.desk ?? null, decks: () => E?.decks ?? null,
     move(m) { engine().then((e) => { if ("down" in m && m.down) quietOthers(); e.desk.move(m); }).catch(() => {}); },
     // drums, words, by itself, kept
-    beat: () => E?.beat ?? null, drums, change, settled, since, keepTime,
+    beat: () => E?.beat ?? null, drums: under.play, under, change, settled, since, keepTime: under.keepTime,
     pilot: () => pilot.on, setPilot,
     record, recording: () => taking, now: () => E?.now() ?? 0,
   };

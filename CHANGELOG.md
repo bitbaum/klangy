@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Every effect in Mix is a dial.** Press for on and off, hold for only as long as you
+  hold, pull to the right to turn it. The ring shows how far. {#dials}
+- **The drums have dials of their own**: how loud, how many of them, how fast, in how big
+  a room, how rough. {#drum-dials}
+- **Klangy says what its drums are doing**: when all of them come in, how fast they go,
+  and why they fit the piece or do not. {#drums-say-why}
 - **Things you can say, to press.** Under the box in Make there are wishes ready:
   "Für Elise like Burial", "Clair de Lune like Boards of Canada, distorted", "The
   Swan as jungle". Beside a piece of yours: "like Burial", "for strings". {#to-press}
@@ -26,8 +32,13 @@ What changed for the people who use Klangy, newest first.
   Waltzes and nocturnes get a beat in three. {#drawn-along}
 - **The suggestions are more different from each other**, with new kinds: "Lies
   quietly under it" and "Comes well after it". {#kinds-of-fit}
-- **The drums are as loud as the music, not louder**, and stay behind somebody who
-  plays alone. {#drums-behind}
+- **Drums that fit the piece.** Klangy now listens to the whole recording before the
+  first stroke. The drums begin softly on the next bar and all of them come in where the
+  music turns; where it is soft, few of them play. Their bass moves with the chords, and
+  where nobody can say where the beat is, they wait. {#drums-that-fit}
+- **Better drums**: eight kits in place of one, no two strokes alike. {#better-drums}
+- **The drums are no longer louder than the music.** Behind somebody who plays alone they
+  follow every passage up and down. {#drums-behind}
 
 - **Music to fall asleep to does not wake you.** Klangy has measured in every recording
   how far and how fast its sounds jump out of the quiet. For sleeping it takes only what

@@ -645,6 +645,12 @@ async function visit(language, part, sizes) {
     await until('.sd[data-side="1"].playing');
     await nap(800);
     await see("mix, both on");
+    // drums under it bring dials and a line of words into the middle, where there is the least room
+    await press("#drum-on");
+    await until(".stage.drums .drum-why:not(:empty)");
+    await nap(500);
+    await see("mix, drums under it");
+    await press("#drum-on");
     if (!option("site")) {
       await press("#guide-tab");
       await until("#guide .ck-composer-wrap textarea");
