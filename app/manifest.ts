@@ -9,7 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Say what you feel and hear it: free recordings, playlists, two decks and a studio.",
     id: "/",
-    start_url: "/",
+    // somebody who opens the app has come for the player, not for the page that says what it is (lib/player.ts)
+    start_url: "/?app=1",
     scope: "/",
     display: "standalone",
     background_color: "#040405",

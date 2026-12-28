@@ -16,6 +16,44 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
   let fitting = true, fit = null; // fit: { to, now } – how the record on side `to` was laid over the other one
   let mind = null; // something to say that is not a state: a file that would not play
 
+  // ---- sound that does not break. Speed and pitch apart from each other (key lock) is by far the most that is asked of the
+  // thread that makes the sound: on a device with much else to do, two records in step lost 8 to 25 in a hundred of their sound
+  // with it and 0.1 without (README of @bitbaum/soundkit, "Sound that does not break"). So where the sound breaks, a record runs
+  // as a real one does, a little higher when it is faster, and whoever wants it otherwise says so.
+  const LIGHT = "klangy:real-records", WEEK = 7 * 864e5;
+  const remembered = () => { try { return localStorage.getItem(LIGHT); } catch { return null; } };
+  const remember = (v) => { try { if (v) localStorage.setItem(LIGHT, v); else localStorage.removeItem(LIGHT); } catch { /* private window */ } };
+  // somebody's own word counts for good; what was found out is tried again after a week
+  let real = (() => {
+    const was = remembered();
+    if (was === "yes" || was === "no") return was === "yes";
+    if (Number(was) && Date.now() - Number(was) < WEEK) return true;
+    // a browser that counts its breaks is asked; a phone whose browser does not begins the safe way
+    return !("playbackStats" in (window.AudioContext || window.webkitAudioContext || Object).prototype) && matchMedia("(pointer: coarse)").matches;
+  })();
+  let counts = [], broke = false;
+  /** Records run as real ones do (`on`), or keep their notes at any speed. `by`: "page" when it was found out, else somebody's own word. */
+  function setReal(on, by = "word") {
+    real = on; broke = by === "page";
+    remember(by === "page" ? String(Date.now()) : on ? "yes" : "no");
+    counts = [];
+    if (E) {
+      for (const i of [0, 1]) E.decks[i].setKeylock(!on);
+      if (side[0].track && side[1].track) { refit(); inStep(); }
+    }
+    tell("real");
+  }
+  /** Once a second: does the sound come out whole? Where it does not, and anything is worked out to keep notes, that is given up. */
+  function listen() {
+    const c = sk.soundCount(E.ctx);
+    if (!c) return;
+    counts.push(c);
+    while (counts.length > 2 && c.played - counts[1].played >= sk.STEADY_LOOK) counts.shift();
+    if (real || !sk.soundBreaks(counts[0], c)) return;
+    const works = [0, 1].some((i) => { const s = st(i); return s.playing && s.keylock && (Math.abs(s.rate - 1) > 0.006 || s.transpose !== 0); });
+    if (works) setReal(true, "page");
+  }
+
   // ---- the sound: made in the first press, since a browser gives sound only then
   let E = null, making = null;
   function engine() {
@@ -45,6 +83,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
       const beat = sk.createBeat({ ctx, to: safe, duck: music.gain });
       beat.subscribe((e) => tell(e === "step" ? "step" : "beat"));
       E = { ctx, nodes, decks, desk, beat, safe, loud, eyes, ahead, now, into, riser: sk.createRiser(ctx, safe) };
+      if (real) decks.forEach((d) => d.setKeylock(false));
       const frame = sk.steadyFrame(() => performance.now(), 200);
       const run = () => { if (signal.aborted) return; tick(); frame(run); };
       frame(run);
@@ -343,7 +382,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     const a = side[other(i)], s = st(other(i));
     if (!a.heard) return null;
     // a piece and a version of it are the same notes already
-    if ((a.track.of ?? a.track).id === (x.of ?? x).id) o = { ...o, most: 0 };
+    // nor can anything be moved by a note where records run as real ones do
+    if (real || (a.track.of ?? a.track).id === (x.of ?? x).id) o = { ...o, most: 0 };
     return sk.fitOver(
       { ...asHeard(sk, a.track, a.heard), at: E.decks[other(i)].positionAt(E.now() + 0.4), rate: s.rate, shift: s.transpose }, asHeard(sk, x, heard), o);
   }
@@ -639,6 +679,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     for (const i of [0, 1]) { const s = st(i); if (s.playing && !s.loop && s.position >= s.seconds - 0.03) e.decks[i].pause(); runsDry(i); void takeApart(i); }
     if (now - lately < 0.4) return;
     lately = now;
+    listen();
     const a = air(), o = a >= 0 ? other(a) : -1;
     if (under.carried() >= 0 && (!e.beat.playing() || !st(under.carried()).playing)) under.letGo();
     // one that is left alone follows nobody, and goes back to its own speed, or to the one somebody chose for it, too slowly to be heard
@@ -793,6 +834,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     sounding: () => air() >= 0,
     gone: () => gone,
     said: () => mind,
+    /** Do records run as real ones do, their pitch going with their speed? `broke`: because the sound was breaking. */
+    real: () => real, broke: () => broke, setReal,
     /** By how many notes somebody moved it, beyond what makes it fit; `moveBack` leaves it as it fits. */
     moved: (i) => st(i).transpose - side[i].lent, moveBack: (i) => E?.decks[i].setTranspose(side[i].lent),
     heardOf, near, place, loud: level, level: loudness, setLevel: setLoudness,

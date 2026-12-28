@@ -45,11 +45,8 @@ const mapHrefs = (value: unknown, to: (href: string) => string): unknown =>
 
 export function wordsPage(name: (typeof PAGES)[number], locale: Locale): WordsPage {
   const page = JSON.parse(readFileSync(folder("pages", locale, `${name}.json`), "utf8"));
-  // sitekit 0.14 refuses a card's link to a page of the same site, so it is shown an anchor
-  // while it checks; without the two "#" from the release after it (bitbaum/sitekit)
-  const checked = Page.parse(mapHrefs(page, (href) => (href.startsWith("/") ? `#${href}` : href)));
-  return mapHrefs(checked, (href) =>
-    href.startsWith("#/") ? hrefIn(locale, href.slice(1)) : href,
+  return mapHrefs(Page.parse(page), (href) =>
+    href.startsWith("/") ? hrefIn(locale, href) : href,
   ) as WordsPage;
 }
 

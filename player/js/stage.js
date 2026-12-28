@@ -96,7 +96,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
-        <ul class="fit3">${fitLine("notes", t("Notes"), "M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z")}${fitLine("beat", t("Beat"), "M4 9v6M8 6v12M12 9v6M16 6v12M20 9v6")}${fitLine("room", t("Room"), "M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z")}</ul></section>
+        <ul class="fit3">${fitLine("notes", t("Notes"), "M9 17.5V6l10-2v11.5M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zM19 15.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z")}${fitLine("beat", t("Beat"), "M4 9v6M8 6v12M12 9v6M16 6v12M20 9v6")}${fitLine("room", t("Room"), "M4 18h4V9H4zM10 18h4V5h-4zM16 18h4v-6h-4z")}</ul><p class="fit-real" hidden><span></span> <button type="button" class="linkish" data-keylock>${esc(t("Keep the notes"))}</button></p></section>
       <div class="fade"><input type="range" id="st-fade" min="0" max="1" step="0.005" value="0" aria-label="${esc(t("Slide from the left record to the right one"))}"><div class="fade-stops"><button type="button" data-x="0">${esc(t("Left"))}</button><button type="button" data-x="0.5">${esc(t("Both"))}</button><button type="button" data-x="1">${esc(t("Right"))}</button></div></div>
       <section class="ways" aria-labelledby="ways-title"><h3 id="ways-title"></h3><div class="ways-row">${wayHtml}</div><p class="way-why" hidden></p></section>
       <section class="drum" aria-label="${esc(t("Drums under it"))}"><button type="button" class="drum-disc" id="drum-on" aria-pressed="false" aria-label="${esc(t("Drums on or off"))}"><svg viewBox="0 0 100 100" aria-hidden="true">${Array.from({ length: sk.STEPS }, (_, s) => { const a = (2 * Math.PI * s) / sk.STEPS - Math.PI / 2; return `<circle cx="${(50 + 41 * Math.cos(a)).toFixed(1)}" cy="${(50 + 41 * Math.sin(a)).toFixed(1)}" r="2.6"/>`; }).join("")}</svg>${icon("M5 9.5c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 9.5v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6")}</button><div class="drum-what"><b></b><button type="button" class="drum-kinds" aria-expanded="false" aria-controls="drum-list">${esc(t("Other drums"))}</button></div><p class="drum-why"></p><div class="drum-dials" role="group" aria-label="${esc(t("How the drums sound"))}">${Object.entries(DRUM).map(([k, [label, d]]) => KlangyDial.html({ of: `data-drum="${k}"`, face: icon(d), label: esc(label) })).join("")}</div><div class="mf-chips" id="drum-list" hidden>${grooveHtml}</div></section>
@@ -666,6 +666,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
 
   // ---- the middle
   on($("#fit-on"), "change", (e) => B.setFitting(e.target.checked));
+  on($("[data-keylock]", host), "click", () => B.setReal(false));
   on(fade, "input", () => { quietPilot(); B.setFader(Number(fade.value)); });
   on($(".fade-stops", host), "click", (e) => { const b = e.target.closest("[data-x]"); if (b) { quietPilot(); B.engine().then(() => B.glide(Number(b.dataset.x))).catch(() => {}); } });
   on($(".ways-row", host), "click", (e) => { const b = e.target.closest("[data-way]"); if (!b) return;
@@ -726,6 +727,9 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   function paintFit() {
     const f = B.fit(), box = $(".fitbox", host), li = (n) => $(`[data-f="${n}"]`, box), set = (n, is, words) => { li(n).dataset.is = is; $("span", li(n)).textContent = words; };
     box.classList.toggle("off", !B.fitting()); $("#fit-on").checked = B.fitting();
+    // records that run as real ones do: said where it is so, and why
+    const realEl = $(".fit-real", box); realEl.hidden = !B.real();
+    if (B.real()) $("span", realEl).textContent = B.broke() ? t("This device has much to do, and the sound was breaking. Now a record that is made faster also sounds a little higher, as a real one does, and the sound stays whole.") : t("A record that is made faster also sounds a little higher, as a real one does.");
     if (!f) {
       set("notes", "", t("two pieces agree when their notes do not rub; a few notes up or down is often enough"));
       set("beat", "", t("two beats must walk in step; where they cannot, one comes after the other"));

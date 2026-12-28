@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/routing";
-import { isPlayer, PLAYER_LANGUAGES } from "./player";
+import { frontDoor, isPlayer, PLAYER_LANGUAGES } from "./player";
 
 const read = (file: string) => readFileSync(new URL(`../player/${file}`, import.meta.url), "utf8");
 const pages = ["index.html", ...PLAYER_LANGUAGES.map((code) => `${code}/index.html`)];
@@ -119,3 +119,20 @@ it.each(readdirSync(new URL("../player/css/", import.meta.url)).filter((f) => f.
     expect(open).toEqual([]);
   },
 );
+
+describe("the front door", () => {
+  const door = (pathname: string, search = "", entered = false) =>
+    frontDoor({ pathname, search, entered });
+  it("shows what it is to whoever comes for the first time, in their language", () => {
+    expect(door("/")).toBe("en");
+    expect(door("/de")).toBe("de");
+    expect(door("/pt-BR/")).toBe("pt-BR");
+  });
+  it("lets through whoever has been in, or comes for something", () => {
+    expect(door("/", "", true)).toBeNull();
+    expect(door("/", "?q=chopin")).toBeNull();
+    expect(door("/de", "?set=abc")).toBeNull();
+    expect(door("/piece/satie-gymnopedie-1")).toBeNull();
+    expect(door("/de/by/erik-satie")).toBeNull();
+  });
+});

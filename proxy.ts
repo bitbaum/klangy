@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { isPlayer } from "./lib/player";
+import { ENTERED, frontDoor, isPlayer } from "./lib/player";
 import { contentSecurityPolicy, newNonce, PLAYER_POLICY } from "./lib/security";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -18,14 +18,22 @@ const handleI18nRouting = createMiddleware(routing);
  * response. next-intl builds its own response, so the request headers are
  * forwarded with Next's override mechanism rather than NextResponse.next().
  *
- * Nothing here reads, logs or stores anything about the person.
+ * Nothing here logs or stores anything about the person. One cookie is read:
+ * whether the player was opened in this browser before (lib/player.ts).
  */
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // Who comes for the first time sees what it is: the page /about, at the player's own address.
+  const first = frontDoor({
+    pathname,
+    search: request.nextUrl.search,
+    entered: request.cookies.has(ENTERED),
+  });
   // The player is a file (next.config.ts), so it has no nonce to carry.
-  if (isPlayer(pathname)) {
+  if (isPlayer(pathname) && !first) {
     const page = NextResponse.next();
     page.headers.set("Content-Security-Policy", PLAYER_POLICY);
+    page.headers.append("Vary", "Cookie");
     return page;
   }
   // English is the root of the player; the pages beside it are under /en.
@@ -37,7 +45,9 @@ export default function proxy(request: NextRequest) {
     widget: Boolean(process.env.NEXT_PUBLIC_FC_WIDGET_TOKEN),
   });
 
-  const response = handleI18nRouting(request);
+  const response = first
+    ? NextResponse.rewrite(new URL(`/${first}/about`, request.url))
+    : handleI18nRouting(request);
 
   const overridden = response.headers.get("x-middleware-override-headers");
   const names = new Set(overridden ? overridden.split(",") : []);
@@ -58,6 +68,7 @@ export default function proxy(request: NextRequest) {
   }
   response.headers.set("x-middleware-override-headers", [...names].join(","));
   response.headers.set("Content-Security-Policy", csp);
+  if (first) response.headers.append("Vary", "Cookie");
   return response;
 }
 
