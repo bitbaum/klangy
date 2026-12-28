@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Who mixes: Klangy, both of you, or you.** "Klangy mixes" does all of it by itself.
+  "Together" proposes, and one press does it. "You mix" keeps quiet: every tool is
+  yours. {#who-mixes}
+- **What comes next, and why.** While a record plays, Klangy proposes the next one, says
+  why this one, what it does to the room, where it would leave the old one and how it
+  would go over. Ask for something livelier, calmer, or a surprise. If you say nothing, it
+  comes at the end, so it never falls silent. {#next-and-why}
 - **Every effect in Mix is a dial.** Press for on and off, hold for only as long as you
   hold, pull to the right to turn it. The ring shows how far. {#dials}
 - **The drums have dials of their own**: how loud, how many of them, how fast, in how big
