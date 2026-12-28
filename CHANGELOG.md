@@ -2,6 +2,16 @@
 
 What changed for the people who use Klangy, newest first.
 
+## 2026-12-28
+
+### Fixed
+
+- **A record sounds like its recording.** In Mix every record went through a device
+  that can change its speed and its pitch, and it blurred the music even when nothing
+  was changed. What you have not touched is now played exactly as it was recorded.
+  Faster, slower, higher and lower are clean as well: strokes stay sharp, and chords
+  stay in tune. {#clean-sound}
+
 ## 2026-12-26
 
 ### Added

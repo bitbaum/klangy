@@ -1,16 +1,16 @@
 // The booth: everything behind the two records of Mix that can be heard, and nothing of how it looks (js/stage.js).
-// A record plays decoded through a stretcher (Signalsmith Stretch, MIT, js/vendor/stretch.js), so its speed and its
-// notes can be changed apart from each other, it starts on a beat and it keeps in step. What fits over what and what
-// has to change for it, where the beats are, what a pad does and how one goes over is decided in @bitbaum/soundkit
-// (fitOver, createDeck, createDesk, createPads); this file loads the recordings, joins the sound together and says
-// when something has changed.
+// A record plays decoded in the sound thread (@bitbaum/soundkit/record-worklet, js/vendor/record.js): as it was recorded
+// where nobody changed anything, its speed and its notes apart from each other where somebody did, and as a hand moves it.
+// What fits over what and what has to change for it, where the beats are, what a pad does and how one goes over is decided
+// in @bitbaum/soundkit (fitOver, createDeck, createDesk, createPads); this file loads the recordings, joins the sound
+// together and says when something has changed.
 //
 // The one gesture everything here serves is pick(): put a piece beside the one that plays, made to fit, and hear both.
 window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quietOthers }) {
   const hears = new Set(), tell = (what = "change") => { if (!signal.aborted) hears.forEach((fn) => fn(what)); };
   const byId = new Map(cat.tracks.map((x) => [x.id, x]));
   const other = (i) => (i ? 0 : 1);
-  const able = !!window.AudioWorklet && !!window.WebAssembly;
+  const able = !!window.AudioWorklet;
   /** What lies on each side. `next` is a piece that is on its way there; `pace` how fast somebody wants it, 1 as recorded; `placed` that somebody said where it is to begin; `said` which knobs were turned by a word. */
   const side = [0, 1].map(() => ({ track: null, next: null, heard: null, peaks: null, turn: 0, error: "", since: 0, pace: 1, lent: 0, placed: false, said: new Set() })); // lent: the notes it was moved by to fit
   const gone = []; // what was played, the last one first
@@ -26,26 +26,18 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     const ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
     ctx.resume?.().catch(() => {});
     making = (async () => {
-      const at = (file) => new URL(file, document.baseURI).href;
-      const [{ default: Stretch }] = await Promise.all([import(at("js/vendor/stretch.js")), ctx.audioWorklet.addModule(at("js/platter-worklet.js"))]);
-      Stretch.moduleUrl = at("js/vendor/stretch.js"); // the same file is the worklet: this page runs no script made on the fly
+      await ctx.audioWorklet.addModule(new URL("js/vendor/record.js", document.baseURI).href);
       const safe = ctx.createDynamicsCompressor(); // two loud moments at once must not crackle
       safe.threshold.value = -3; safe.knee.value = 0; safe.ratio.value = 20; safe.attack.value = 0.002;
       const loud = ctx.createGain(); loud.gain.value = 0.9; safe.connect(loud).connect(ctx.destination);
       const music = ctx.createGain(); music.connect(safe); // both records together: they make room for each kick of the drums
-      const nodes = [await Stretch(ctx), await Stretch(ctx)];
-      const ahead = (await nodes[0].latency()) || 0.12;
-      const now = () => ctx.currentTime;
+      const ahead = sk.RECORD_AHEAD, now = () => ctx.currentTime;
+      const nodes = [0, 1].map((i) => sk.createRecord(ctx, ({ at, speed, end }) => { hand[i].seen = at; hand[i].speed = speed; hand[i].told = now(); if (end) forwards(i); }));
       const eyes = [0, 1].map(() => { const a = ctx.createAnalyser(); a.fftSize = 512; a.smoothingTimeConstant = 0.5; return a; });
-      const platters = [0, 1].map((i) => {
-        const p = new AudioWorkletNode(ctx, "klangy-platter", { numberOfInputs: 0, outputChannelCount: [2] });
-        p.port.onmessage = ({ data }) => { hand[i].seen = data.at; hand[i].speed = data.speed; hand[i].told = now(); if (data.end) forwards(i); };
-        return p;
-      });
       const into = [];
       const strips = nodes.map((n, i) => {
         const both = ctx.createGain(), out = ctx.createGain();
-        n.connect(both); platters[i].connect(both); out.connect(music); out.connect(eyes[i]);
+        n.node.connect(both); out.connect(music); out.connect(eyes[i]);
         into[i] = both.gain;
         return sk.webStrip(ctx, both, out);
       });
@@ -53,7 +45,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       const desk = sk.createDesk({ decks, strips, now, onChange: () => tell(), onOver, onSpin, onRise, onApart });
       const beat = sk.createBeat({ ctx, to: safe, duck: music.gain });
       beat.subscribe((e) => tell(e === "step" ? "step" : "beat"));
-      E = { ctx, nodes, decks, desk, beat, safe, loud, eyes, platters, ahead, now, into, riser: sk.createRiser(ctx, safe) };
+      E = { ctx, nodes, decks, desk, beat, safe, loud, eyes, ahead, now, into, riser: sk.createRiser(ctx, safe) };
       const frame = sk.steadyFrame(() => performance.now(), 200);
       const run = () => { if (signal.aborted) return; tick(); frame(run); };
       frame(run);
@@ -172,22 +164,19 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       return [from, now.channels];
     } };
   }
-  /** What is kept of a recording beside its sound: its outline, a small copy for the hand, and what the ear needs. Filled as the recording comes; `rim` is its outline as we know it before. */
+  /** What is kept of a recording beside its sound: its outline, and what the ear needs. Filled as the recording comes; `rim` is its outline as we know it before. */
   function sketchOf(rate, total, rim, hears, told) {
     const per = Math.round(rate / 50), by = Math.max(1, Math.round(rate / 11025)), loud = new Float32Array(Math.ceil(total / per)).fill(-1), ears = hears ? new Float32Array(Math.floor(total / by)) : null;
     const [most, line] = rim ? rim.split(" ") : ["50", ""];
     let there = 0, top = Number(most) / 1000;
     return {
-      /** One more stretch. Gives the small copy of it (js/platter-worklet.js): one channel, half the samples. */
+      /** One more stretch. */
       take(at, [L, R]) {
         const n = L.length, first = (step) => Math.ceil(at / step), last = (step) => Math.floor((at + n) / step);
         // the outline: the loudest moment of every fiftieth of a second
         for (let k = Math.floor(at / per); k * per < at + n && k < loud.length; k++) { let m = Math.max(0, loud[k]); for (let j = Math.max(0, k * per - at), z = Math.min(n, (k + 1) * per - at); j < z; j += 6) { const v = Math.abs(L[j]); if (v > m) m = v; } loud[k] = m; if (m > top) top = m; }
-        const from = first(2), small = new Int16Array(last(2) - from);
-        for (let k = 0; k < small.length; k++) { const j = 2 * (from + k) - at; small[k] = Math.max(-32767, Math.min(32767, (L[j] + L[j + 1] + R[j] + R[j + 1]) * 8191)); }
         if (ears) for (let k = first(by); k < Math.min(ears.length, last(by)); k++) { let q = 0; for (let j = k * by - at; j < (k + 1) * by - at; j++) q += L[j] + R[j]; ears[k] = q / (2 * by); }
         there += n;
-        return { small, from };
       },
       peaks: () => loud.map((v, k) => (v >= 0 ? v / top : line ? parseInt(line[Math.floor((k * line.length) / loud.length)], 36) / 35 : 0)),
       whole: () => there >= total - rate / 5,
@@ -217,7 +206,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       if (mine !== s.turn || !first) { reel.close(); return false; }
       // what was made here knows its own tempo (`told`)
       const seconds = total / rate, sketch = sketchOf(rate, total, x.parts || x.file ? null : (await flow.about(x.id))?.rim, !known, x.told);
-      let cut = sketch.take(...first);
+      sketch.take(...first);
       const soundFrom = (h) => {
         const pk = sketch.peaks(), w = Array.from({ length: 96 }, (_, k) => { const a = Math.floor(k * pk.length / 96), z = Math.max(a + 1, Math.floor((k + 1) * pk.length / 96)); let q = 0; for (let j = a; j < z; j++) q += pk[j]; return q / (z - a); }), most = Math.max(...w) || 1;
         return soundOf(h, w.map((v) => String.fromCharCode(97 + Math.round(25 * v / most))).join(""));
@@ -233,12 +222,10 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
       e.decks[i].unload(); hand[i].on = null;
       s.reel?.close(); s.reel = reel;
       s.holds = mine; // from here on nothing more of the one before comes in
-      await e.nodes[i].dropBuffers();
-      await e.nodes[i].layOut(total, PART);
-      e.platters[i].port.postMessage({ load: new Int16Array(total >> 1), rate: rate / 2 });
+      e.nodes[i].layOut(total, PART);
       const here = new Uint8Array(Math.ceil(total / PART)), open = new Map();
       /** A stretch of it is laid where it belongs. One that is made may end within a part: that is laid as far as it goes, and again when it is whole. */
-      const put = ([at, channels], { small, from }) => {
+      const put = ([at, channels]) => {
         const n = channels[0].length;
         for (let k = Math.floor(at / PART); k * PART < at + n; k++) {
           const a = k * PART, long = Math.min(PART, total - a), p = Math.max(a, at), z = Math.min(a + long, at + n);
@@ -252,9 +239,8 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
           e.nodes[i].lay(k, part, part.map((c) => c.buffer));
           if (!open.has(k)) here[k] = 1;
         }
-        e.platters[i].port.postMessage({ more: small, at: from }, [small.buffer]);
       };
-      put(first, cut);
+      put(first);
       if (mine !== s.turn) { reel.close(); return false; }
       Object.assign(s, { track: x, next: null, part: null, heard, peaks: sketch.peaks(), rate, total, here, dry: 0, waits: false, since: 0, pace: 1, lent: 0, placed: false });
       Object.assign(parted[i], { have: [], late: 0 });
@@ -265,7 +251,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
         // it is on and may be heard while the rest of it comes, also while the next one is on its way
         for (let part; (part = await reel.next()); ) {
           if (s.holds !== mine) return reel.close();
-          cut = sketch.take(...part); put(part, cut);
+          sketch.take(...part); put(part);
           s.peaks = sketch.peaks(); tell("part");
         }
         if (s.holds !== mine) return;
@@ -297,7 +283,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     Object.assign(s, { track: null, next: null, heard: null, peaks: null, here: null, waits: false, error: "" });
     hand[i].on = null;
     if (fit) fit = null;
-    if (E) { unsaid(i); E.desk.fit(null); E.desk.pads.clear(i); E.platters[i].port.postMessage({ stop: true }); E.decks[i].unload(); E.nodes[i].dropBuffers(); }
+    if (E) { unsaid(i); E.desk.fit(null); E.desk.pads.clear(i); E.nodes[i].hand({ stop: true }); E.decks[i].unload(); E.nodes[i].drop(); }
     tell("load");
   }
 
@@ -350,8 +336,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
         if (s.holds !== holds) return;
         a.late = performance.now() - t0 > LONG ? a.late + 1 : 0;
         if (!got) { a.broken = true; return; }
-        E.nodes[i].addDrums(p, got.drums, got.drums.map((d) => d.buffer));
-        E.platters[i].port.postMessage({ drums: got.small, from: (p * PART) / 2 }, [got.small.buffer]);
+        E.nodes[i].addDrums(p, got, got.map((d) => d.buffer));
         a.have.push(p);
         if (a.have.length <= KEPT) continue;
         const at = (place(i) * s.rate) / PART, far = a.have.reduce((q, k) => (Math.abs(k - at) > Math.abs(q - at) ? k : q));
@@ -360,7 +345,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     } finally { a.busy = false; }
   }
   function onApart(i, loud) {
-    E.nodes[i].setLoud(loud.drums, loud.music); E.platters[i].port.postMessage({ loud });
+    E.nodes[i].setLoud(loud.drums, loud.music);
     void takeApart(i);
   }
   /** How much of a recording is drums, where the catalogue does not say: the most that three stretches of it have, as in tools/music/analyse.mjs. */
@@ -478,7 +463,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (side[i].waits) { side[i].waits = false; return tell(); }
     const s = st(i), e = E;
     if (s.playing) {
-      e.platters[i].port.postMessage({ brake: 0.38, from: s.position, speed: s.rate });
+      e.nodes[i].hand({ brake: 0.38, from: s.position, speed: s.rate });
       e.decks[i].pause();
       if (!st(other(i)).playing) e.beat.stop();
       return tell();
@@ -501,14 +486,14 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     hand[i].on = { was: s.playing || ran, at, t: E.now(), speed: s.rate, pos: at, left: ran };
     hand[i].seen = at; hand[i].told = E.now();
     E.decks[i].pause();
-    E.platters[i].port.postMessage({ hold: at });
+    E.nodes[i].hand({ hold: at });
     tell();
   }
   function turn(i, by) {
     const h = hand[i].on;
     if (!h || h.back) return;
     h.pos = Math.max(0, Math.min(st(i).seconds - 0.05, h.pos + by));
-    E.platters[i].port.postMessage({ to: h.pos });
+    E.nodes[i].hand({ to: h.pos });
   }
   function letGo(i) {
     const h = hand[i].on;
@@ -516,9 +501,9 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     hand[i].on = null;
     if (h.was) {
       const at = E.now() + E.ahead + 0.05;
-      E.platters[i].port.postMessage({ go: h.speed, until: at + 0.02 });
+      E.nodes[i].hand({ go: h.speed, until: at + 0.02 });
       E.decks[i].start({ at, from: Math.min(st(i).seconds, h.left ? h.pos : h.at + (at - h.t) * h.speed) });
-    } else { E.platters[i].port.postMessage({ stop: true }); E.decks[i].seek(h.pos); side[i].placed = true; }
+    } else { E.nodes[i].hand({ stop: true }); E.decks[i].seek(h.pos); side[i].placed = true; }
     tell();
   }
   /** The record is turned round: it runs backwards, as high as it sounds now, until `forwards` or its beginning. One that has hardly begun runs back from its end. */
@@ -529,7 +514,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     quietOthers(); engine();
     if (!s.playing && !hand[i].on && !st(other(i)).playing) E.desk.set("fader", i);
     const speed = 2 ** (s.transpose / 12);
-    E.platters[i].port.postMessage({ run: -speed, from, was: hand[i].on?.back ? -speed : s.playing ? s.rate : 0 });
+    E.nodes[i].hand({ run: -speed, from, was: hand[i].on?.back ? -speed : s.playing ? s.rate : 0 });
     hand[i].on = { was: true, at: from, t: E.now(), speed, pos: from, back: true };
     hand[i].seen = from; hand[i].told = E.now();
     E.decks[i].pause();
@@ -542,7 +527,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (!hand[i].on?.back) return false;
     const from = place(i), now = E.now(), at = now + E.ahead + 0.15, speed = 2 ** (st(i).transpose / 12);
     hand[i].on = null;
-    E.platters[i].port.postMessage({ run: speed, from, was: -speed, until: at + 0.02 });
+    E.nodes[i].hand({ run: speed, from, was: -speed, until: at + 0.02 });
     E.decks[i].start({ at, from: from + speed * (at - now - 0.1) }); // the turn itself takes about a tenth
     if (st(i).synced) E.decks[i].sync(E.decks[other(i)], true);
     tell();
@@ -554,7 +539,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     if (!h) return;
     const from = place(i);
     hand[i].on = null;
-    E.platters[i].port.postMessage(slowly ? { brake: 0.38, from, speed: -h.speed } : { stop: true });
+    E.nodes[i].hand(slowly ? { brake: 0.38, from, speed: -h.speed } : { stop: true });
     E.decks[i].seek(from);
   }
   /** Where a record is, also while a hand moves it or it is thrown back: what the page draws. */
@@ -576,7 +561,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
   }
 
   // ---- going over
-  function onSpin(i, seconds) { E?.platters[i].port.postMessage({ spin: Math.min(1.7, seconds * 0.96), from: E.decks[i].positionAt(E.now()) }); }
+  function onSpin(i, seconds) { E?.nodes[i].hand({ spin: Math.min(1.7, seconds * 0.96), from: E.decks[i].positionAt(E.now()) }); }
   function onOver(to) {
     // its place is free again: that is where the next one goes
     fit = null;
@@ -846,7 +831,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, rec, P, flow, odds, quiet
     on.forEach((i) => still(i));
     if (on.length) rested = { on, fader: E.desk.value("fader"), beat: E.beat.playing(), pilot: pilot.on };
     pilot.on = false; E.beat.stop();
-    [0, 1].forEach((i) => { hand[i].on = null; E.platters[i].port.postMessage({ stop: true }); E.decks[i].pause(); });
+    [0, 1].forEach((i) => { hand[i].on = null; E.nodes[i].hand({ stop: true }); E.decks[i].pause(); });
     tell();
   }
   /** On with what was heard before `stop`, as it was. False where there is nothing to go on with. */
