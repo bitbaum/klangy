@@ -55,7 +55,7 @@ window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word,
         <div class="corners bl">${corner("mk-was", t("As recorded"), "M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z", ' aria-pressed="false"')}</div>
         <div class="corners br">${corner("mk-again", t("Another version"), DICE)}</div>
         <p class="whl-tip" id="mk-tip" hidden></p></div>
-      <form class="sd-say" id="mk-ask"><input type="text" id="mk-say" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(t("Say what it should be, or what should change"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button></form>
+      <form class="sd-say" id="mk-ask"><ol class="mk-talk" id="mk-talk" aria-label="${esc(t("What was said, and what came of it"))}" hidden></ol><input type="text" id="mk-say" autocomplete="off" spellcheck="false" maxlength="200" aria-label="${esc(t("Say what it should be, or what should change"))}"><button type="submit" class="sd-go" aria-label="${esc(t("Do it"))}">${icon("M5 12h13M12.5 6.5 18 12l-5.5 5.5")}</button></form>
       <div class="mf-chips mk-mean" id="mk-mean" hidden></div>
       <div class="mf-chips mk-mean mk-ideas" id="mk-ideas" role="group" aria-label="${esc(t("Things you can say"))}"></div>
       <div class="mk-along" id="mk-along"><div class="keys notes" role="group" aria-label="${esc(t("Notes"))}"></div><div class="keys drums" role="group" aria-label="${esc(t("Drums"))}"></div>
@@ -398,6 +398,16 @@ window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word,
     wheelEl.style.setProperty("--work", String(S.work() ?? 0)); box.placeholder = p ? t("slower, for strings, drums like jungle…") : t("Für Elise like Satie, something dark…");
     ideas();
     const line = advice(); if (coach.textContent !== line) coach.textContent = line;
+    talked();
+  }
+  /** What was said and what came of it stays above the box: the last few, the newest at the bottom. */
+  let talkShown = "";
+  function talked() {
+    const all = S.talk().slice(-8), now = all.map((x) => `${x.who}:${x.words}`).join("|"), list = el("talk");
+    if (now === talkShown) return;
+    talkShown = now; list.hidden = !all.length;
+    list.innerHTML = all.map((x) => `<li class="${x.who === "you" ? "mine" : "its"}">${esc(x.words)}</li>`).join("");
+    list.scrollTop = list.scrollHeight;
   }
   let painted = false;
   const later = () => { if (painted) return; painted = true; requestAnimationFrame(() => { painted = false; paint(); }); };

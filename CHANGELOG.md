@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **What you say in Make stays, with what came of it.** Above the box you write in there is
+  now the conversation: your words, and what Klangy made or changed for them, or what it
+  could not do and what to try. Before, a sentence was gone the moment you sent it.
+  {#make-talk}
 - **Klangy has more than one idea of how to go from one record to the next.** Eleven ways now,
   three of them new: the drums change hands first and the music after, so there are never two
   drummers and never two tunes at once; for two bars it is a beat of the one and a beat of the
