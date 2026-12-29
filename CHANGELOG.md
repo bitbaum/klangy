@@ -6,6 +6,10 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **On a phone, Mix is a player while Klangy mixes.** The two records, the slider with
+  Klangy's hand, what it is doing and why, a tap for "Livelier", "Calmer", "Something else",
+  and the set to come, where each record can be moved or taken out. The whole desk is one tap
+  away, under "Together" or "You mix". {#pocket-set-player}
 - **Say what mix you want.** An empty Mix has a field for the whole mix: "hard techno",
   "something for Berghain", "a drum and bass mix", an artist, a mood. Klangy plans it, keeps
   it to one kind of music, begins it and mixes it; where nothing here is exactly that, it
@@ -123,6 +127,8 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **"Calmer", "Livelier" and "Surprise me" in a set.** Tapping one while a set played did
+  nothing: it broke on a slip in the code. {#steer-in-a-set}
 - **The play button in the middle of a transition.** Pausing while Klangy went over let
   the transition run on unheard, and pressing play left both records playing on top of each
   other for good. It now waits and goes on from where it was. {#pause-in-a-way-over}

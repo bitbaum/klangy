@@ -602,3 +602,16 @@
   .aps-h { display: none; }
   .dj-says { position: fixed; right: 1rem; bottom: 5.75rem; z-index: 30; width: min(23rem, 42vw); background: var(--color-surface-raised); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
 }
+.dj-steer:empty { display: none; }
+.dj-ahead { display: none; }
+.dj-steer { padding: 0.35rem 0 0.45rem; }
+.dj-steer .chip { min-height: 2.75rem; }
+/* On a phone, while Klangy mixes, Mix is a player for the set and not a desk: the records, the slider with Klangy's hand,
+   what it is doing and why, and what is to come. The desk is one tap away: "Together" or "You mix". */
+@media (max-width: 760px) {
+  .stage[data-who="auto"][data-any="1"] :is(.aps, .ways, .turns, .fitbox, .drum, .wires, .st-all-below),
+  .stage[data-who="auto"][data-any="1"] .sd > :is(.p8s, .hows, .sd-more, .sd-say, .sd-now) { display: none !important; }
+  .stage[data-who="auto"][data-any="1"] .dj-says { grid-row: 6; }
+  .stage[data-who="auto"][data-any="1"] .dj-ahead { display: block; border-top: 1px solid var(--color-line); padding-top: 0.3rem; }
+  .stage[data-who="auto"][data-any="1"] .sd > .pick { display: none !important; }
+}
