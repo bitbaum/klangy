@@ -95,7 +95,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
       <div class="st-acts"><button type="button" class="btn small st-go" data-mix-go aria-pressed="false"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button><button type="button" class="btn small st-go" data-mix-end aria-label="${esc(t("Stop, and back to the start"))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg></button><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
       <div class="modes" role="radiogroup" aria-label="${esc(t("Who mixes?"))}">${Object.entries(MODE).map(([m, [label, d]]) => `<button type="button" role="radio" data-mode="${m}" aria-checked="false">${icon(d)}<span>${esc(label)}</span></button>`).join("")}</div></header>
-    <details class="dj-says" id="st-says" open hidden><summary>${esc(t("What Klangy is doing, and why"))}</summary><dl></dl></details>
+    <details class="dj-says" id="st-says" open hidden><summary>${esc(t("What Klangy is doing, and why"))}</summary><dl></dl><div class="dj-steer"></div><div class="dj-ahead"></div></details>
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
@@ -720,6 +720,9 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   on($(".modes", host), "click", (e) => { const b = e.target.closest("[data-mode]"); if (!b) return; B.engine().catch(() => {}); B.dj.setMode(b.dataset.mode); });
   on(host, "click", (e) => {
     const b = e.target.closest("[data-dj]"), what = b?.dataset.dj, off = b?.getAttribute("aria-pressed") === "true";
+    const move = e.target.closest(".dj-ahead [data-set-move]"), out = e.target.closest(".dj-ahead [data-set-out]");
+    if (move) return B.dj.move(Number(move.dataset.i), Number(move.dataset.setMove));
+    if (out) return B.dj.drop(Number(out.dataset.i));
     if (!what) return;
     if (what === "yes") B.dj.take(); else if (what === "way") B.dj.another(); else if (what === "level") B.dj.hold(!off); else if (what === "keep") B.dj.keep(!off);
     else if (what.startsWith("play:")) B.dj.setPlay(what.slice(5)); else B.dj.instead(what === "else" ? null : what);
@@ -743,13 +746,19 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   /** A title as one says it: without its number in the catalogue. */
   const cut = (s, n = 34) => { const x = s.replace(/,? \(.*| ?, (BWV|B\.|op\.|Op\.|K\.|D\.).*/, "").replace(/: (Adagio|Allegro|Andante|Largo|Aria|first|Variation).*$/, "") || s; return x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x; };
   // what Klangy does, will do and why, in words; and its own hand on the control it moves
-  const says = $("#st-says"), saysRows = $("dl", says), hand = window.KlangyHand(); let saysNow = "";
+  const says = $("#st-says"), saysRows = $("dl", says), saysDo = $(".dj-steer", says), saysAhead = $(".dj-ahead", says), hand = window.KlangyHand(); let saysNow = "", saysKey = "", saysSet = "";
   function paintSays() {
     const p = B.dj.plan(), doing = B.dj.doing(), at = B.air(), on = B.dj.mode() !== "hand" && !!(p || doing || (B.dj.set() && at >= 0));
     says.hidden = !on;
     if (!on) return hand.away();
     const html = card.says({ p, doing, set: B.dj.set(), plays: at >= 0 ? B.side(at).track : null }).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     if (html !== saysNow) saysRows.innerHTML = saysNow = html;
+    // what can be said about it with a tap, where the card with the same buttons is not on the page already
+    const steer = p && (B.pilot() || (!proposed(0) && !proposed(1))) ? card.key(p) : "";
+    if (steer !== saysKey) { saysKey = steer; saysDo.innerHTML = steer ? card.steer(p) : ""; }
+    // the set itself, where the page is a player (a phone, while Klangy mixes): what is to come can be moved and taken out here
+    const set = B.dj.set(), ahead = set ? `${set.rev}/${set.stop}/${set.stops.length}` : "";
+    if (ahead !== saysSet) { saysSet = ahead; saysAhead.innerHTML = set ? sets.list(set, { edit: true }) : ""; }
     // the slider while it goes over; the effect it holds, or the record itself where the effects are put away
     if (doing?.what === "over") return hand.at(fade, { x: B.fader() });
     if (doing) { const pad = $$(`[data-pad="${doing.pad}"]`, host)[doing.side]; return hand.at(pad?.offsetParent ? pad : $$(".rec", host)[doing.side]); }
@@ -884,7 +893,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     steps.forEach((c, s) => c.classList.toggle("hit", !!g && live && (sk.grooveHit(g, "kick", s) > 0.5 || sk.grooveHit(g, "snare", s) > 0.5 || sk.grooveHit(g, "clap", s) > 0.5)));
     $$("[data-mode]", host).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === B.dj.mode()))); $("#st-tape").setAttribute("aria-pressed", String(!!B.recording())); $("#st-tape > span").textContent = B.recording() ? t("Stop and keep it") : t("Record");
     if (document.activeElement !== fade || going) fade.value = String(B.fader());
-    host.dataset.air = String(at);
+    host.dataset.air = String(at); host.dataset.who = B.dj.mode();
     host.dataset.both = B.side(0).track && B.side(1).track ? "1" : "0"; host.dataset.any = [0, 1].some((i) => B.side(i).track || B.side(i).next) ? "1" : "0"; // one on its way has its place already
     [0, 1].forEach((i) => host.style.setProperty(i ? "--r" : "--l", B.side(i).track ? C.colour(C.feels(B.side(i).track)[0]) : "rgba(255, 255, 255, 0.22)"));
     frame();

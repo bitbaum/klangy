@@ -165,8 +165,9 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     passed.push(plan.next.track);
     if (then) {
       // in a set the next stop goes, and another takes its place where one was asked for
-      const theirs = set.stops.map((s) => s.track.id), p = to && sk.djPlan(x, side[plan.a].heard, cat.tracks, { ...options(plan.a), aim: to, without: [...passed.map((y) => y.id), ...theirs] });
+      const theirs = set.stops.map((s) => s.track.id), p = to && sk.djPlan(x, side[plan.a].heard, pool(), { ...options(plan.a), aim: to, without: [...passed.map((y) => y.id), ...theirs] });
       set.stops.splice(stop + 1, 1, ...(p ? [{ track: p.next.track, feel: p.next.feel, because: p.next.because }] : []));
+      set.rev++; // whoever shows the set draws it anew
     }
     aim = to; think(); tell();
   }

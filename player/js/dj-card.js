@@ -37,6 +37,8 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
   const cross = (p) => (p.next.crosses ? `<p class="dj-cross">${esc(t("This leaves {from} for {to}.", p.next.crosses))} ${chip("keep", t("Stay with {from}", p.next.crosses), p, false)}</p>` : p.keep ? `<p class="dj-cross">${chip("keep", t("Staying with this kind of music"), p, true)}</p>` : "");
   const deeds = (p) => (p.did?.length ? `<ul class="dj-did" aria-label="${esc(t("What Klangy just did"))}">${p.did.slice(0, 2).map((d) => `<li>${esc(deed(d))}</li>`).join("")}</ul>` : "");
 
+  /** What somebody can tell Klangy about what comes next and how it mixes: a tap each. */
+  const steer = (p) => `<div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div>${manner(p)}`;
   const yes = () => `<button type="button" class="btn small primary" data-dj="yes">${esc(t("Yes, do that"))}</button>`;
 
   return {
@@ -48,7 +50,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
         <div class="dj-x">${C.html(x)}<p><b>${esc(x.title)}</b> ${esc(x.composer)}</p></div>
         <p class="dj-why">${esc(`${reasons(p.next.because)} ${FEEL[p.next.feel] ?? ""}`.trim())}</p>${cross(p)}
         <p class="dj-how">${esc([where(p.leave), WAY[p.way.why], p.touch ? TOUCH[p.touch.why] : "", p.sure || p.leave.why === "ending" ? "" : t("If you say nothing, it comes at the end.")].filter(Boolean).join(" "))}</p>
-        <div class="dj-do">${p.sure ? "" : yes()}${chip("else", t("Something else"), p)}${chip("lifts", t("Livelier"), p)}${chip("rests", t("Calmer"), p)}${chip("turns", t("Surprise me"), p)}</div>${manner(p)}${deeds(p)}</section>`;
+        ${steer(p)}${deeds(p)}</section>`;
     },
     /** Why one follows another, in a line; and how it comes in. */
     reasons, way: (w) => WAY[w.why],
@@ -65,6 +67,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
       return (about === "why" ? [what, why, cross, how] : [what, how, cross]).filter(Boolean).join(" ");
     },
     title: (p) => cut(p.next.track.title),
+    steer,
     /**
      * What Klangy is doing, what it will do next and what after that, each with its reason: rows of [label, words].
      * `p` the plan, `doing` what its hand is on, `set` the set that is played, `plays` the record that is heard.
