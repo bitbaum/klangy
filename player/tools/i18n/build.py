@@ -3,12 +3,12 @@
 
     python3 -I tools/i18n/build.py                 # write i18n/en.json from the English pages
     python3 -I tools/i18n/build.py --check         # fail on stale en.json, loose words, or a language missing a message
-    python3 -I tools/i18n/build.py --build         # write <locale>/<page>.html for every language in i18n/locales.json
+    python3 -I tools/i18n/build.py --build         # write <locale>/<page>.html for every language in tools/i18n/locales.json
     python3 -I tools/i18n/build.py --pseudo DIR    # the whole site in two test languages, into DIR (never into the site)
 
 The English pages at the root stay the source, edited as HTML. i18n/en.json is derived from them; a translation is
 i18n/<locale>.json with the same keys (see tools/i18n/messages.py for what a key and a placeholder are). A language is
-published by adding it to i18n/locales.json and running --build; until every key is translated, --check fails, so no
+published by adding it to tools/i18n/locales.json and running --build; until every key is translated, --check fails, so no
 page in another language can show stray English.
 
 The two test languages: en-XA (every letter accented, every message 40% longer, to find text that is cut or overflows)
@@ -90,7 +90,7 @@ def dump(obj):
 
 
 def locales():
-    return json.loads((I18N / "locales.json").read_text())
+    return json.loads((Path(__file__).resolve().parent / "locales.json").read_text())
 
 
 def check():
@@ -100,11 +100,11 @@ def check():
         problems.append("i18n/en.json is not what the pages say: run python3 -I tools/i18n/build.py")
     locs = locales()
     if locs[0]["code"] != "en":
-        problems.append("i18n/locales.json: English comes first; it is the root of the site")
+        problems.append("tools/i18n/locales.json: English comes first; it is the root of the site")
     common = (SITE / "js" / "base.js").read_text()
     listed = re.search(r"const LOCALES = (\[.*?\]);", common)
     if not listed or json.loads(listed.group(1)) != [[l["code"], l["name"]] for l in locs]:
-        problems.append("js/base.js LOCALES does not match i18n/locales.json")
+        problems.append("js/base.js LOCALES does not match tools/i18n/locales.json")
     debt = [l for l in DEBT.read_text().splitlines() if l and not l.startswith("#")] if DEBT.exists() else []
     now = js_untranslated()
     problems += [f"a sentence in a script, not in t(): {x}" for x in now if x not in debt]

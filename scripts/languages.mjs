@@ -37,7 +37,7 @@ function derived() {
   const out = [];
   // the player's own list, with each language's name in itself
   out.push([
-    "player/i18n/locales.json",
+    "player/tools/i18n/locales.json",
     "[\n" +
       codes
         .map((c) =>

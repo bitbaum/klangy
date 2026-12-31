@@ -25,7 +25,7 @@
     "check:languages": "node scripts/languages.mjs --check",
     "stage": "node scripts/stage.mjs",
     "look": "node scripts/look.mjs",
-    "check:player": "python3 -I player/tools/i18n/build.py --check"
+    "check:player": "python3 -I player/tools/i18n/build.py --check && langkit check player/i18n --source en --swiss de"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.31",

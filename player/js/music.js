@@ -110,10 +110,19 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     // a hard load in the middle of a piece: go on from where it was, if the browser lets us without a tap
     if (P.wasPlaying()) P.play();
   }
+  // The engine reads a sentence by word lists, and has them for five languages (sk.LANGS). On a page in another one, Russian or
+  // Japanese, what the page itself offers to press is read as the English it was written in (sk.writtenBy); whatever else
+  // somebody says there, a model reads (js/music-page.js: helping). One place for it: every reading starts with the words.
+  function heardHere(kit) {
+    if (kit.hasWords(LANG)) return kit;
+    const source = kit.writtenBy(self.MSG || {}), here = {};
+    for (const [name, value] of Object.entries(kit)) here[name] = typeof value === "function" && !/^[A-Z]/.test(name) ? (first, ...rest) => value(typeof first === "string" ? source(first) : first, ...rest) : value;
+    return here;
+  }
   Promise.all([
     import(new URL("js/vendor/soundkit.js", document.baseURI).href),
     fetch(new URL("data/music.json", document.baseURI)).then((r) => { if (!r.ok) throw new Error(`data/music.json: ${r.status}`); return r.json(); }),
     // the measurements make sets and likeness better; the music plays without them
     fetch(new URL("data/music-sound.json", document.baseURI)).then((r) => r.ok ? r.json() : null).catch(() => null),
-  ]).then(([kit, data, sound]) => { sk = kit; cat = sk.defineCatalogue(data); if (sound) cat = sk.withSound(cat, sound.tracks); scale = sound?.scale ?? null; start(); }).catch((e) => window.reportError?.(e));
+  ]).then(([kit, data, sound]) => { sk = heardHere(kit); cat = sk.defineCatalogue(data); if (sound) cat = sk.withSound(cat, sound.tracks); scale = sound?.scale ?? null; start(); }).catch((e) => window.reportError?.(e));
 })();

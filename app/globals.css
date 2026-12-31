@@ -33,6 +33,34 @@
   font-style: italic;
   font-display: swap;
 }
+/* Cyrillic letters of the same two typefaces: fetched only by a page that has some. */
+@font-face {
+  font-family: "Site Sans";
+  src: url("/fonts/inter-var-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Site Serif";
+  src: url("/fonts/cormorant-italic-cyrillic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/*
+ * Japanese and Chinese are set in the device's own typefaces. They have no slanted
+ * form: a browser must not fake one, and a line breaks where the language allows it.
+ */
+:lang(ja),
+:lang(zh) {
+  font-synthesis-style: none;
+  line-break: strict;
+}
+:lang(ja) :is(h1, h2, h3) {
+  word-break: auto-phrase;
+}
 
 /* js/theme.js sets the hour (data-phase) and .dark before the first paint. */
 html {
