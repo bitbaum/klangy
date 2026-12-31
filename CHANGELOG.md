@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Klangy knows how a record is built.** Intro, break, drop and outro are measured in
+  every record with a steady beat. In Mix they are marks on the record's ring, a dot where
+  it breaks loose; a press near one lands exactly on it, Page Up and Page Down go from
+  one to the next, and the record says what is coming: "Drop in 0:11". A record's page
+  shows "How it is built", and a press plays it from there. {#chapters}
 - **A playlist for somebody.** Every playlist now has "Send to somebody": say for whom it
   is, add a few words and your name, and send the link with whatever you write to people
   with. Whoever opens it is met by your words and one button, "Play it", before anything

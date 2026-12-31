@@ -465,12 +465,16 @@ onPage((signal) => {
     on($("#mset-again"), "click", () => again());
     on($("#ask-min"), "change", () => { const set = lists.now(); $("#mset-more").open = false; if (set?.near || set?.ask) again(0); });
 
+    // ---- a chapter of a record in one word, as DJs say it (soundkit's chaptersOf), for js/library.js and js/stage.js
+    const CHAPTERS = { intro: t("Intro"), full: t("Full"), break: t("Break"), outro: t("Outro") };
+    const chapter = (c) => (c.drop ? t("Drop") : CHAPTERS[c.kind]);
+
     // ---- the formula of a piece, a person or what somebody loves (js/formula.js), for js/library.js and js/you.js
     const formula = window.KlangyFormula({ signal, sk, P, heardOf: (id) => studio.heard(id) });
     window.KlangyCounted = formula;
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula, gift });
+    library = window.KlangyLibrary({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula, gift, chapter, soundOf: (id) => studio.heard(id) });
     on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");
@@ -489,6 +493,7 @@ onPage((signal) => {
       else if (b.dataset.remix) making.remixOf([b.dataset.remix]);
       else if (b.dataset.both) making.remixOf(b.dataset.both.split(" "), "deep house");
       else if (b.dataset.all != null) P.setList(library.visible());
+      else if (b.dataset.at) { const [id, second] = b.dataset.at.split(" "); if (P.track()?.id === id) void P.play(); else P.pick(id); P.seek(Number(second)); } // a record from where one of its chapters begins
       else if (b.dataset.from) {
         const x = byId.get(b.dataset.from), near = [x, ...match.after(x, 9).map((f) => f.track)];
         show({ name: t("Like {title}", x), ids: sk.orderSet(near, { from: x.id, cost: match.cost }).map((y) => y.id) }, true);
@@ -497,7 +502,7 @@ onPage((signal) => {
 
     // ---- Mix: two records and what lies between them (js/stage.js, js/booth.js, js/picker.js)
     const flow = window.KlangyFlow({ signal, sk, own });
-    const stage2 = window.KlangyStage({ signal, sk, cat, own, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
+    const stage2 = window.KlangyStage({ signal, sk, cat, own, rec, P, flow, word, chapter, clock, keyName, lexicon, hearing, open, odds, about, playlists: () => lists.kept(), studio: () => studio,
       ends: (words, lang) => sleep.take(words, lang), quietOthers: () => { last = "mix"; if (P.playing()) P.pause(); studio.pause(); } });
     on($("#mset-mix"), "click", () => stage2.playSet(tracksOf(lists.now().ids)));
 

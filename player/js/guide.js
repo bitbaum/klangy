@@ -15,7 +15,7 @@ onPage((signal) => {
   const MIX = [
     ["stop-or-start", ".rec-play", t("Stops or starts this record.")],
     ["record-in-the-hand", ".rec-plate", t("Take the record in your hand: pull it, push it, scratch. Let go and it plays on where it would have been.")],
-    ["place-in-the-piece", ".rec-rim", t("The whole piece as a circle, loud where it is wide. Press anywhere on it to go there.")],
+    ["place-in-the-piece", ".rec-rim", t("The whole piece as a circle, loud where it is wide. Press anywhere on it to go there. A stroke is where a new part of it begins, a dot where it breaks loose: press near one and you land exactly on it.")],
     ["another", ".sd-next", t("Puts the next best piece on this side.")],
     ["choose", ".sd-choose", t("Shows what else could go on this side. The record plays on until you choose.")],
     ["drums-for-it", '[data-part="drums"].lent', t("This recording has no drums of its own. Press, and Klangy plays some under it.")],
