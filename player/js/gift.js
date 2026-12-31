@@ -68,30 +68,43 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   const words = () => sk.dedicationFromHash(location.hash) ?? { to: "", from: "", note: "" };
   /** What a set that came by a link is called here. */
   const nameOf = () => { const { from } = words(); return from ? t("From {from}", { from }) : t("A set for you"); };
+  let then = null;
+  /**
+   * A page over everything that meets whoever opened a link: the covers of `list`, a title, words, and one button `go`
+   * that does `then`. Also for js/together.js, where the link leads into a room. `see`: a second, quiet way in; none where empty.
+   */
+  function greet({ list, title, note = "", from = "", line = "", go, see = t("See the pieces"), then: does = null }) {
+    before = document.activeElement; then = does;
+    page.style.cssText = list[0] ? C.vars(list[0]) : "";
+    const second = see ? `<button type="button" class="btn quiet" id="gift-see">${esc(see)}</button>` : "";
+    page.innerHTML = `<div class="gift-in">
+      <div class="gift-covers" aria-hidden="true">${list.slice(0, 4).map((x) => C.html(x)).join("")}</div>
+      <h2 class="gift-title" id="gift-title">${esc(title)}</h2>
+      ${note ? `<blockquote class="gift-note">${esc(note)}</blockquote>` : ""}
+      ${from ? `<p class="gift-from">${esc(from)}</p>` : ""}
+      ${line ? `<p class="gift-n">${esc(line)}</p>` : ""}
+      <div class="gift-acts"><button type="button" class="btn primary" id="gift-play">${esc(go)}</button>${second}</div>
+      <p class="gift-foot">${esc(t("On Klangy. Nothing to install, no account."))}</p>
+    </div>`;
+    page.hidden = false; document.documentElement.classList.add("gifted");
+    $("#gift-play").focus({ preventScroll: true });
+  }
   /** Meets whoever opened a link with the set `ids` in it. False where none of it is here. */
   function open(ids) {
     const list = ids.map((id) => byId.get(id)).filter(Boolean);
     if (!list.length) return false;
     const w = words();
-    before = document.activeElement;
-    page.style.cssText = C.vars(list[0]);
-    page.innerHTML = `<div class="gift-in">
-      <div class="gift-covers" aria-hidden="true">${list.slice(0, 4).map((x) => C.html(x)).join("")}</div>
-      <h2 class="gift-title" id="gift-title">${esc(w.to ? t("For {to}", { to: w.to }) : t("A playlist for you"))}</h2>
-      ${w.note ? `<blockquote class="gift-note">${esc(w.note)}</blockquote>` : ""}
-      ${w.from ? `<p class="gift-from">${esc(t("from {from}", { from: w.from }))}</p>` : ""}
-      <p class="gift-n">${esc(t("{n} pieces, {min} minutes.", { n: list.length, min: minutes(list) }))}</p>
-      <div class="gift-acts"><button type="button" class="btn primary" id="gift-play">${esc(t("Play it"))}</button><button type="button" class="btn quiet" id="gift-see">${esc(t("See the pieces"))}</button></div>
-      <p class="gift-foot">${esc(t("On Klangy. Nothing to install, no account."))}</p>
-    </div>`;
-    page.hidden = false; document.documentElement.classList.add("gifted");
-    $("#gift-play").focus({ preventScroll: true });
+    greet({
+      list, title: w.to ? t("For {to}", { to: w.to }) : t("A playlist for you"), note: w.note, from: w.from ? t("from {from}", { from: w.from }) : "",
+      line: t("{n} pieces, {min} minutes.", { n: list.length, min: minutes(list) }), go: t("Play it"),
+      then: () => { const all = lists.now()?.ids; if (all?.length) P.setList(all); },
+    });
     return true;
   }
   on(page, "click", (e) => {
-    if (e.target.closest("#gift-play")) { const ids = lists.now()?.ids; close(); if (ids?.length) P.setList(ids); }
+    if (e.target.closest("#gift-play")) { const does = then; close(); does?.(); } // inside the press: a phone starts sound only there
     else if (e.target.closest("#gift-see")) close();
   });
   on(document, "keydown", (e) => { if (e.key === "Escape" && !page.hidden) close(); });
-  return { open, close, nameOf };
+  return { open, close, nameOf, greet };
 };

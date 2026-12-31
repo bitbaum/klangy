@@ -14,9 +14,15 @@ const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${co
  * Which pieces, and the sender's words, come after "?" and "#" (player/js/gift.js).
  */
 export const GIVEN = "for/you";
+/**
+ * Where a room of people who listen together opens: the player, under a title
+ * that says so. Which room is after "#", so one page serves them all, and no
+ * server is asked for the page of one room (player/js/together.js).
+ */
+export const TOGETHER = "with/you";
 
 const OWN_PAGE = new RegExp(
-  `^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:(?:piece|by)/[a-z0-9-]+|${GIVEN})/?$`,
+  `^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:(?:piece|by)/[a-z0-9-]+|${GIVEN}|${TOGETHER})/?$`,
 );
 
 /** Its first page in a language. */

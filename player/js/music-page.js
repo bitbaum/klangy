@@ -190,6 +190,7 @@ onPage((signal) => {
     const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
     const gift = window.KlangyGift({ signal, sk, P, byId, minutes, lists });
+    const together = window.KlangyTogether({ signal, sk, P, byId, lists, open, gift }); // people in different places, the same piece at the same moment
     // ---- all the music on one record (js/atlas.js)
     const records = [];
     /** `stay`: what is touched is played, and the page stays as it is. `face`: the piece it is about, where that is not what
@@ -557,6 +558,7 @@ onPage((signal) => {
 
     if (P.list().length) show({ name: t("Your set"), ids: P.list() }, false);
     library.readAddress();
+    void together.arrive(); // a link into a room: whoever opens it is met, and one press brings them in
     paintNow();
     lists.paintKept();
     later(lists.paintFor); later(library.ready);

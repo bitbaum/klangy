@@ -132,6 +132,10 @@
           "answer": "Ja. Jede Playlist hat «Jemandem schicken»: Sag, für wen sie ist, schreib ein paar Worte dazu und schick den Link. Wer ihn öffnet, liest zuerst deine Worte und kann sofort abspielen, ohne Konto. Deine Worte reisen im Link selbst; Klangy bewahrt sie nicht auf."
         },
         {
+          "question": "Kann ich mit jemandem hören, der woanders ist?",
+          "answer": "Ja. Unter jeder Playlist steht «Zusammen hören». Du bekommst einen Link; wer ihn öffnet, hört, was du hörst, im selben Moment. Jeder im Raum kann anhalten, weiterspringen oder etwas anderes auflegen. Ein Konto braucht es nicht."
+        },
+        {
           "question": "Welche Musik ist drin?",
           "answer": "185 Aufnahmen, die geteilt werden dürfen, von Gesualdo und Chopin bis Techno und Drum and Bass. Die Lieder aus dem Radio sind nicht dabei. Eigene Dateien kannst du hinzufügen: Sie bleiben auf deinem Gerät, und Klangy mischt sie mit den anderen."
         },
