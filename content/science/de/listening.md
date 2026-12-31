@@ -64,10 +64,10 @@ Eine Playlist lässt sich einem Menschen mit einem Link schenken. Wer ihn öffne
 
 Zwei Dinge sprechen gegen Klangy. Es lernt Geschmack nur aus dem, was du zu Ende hörst. Das kann ein Stück, das du geliebt hast, nicht von einem unterscheiden, das lief, während du schliefst, und so eine Regel macht eng. Und die Playlists widersprechen einem einzigen «erholsamen» Set für alle: Echte Nachtmusik ist viel vielfältiger.
 
+Ein Teil davon ist seit dem Tag geändert, an dem das geschrieben wurde. Ein Stück, das in der ersten halben Minute verlassen wird, zählt wenig, und eines, das nach echtem Zuhören verlassen wird, mehr. Was in einem Set zum Einschlafen läuft, zählt nicht als Geschmack. Und ein Stück, das etwa ein Dutzend Mal gehört wurde, ruht drei Wochen, bevor es wieder angeboten wird.
+
 Noch nicht gebaut:
 
-- Als Nächstes: Frühes Weiterspringen zählt wenig, spätes mehr, und was in einem Set zum Einschlafen läuft, zählt nicht als Geschmack.
-- Als Nächstes: Ein Stück, das ein paarmal gehört wurde, kommt bald wieder; eines, das etwa ein Dutzend Mal gehört wurde, ruht einige Wochen.
 - Als Nächstes: Jeder Vorschlag enthält ein Stück aus einem Gefühl, das du in letzter Zeit nicht gespielt hast, und es ist so gekennzeichnet.
 - Als Nächstes: Du kannst auf einen Grund mit «das nicht» antworten, und was Klangy gelernt hat, ändert sich.
 

@@ -53,11 +53,10 @@ Notre article sur les morceaux qui vont ensemble dit que la rugosité mesurée d
 
 Une partie est douteuse. Une corrélation proche de zéro en dit peut-être plus sur notre mesure de rugosité que sur la musique. De telles mesures vont de 0,77 à 0,19 face aux auditeurs, et l’article ne dit pas comment la nôtre a été calculée. Si elle a pris tout le son d’un mélange complet, elle a surtout mesuré à quel point les disques sont denses et brillants (batterie, charleston, distorsion), ce qui n’a rien à voir avec la tonalité. Et la phrase est fausse pour les auditeurs : dans le test, accorder par nom de tonalité l’emportait de loin sur ne rien accorder. L’accord des notes relève de l’harmonicité et de la familiarité, il peut donc n’avoir presque aucun lien avec la rugosité et compter quand même pour l’oreille. Nous avons comparé deux mesures entre elles, pas avec des gens. Le nombre sera donc mesuré de nouveau.
 
-Klangy déplace aussi un morceau de trois demi-tons au plus, là où les DJ dépassent rarement un seul. Ses huit mesures de nouvelle batterie sous l’ancienne musique sont du côté court des 15 à 20 secondes.
+Klangy déplaçait aussi un morceau de trois demi-tons au plus, là où les DJ dépassent rarement un seul. Depuis le jour où ceci a été écrit, c’est un seul au plus, et un autre disque plutôt que davantage. Ses huit mesures de nouvelle batterie sous l’ancienne musique sont du côté court des 15 à 20 secondes.
 
 - Ensuite : mesurer de nouveau les 894 mélanges de la façon qui s’accordait avec les auditeurs : à partir des 15 à 25 partiels les plus forts, moins la rugosité propre de chaque disque.
 - Ensuite : une mesure d’harmonicité à côté de la rugosité, chacune vérifiée auprès d’auditeurs.
-- Ensuite : un demi-ton au plus comme cas normal, et un autre disque plutôt qu’un déplacement plus grand.
 - Pas encore construit : seize mesures sans harmonie entre des tonalités éloignées.
 
 ## Ce qu’on ne sait pas

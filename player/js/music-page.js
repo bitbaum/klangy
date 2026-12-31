@@ -49,7 +49,7 @@ onPage((signal) => {
   const C = window.KlangyCover;
   let library = null; // all the music as a table (js/library.js), further down
 
-  window.KlangySound.ready.then(({ P, sk, cat, own, audio, word, licence, clock, taste, rec, moment, hour }) => {
+  window.KlangySound.ready.then(({ P, sk, cat, own, audio, word, licence, clock, taste, rec, aside, moment, hour }) => {
     if (signal.aborted) return;
     const { byId } = own;
     const people = new Set(sk.artistsOf(cat).map((a) => a.id));
@@ -515,6 +515,8 @@ onPage((signal) => {
       // a finished piece goes on a record like any other, so it can be mixed into another
       toDeck: (track) => stage2.put(track) });
     const sleep = window.KlangySleep({ signal, sk, P, mix: () => stage2, own: () => studio });
+    aside.is = sleep.asleep; // what plays while somebody falls asleep is not what they like
+    signal.addEventListener("abort", () => { aside.is = () => false; });
     window.KlangyNow = () => (app.dataset.now === "make" ? making.now() : stage2.now()); // js/guide.js tells the model what is on the screen
     const NOW = { remix: () => making.remixOf([P.track().id]), mix: () => open("decks") /* what plays goes on there by itself */, hide: away };
     on($("#ms-remix"), "click", NOW.remix);

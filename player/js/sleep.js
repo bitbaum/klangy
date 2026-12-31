@@ -52,6 +52,8 @@ window.KlangySleep = function sleep({ signal, sk, P, mix, own }) {
   P.subscribe((e) => { if (e !== "time" && last && P.playing() && !P.stopsAfter()) { last = false; paint(); } }); // another piece was chosen
   paint();
   return {
+    /** What plays now is to fall asleep to: nobody listens for it, so it says nothing about their taste. */
+    asleep: () => sleepy,
     /** True where the sentence was only about the end. In the quiet "until I fall asleep" is a wish for something to fall asleep to as well. */
     take(words, lang = LANG) {
       const e = sk.endingIn(words, lang);

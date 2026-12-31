@@ -53,11 +53,10 @@ Our article on fit says the measured roughness of 894 mixes had “almost nothin
 
 Part is doubtful. A correlation near zero may say more about our roughness measure than about music. Such measures range from 0.77 to 0.19 against listeners, and the article does not say how ours was computed. If it took the whole sound of a full mix, it mostly measured how dense and bright the records are (drums, hi-hats, distortion), which has nothing to do with key. And the sentence is wrong for listeners: in the test, matching by key name beat no matching by far. Agreement of notes belongs to harmonicity and familiarity, so it can be nearly unrelated to roughness and still matter to the ear. We compared two measures with each other, not with people. So the number will be measured again.
 
-Klangy also moves a piece by up to three semitones, where DJs rarely go beyond one. Its eight bars of new drums under old music are at the short end of 15 to 20 seconds.
+Klangy also moved a piece by up to three semitones, where DJs rarely go beyond one. Since the day this was written it is one at most, and another record before more. Its eight bars of new drums under old music are at the short end of 15 to 20 seconds.
 
 - Next: measure the 894 mixes again the way that matched listeners: from the 15 to 25 strongest partials, minus each record's own roughness.
 - Next: a harmonicity measure beside roughness, each checked against listeners.
-- Next: one semitone at most as the normal case, and another record before a larger shift.
 - Not built yet: sixteen bars without harmony between distant keys.
 
 ## What is not known

@@ -9,21 +9,20 @@ Antes de seguir construyendo leímos lo que otros han medido, y lo apuntamos en 
 ## Dónde la investigación nos contradice
 
 - Nuestro propio número. Escribimos que lo áspera que suena una mezcla casi no tiene nada que ver con lo bien que concuerdan sus notas, una correlación de 0,04. En la única prueba de escucha que existe, 34 oyentes entrenados valoraron las parejas con las tonalidades ajustadas muy por encima de las parejas dejadas tal cual. Habíamos comparado dos medidas entre sí, y no con personas.
-- Doblar. Klangy deja que una grabación vaya hasta un quinto más rápido o más lento, y mueve sus notas hasta tres. En 1557 mezclas reales de DJ, 86,1 reproducciones de cada 100 se quedaron a menos de un 5% de la velocidad propia del disco, y 2,5 de cada 100 se movieron a otra tonalidad. Contamos lo que Klangy hace de verdad: en sets que tocó por sí mismo, 74 cambios de cada 100 se quedaron a menos de un 5%. Ahora doblar cuesta más, y son 86 de cada 100.
+- Doblar. Klangy deja que una grabación vaya hasta un quinto más rápido o más lento, y mueve sus notas hasta tres. En 1557 mezclas reales de DJ, 86,1 reproducciones de cada 100 se quedaron a menos de un 5% de la velocidad propia del disco, y 2,5 de cada 100 se movieron a otra tonalidad. Contamos lo que Klangy hace de verdad: en sets que tocó por sí mismo, 74 cambios de cada 100 se quedaron a menos de un 5%. Ahora doblar cuesta más, y son 86 de cada 100. Ahora sus notas se mueven una como mucho.
 - Nunca la misma manera dos veces. Klangy evitaba pasar de la misma manera dos veces seguidas. Pero una sorpresa gusta más cuando el oyente se sentía seguro de lo que venía. Lo igual es lo que la prepara. Eso ha cambiado: la manera sencilla se repite tres veces, y después viene otra.
 - Un solo volumen. Cada grabación se lleva al mismo volumen cuando se incorpora. Y sin embargo el volumen es buena parte de lo que hace subir y bajar un set.
 - El canto. Nada en la mezcla de Klangy sabe dónde canta alguien. En una prueba, un verso cantado cortado por la mitad fue lo peor que podía hacer una unión.
-- El gusto. Klangy aprende de lo que escuchas hasta el final. Eso no distingue una pieza que te encantó de una que sonó mientras dormías.
+- El gusto. Klangy aprende de lo que escuchas hasta el final. Eso no distingue una pieza que te encantó de una que sonó mientras dormías. Un set para dormir ya no cuenta.
 - La sorpresa. Escribimos que la música hecha con reglas rara vez sorprende. En un estudio pequeño con 8 personas, la manera de tocar que no podía sorprender fue la que antes se dejó.
 
-Tres cosas cambiaron el día en que esto se escribió. Dos están arriba. La tercera tiene que ver con el sueño. Leímos que los oyentes dicen de la música con un pulso claro que mantiene despierto, miramos nuestro set para dormir y encontramos en él un disco de drum and bass. Un ritmo regular en el que suena una batería ya no cuenta como reparador.
+Varias cosas cambiaron el día en que esto se escribió. Dos están arriba. Otra tiene que ver con el sueño. Leímos que los oyentes dicen de la música con un pulso claro que mantiene despierto, miramos nuestro set para dormir y encontramos en él un disco de drum and bass. Un ritmo regular en el que suena una batería ya no cuenta como reparador. Y dos cosas de la lista que estaba aquí están construidas: una pieza que se deja en el primer medio minuto cuenta poco y una que se deja después de escucharla de verdad cuenta más, y una pieza oída alrededor de una docena de veces descansa tres semanas.
 
 ## Qué construimos a continuación
 
 En Mezclar, en este orden:
 
 - Oír dónde canta alguien. No salir nunca en mitad de un verso cantado, y no dejar nunca que canten dos voces principales a la vez.
-- Una nota hacia arriba o hacia abajo como mucho, y otro disco antes que más.
 - Volver a medir el roce, de la manera que coincidió con los oyentes, y mantener a su lado «las notas concuerdan».
 - Dejar que el volumen suba y baje con el set, e igualarlo donde se encuentran dos discos.
 - Límites de dieciséis compases donde un disco los tiene.
@@ -36,8 +35,6 @@ En lo que Klangy oye:
 
 En la escucha:
 
-- Un salto temprano cuenta poco, y un set para dormir no cuenta como gusto.
-- Una pieza oída alrededor de una docena de veces descansa un tiempo.
 - «Eso no» como respuesta a una razón.
 
 En Crear:

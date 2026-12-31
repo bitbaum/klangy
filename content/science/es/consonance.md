@@ -53,11 +53,10 @@ Nuestro artículo sobre cuándo dos piezas van juntas dice que la aspereza medid
 
 Otra parte es dudosa. Una correlación cercana a cero puede decir más de nuestra medida de aspereza que de la música. Esas medidas van de 0,77 a 0,19 frente a los oyentes, y el artículo no dice cómo se calculó la nuestra. Si tomó el sonido entero de una mezcla completa, midió sobre todo lo densos y brillantes que son los discos (batería, platillos, distorsión), y eso no tiene nada que ver con la tonalidad. Y la frase es falsa para los oyentes: en la prueba, ajustar por el nombre de la tonalidad ganó con mucho a no ajustar. Que las notas concuerden pertenece a la armonicidad y a la familiaridad, así que puede no tener casi relación con la aspereza y aun así importarle al oído. Comparamos dos medidas entre sí, no con personas. Por eso el número se volverá a medir.
 
-Klangy además mueve una pieza hasta tres semitonos, donde los DJ rara vez pasan de uno. Sus ocho compases de batería nueva bajo música vieja están en el extremo corto de los 15 a 20 segundos.
+Klangy además movía una pieza hasta tres semitonos, donde los DJ rara vez pasan de uno. Desde el día en que esto se escribió es uno como mucho, y otro disco antes que más. Sus ocho compases de batería nueva bajo música vieja están en el extremo corto de los 15 a 20 segundos.
 
 - Lo siguiente: volver a medir las 894 mezclas de la manera que coincidió con los oyentes: a partir de los 15 a 25 parciales más fuertes, menos la aspereza propia de cada disco.
 - Lo siguiente: una medida de armonicidad al lado de la aspereza, cada una comprobada con oyentes.
-- Lo siguiente: un semitono como mucho como caso normal, y otro disco antes que un movimiento mayor.
 - Aún sin construir: dieciséis compases sin armonía entre tonalidades lejanas.
 
 ## Lo que no se sabe
