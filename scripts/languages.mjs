@@ -17,6 +17,7 @@ const at = (file) => join(root, file);
 const read = (file) => readFileSync(at(file), "utf8");
 const LIST = "i18n/languages.json";
 const [order, code] = process.argv.slice(2);
+const say = (line) => process.stdout.write(`${line}\n`);
 
 const known = (c) => {
   const info = LANGUAGES[c];
@@ -124,7 +125,7 @@ if (order === "missing") {
   for (const c of code ? [code] : codes.slice(1)) {
     const lines = missing(c);
     open += lines.length;
-    console.log(
+    say(
       `${c} (${known(c).name}): ${lines.length ? "\n  " + lines.join("\n  ") : "nothing is missing"}`,
     );
   }
@@ -139,19 +140,19 @@ if (order === "--check") {
     );
     process.exit(1);
   }
-  console.log(
+  say(
     `languages: ${codes.length} (${codes.map((c) => known(c).name).join(", ")}), and every list follows from ${LIST}`,
   );
 } else {
   for (const [file, text] of stale) writeFileSync(at(file), text);
-  console.log(
+  say(
     `languages: ${codes.join(", ")}${stale.length ? `; wrote ${stale.map(([f]) => f).join(", ")}` : "; nothing to write"}`,
   );
   if (order === "add") {
-    console.log(
+    say(
       `\n${code} (${known(code).name}) is on the list. Left to translate:\n  ${missing(code).join("\n  ")}`,
     );
-    console.log(
+    say(
       `\nThen: python3 -I player/tools/i18n/build.py --build, and pnpm run check:messages, check:player, check:languages and the tests.`,
     );
   }
