@@ -63,24 +63,33 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   function hear(told) {
     here = Math.max(1, told.here); names = Array.isArray(told.names) ? told.names.filter((n) => typeof n === "string") : [];
     // while something this listener did is on its way, what the room says waits: it may be older than that, and must not undo it
-    if (busy && told.room) { held = told; paint(); return; }
+    if ((busy || unsent) && told.room) { held = told; paint(); return; }
     if (told.room && (fresh || told.rev > rev)) {
       if (!fresh && !busy && room) note({ did: did(room, told.room, typeof told.by === "string" ? told.by : "", told.now) });
       fresh = false; rev = told.rev; room = told.room; lined(); follow(true);
     }
-    else if (!told.room && room) { fresh = true; void send(); } // the server forgot the room (it was started anew): this listener still knows it
+    else if (!told.room && room) { fresh = true; if (settle()) void send(); } // the server forgot the room (it was started anew): this listener still knows it
     paint();
   }
   const sent = (body, method = "PUT") => fetch(at(name), { method, headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, seat }) });
-  /** This listener did something: what they hear now is the room from now. */
-  async function send() {
-    if (!name) return;
+  /**
+   * This listener did something: what they hear now is the room from now. For them it is so in the same moment, before
+   * anything is sent, so that nothing brings their player back to where the room was. False where it is nothing for the room.
+   */
+  function settle() {
+    if (!name) return false;
     const m = mine();
-    if (!m.id) return;
-    if (mineOnly(m.id)) return say(t("Your own files stay with you: the others do not hear this one."));
-    const list = P.list().filter((id) => !mineOnly(id)), next = sk.roomOf(list.includes(m.id) ? list : (room?.ids ?? []), m, shared(), room?.at ?? -1);
-    room = next; lined(); // for this listener it is so at once
+    if (!m.id) return false;
+    if (mineOnly(m.id)) { say(t("Your own files stay with you: the others do not hear this one.")); return false; }
+    const list = P.list().filter((id) => !mineOnly(id));
+    room = sk.roomOf(list.includes(m.id) ? list : (room?.ids ?? []), m, shared(), room?.at ?? -1);
     unsent = true;
+    return true;
+  }
+  /** Tells the room what was settled. */
+  async function send() {
+    if (!name || !unsent) return;
+    lined();
     if (busy) return; // one at a time, in the order it was done: a press that is held up on its way must not arrive after the one that followed it
     busy = true;
     const into = name;
@@ -120,7 +129,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     try { ok = (await sent({ words }, "POST")).ok; } catch {}
     say(ok ? "" : t("That did not reach the others. Try again in a moment."));
   }
-  const said = () => { if (quiet || !name) return; clearTimeout(soon); soon = setTimeout(() => void send(), 120); };
+  const said = () => { if (quiet || !settle()) return; clearTimeout(soon); soon = setTimeout(() => void send(), 120); };
 
   // ---- this player, while it is in a room: whatever is done to it is said to the room
   const ACTS = ["play", "pause", "toggle", "next", "previous", "pick", "seek", "setList", "surprise"];
@@ -179,7 +188,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     if (!ids.includes(P.track()?.id) || !P.playing()) P.setList(ids); // the room begins with its music playing
     enter(newName());
     await setClock();
-    await send();
+    if (settle()) await send();
     listen();
     return true;
   }

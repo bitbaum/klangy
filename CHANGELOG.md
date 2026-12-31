@@ -44,6 +44,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **"Play from here" on a record's page starts there.** The buttons under "How it is
+  built" began the record at its beginning unless it was the one playing: a place
+  asked for in the same breath as the record was lost. Now the record starts at the
+  chapter you pressed. {#from-here}
+- **Listening together: several quick jumps stay where you put them.** Dragging through
+  a record, or jumping twice in a row, could snap you back to where the room had been.
+  {#room-jumps}
 - **Listening together: quick presses arrive in the order you made them.** When the
   server was slow for a moment, a pause could arrive after the play that followed it,
   and the room stood still though you had pressed play. Now what you do goes out one
