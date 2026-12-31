@@ -23,7 +23,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   let name = "", room = null, rev = 0, fresh = true, apart = 0, set = false, here = 1, stream = null, raw = null, quiet = false, soon = 0, looking = 0, clocking = 0, again = 0;
   // ---- the people in it: this listener's seat (known to the server and here only), the name the server has for it,
   // the names of all who gave one, the last few things said or done, and whether something this listener did is on its way
-  let seat = "", named = "", names = [], lines = [], busy = false, showing = 0;
+  let seat = "", named = "", names = [], lines = [], busy = false, unsent = false, held = null, showing = 0;
   const shared = () => Date.now() + apart;
   const mine = () => ({ id: P.track()?.id ?? "", position: P.position(), playing: P.playing() });
   /** Does to this player what the room asks, without that counting as something this listener did. */
@@ -62,6 +62,8 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   /** What the server tells: the room as it is now, who made it so, and who listens. */
   function hear(told) {
     here = Math.max(1, told.here); names = Array.isArray(told.names) ? told.names.filter((n) => typeof n === "string") : [];
+    // while something this listener did is on its way, what the room says waits: it may be older than that, and must not undo it
+    if (busy && told.room) { held = told; paint(); return; }
     if (told.room && (fresh || told.rev > rev)) {
       if (!fresh && !busy && room) note({ did: did(room, told.room, typeof told.by === "string" ? told.by : "", told.now) });
       fresh = false; rev = told.rev; room = told.room; lined(); follow(true);
@@ -78,14 +80,30 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     if (mineOnly(m.id)) return say(t("Your own files stay with you: the others do not hear this one."));
     const list = P.list().filter((id) => !mineOnly(id)), next = sk.roomOf(list.includes(m.id) ? list : (room?.ids ?? []), m, shared(), room?.at ?? -1);
     room = next; lined(); // for this listener it is so at once
+    unsent = true;
+    if (busy) return; // one at a time, in the order it was done: a press that is held up on its way must not arrive after the one that followed it
     busy = true;
+    const into = name;
     try {
-      const r = await sent({ ids: next.ids, at: next.at, from: next.from, playing: next.playing });
-      if (!r.ok) throw new Error(String(r.status));
-      const told = await r.json();
-      if (name && told.room) { rev = told.rev; room = told.room; here = Math.max(1, told.here); fresh = false; say(""); paint(); }
-    } catch { say(t("The room could not be reached. What you do is not heard by the others for now.")); }
+      while (unsent && name === into) {
+        unsent = false;
+        // with the moment it was done: it may have waited for the one before, and it takes its time on the way
+        const going = room;
+        const r = await sent({ ids: going.ids, at: going.at, from: going.from, since: going.since, playing: going.playing });
+        if (!r.ok) throw new Error(String(r.status));
+        const told = await r.json();
+        if (name !== into) break; // this listener left meanwhile: the answer is about a room they are no longer in
+        here = Math.max(1, told.here); fresh = false;
+        // the answer is the newest there is: what the room said meanwhile was held back. Its number counts whatever it is: a server started anew counts from one again
+        if (!unsent && told.room) { rev = told.rev; room = told.room; }
+        say("");
+      }
+    } catch { unsent = false; say(t("The room could not be reached. What you do is not heard by the others for now.")); }
     busy = false;
+    // what the room said meanwhile: it counts where it is newer than what this listener did
+    const waited = held; held = null;
+    if (name !== into) { if (unsent && name) void send(); return; }
+    if (waited) hear(waited); else paint();
   }
   /** Tells the room what this listener is called (or that they have no name any more). */
   async function hello() {
@@ -145,7 +163,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     stream?.close(); stream = null;
     for (const id of [soon, again, showing]) clearTimeout(id);
     for (const id of [looking, clocking]) clearInterval(id);
-    seat = ""; named = ""; names = []; lines = []; busy = false; tab.classList.remove("word");
+    seat = ""; named = ""; names = []; lines = []; unsent = false; held = null; tab.classList.remove("word");
     if (raw) quietly(() => raw.stopAfter(false));
     give();
     name = ""; room = null; set = false;

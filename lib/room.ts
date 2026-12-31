@@ -27,6 +27,12 @@ export const LISTENERS = 60;
 export const FORGOTTEN_AFTER = 12 * 60 * 60_000;
 /** So often a line goes to every listener, so that nothing between closes a quiet connection. */
 export const BEAT = 25_000;
+/**
+ * A listener says when what they did was true, by the clock they set from the
+ * server's. It is believed as far back as this, since a press can be this long
+ * on its way; never ahead of the server's own clock.
+ */
+export const ON_ITS_WAY = 10_000;
 /** The most a name, and what somebody says, may be: in characters. */
 export const NAME_LONG = 40;
 export const WORDS_LONG = 200;
@@ -107,6 +113,13 @@ function keep(name: string, now: number): Kept | null {
   return kept;
 }
 
+/** Since when what was sent is true: the moment its listener names, where that can be believed. */
+function sinceOf(value: unknown, now: number): number {
+  const named = (value as { since?: unknown } | null)?.since;
+  if (typeof named !== "number" || !Number.isFinite(named)) return now;
+  return Math.min(now, Math.max(now - ON_ITS_WAY, named));
+}
+
 const say = (kept: Kept, now: number) => {
   const line = told(kept, now);
   for (const seat of kept.seats.values()) seat.hears(line);
@@ -116,8 +129,9 @@ const say = (kept: Kept, now: number) => {
 export const tell = (name: string, now = Date.now()): Told => told(rooms.get(name), now);
 
 /**
- * One listener did something: what they sent is the room from now, by the
- * server's clock. `seat` says which of them, where they listen. "bad": it is
+ * One listener did something: what they sent is the room from the moment they
+ * did it (`since`, where it can be believed: see ON_ITS_WAY), else from now, by
+ * the server's clock. `seat` says which of them, where they listen. "bad": it is
  * not a room. "full": there are too many rooms.
  */
 export function put(
@@ -130,7 +144,7 @@ export function put(
   if (!clean) return "bad";
   const kept = keep(name, now);
   if (!kept) return "full";
-  kept.room = { ...clean, since: now };
+  kept.room = { ...clean, since: sinceOf(value, now) };
   kept.rev++;
   kept.by = kept.seats.get(seat)?.name ?? "";
   kept.touched = now;
