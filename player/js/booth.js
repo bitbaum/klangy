@@ -788,7 +788,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
       const at = `Mix ${new Date().toISOString().slice(0, 16).replace("T", " ").replace(":", ".")}`;
       const save = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
       save(new Blob(bits, { type: r.mimeType }), `${at}.${/ogg/.test(r.mimeType) ? "ogg" : /mp4/.test(r.mimeType) ? "m4a" : "webm"}`);
-      const who = [...names].flatMap((x) => x.credits || (x.own ? [[x.title, x.composer].filter(Boolean).join(", ")] : sk.creditsFor(x)));
+      const who = [...names].flatMap((x) => x.credits || (x.own ? [[x.title, x.composer].filter(Boolean).join(COMMA)] : sk.creditsFor(x)));
       if (who.length) save(new Blob([[...new Set(who)].join("\n")], { type: "text/plain" }), `${at} CREDITS.txt`);
       tell();
     };

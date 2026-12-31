@@ -195,7 +195,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     if (touch.bass !== undefined && touch.low === undefined && !touch.beat) out.push(touch.bass ? t("a bass line") : t("no bass line"));
     if (touch.level) out.push(touch.level > 0 ? t("louder") : t("quieter"));
     if (touch.drums) out.push(!own && !B.beat()?.playing() ? t("no drums") : touch.drums > 0 ? t("louder drums") : t("quieter drums"));
-    return [out.length && t("Done: {what}.", { what: out.join(", ") }), none && t("There are no drums in it.")].filter(Boolean).join(" ");
+    return [out.length && t("Done: {what}.", { what: out.join(COMMA) }), none && t("There are no drums in it.")].filter(Boolean).join(" ");
   }
   const BANDS = { low: [t("no bass"), t("less bass"), t("more bass")], mid: [t("no middle"), t("less middle"), t("more middle")], high: [t("no high notes"), t("fewer high notes"), t("more high notes")] };
   const MOVING = { swirl: t("swirling"), sway: t("side to side"), wobble: t("out of tune") };
@@ -494,11 +494,11 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   function answers(i, asks) {
     if (asks === "facts") {
       const x = B.side(i).track, bpm = Math.round(B.state(i).bpm);
-      return [B.beats(i) && bpm ? t("{n} beats a minute", { n: bpm }) : t("no steady beat"), keyName(x.key || x.sound?.key, B.state(i).transpose)].filter(Boolean).join(", ");
+      return [B.beats(i) && bpm ? t("{n} beats a minute", { n: bpm }) : t("no steady beat"), keyName(x.key || x.sound?.key, B.state(i).transpose)].filter(Boolean).join(COMMA);
     }
     if (asks === "why") {
       if (!B.fit()) return t("Put something on the other side. Then you see between them how they go together, and why.");
-      return $$(".fit3 li p", host).map((p) => p.textContent.replace(/\s+/g, " ").trim()).join(". ") + ".";
+      return $$(".fit3 li p", host).map((p) => p.textContent.replace(/\s+/g, " ").trim()).join(`${STOP} `) + STOP;
     }
     if (!B.side(i).track || choosing[i]) return t("Try: something with a slow beat, Satie, dark and dreamy.");
     offer(i);
@@ -1056,7 +1056,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       const hear = (port) => { port.onmidimessage = (ev) => { const msg = sk.readMidi(ev.data); if (!msg) return; const was = midi.learning(), m = midi.take(msg); if (was && !midi.learning()) { teach(false); wire(t("Learned. It is kept on this device.")); } if (m) move(m); }; };
       const tell = () => {
         const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
-        wire(names.length ? t("Connected: {names}. Press “Teach it”, then something here, then touch the controller.", { names: names.join(", ") }) : t("No controller is plugged in yet. Plug one in: it is heard at once."));
+        wire(names.length ? t("Connected: {names}. Press “Teach it”, then something here, then touch the controller.", { names: names.join(COMMA) }) : t("No controller is plugged in yet. Plug one in: it is heard at once."));
       };
       access.inputs.forEach(hear);
       access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") { hear(ev.port); tell(); } };

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr" data-locale="zh" data-app="music">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klangy：说出你的感受，听见它</title>
+<meta name="description" content="说出你的感受，然后听见它：从 Gesualdo 到氛围音乐的免费录音，按你的话排出的 set，两台用来混音的唱机，一句话就能把任何曲子做成 Remix 的工作室，还有每首曲子的来源。">
+<meta name="theme-color" content="#040405">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klangy">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klangy">
+<meta property="og:description" content="说出你的感受，然后听见它：从 Gesualdo 到氛围音乐的免费录音，按你的话排出的 set，两台用来混音的唱机，一句话就能把任何曲子做成 Remix 的工作室，还有每首曲子的来源。">
+<meta property="og:url" content="https://klangy.orangecat.ch/zh">
+<link rel="canonical" href="https://klangy.orangecat.ch/zh">
+<!-- i18n: the same page in each language -->
+<link rel="alternate" hreflang="en" href="https://klangy.orangecat.ch/">
+<link rel="alternate" hreflang="de" href="https://klangy.orangecat.ch/de">
+<link rel="alternate" hreflang="fr" href="https://klangy.orangecat.ch/fr">
+<link rel="alternate" hreflang="es" href="https://klangy.orangecat.ch/es">
+<link rel="alternate" hreflang="pt" href="https://klangy.orangecat.ch/pt">
+<link rel="alternate" hreflang="ru" href="https://klangy.orangecat.ch/ru">
+<link rel="alternate" hreflang="ja" href="https://klangy.orangecat.ch/ja">
+<link rel="alternate" hreflang="zh" href="https://klangy.orangecat.ch/zh">
+<link rel="alternate" hreflang="x-default" href="https://klangy.orangecat.ch/">
+<meta property="og:image" content="https://klangy.orangecat.ch/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klangy：说出你的感受，听见它">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sky.css">
+<link rel="stylesheet" href="css/vendor/account.css">
+<link rel="stylesheet" href="css/vendor/chat.css">
+<link rel="stylesheet" href="css/listen.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/make.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/formula.css">
+<link rel="stylesheet" href="css/pocket.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/tz-places.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/vendor/langkit-format.js" defer></script>
+<script src="js/arrive.js" defer></script>
+<script src="zh/messages.js" defer></script>
+<script src="js/base.js" defer></script>
+<script src="js/odds.js" defer></script>
+<script src="js/own.js" defer></script>
+<script src="js/music.js" defer></script>
+<script src="js/cover.js" defer></script>
+<script src="js/sky-data.js" defer></script>
+<script src="js/sky.js" defer></script>
+<script src="js/atlas.js" defer></script>
+<script src="js/playlists.js" defer></script>
+<script src="js/gift.js" defer></script>
+<script src="js/together.js" defer></script>
+<script src="js/offline.js" defer></script>
+<script src="js/sync.js" defer></script>
+<script src="js/say.js" defer></script>
+<script src="js/guide.js" defer></script>
+<script src="js/account.js" defer></script>
+<script src="js/flow.js" defer></script>
+<script src="js/drums.js" defer></script>
+<script src="js/dj.js" defer></script>
+<script src="js/dj-card.js" defer></script>
+<script src="js/hand.js" defer></script>
+<script src="js/night-card.js" defer></script>
+<script src="js/chat.js" defer></script>
+<script src="js/booth.js" defer></script>
+<script src="js/picker.js" defer></script>
+<script src="js/moves.js" defer></script>
+<script src="js/sleep.js" defer></script>
+<script src="js/ear.js" defer></script>
+<script src="js/dial.js" defer></script>
+<script src="js/stage.js" defer></script>
+<script src="js/studio.js" defer></script>
+<script src="js/wheel.js" defer></script>
+<script src="js/timeline.js" defer></script>
+<script src="js/make.js" defer></script>
+<script src="js/formula.js" defer></script>
+<script src="js/library.js" defer></script>
+<script src="js/pocket.js" defer></script>
+<script src="js/music-page.js" defer></script>
+<script src="js/you.js" defer></script>
+</head>
+<body class="ma-body">
+<div class="ma" id="ma" data-now="listen">
+<nav class="ma-nav" aria-label="Klangy">
+  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy <small>测试版</small></span></a>
+  <div class="ma-tabs">
+    <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>聆听</span></button>
+    <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>全部音乐</span></button>
+    <button type="button" data-show="decks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg><span>混音</span></button>
+    <button type="button" data-show="make"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.7 5.8 5.8 1.7-5.8 1.7L12 19.5l-1.7-5.8L4.5 12l5.8-1.7z"/></svg><span>创作</span></button>
+    <button type="button" data-show="you"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5"/></svg><span>你</span></button>
+    <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>关于</span></button>
+  </div>
+  <div class="mkept"><span class="mf-label">播放列表</span><div class="mkept-list"></div></div>
+  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>问 Klangy</span></button>
+  <div class="ma-acct" id="ma-acct" hidden></div>
+</nav>
+<aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
+  <div class="chat-top"><h2 id="chat-title">问 Klangy</h2><button type="button" class="ma-ic" id="chat-x" aria-label="关闭"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="guide-help" id="guide-help"><p class="guide-say">把鼠标指向任何东西，或者用手指按住它，就会有解释。</p>
+    <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> 解释我指着的东西</label></div>
+  <div class="guide-chat" id="guide-chat" hidden></div>
+</aside>
+
+<main id="main" class="ma-main">
+<section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
+  <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ma-in li">
+    <div class="li-head">
+      <h1 id="page-title">说出你的感受。<em>听见它。</em></h1>
+      <form class="ask" id="ask" hidden>
+        <label class="sr" for="ask-q">音乐应该是什么感觉？</label>
+        <input id="ask-q" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="下雨的夜晚，不要人声">
+        <button type="submit" class="sd-go" aria-label="播放"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></button>
+        <ul class="finds" id="ask-finds" hidden></ul>
+        <p class="sr" id="ask-wait" aria-live="polite"></p>
+      </form>
+      <div class="ask-now" id="ask-now" role="group" aria-label="适合这个时刻" hidden></div>
+      <button type="button" class="ends" data-offer="1" hidden></button>
+    </div>
+    <div class="li-disc">
+      <div id="atlas"></div>
+      <div class="li-now"><button type="button" class="btn small" data-now="mix">拿去混音</button><button type="button" class="btn small" data-now="remix">做 Remix</button><button type="button" class="btn small quiet" data-now="hide">不适合我</button></div>
+      <button type="button" class="li-set" id="li-set" hidden></button>
+      <p class="li-how"><span>或者凭感觉，在唱片上点一个地方。</span> <span class="li-how-more">每个光点是一首曲子：平静的在中间，活泼的在边缘。</span> <span>按住一个光点，滑过其他光点，就能试听。</span></p>
+    </div>
+    <div class="li-rest">
+      <section class="mset" id="mset" aria-label="播放列表" hidden>
+        <div class="mset-head">
+          <label class="sr" for="mset-name">播放列表的名字</label>
+          <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+          <details class="mset-more" id="mset-more"><summary class="ma-ic" aria-label="更多"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></summary><div class="mmenu">
+            <label><span>多长</span> <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select></label>
+            <button type="button" id="mset-order">最佳顺序</button>
+            <button type="button" id="mset-copy">创建副本</button>
+            <button type="button" id="mset-link">复制链接</button>
+            <button type="button" id="mset-keep" hidden>保存到这台设备</button>
+            <button type="button" id="mset-delete">删除</button>
+          </div></details>
+          <button type="button" id="mset-close" aria-label="关闭">×</button>
+          <p class="mset-note" id="mset-note" aria-live="polite"></p>
+          <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
+          <div class="mstage-actions">
+            <button type="button" class="btn small primary" id="mset-play">播放</button>
+            <button type="button" class="btn small" id="mset-again">再来一个</button>
+            <button type="button" class="btn small" id="mset-save">保存</button>
+            <button type="button" class="btn small" id="mset-mix">拿去混音</button>
+            <button type="button" class="btn small" id="mset-send" aria-expanded="false" aria-controls="mgive">发给某个人</button>
+            <button type="button" class="btn small" id="mset-with" aria-expanded="false" aria-controls="mwith">一起听</button>
+          </div>
+          <form class="mgive" id="mgive" hidden></form>
+          <div class="mgive mwith" id="mwith" hidden></div>
+        </div>
+        <p class="mset-empty" id="mset-empty" hidden>现在还是空的。点任意一首曲子旁边的 +，或者把它拖到某个播放列表的名字上。</p>
+        <ol class="mset-list" id="mset-list"></ol>
+        <div class="mset-fit" id="mset-fit" hidden>
+          <div class="mfor-head"><span class="mf-label">放在这里也搭</span><button type="button" class="btn small quiet" id="mset-fit-more">换一批</button></div>
+          <ul class="moffers" id="mset-fit-list"></ul>
+        </div>
+      </section>
+      <ul class="moffers li-row" id="today"></ul>
+      <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
+        <div class="mfor-head"><h2 class="mset-title" id="mfor-title">为你推荐</h2><button type="button" class="btn small" id="mfor-play">播放这些</button><button type="button" class="btn small quiet" id="mfor-more">换一批</button></div>
+        <div class="mfor-adv" id="mfor-dare"><label for="mfor-adv">我熟悉又喜欢的</label><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="从“我熟悉又喜欢的”到“给我惊喜”"><label for="mfor-adv">给我惊喜</label></div>
+        <ul class="moffers" id="mfor-list"></ul>
+        <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>忘掉这些</button></p>
+      </section>
+      <div class="mkept mkept-here"><span class="mf-label">播放列表</span><div class="mkept-list"></div></div>
+      <p class="about-links li-about"><a data-more="about" href="/en/about">Klangy 是什么？</a><a data-more="science" href="/en/science">它怎么运作</a><a data-more="compare" href="/en/compare">和别家比一比</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ma-view" data-view="all" aria-labelledby="all-title" hidden>
+  <div class="ma-in li prof" id="mprofile" hidden>
+    <div class="li-head" id="prof-head"></div>
+    <div class="li-disc"><div id="prof-atlas"></div></div>
+    <div class="li-rest" id="prof-rest"></div>
+  </div>
+  <div class="ma-in lib" id="lib">
+    <div class="lib-head">
+      <h2 class="you-title" id="all-title">全部音乐</h2>
+      <button type="button" class="btn small" id="ms-playall">播放这些</button>
+      <label class="lib-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" aria-label="搜索" placeholder="Chopin、竖琴、下雨的夜晚"></label>
+    </div>
+    <div class="lib-filters" id="ms-filters" role="group" aria-label="筛选音乐"></div>
+    <div class="lib-own" id="ms-own" hidden></div>
+    <div class="lib-line">
+      <p class="lib-count" id="ms-count" aria-live="polite"></p>
+      <button type="button" class="btn small quiet" id="ms-clear" hidden>全部清除</button>
+      <a id="ms-read" href="https://tlonix.com/library.html" hidden>感觉相近的书和电影</a>
+      <label class="lib-sort"><span>排序方式</span> <select id="ms-sort"></select></label>
+    </div>
+    <div class="lib-cols" id="ms-head" role="group" aria-label="排序方式"></div>
+    <ol class="lib-list" id="ms-list"></ol>
+    <p class="mtrack-empty" id="ms-none" hidden>没有匹配的。去掉一个筛选条件，或者换个说法。</p>
+    <p class="lib-end"><a href="audio/CREDITS.txt">全部署名</a></p>
+  </div>
+</section>
+
+<section class="ma-view stage-view" data-view="decks" aria-labelledby="decks-title" hidden>
+  <h2 class="sr" id="decks-title">混音</h2>
+  <div class="stage" id="stage"></div>
+  <aside class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <button type="button" class="guide-tab" id="guide-tab" aria-expanded="false" aria-controls="chat"><span id="guide-title">帮助</span></button>
+    </div>
+  </aside>
+</section>
+
+<section class="ma-view stage-view" data-view="make" aria-labelledby="make-title" hidden>
+  <h2 class="sr" id="make-title">创作</h2>
+  <div class="stage making" id="make"></div>
+  <section class="st-pro" id="st-pro" aria-label="它的每个声部" hidden>
+    <div class="beats-row pr-bar">
+      <button type="button" class="btn small primary" id="pr-play" aria-pressed="false">播放</button>
+      <button type="button" class="btn small pr-rec" id="pr-rec" aria-pressed="false">录音</button>
+      <output class="pr-pos" id="pr-pos">1.1</output>
+      <button type="button" class="chip" id="pr-loop" aria-pressed="false">循环这一段</button>
+      <button type="button" class="chip" id="pr-click" aria-pressed="false">节拍器</button>
+      <label class="beats-level"><span>网格</span> <select id="pr-snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0">Off</option></select></label>
+      <label class="beats-level"><span>把我弹的对齐</span> <select id="pr-grid-q"><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.3333333">1/12</option><option value="0">Off</option></select></label>
+      <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="缩小">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="放大">+</button></span>
+    </div>
+    <div class="pr-scroll" id="pr-scroll" tabindex="0" role="region" aria-label="时间线"><div class="pr-lanes" id="pr-lanes"></div></div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-cut">切成两段</button>
+      <button type="button" class="btn small quiet" id="pr-double">加倍</button>
+      <button type="button" class="btn small quiet" id="pr-del">删除</button>
+      <button type="button" class="btn small quiet" id="pr-twice">这一段放两遍</button>
+      <button type="button" class="btn small quiet" id="pr-less">拿掉这一段</button>
+    </div>
+    <div class="pr-edit" id="pr-edit" hidden></div>
+    <div class="deck pr-strip" id="pr-strip" hidden></div>
+    <div class="pr-hands" id="pr-hands"></div>
+    <div class="beats-row">
+      <label class="beats-level"><span>添加</span> <select id="pr-add"><option value="">a part…</option><option value="drums">Drums</option><option value="bass">Bass</option><option value="chords">Chords</option><option value="lead">Tune</option></select></label>
+      <div class="beats-level"><label for="pr-piece">或一段录音</label> <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="曲名、作曲者"></div><datalist id="pr-pieces"></datalist>
+      <button type="button" class="btn small" id="pr-mic">录麦克风</button>
+    </div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-stems">把每个声部各存成一个文件</button>
+      <button type="button" class="btn small quiet" id="pr-out">保存工程</button>
+      <label class="btn small quiet">打开工程<input type="file" id="pr-in" accept="application/json,.json" class="sr"></label>
+    </div>
+  </section>
+</section>
+
+<section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
+  <div class="ma-in li you">
+    <div class="li-head">
+      <h2 class="you-title" id="you-title">你和音乐</h2>
+      <p class="you-lead" id="you-lead"></p>
+      <button type="button" class="btn small" id="you-new" hidden>放我没听过的</button>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">把 Klangy 添加到主屏幕</button><p>想把 Klangy 当作 App 用：在 Safari 里点“分享”，再点“添加到主屏幕”。</p></div>
+    </div>
+    <div class="li-disc"><div id="you-atlas"></div></div>
+    <div class="li-rest">
+      <div id="you-body"></div>
+      <p class="you-note">这些都是在这个浏览器里根据你播放过的音乐算出来的。什么都不会发出去。</p>
+      <p><button type="button" class="btn small quiet" data-show="about">关于 Klangy</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="ma-view" data-view="about" aria-labelledby="how-title" hidden>
+  <div class="ma-in about">
+    <h2 class="you-title" id="how-title">它懂音乐。它从你这里学到的，只留在你这里。</h2>
+    <p class="about-links about-more"><a data-more="about" href="/en/about">Klangy 是什么？</a><a data-more="science" href="/en/science">它怎么运作</a><a data-more="compare" href="/en/compare">和别家比一比</a></p>
+    <div class="about-parts">
+      <section><h3>程序听出来的</h3><p>每段录音都测量过一次：里面有多少动静，有多亮、多宽，它的色彩，开头和结尾的调，有节拍的话还有节拍。它就是这样找到哪些音乐相搭，并说出为什么。</p></section>
+      <section><h3>人工标注的</h3><p>这些感觉是根据对每部作品的了解，一首一首标出来的。哪个标错了，请<a href="https://github.com/bitbaum/klangy/issues">告诉我们</a>。你说的话由这个页面上一份简单的词表来读；在网页上，它不认识的句子，或者你用嘴说的句子，会发给另一家公司运行的语言模型，你问到正在放的唱片时，唱片的名字也会一起发过去；Klangy 不保存这些。你播放的音乐会教它该推荐什么；这些只保存在这个浏览器里，不会发到任何地方，按一下“忘掉这些”就清空。</p></section>
+      <section><h3>可自由再利用</h3><p>所有音乐要么属于公有领域，要么采用允许分享和改编的许可，来源就标在旁边。播放器、set 和唱机都是开源的：<a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>。</p></section>
+      <section><h3>测试版</h3><p>Klangy 已经能用，而且几乎每天都在变。接下来：更多录音、把一首曲子的人声单独拿出来，还有手机 App。</p></section>
+    </div>
+    <p class="about-links" id="ma-langs"></p>
+    <p class="about-links"><a data-more="changelog" href="/en/changelog">最近更新</a> · <a data-more="roadmap" href="/en/roadmap">接下来的计划</a></p>
+    <p class="about-links"><a href="https://github.com/bitbaum/klangy">来源</a> · <a href="audio/CREDITS.txt">全部署名</a> · 快捷键：<kbd>M</kbd> 播放或暂停，<kbd>N</kbd> 下一首，<kbd>←</kbd> <kbd>→</kbd> 跳十秒。</p>
+  </div>
+</section>
+<p class="tip" id="tip" role="tooltip" hidden></p>
+</main>
+
+<section class="ma-bar mstage" id="music-stage" aria-label="正在播放" tabindex="-1">
+  <button type="button" class="with-tab" id="with-tab" hidden></button>
+  <button type="button" class="nw-open" id="nw-open" aria-label="打开播放器"></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="收起播放器"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
+  <div class="ma-keys">
+    <button type="button" class="ma-ic" id="ms-prev" aria-label="返回"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
+    <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="播放或暂停"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-next" aria-label="下一首"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
+    <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="我爱这首曲子" title="我爱这首曲子"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-add" aria-label="放进播放列表"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+  </div>
+  <span class="cover" id="ms-face" aria-hidden="true"></span>
+  <div class="mstage-info">
+    <p class="mstage-title" id="ms-title">正在加载音乐…</p>
+    <p class="mstage-sub" id="ms-sub"></p>
+  </div>
+  <div class="mstage-scrub">
+    <p class="mstage-lost" id="ms-status" role="status"></p>
+    <span class="mstage-time" id="ms-pos">0:00</span>
+    <div class="wave" id="ms-bar" role="slider" tabindex="0" aria-label="在曲中的位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+    <span class="mstage-time" id="ms-dur">0:00</span>
+  </div>
+  <div class="ma-more">
+    <p class="mstage-eyebrow" id="ms-why"></p>
+    <button type="button" class="btn small" id="ms-mix">拿去混音</button>
+    <button type="button" class="btn small quiet" id="ms-remix">做 Remix</button>
+    <button type="button" class="btn small quiet" id="ms-surprise">给我惊喜</button>
+    <button type="button" class="btn small quiet" id="ms-hide">不适合我</button>
+  </div>
+</section>
+</div>
+<div class="mmenu madd" id="madd" role="group" aria-label="放进播放列表" hidden></div>
+<section class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden></section>
+<div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-open" hidden>查看</button><button type="button" class="btn small quiet" id="mset-undo">撤销</button></div>
+</body>
+</html>

@@ -14,7 +14,7 @@ const MUSIC_WORD = { Night: t("Night"), Rain: t("Rain"), Morning: t("Morning"), 
   Medieval: t("Medieval"), Renaissance: t("Renaissance"), Baroque: t("Baroque"), Romantic: t("Romantic"), Modern: t("Modern"), Contemporary: t("Contemporary"), Traditional: t("Traditional"),
   piano: t("piano"), synthesizer: t("synthesizer"), orchestra: t("orchestra"), choir: t("choir"), "string orchestra": t("string orchestra"), "string quartet": t("string quartet"), cello: t("cello"), voice: t("voice"), harp: t("harp"), organ: t("organ"), harpsichord: t("harpsichord"), celesta: t("celesta"), "wind band": t("wind band"), guqin: t("guqin"), erhu: t("erhu"), duduk: t("duduk"), viola: t("viola"), "bamboo flute": t("bamboo flute"), violin: t("violin"), sarod: t("sarod"), sitar: t("sitar"), veena: t("veena"), gamelan: t("gamelan"), "bamboo xylophone": t("bamboo xylophone"), setar: t("setar"), "low whistle": t("low whistle"), qin: t("qin"), shakuhachi: t("shakuhachi"), koto: t("koto"), kora: t("kora") };
 /** What somebody named and is not here ("jazz", "Burial"), within a sentence: a German noun has its capital. */
-const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpperCase() + n.slice(1) : n)).join(", ");
+const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpperCase() + n.slice(1) : n)).join(COMMA);
 
 // The next piece is drawn by weighted chance with a seed of the day, so the draw is the same for everyone today; nothing
 // repeats until everything has played. A piece chosen by hand sticks (then the list goes on in order) until "Surprise me".

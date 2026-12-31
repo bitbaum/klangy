@@ -32,7 +32,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
   const TOUCH = { hangs: t("Its last notes hang in a big room."), trips: t("It stumbles over its last beat.") };
   const where = ({ at, why }) => why === "ending" ? t("At its end.") : why === "thins" ? t("At {at}, where the music thins out and leaves room.", { at: clock(at) }) : t("At {at}, where a new phrase begins.", { at: clock(at) });
   const big = (s) => s.charAt(0).toLocaleUpperCase(LANG) + s.slice(1);
-  const reasons = (l) => (l.length > 1 ? t("{one}, and {two}.", { one: big(BECAUSE[l[0]]), two: BECAUSE[l[1]] }) : l.length ? `${big(BECAUSE[l[0]])}.` : "");
+  const reasons = (l) => (l.length > 1 ? t("{one}, and {two}.", { one: big(BECAUSE[l[0]]), two: BECAUSE[l[1]] }) : l.length ? big(BECAUSE[l[0]]) + STOP : "");
   const when = (p) => (!Number.isFinite(p.left) ? "" : p.left > 1 ? t("in {time}", { time: clock(p.left) }) : t("now"));
   const chip = (what, label, p, on = p.aim === what) => `<button type="button" class="chip" data-dj="${what}" aria-pressed="${on}">${esc(label)}</button>`;
   /** How it mixes: how playful, whether it holds the level, and another way over than the one it has in mind. */
@@ -77,7 +77,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
      * `p` the plan, `doing` what its hand is on, `set` the set that is played, `plays` the record that is heard.
      */
     says({ p, doing, set, plays }) {
-      const rows = set?.about ? [[t("Set"), `${set.name}. ${set.about}`]] : [], names = (l) => l.map((s) => cut(s.track.title)).join(", ");
+      const rows = set?.about ? [[t("Set"), `${set.name}. ${set.about}`]] : [], names = (l) => l.map((s) => cut(s.track.title)).join(COMMA);
       if (doing?.what === "over") rows.push([t("Now"), `${t("Going over to {title}.", { title: cut(doing.title) })} ${WAY[doing.why] ?? ""}${landed(doing)}`.trim()]);
       else if (doing) rows.push([t("Now"), TRICK[doing.why] ?? ""]);
       else if (plays) rows.push([t("Now"), p && p.play >= 0.4 ? t("{title} plays. Klangy may do one thing to it, where the music asks for it.", { title: cut(plays.title) }) : t("{title} plays as it was made. Nothing is done to it.", { title: cut(plays.title) })]);

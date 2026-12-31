@@ -27,10 +27,29 @@ says what is known, its last article says where that goes against what is built.
 - [x] A record's notes are moved by one at most, and another record before more {#one-note}
 - [x] A piece left early counts for little, a set for sleeping does not count as taste, and a piece heard a dozen times rests {#taste-when}
 
+### Beside the specialists {#beside}
+
+The page "Klangy beside the others" compares it row by row with 27 programs for
+listening, mixing and making. On 31 December 2026 it was ahead in 14 of 65 rows, level
+in 18 and behind or not there in 33. What closes the gaps, in order (some of it is
+listed again further down, where it belongs):
+
+- [ ] The drums, the bass, the voice and the rest of a recording, each by itself
+- [ ] Your own music where you keep it, and many more recordings that may be shared
+- [ ] Files in better quality than MP3
+- [ ] The next record in headphones before the room hears it
+- [ ] Recorded instruments in Make, beside the ones the browser makes
+- [ ] How often Klangy hears tempo, key and structure right, counted on open test sets and published
+- [ ] Lessons inside Mix and Make, step by step, on real pieces
+- [ ] What you made as notes and as single parts, for the studio you already have
+- [ ] A real DJ controller that works when it is plugged in
+- [x] Row by row beside 27 others: where Klangy is ahead, level and behind {#row-by-row}
+
 ### A home of its own {#home}
 
 - [x] tlonix.com's music page leads here and brings a listener's playlists along {#from-tlonix}
 - [x] The player, the decks and the studio, in five languages {#player}
+- [x] Russian, Japanese and Chinese: the app, the pages and the white paper {#ru-ja-zh}
 - [x] Playlists by hand, and offers that learn on your device {#playlists}
 - [x] Your own music is kept on your device, listened to there, and offered in the mix {#your-music}
 - [x] Signing in from the player {#account-door}

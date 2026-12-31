@@ -52,7 +52,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
     if (kind === "tune") { const what = (x.instruments || [])[0]; return what && what !== "synthesizer" ? t("{what} over the beat", { what: word(what) }) : t("floats over the beat"); }
     if (kind === "turn") return t("nobody would expect it");
     const both = (x.vibes || []).filter((v) => a?.vibes?.includes(v));
-    return both.length ? t("also {what}", { what: both.map((v) => word(v).toLowerCase()).join(", ") }) : t("a sound close to it");
+    return both.length ? t("also {what}", { what: both.map((v) => word(v).toLowerCase()).join(COMMA) }) : t("a sound close to it");
   }
   const exact = new Map(); // how two pieces were found to fit, by both and by how the first is played
   const keyOf = (i, x) => { const o = i ? 0 : 1, s = B.state(o); return `${beside(i)?.id}/${x.id}/${s.transpose}/${s.rate.toFixed(2)}`; };

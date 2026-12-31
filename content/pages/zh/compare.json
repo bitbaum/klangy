@@ -1,0 +1,794 @@
+{
+  "title": "Klangy 和别家比一比",
+  "description": "把 Klangy 和 27 个用来听音乐、混音、做音乐的程序一行一行摆在一起：哪里领先，哪里持平，哪里落后。内容是 2026 年 12 月 31 日在各家开发方自己的页面上读到的。",
+  "first": "三件事，27 个行家。",
+  "second": "一行一行比。",
+  "lead": [
+    "流媒体服务用来听，DJ 程序用来混，工作室用来做。Klangy 三样都做，而且它既年轻又小。所以这里把它放在每件事上最好的那些旁边，一项一项来。",
+    "2026 年 12 月 31 日的统计：65 行里，Klangy 有 14 行领先，18 行持平，33 行落后或没有。目标是每一行都领先。到了那一步，这个页面会写出来。"
+  ],
+  "actions": [
+    {
+      "label": "打开 Klangy",
+      "href": "/#listen"
+    },
+    {
+      "label": "接下来的计划",
+      "href": "/roadmap"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "index",
+      "heading": "本页内容",
+      "entries": [
+        {
+          "label": "聆听",
+          "meta": "领先 9 · 持平 3 · 落后 8",
+          "anchor": "listen"
+        },
+        {
+          "label": "混音",
+          "meta": "领先 2 · 持平 9 · 落后 9",
+          "anchor": "mix"
+        },
+        {
+          "label": "创作",
+          "meta": "领先 3 · 持平 6 · 落后 16",
+          "anchor": "make"
+        },
+        {
+          "label": "没有一家在做的事，或只有一家在做的事",
+          "anchor": "nobody"
+        },
+        {
+          "label": "Klangy 哪里落后，我们怎么应对",
+          "anchor": "behind"
+        },
+        {
+          "label": "这些是怎么核对的",
+          "anchor": "checked"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "listen",
+      "heading": "聆听",
+      "paragraphs": [
+        "旁边是 Spotify、Apple Music、YouTube Music、SoundCloud、Tidal、Bandcamp 和 Qobuz。",
+        "9 行领先，3 行持平，8 行落后或没有。差距最大的是第一行：世上的音乐它们几乎都有，而 Klangy 有 205 段录音。"
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["项目", "Klangy", "别家最好的", "Klangy 的位置"],
+      "rows": [
+        [
+          "有多少音乐",
+          "205 段录音，十六个半小时：古典和早期音乐、世界音乐、氛围和电子。没有你在电台里听熟的歌。",
+          "SoundCloud 称有超过 3.75 亿首曲目。Spotify、Apple Music 和 Qobuz 各称超过 1 亿首。",
+          "落后"
+        ],
+        [
+          "音质",
+          "MP3 文件，约 80 到 140 kbit/s。",
+          "Tidal 和 Qobuz：无损，最高 24 bit、192 kHz。Apple Music：普通套餐里含无损和 Dolby Atmos。",
+          "落后"
+        ],
+        [
+          "价格",
+          "不要钱。没有广告，也没有付费套餐。",
+          "Spotify 和 YouTube Music 有带广告的免费套餐。付费套餐在美国每月 11.99 到 12.99 美元。",
+          "领先"
+        ],
+        [
+          "不用账号",
+          "所有内容不用账号都能播放。账号只是把你的播放列表带到另一台设备上。",
+          "SoundCloud：公开的曲目在网页上人人都能播放。Bandcamp：一首曲目可以完整播放三次，除非艺人允许更多。",
+          "领先"
+        ],
+        [
+          "怎么选下一首",
+          "靠声音本身：每段录音都测量过，还有一个音乐模型听过它。也靠你听完了什么、中途离开了什么。它不知道别的听众。",
+          "Spotify 列出了它用什么：你听的东西、听法和你相近的人，以及曲目本身是什么样。Qobuz 主要由编辑来选。",
+          "落后"
+        ],
+        [
+          "能不能花钱让自己被播放",
+          "不能。",
+          "Apple Music 称，它不会因为推荐某首歌而要求更低的版税。Spotify 称，商业上的考虑可能起一定作用。",
+          "持平"
+        ],
+        [
+          "它说不说一首曲子为什么在放",
+          "说，用文字，每一首都说。",
+          "Spotify：Prompted Playlists 里每首曲目有一行说明，这是在七个国家面向付费会员、以英语提供的试行功能。另外六家没有找到逐首给出的理由。",
+          "领先"
+        ],
+        [
+          "用一句话生成播放列表",
+          "可以：免费，不用账号，支持八种语言。词表不认识的，由一个模型来读。",
+          "Spotify、Apple Music 和 YouTube Music 都有，都只给付费会员。Apple 的在美国、以英语可用。",
+          "领先"
+        ],
+        [
+          "像 DJ 那样从一首接到下一首",
+          "可以：合拍，落在乐句上，有十一种方式，并且会说用了哪种、为什么。",
+          "Spotify：带现成过渡的 Mix、Automix 和一个会说话的 DJ，面向付费会员。Apple Music：AutoMix。",
+          "持平"
+        ],
+        [
+          "同一时刻一起听",
+          "可以：免费，靠一个链接，不用账号。房间里的每个人都可以暂停、跳过或换一首。",
+          "Spotify Jam：必须由付费会员发起，从别处加入也需要付费套餐。Bandcamp：针对一张专辑的听歌派对，由这张专辑的艺人举办。",
+          "领先"
+        ],
+        [
+          "发给没有账号的人的播放列表",
+          "在浏览器里打开，可以完整播放。",
+          "SoundCloud：公开的播放列表人人都能播放。Bandcamp：每首曲目播放三次。至于 Spotify、Apple Music、YouTube Music 和 Qobuz，我们没有找到它们有哪个页面说明这样的人能听到什么。",
+          "领先"
+        ],
+        [
+          "几个人一起往里加的播放列表",
+          "没有。",
+          "Spotify、Apple Music、YouTube Music 和 Qobuz。",
+          "没有"
+        ],
+        [
+          "没有网络时",
+          "App 能打开，播放列表可以保存在设备上。",
+          "凡是订阅制的服务，都为付费会员把音乐保存在自己的 App 里。Bandcamp 和 Qobuz 出售归你所有的文件。",
+          "持平"
+        ],
+        [
+          "你自己的文件",
+          "它们留在你的设备上。Klangy 就在那里测量它们，并把它们用在 set 和混音里。",
+          "Apple Music 和 YouTube Music 最多为你保管 10 万首歌，你的每台设备上都能用。YouTube Music 这样做不收费。",
+          "落后"
+        ],
+        [
+          "你可以拿这些音乐做什么",
+          "做 Remix、分享、发布你用它做出来的东西。每首曲子都标明许可，多数要求你署上音乐人的名字。",
+          "Bandcamp：文件归你，供个人聆听。SoundCloud：限于上传者选了开放许可的作品。流媒体播放的内容只供聆听。",
+          "领先"
+        ],
+        [
+          "歌词、制作人员信息、曲子是什么样",
+          "没有歌词。每首曲子、每位作曲家和演奏者都有一个页面，上面有调、速度和曲子的结构。",
+          "Apple Music：同步歌词，带翻译，还有完整的制作人员信息。Qobuz：专辑小册子和评论。没有找到哪一家为每首曲子都显示调和速度。",
+          "落后"
+        ],
+        [
+          "音箱、汽车、电视",
+          "浏览器，以及手机的主屏幕。应用商店里没有 App，也不能投送到音箱。",
+          "用 Spotify Connect、Tidal Connect 和 Qobuz Connect 时，音箱自己去取音乐，手机只负责操控。Apple Music 能在 Apple 的手表、电视和音箱上运行。",
+          "落后"
+        ],
+        [
+          "它保留了关于你的什么",
+          "它对你口味的了解留在你的浏览器里。登录以后，它替你保存播放列表。",
+          "Apple Music：一个开关就能让你听的东西不再影响它的推荐。Spotify 会给你一份你的数据副本。",
+          "领先"
+        ],
+        [
+          "给音乐人的钱",
+          "没有。这些录音按其许可可以自由使用，你听的时候没有人拿到钱。",
+          "Bandcamp：一笔销售平均有 82% 归艺人或厂牌。SoundCloud 把每位听众的钱分给这位听众播放过的艺人。",
+          "没有"
+        ],
+        [
+          "入睡",
+          "助眠的 set 按测量到的声音来选，你可以说“20 分钟后停”，你睡着时放过的不算作你的口味。",
+          "Spotify 和 YouTube Music：一个让音乐停下的定时器。",
+          "领先"
+        ]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "它们各自最擅长什么",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "Spotify",
+          "body": "围绕聆听的工具最多：用一句话生成播放列表，每首曲目旁边附有理由；播放列表内的过渡；会说话的 DJ；一起听。还有一个可以自己选歌的免费套餐。"
+        },
+        {
+          "title": "Apple Music",
+          "body": "普通套餐里含无损音质和 Dolby Atmos，歌词带翻译，还能放下你自己的 10 万首歌。"
+        },
+        {
+          "title": "YouTube Music",
+          "body": "唯一一家不收费替你保管 10 万首自己的歌的，还有一个想跳过多少次都行的免费套餐。"
+        },
+        {
+          "title": "SoundCloud",
+          "body": "音乐最多，其中大部分是音乐人自己放上去的。它按听众付费：你的钱归你播放过的人。"
+        },
+        {
+          "title": "Tidal",
+          "body": "一个套餐里含最高 24 bit、192 kHz 的无损音质，另有一个面向 DJ 的套餐。"
+        },
+        {
+          "title": "Bandcamp",
+          "body": "你买下音乐，文件就归你。平均 82% 的钱归艺人或厂牌。"
+        },
+        {
+          "title": "Qobuz",
+          "body": "由编辑挑选，附专辑小册子和评论，还有一家出售最高音质文件的商店。"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "mix",
+      "heading": "混音",
+      "paragraphs": [
+        "旁边是 djay、rekordbox、Serato DJ、Traktor、VirtualDJ、Mixxx、Engine DJ，以及两个在浏览器里运行的：You.DJ 和 Transitions DJ。",
+        "2 行领先，9 行持平，9 行落后或没有。要在俱乐部放一晚上，请选它们当中的一个：任何歌都能放，人声和鼓可以分开，可以在耳机里预听，硬件一插上就能用。"
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["项目", "Klangy", "别家最好的", "Klangy 的位置"],
+      "rows": [
+        [
+          "在哪里运行",
+          "在浏览器里，电脑和手机都行。不用安装任何东西。",
+          "djay：Mac、Windows、iPhone、iPad 和 Android，需要安装。You.DJ 和 Transitions DJ 也在浏览器里运行。需要安装的程序里，只有 Mixxx 能在 Linux 上运行。",
+          "持平"
+        ],
+        [
+          "价格",
+          "不要钱，全部都是。",
+          "Mixxx 完全免费。Serato DJ Lite 免费，VirtualDJ 不接控制器时也免费。djay PRO 每月 6.99 美元。",
+          "持平"
+        ],
+        [
+          "同时放几张唱片",
+          "两张。",
+          "VirtualDJ：最多 99 张。Traktor、rekordbox、Mixxx 和 djay：四张，外加一个采样器。",
+          "落后"
+        ],
+        [
+          "可以拿来混的音乐",
+          "它的 205 段免费录音，和你自己的文件。",
+          "djay、rekordbox 和 Serato：你的文件，以及 Apple Music、Spotify、Tidal、SoundCloud 和 Beatport。",
+          "落后"
+        ],
+        [
+          "把混音录下来",
+          "可以。用它里面的录音混出来的作品可以发布。",
+          "它们都能录你自己的文件。djay、rekordbox 和 Serato 在播放流媒体曲目时不录音。",
+          "持平"
+        ],
+        [
+          "它测量一首曲子的什么",
+          "速度、节拍、调、音量、里面发生了多少事，以及它的结构：前奏、间歇、drop、尾奏。它预期速度是稳定的。",
+          "djay：变化的速度、变化的调、13 种段落、音量。rekordbox：乐句，以及哪里有人在唱。",
+          "落后"
+        ],
+        [
+          "把鼓、贝斯和人声分开",
+          "单独的鼓，或者除了鼓以外的一切。",
+          "Serato：播放时分成四个声部，免费版也可以。VirtualDJ：五个。djay：最多四个，手机上也行。",
+          "落后"
+        ],
+        [
+          "合拍、合调",
+          "两边的节拍合拍，换了速度音高不变；为了让两张唱片的音合得上，一张唱片最多移动一个半音。",
+          "djay：四种保持合拍的方式，还有一个匹配调的按钮。Engine DJ：调性匹配，可严可松。",
+          "持平"
+        ],
+        [
+          "它自己混",
+          "它选下一张唱片、从哪里离开、从哪里进来，并从十一种过渡方式里选一种。可以它来混，可以一起，也可以你来混。",
+          "djay Automix 2.0：按歌曲的段落决定从哪里离开、从哪里进来，并显示为可以拖动的标记。它还能按调和速度给列表排序。",
+          "持平"
+        ],
+        [
+          "它说不说为什么",
+          "说，用文字，边做边说：为什么是这张唱片，为什么在这里，为什么用这种方式。",
+          "没有找到哪一家这样做。djay 显示它选的位置。Mixxx 在手册里解释它的规则。",
+          "领先"
+        ],
+        [
+          "接下来放什么",
+          "一份列表，每张唱片旁边都有理由，比如“音合得上”或“合拍”。它知道的是自己的测量，不知道别的 DJ。",
+          "rekordbox：六种列表。VirtualDJ：其他 DJ 接下来放了什么，来自几十万名 DJ。没有找到哪一家显示理由。",
+          "持平"
+        ],
+        [
+          "用一句话排出一整套 set",
+          "可以：一个地方、一个时长、一种音乐，它就放出来。你也可以说出 DJ 用两只手做的事。",
+          "VirtualDJ 用一份曲目列表来回应打字输入的要求，面向付费会员。",
+          "领先"
+        ],
+        [
+          "效果、循环、可以跳回去的位置",
+          "回声、空间、滤波等等，每种的深浅都由你拖动来定。有循环，也有可以跳回去的位置。没有采样器。",
+          "VirtualDJ：超过 122 种效果。Mixxx：每张唱片 36 个位置，还有 64 个采样器。Serato Pro：超过 50 种效果。",
+          "落后"
+        ],
+        [
+          "DJ 硬件",
+          "任何 MIDI 控制器都行，碰一下就能教会它。还没有人拿真的控制器试过。",
+          "VirtualDJ：超过 300 款控制器插上就能用。Serato：超过 150 款。rekordbox 为俱乐部的播放机准备存储盘。",
+          "落后"
+        ],
+        ["在耳机里预听", "没有。", "所有需要安装的程序都有，要配控制器、声卡或一根分线。", "没有"],
+        [
+          "不用控制器",
+          "就是为此而做的：整张台子都能用键盘、鼠标或手指操作。",
+          "Mixxx 在键盘上让每只手各管一张唱片。VirtualDJ 的免费许可正是为这种用法准备的。",
+          "持平"
+        ],
+        [
+          "第一次用时的帮助",
+          "每一步都在它发生的地方得到解释，还有一个聊天窗口回答某样东西是什么。没有课程。",
+          "djay：一个简化的界面，iPhone 上还有视频教学。VirtualDJ：程序内的视频。没有在任何桌面程序里找到课程。",
+          "持平"
+        ],
+        [
+          "整理你的音乐",
+          "播放列表，可以手动建，也可以用一句话生成；登录后每台设备上都有。",
+          "rekordbox：按规则填充的播放列表、标签，以及最多八台设备上的同一个曲库。Engine DJ 能导入另外四个程序的曲库。",
+          "落后"
+        ],
+        [
+          "视频、灯光、歌词、直播",
+          "都没有。",
+          "VirtualDJ：视频、舞台灯光、卡拉 OK，以及四种直播方式。",
+          "没有"
+        ],
+        [
+          "开发方怎么讲它的运作方式",
+          "一份由十六篇文章组成的白皮书，附有来源、统计数字和尚不清楚的地方。",
+          "Mixxx：整个程序都可以读，手册里写明了它的规则。其余几家没有找到论文，也没有找到测得的准确率。",
+          "持平"
+        ]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "它们各自最擅长什么",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "djay",
+          "body": "它从一首曲子里听出的东西最多，它的自动混音是唯一按歌曲段落来选、并让你看到位置的。在手机上也能把人声和鼓分开。"
+        },
+        {
+          "title": "rekordbox",
+          "body": "通往俱乐部播放机的路，推荐的种类最多，一个曲库最多可用在八台设备上。"
+        },
+        {
+          "title": "Serato DJ",
+          "body": "播放时把一首歌分成四个声部，免费版也可以；还能同时接入五家流媒体服务。"
+        },
+        {
+          "title": "Traktor",
+          "body": "一次付费，没有订阅。四台唱机，每台都可以是一首曲目、曲目的声部、采样或现场输入。"
+        },
+        {
+          "title": "VirtualDJ",
+          "body": "根据其他 DJ 真实放过的东西给出推荐，最多 99 台唱机，有视频、灯光和卡拉 OK，不接控制器时免费。"
+        },
+        {
+          "title": "Mixxx",
+          "body": "完全免费，需要安装的程序里唯一能在 Linux 上运行的，它的手册直白地写明了自动混音不考虑什么。"
+        },
+        {
+          "title": "Engine DJ",
+          "body": "不用电脑就能混流媒体服务里的音乐：它运行在播放机里面。"
+        },
+        {
+          "title": "You.DJ 和 Transitions DJ",
+          "body": "它们不用安装任何东西，在浏览器里就能开始，You.DJ 还自带音乐。"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "make",
+      "heading": "创作",
+      "paragraphs": [
+        "旁边是工作室 Ableton Live、Logic Pro、GarageBand、FL Studio、BandLab、Soundtrap 和 Bitwig Studio，生成器 Suno、Udio 和 Stable Audio，以及把音乐写成代码的 Strudel。",
+        "3 行领先，6 行持平，16 行落后或没有。这是 Klangy 落后最多的地方。工作室给你每一种声音和每一处细节，Suno 会唱歌。Klangy 从另一头开始：先有一首完整的曲子，然后你来改。"
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["项目", "Klangy", "别家最好的", "Klangy 的位置"],
+      "rows": [
+        [
+          "在哪里运行",
+          "在浏览器里，手机上也行。",
+          "BandLab：网页、iPhone 和 Android。Soundtrap、FL Studio Web、Suno、Udio、Stable Audio 和 Strudel 在浏览器里运行。Bitwig 能在 Linux 上运行。",
+          "持平"
+        ],
+        [
+          "价格",
+          "不要钱。",
+          "GarageBand 和 Strudel 完全免费。Suno 每天给 50 个积分，供个人使用。Ableton Live 79 瑞士法郎起，Logic Pro 售价 199.99 美元。",
+          "持平"
+        ],
+        ["不用账号", "可以。", "Strudel，以及 Ableton 的课程“Learning Music”。", "持平"],
+        [
+          "第一分钟",
+          "说一句话，或者按一个圆环，就有一首你能改的曲子放出来。",
+          "Suno 和 Udio：一段描述几秒钟就变成一首歌。Strudel：点一下就有声音。",
+          "持平"
+        ],
+        [
+          "根据描述做出带演唱的歌",
+          "不行。它按规则来写，不会唱歌。",
+          "Suno：最长八分钟，歌词是唱出来的。Udio 也会唱。Stable Audio 做不带演唱的音乐。",
+          "没有"
+        ],
+        [
+          "根据描述做出曲子，而且是你能改的音符",
+          "可以：它做出来的从一开始就是音符，每一个都向你敞开。",
+          "没有找到。Suno 事后把一个声部转成音符。Logic 的演奏者和 FL Studio 的和弦生成器会写音符，但不接受描述。",
+          "领先"
+        ],
+        [
+          "给一段录音做新版本",
+          "用一句话，有 32 种风格：“做成探戈”。可以用它里面的任何录音，也可以用你自己的文件。",
+          "Suno：翻唱版、加长版、Remix，或把几首合成一首，对象是你拥有权利的音乐。Udio：Remix，带一个调节偏离程度的滑块。",
+          "落后"
+        ],
+        [
+          "按某位作曲家的写法",
+          "它展示在 Satie、Bach 或 Chopin 那里哪个和弦接哪个和弦、哪些地方与众不同，并用同样的习惯写新音乐。",
+          "Udio 把你上传的一首歌当作风格。没有找到哪一家展示一种风格是由什么构成的。",
+          "领先"
+        ],
+        [
+          "它说不说自己做了什么",
+          "说，用文字：改了什么。",
+          "没有找到哪一家在进行当中解释一个声部为什么合得上。Ableton 在一门课程里教这个。",
+          "领先"
+        ],
+        [
+          "学音乐",
+          "没有课程。一样东西是什么，在你遇到它的地方解释。",
+          "Ableton“Learning Music”：浏览器里的十章，免费。GarageBand：40 节钢琴和吉他课，会听你的演奏。Strudel：一个每个例子都能播放的工作坊。",
+          "落后"
+        ],
+        [
+          "乐器和声音",
+          "它自己的音色和鼓，由浏览器生成。没有声音库，也没有插件。",
+          "Bitwig Studio：188 种乐器和效果。BandLab：436 种乐器。FL Cloud：超过 200 万个声音。",
+          "落后"
+        ],
+        [
+          "选音上的帮助",
+          "你按下的每个键都在调上。",
+          "Logic：跟着你的和弦走的贝斯、钢琴和合成器演奏者。Ableton：十二个生成器。FL Studio：一个能留住你喜欢的和弦的和弦生成器。",
+          "落后"
+        ],
+        [
+          "鼓",
+          "你按的每个圆环上都落一个鼓点，用键盘也行；还能用一句话给一段录音加上节拍。",
+          "GarageBand：28 位鼓手。Logic：可以由你设定风格和过门的鼓手。",
+          "落后"
+        ],
+        [
+          "录下你自己",
+          "你的声音，或者你弹的东西，作为一个声部。",
+          "Logic：把几次录制拼在一起，并修正节奏和音高。GarageBand：最多 255 条音轨。",
+          "落后"
+        ],
+        [
+          "把鼓、贝斯和人声分开",
+          "只有鼓。",
+          "Suno：最多 12 个声部。Logic：六个声部，还有单个的鼓。FL Studio：四个，每个版本都有。BandLab：四个，不收费。",
+          "落后"
+        ],
+        [
+          "再得到一次同样的结果",
+          "还没有。",
+          "Udio 会记下一个数字，用它能再次得到同样的结果。在 Strudel 里，代码就是曲子。",
+          "没有"
+        ],
+        [
+          "它归谁",
+          "归你。如果它是从一段录音开始的，那段录音的许可会说明怎样署音乐人的名字。",
+          "Stable Audio：归你，可以出售，免费套餐也一样。Suno：付费套餐下归你。Udio：做出来的东西归 Udio，供个人使用，不能下载。",
+          "持平"
+        ],
+        [
+          "它是从什么学来的",
+          "声音不是模型做的：它按规则来写。一位作曲家的习惯，是从列在旁边的那些曲子里数出来的。",
+          "Stable Audio 称，它的模型是从完全获得授权的音乐中学习的。Suno 称，它最新的模型是与 Warner、BMG 和 Believe 一起做的。",
+          "持平"
+        ],
+        ["给机器做的东西打上标记", "还没有。", "Suno 会加一个机器可读的标记。", "没有"],
+        [
+          "时间线，和现场演奏",
+          "一首由圆环组成的曲子。没有并排的音轨，也没有可以触发的片段。",
+          "Ableton Live 和 Bitwig：可以触发的片段和时间线在同一个工程里。Strudel：边播放边修改的代码。",
+          "落后"
+        ],
+        [
+          "混音和母带处理",
+          "几种效果。没有调音台，也没有母带处理。",
+          "Logic：一个做母带处理的助手，还有 Dolby Atmos。BandLab：自动母带处理，其中四种不收费。",
+          "没有"
+        ],
+        [
+          "一起做",
+          "一个链接：谁打开它，都能听到这首曲子，并从那里接着做。不能两个人同时做。",
+          "Soundtrap：几个人在同一个工程里，带视频和聊天。BandLab：一个可以在上面发布的网络。",
+          "落后"
+        ],
+        [
+          "把它带走",
+          "一个 WAV 文件。",
+          "Suno：WAV、MP3、单个声部和音符。工作室能导出任何格式。",
+          "落后"
+        ],
+        [
+          "硬件",
+          "一台 MIDI 键盘。",
+          "Ableton：Push 和 Move，它自己的乐器。Bitwig：给模块合成器用的电压。",
+          "落后"
+        ],
+        ["把音乐写成代码", "还没有。", "Strudel。", "没有"]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "它们各自最擅长什么",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "Ableton Live",
+          "body": "现场演奏用的片段和时间线在同一个工程里，有可以拿在手里的自家乐器，还有一门从零开始、在浏览器里上的免费课程。"
+        },
+        {
+          "title": "Logic Pro",
+          "body": "跟着你的和弦走的贝斯、钢琴、合成器和鼓的演奏者，工作室当中拆分录音最细，内置母带处理。"
+        },
+        {
+          "title": "GarageBand",
+          "body": "完全免费，有会听你演奏的课程和 28 位鼓手。"
+        },
+        {
+          "title": "FL Studio",
+          "body": "一次付费，以后的每个版本都包含在内。每个版本都能拆分录音，还有一个带课程的浏览器版。"
+        },
+        {
+          "title": "BandLab",
+          "body": "工作室、网络和上架流媒体服务的途径合在一起，网页和手机上都能用。"
+        },
+        {
+          "title": "Soundtrap",
+          "body": "几个人同时在一个工程里，带视频和聊天，还有给学校用的材料。"
+        },
+        {
+          "title": "Bitwig Studio",
+          "body": "这里需要安装的工作室当中唯一能在 Linux 上运行的，支持 VST 和 CLAP 插件，里面还有一个模块化的世界。"
+        },
+        {
+          "title": "Suno",
+          "body": "根据描述做出一整首带演唱的歌，最长八分钟，还能把它分成最多十二个声部。"
+        },
+        {
+          "title": "Udio",
+          "body": "唯一会记下一个数字、让同样的结果可以再次得到的生成器。在它里面做的东西不能下载。"
+        },
+        {
+          "title": "Stable Audio",
+          "body": "称它只从获得授权的音乐中学习，免费套餐下也允许你出售自己做的东西，较小的模型可以在你自己的机器上运行。它不会唱歌。"
+        },
+        {
+          "title": "Strudel",
+          "body": "自由开源软件，不用账号，点一下就有声音。把音乐写成代码，边播放边修改。"
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "anchor": "nobody",
+      "heading": "没有一家在做的事，或只有一家在做的事",
+      "blurb": "每一条都对照过在各家页面上读到的内容。“没有一家”指这 27 个里没有一个，以读到的内容为限。如果其中有一家在做，那一条会写出它的名字。",
+      "items": [
+        {
+          "term": "为每一首曲子说明它为什么在放",
+          "detail": "Klangy 在做。Spotify 在一项试行功能里这样做，面向付费会员，以英语提供。"
+        },
+        {
+          "term": "说明它为什么这样混",
+          "detail": "Klangy 在做，用文字，边做边说。没有找到哪个 DJ 程序或流媒体服务这样做。"
+        },
+        {
+          "term": "不花钱就能用一句话生成播放列表",
+          "detail": "Klangy 可以，而且不用账号。"
+        },
+        {
+          "term": "两个人一起听，谁都不用付钱",
+          "detail": "Klangy 可以，靠一个链接。"
+        },
+        {
+          "term": "就在你听音乐的 App 里，亲手混两张唱片",
+          "detail": "Klangy 可以。在别处，混音要在另一个 DJ 程序里进行。"
+        },
+        {
+          "term": "对里面的一切做 Remix 的权利",
+          "detail": "Klangy 给了这个权利，因为它里面的每段录音按其许可都可以自由使用。这也是它的录音这么少的原因。"
+        },
+        {
+          "term": "为每首曲子显示调和速度",
+          "detail": "Klangy 在做。"
+        },
+        {
+          "term": "根据描述做出的音乐，从一开始就是敞开的音符",
+          "detail": "Klangy 是这样。它不会唱歌，听起来也不像在录音棚里做出来的唱片。"
+        },
+        {
+          "term": "程序里有一门一步一步教混音的课程",
+          "detail": "Klangy 也没有。它在每一步发生的地方解释这一步。"
+        },
+        {
+          "term": "在每个文件里，给机器参与做出的东西打上标记",
+          "detail": "Klangy 也还没有。27 个当中只有 Suno 称有。"
+        },
+        {
+          "term": "时间线和现场代码在同一个程序里",
+          "detail": "Klangy 两样都还没有。"
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "behind",
+      "heading": "Klangy 哪里落后，我们怎么应对",
+      "paragraphs": [
+        "聆听：音乐本身。205 段录音非常少。我们只加入可以分享和改编的录音，这很慢，而 Klangy 可以拿这些录音做的一切，原因也在这里。接下来是更好的文件、留在你原来存放之处的你自己的收藏，以及手机 App。",
+        "混音：DJ 需要单独拿出一张唱片的人声和贝斯，需要在全场听到之前先在耳机里听到下一张唱片，还需要一台插上就能用的控制器。这三样 Klangy 都没有。它还得听出哪里有人在唱，并跟上会变化的速度。",
+        "创作：声音、演唱，以及对单个声部的掌控。这里差距最大。我们在别家没有的东西上往前做：一首从第一秒起就能改的曲子，和一个会说出自己做了什么的程序。",
+        "先后顺序在“接下来的计划”页面上，那里也写明已经做好了什么。"
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "checked",
+      "heading": "这些是怎么核对的",
+      "paragraphs": [
+        "2026 年 12 月 31 日，我们逐一读了这 27 个各自开发方的页面：帮助页面、手册、价格页面和更新说明；开发方的页面读不到时，读的是行业媒体。价格以美元计，是美国读者看到的价格，除非某一行写的是瑞士法郎。",
+        "“没有找到”就是字面意思：我们找过，没有找到。这并不证明某样东西不存在。有些页面打不开，其中包括 Serato 的手册，以及 Tidal、SoundCloud 和 Traktor 的价格页面。只凭记忆的事实，我们没有写进来。",
+        "程序每个月都在变。如果这里有哪里写错了或过时了，请告诉我们，我们会改正。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Spotify：套餐，以及推荐是怎么生成的",
+      "href": "https://www.spotify.com/us/safetyandprivacy/understanding-recommendations"
+    },
+    {
+      "label": "Spotify：Prompted Playlists",
+      "href": "https://newsroom.spotify.com/2026-01-22/prompted-playlists-expansion/"
+    },
+    {
+      "label": "Apple Music",
+      "href": "https://www.apple.com/apple-music/"
+    },
+    {
+      "label": "Apple Music for Artists：版税费率",
+      "href": "https://artists.apple.com/support/1124-apple-music-insights-royalty-rate"
+    },
+    {
+      "label": "YouTube Music 帮助",
+      "href": "https://support.google.com/youtubemusic/answer/6313529?hl=en"
+    },
+    {
+      "label": "SoundCloud：推荐是怎么生成的（报告，2024 年 6 月）",
+      "href": "https://pages.soundcloud.com/en/transparency-reports/resources/Recommendations_on_SoundCloud_Report_2024.06.25_English.pdf"
+    },
+    {
+      "label": "Tidal 帮助",
+      "href": "https://support.tidal.com/hc/en-us"
+    },
+    {
+      "label": "Bandcamp：简介",
+      "href": "https://bandcamp.com/about"
+    },
+    {
+      "label": "Qobuz：流媒体套餐",
+      "href": "https://help.qobuz.com/en/articles/10135-the-streaming-subscription-offers"
+    },
+    {
+      "label": "djay：djay Pro 6 的新功能",
+      "href": "https://help.algoriddim.com/topic/using-djay/whats-new-djay-pro-6"
+    },
+    {
+      "label": "rekordbox 7.3.0：手册",
+      "href": "https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf"
+    },
+    {
+      "label": "Serato DJ Pro",
+      "href": "https://serato.com/dj/pro"
+    },
+    {
+      "label": "Traktor Pro：手册",
+      "href": "https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview"
+    },
+    {
+      "label": "VirtualDJ：功能",
+      "href": "https://www.virtualdj.com/products/virtualdj/features.html"
+    },
+    {
+      "label": "Mixxx 2.6：手册",
+      "href": "https://manual.mixxx.org/2.6/en/chapters/djing_with_mixxx.html"
+    },
+    {
+      "label": "Engine DJ",
+      "href": "https://enginedj.com/software/enginedj-os"
+    },
+    {
+      "label": "You.DJ",
+      "href": "https://you.dj/en/free-dj-software"
+    },
+    {
+      "label": "Transitions DJ",
+      "href": "https://dj.app/"
+    },
+    {
+      "label": "Ableton Live：各版本",
+      "href": "https://www.ableton.com/en/live/compare-editions/"
+    },
+    {
+      "label": "Ableton：Learning Music",
+      "href": "https://learningmusic.ableton.com/"
+    },
+    {
+      "label": "Logic Pro",
+      "href": "https://www.apple.com/logic-pro/"
+    },
+    {
+      "label": "GarageBand",
+      "href": "https://www.apple.com/mac/garageband/"
+    },
+    {
+      "label": "FL Studio：各版本",
+      "href": "https://www.image-line.com/fl-studio/compare-editions/"
+    },
+    {
+      "label": "BandLab：会员",
+      "href": "https://www.bandlab.com/membership"
+    },
+    {
+      "label": "Soundtrap",
+      "href": "https://www.soundtrap.com/musicmakers"
+    },
+    {
+      "label": "Bitwig Studio",
+      "href": "https://www.bitwig.com/overview/"
+    },
+    {
+      "label": "Suno：价格",
+      "href": "https://suno.com/pricing"
+    },
+    {
+      "label": "Suno：Studio 2.0",
+      "href": "https://suno.com/blog/studio-2"
+    },
+    {
+      "label": "Udio 帮助",
+      "href": "https://help.udio.com/en/"
+    },
+    {
+      "label": "Stable Audio",
+      "href": "https://stability.ai/stable-audio"
+    },
+    {
+      "label": "Strudel：问与答",
+      "href": "https://strudel.cc/learn/faq/"
+    }
+  ]
+}

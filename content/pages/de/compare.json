@@ -1,168 +1,804 @@
 {
   "title": "Klangy neben den anderen",
-  "first": "Was die anderen besser können.",
-  "second": "Und wofür Klangy da ist.",
+  "description": "Klangy Zeile für Zeile neben 27 Programmen zum Hören, Mixen und Machen von Musik: wo es vorn liegt, wo gleichauf und wo hinten. Gelesen auf den eigenen Seiten ihrer Hersteller am 31. Dezember 2026.",
+  "first": "Drei Aufgaben, 27 Spezialisten.",
+  "second": "Zeile für Zeile.",
   "lead": [
-    "Klangy ist jung und klein. Für vieles ist ein anderes Programm das richtige, und diese Seite sagt, welches. Geprüft am 28. Dezember 2026."
+    "Ein Streamingdienst ist zum Hören da, ein DJ-Programm zum Mixen, ein Studio zum Machen. Klangy tut alle drei Dinge, und es ist jung und klein. Darum steht es hier neben den Besten jeder Aufgabe, eine Sache nach der anderen.",
+    "Gezählt am 31. Dezember 2026: Von 65 Zeilen liegt Klangy in 14 vorn, in 18 gleichauf und in 33 hinten oder ist nicht da. Das Ziel ist, in jeder vorn zu liegen. Diese Seite wird es sagen, wenn es so weit ist."
   ],
-  "actions": [],
-  "sections": [
+  "actions": [
     {
-      "kind": "table",
-      "anchor": "table",
-      "heading": "Auf einen Blick",
-      "columns": [
-        "Was",
-        "Klangy",
-        "Spotify, Apple Music, SoundCloud",
-        "djay, rekordbox, Serato",
-        "Ableton Live, Logic Pro",
-        "Suno"
-      ],
-      "rows": [
-        [
-          "Musik darin",
-          "205 Aufnahmen, alle frei zum Remixen, und deine Dateien",
-          "über 100 Millionen Lieder",
-          "deine Dateien und Streamingdienste",
-          "eigene Aufnahmen, viele Klänge",
-          "damit gemachte Lieder"
-        ],
-        [
-          "Eine Liste aus einem Satz",
-          "ja, in fünf Sprachen",
-          "Spotify: ja, mit Premium in einigen Ländern",
-          "–",
-          "–",
-          "–"
-        ],
-        [
-          "Geht von selbst von Lied zu Lied",
-          "ja, und sagt, warum",
-          "Spotify und Apple Music: ja",
-          "djay: ja",
-          "–",
-          "–"
-        ],
-        [
-          "Von Hand mischen",
-          "zwei Platten",
-          "Spotify: Übergänge in einer Playlist",
-          "was Clubs benutzen",
-          "Live: auf der Bühne",
-          "nein"
-        ],
-        [
-          "Schlagzeug, Bass und Stimme getrennt",
-          "nur das Schlagzeug",
-          "nein",
-          "ja",
-          "ja; bei Live nur in Suite",
-          "bei eigenen Liedern"
-        ],
-        [
-          "Eine neue Version eines Stücks",
-          "aus einem Satz, in 32 Stilen",
-          "nein",
-          "live, von Hand",
-          "von Hand, genau wie du willst",
-          "aus einem Satz, mit einem Modell"
-        ],
-        ["Gesang", "nur in Aufnahmen", "ja", "ja", "du nimmst ihn auf", "ja, es singt"],
-        [
-          "DJ-Controller",
-          "ja, aber noch mit keinem echten erprobt",
-          "nein",
-          "sehr viele",
-          "ja",
-          "nein"
-        ],
-        [
-          "Preis",
-          "nichts",
-          "gratis mit Grenzen, oder Abo",
-          "gratis zum Anfangen, dann bezahlt",
-          "bezahlt",
-          "gratis zum Anfangen, dann Abo"
-        ]
-      ],
-      "note": "Preise und Funktionen ändern sich. Den neuesten Stand findest du über die Links am Ende dieser Seite."
+      "label": "Klangy öffnen",
+      "href": "/#listen"
     },
     {
-      "kind": "cards",
-      "columns": 2,
-      "anchor": "which",
-      "heading": "Welches ist das Richtige für dich?",
-      "cards": [
+      "label": "Was als Nächstes kommt",
+      "href": "/roadmap"
+    }
+  ],
+  "sections": [
+    {
+      "kind": "index",
+      "heading": "Auf dieser Seite",
+      "entries": [
         {
-          "title": "Spotify, Apple Music, SoundCloud",
-          "body": "Nimm sie für die Musik, die du kennst. Sie haben fast alles, und sie kennen Millionen von Hörenden. Spotify baut aus einem Satz eine Playlist, Apple Music blendet ein Lied ins nächste. Ihre Lieder sind nur zum Hören da: Remixen und teilen darfst du sie nicht. Hier darfst du es, mit jedem Stück."
+          "label": "Hören",
+          "meta": "9 vorn · 3 gleichauf · 8 hinten",
+          "anchor": "listen"
         },
         {
-          "title": "djay, rekordbox, Serato",
-          "body": "Nimm sie für eine Nacht im Club. Jedes Lied, Stimme und Schlagzeug getrennt, Vorhören im Kopfhörer, und Geräte, die beim Einstecken funktionieren. Bei Klangy findest du heraus, was Mischen ist: im Browser, in der ersten Minute, mit einer Erklärung zu jedem Schritt."
+          "label": "Mixen",
+          "meta": "2 vorn · 9 gleichauf · 9 hinten",
+          "anchor": "mix"
         },
         {
-          "title": "Ableton Live, Logic Pro",
-          "body": "Nimm sie, wenn ein Stück genau so werden soll, wie du es im Kopf hörst. So viele Spuren, wie du willst, echte Instrumente, jede Einzelheit in deiner Hand. Sie zu lernen, dauert Wochen. Klangy fängt am anderen Ende an: Zuerst ist ein ganzes Stück da, und dann änderst du es."
+          "label": "Machen",
+          "meta": "3 vorn · 6 gleichauf · 16 hinten",
+          "anchor": "make"
         },
         {
-          "title": "Suno",
-          "body": "Nimm es für ein fertiges Lied mit Text und Gesang. Seine neusten Modelle haben von Liedern gelernt, die Plattenfirmen lizenziert haben. Klangy hat kein solches Modell. Es schreibt nach Regeln, in die du hineinschauen kannst, geht von einer echten Aufnahme aus, die du noch erkennst, und lässt dir jeden Ton offen."
+          "label": "Was keines von ihnen tut, oder nur eines",
+          "anchor": "nobody"
+        },
+        {
+          "label": "Wo Klangy hinten liegt, und was wir dagegen tun",
+          "anchor": "behind"
+        },
+        {
+          "label": "Wie das geprüft wurde",
+          "anchor": "checked"
         }
       ]
     },
     {
       "kind": "prose",
-      "anchor": "missing",
-      "heading": "Was Klangy noch nicht kann",
+      "anchor": "listen",
+      "heading": "Hören",
       "paragraphs": [
-        "Es hat keine Lieder, die du aus dem Radio kennst. Es kann die Stimme einer Aufnahme nicht allein spielen. Du kannst nicht im Kopfhörer vorhören. Es kann nicht singen. Es ist nicht in den App-Stores. Und mit einem DJ-Controller hat es noch niemand erprobt.",
-        "Manches davon kommt als Nächstes, manches ist schwer. Was was ist, steht unter «Was als Nächstes kommt»."
+        "Neben Spotify, Apple Music, YouTube Music, SoundCloud, Tidal, Bandcamp und Qobuz.",
+        "Vorn in 9 Zeilen, gleichauf in 3, hinten oder nicht da in 8. Der grösste Abstand ist die erste Zeile: Sie haben fast alle Musik, die es gibt, und Klangy hat 205 Aufnahmen."
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "rows": [
+        [
+          "Wie viel Musik",
+          "205 Aufnahmen, sechzehneinhalb Stunden: Klassik und Alte Musik, Musik der Welt, Ambient und Elektronisches. Kein Lied, das du aus dem Radio kennst.",
+          "SoundCloud gibt über 375 Millionen Tracks an. Spotify, Apple Music und Qobuz geben je über 100 Millionen an.",
+          "Hinten"
+        ],
+        [
+          "Klangqualität",
+          "MP3-Dateien mit etwa 80 bis 140 kbit/s.",
+          "Tidal und Qobuz: verlustfrei bis 24 bit und 192 kHz. Apple Music: verlustfrei und Dolby Atmos im gewöhnlichen Abo.",
+          "Hinten"
+        ],
+        [
+          "Preis",
+          "Nichts. Keine Werbung und kein bezahltes Abo.",
+          "Spotify und YouTube Music haben ein kostenloses Abo mit Werbung. Ein bezahltes Abo kostet in den USA 11.99 bis 12.99 Dollar im Monat.",
+          "Vorn"
+        ],
+        [
+          "Ohne Konto",
+          "Alles spielt ohne Konto. Ein Konto bringt nur deine Playlists auf ein anderes Gerät.",
+          "SoundCloud: Öffentliche Tracks spielen im Web für alle. Bandcamp: drei volle Wiedergaben eines Tracks, ausser der Künstler erlaubt mehr.",
+          "Vorn"
+        ],
+        [
+          "Wie es wählt, was als Nächstes kommt",
+          "Nach dem Klang: Jede Aufnahme wurde gemessen, und ein Musikmodell hat sie angehört. Und nach dem, was du zu Ende hörst und was du verlässt. Andere Hörer kennt es nicht.",
+          "Spotify nennt, was es verwendet: dein Hören, Menschen, die hören wie du, und wie der Track ist. Bei Qobuz wählt vor allem die Redaktion.",
+          "Hinten"
+        ],
+        [
+          "Kann jemand dafür zahlen, gespielt zu werden",
+          "Nein.",
+          "Apple Music gibt an, dass es für das Hervorheben eines Songs keine tiefere Vergütung verlangt. Spotify gibt an, dass kommerzielle Überlegungen eine Rolle spielen können.",
+          "Gleichauf"
+        ],
+        [
+          "Sagt es, warum ein Stück spielt",
+          "Ja, in Worten, bei jedem Stück.",
+          "Spotify: eine Zeile pro Track in Prompted Playlists, einem Test für zahlende Mitglieder auf Englisch in sieben Ländern. Bei den anderen sechs wurde kein Grund pro Stück gefunden.",
+          "Vorn"
+        ],
+        [
+          "Eine Playlist aus einem Satz",
+          "Ja: kostenlos, ohne Konto, in acht Sprachen. Ein Modell liest, was die Wortlisten nicht kennen.",
+          "Spotify, Apple Music und YouTube Music haben es, jedes nur für zahlende Mitglieder. Bei Apple geht es in den USA und auf Englisch.",
+          "Vorn"
+        ],
+        [
+          "Von Song zu Song wie ein DJ",
+          "Ja: im Takt, auf einer Phrase, auf elf Arten, und es sagt, auf welche Art und warum.",
+          "Spotify: Mix mit fertigen Übergängen, Automix und ein sprechender DJ, für zahlende Mitglieder. Apple Music: AutoMix.",
+          "Gleichauf"
+        ],
+        [
+          "Zusammen hören, im selben Moment",
+          "Ja: kostenlos, über einen Link, ohne Konto. Jeder im Raum kann anhalten, weiterspringen oder etwas anderes auflegen.",
+          "Spotify Jam: Ein zahlendes Mitglied muss Gastgeber sein, und wer von woanders dazukommt, braucht ebenfalls ein bezahltes Abo. Bandcamp: eine Listening-Party für ein Album, veranstaltet von dessen Künstler.",
+          "Vorn"
+        ],
+        [
+          "Eine Playlist für jemanden ohne Konto",
+          "Öffnet sich im Browser und spielt ganz.",
+          "SoundCloud: Öffentliche Playlists spielen für alle. Bandcamp: drei Wiedergaben pro Track. Bei Spotify, Apple Music, YouTube Music und Qobuz haben wir keine Seite von ihnen gefunden, die sagt, was so jemand hört.",
+          "Vorn"
+        ],
+        [
+          "Eine Playlist, die mehrere Menschen füllen",
+          "Nein.",
+          "Spotify, Apple Music, YouTube Music und Qobuz.",
+          "Nicht da"
+        ],
+        [
+          "Ohne Netz",
+          "Die App öffnet sich, und eine Playlist lässt sich auf dem Gerät behalten.",
+          "Jeder Dienst mit Abo bewahrt für zahlende Mitglieder Musik in seiner App auf. Bandcamp und Qobuz verkaufen Dateien, die dir gehören.",
+          "Gleichauf"
+        ],
+        [
+          "Deine eigenen Dateien",
+          "Sie bleiben auf deinem Gerät. Klangy misst sie dort und verwendet sie in Sets und im Mix.",
+          "Apple Music und YouTube Music bewahren bis zu 100 000 deiner Songs für jedes deiner Geräte auf. YouTube Music tut es ohne Bezahlung.",
+          "Hinten"
+        ],
+        [
+          "Was du mit der Musik tun darfst",
+          "Sie remixen, sie teilen, veröffentlichen, was du daraus gemacht hast. Bei jedem Stück steht seine Lizenz, und die meisten verlangen, dass du den Musiker nennst.",
+          "Bandcamp: Die Dateien gehören dir, zum privaten Hören. SoundCloud: wo der Hochladende eine offene Lizenz gewählt hat. Was gestreamt wird, ist nur zum Hören.",
+          "Vorn"
+        ],
+        [
+          "Liedtexte, Credits, was ein Stück ist",
+          "Keine Liedtexte. Jedes Stück, jeder Komponist und jeder Interpret hat eine Seite, mit der Tonart, dem Tempo und dem Aufbau des Stücks.",
+          "Apple Music: Liedtexte, die mit der Musik mitlaufen, mit Übersetzung, und vollständige Credits. Qobuz: Booklets und Rezensionen. Es wurde keines gefunden, das Tonart und Tempo für jedes Stück zeigt.",
+          "Hinten"
+        ],
+        [
+          "Lautsprecher, Autos, Fernseher",
+          "Ein Browser und der Startbildschirm eines Handys. Keine App in den Stores und kein Senden an einen Lautsprecher.",
+          "Bei Spotify Connect, Tidal Connect und Qobuz Connect holt der Lautsprecher die Musik selbst, und das Handy steuert nur. Apple Music läuft auf Apples Uhr, Fernseher und Lautsprechern.",
+          "Hinten"
+        ],
+        [
+          "Was es über dich behält",
+          "Was es über deinen Geschmack lernt, bleibt in deinem Browser. Wenn du dich anmeldest, werden deine Playlists für dich aufbewahrt.",
+          "Apple Music: Ein Schalter verhindert, dass dein Hören prägt, was es dir anbietet. Spotify gibt dir eine Kopie deiner Daten.",
+          "Vorn"
+        ],
+        [
+          "Geld für Musiker",
+          "Keines. Die Aufnahmen sind durch ihre Lizenz frei, und niemand wird bezahlt, wenn du hörst.",
+          "Bandcamp: Im Durchschnitt gehen 82 Prozent eines Verkaufs an den Künstler oder das Label. SoundCloud verteilt das Geld jedes Hörers unter den Künstlern, die dieser Hörer gespielt hat.",
+          "Nicht da"
+        ],
+        [
+          "Einschlafen",
+          "Ein Set zum Schlafen wird nach gemessenem Klang gewählt, du kannst «hör in 20 Minuten auf» sagen, und was spielte, während du schliefst, zählt nicht als dein Geschmack.",
+          "Spotify und YouTube Music: ein Timer, der die Musik anhält.",
+          "Vorn"
+        ]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "Worin jedes von ihnen am besten ist",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "Spotify",
+          "body": "Die meisten Werkzeuge rund ums Hören: eine Playlist aus einem Satz mit einem Grund neben jedem Track, Übergänge innerhalb einer Playlist, ein sprechender DJ, gemeinsames Hören. Ein kostenloses Abo, in dem du den Song wählst."
+        },
+        {
+          "title": "Apple Music",
+          "body": "Verlustfreier Klang und Dolby Atmos im gewöhnlichen Abo, Liedtexte mit Übersetzung, und Platz für 100 000 eigene Songs."
+        },
+        {
+          "title": "YouTube Music",
+          "body": "Das einzige, das 100 000 deiner eigenen Songs ohne Bezahlung aufbewahrt, und ein kostenloses Abo, in dem du so oft weiterspringen darfst, wie du willst."
+        },
+        {
+          "title": "SoundCloud",
+          "body": "Die meiste Musik, das meiste davon von den Musikern selbst dorthin gestellt. Es zahlt nach Hörer: Dein Geld geht an die, die du gespielt hast."
+        },
+        {
+          "title": "Tidal",
+          "body": "Verlustfreier Klang bis 24 bit und 192 kHz in einem einzigen Abo, und ein Abo für DJs."
+        },
+        {
+          "title": "Bandcamp",
+          "body": "Du kaufst die Musik, und die Dateien gehören dir. Im Durchschnitt gehen 82 Prozent des Geldes an den Künstler oder das Label."
+        },
+        {
+          "title": "Qobuz",
+          "body": "Von einer Redaktion ausgewählt, mit Booklets und Rezensionen, und ein Laden für Dateien in der höchsten Qualität."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "mix",
+      "heading": "Mixen",
+      "paragraphs": [
+        "Neben djay, rekordbox, Serato DJ, Traktor, VirtualDJ, Mixxx, Engine DJ und den beiden, die im Browser laufen, You.DJ und Transitions DJ.",
+        "Vorn in 2 Zeilen, gleichauf in 9, hinten oder nicht da in 9. Für eine Nacht im Club nimm eines von ihnen: jeder beliebige Song, Stimme und Schlagzeug getrennt, Vorhören im Kopfhörer, und Hardware, die läuft, sobald du sie einsteckst."
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "rows": [
+        [
+          "Wo es läuft",
+          "Im Browser, auf dem Computer und auf dem Handy. Nichts zu installieren.",
+          "djay: Mac, Windows, iPhone, iPad und Android, installiert. You.DJ und Transitions DJ laufen auch im Browser. Von den installierten läuft nur Mixxx unter Linux.",
+          "Gleichauf"
+        ],
+        [
+          "Preis",
+          "Nichts, für alles.",
+          "Mixxx ist ganz kostenlos. Serato DJ Lite ist kostenlos, und VirtualDJ ohne Controller auch. djay PRO kostet 6.99 Dollar im Monat.",
+          "Gleichauf"
+        ],
+        [
+          "Platten gleichzeitig",
+          "Zwei.",
+          "VirtualDJ: bis zu 99. Traktor, rekordbox, Mixxx und djay: vier, und ein Sampler.",
+          "Hinten"
+        ],
+        [
+          "Musik, die du mixen kannst",
+          "Seine 205 freien Aufnahmen und deine eigenen Dateien.",
+          "djay, rekordbox und Serato: deine Dateien, und Apple Music, Spotify, Tidal, SoundCloud und Beatport.",
+          "Hinten"
+        ],
+        [
+          "Einen Mix aufnehmen",
+          "Ja. Ein Mix aus den Aufnahmen, die darin sind, darf veröffentlicht werden.",
+          "Alle nehmen deine eigenen Dateien auf. djay, rekordbox und Serato nehmen nicht auf, solange ein gestreamter Track spielt.",
+          "Gleichauf"
+        ],
+        [
+          "Was es in einem Track misst",
+          "Tempo, Beat, Tonart, Lautstärke, wie viel passiert, und wie er gebaut ist: Intro, Break, Drop, Outro. Es erwartet ein gleichmässiges Tempo.",
+          "djay: ein Tempo, das sich ändert, eine Tonart, die sich ändert, 13 Arten von Abschnitten, Lautstärke. rekordbox: Phrasen, und wo jemand singt.",
+          "Hinten"
+        ],
+        [
+          "Schlagzeug, Bass und Stimme getrennt",
+          "Das Schlagzeug allein, oder alles ausser dem Schlagzeug.",
+          "Serato: vier Teile, während es spielt, auch in der kostenlosen Version. VirtualDJ: fünf. djay: bis zu vier, auch auf dem Handy.",
+          "Hinten"
+        ],
+        [
+          "Im Takt und in der Tonart",
+          "Beats im Gleichschritt, dieselbe Tonhöhe bei anderer Geschwindigkeit, und eine Platte, um höchstens einen Halbton verschoben, damit die Töne zweier Platten zusammenpassen.",
+          "djay: vier Arten, im Takt zu bleiben, und ein Knopf, der die Tonart angleicht. Engine DJ: Tonarten angleichen, streng oder locker.",
+          "Gleichauf"
+        ],
+        [
+          "Von selbst mixen",
+          "Es wählt die nächste Platte, wo es aussteigt, wo es einsteigt, und einen von elf Übergängen. Es mischt, oder ihr mischt zusammen, oder du mischst.",
+          "djay Automix 2.0: wo es aussteigt und wo es einsteigt, nach den Teilen eines Songs, gezeigt als Marken, die du ziehen kannst. Es ordnet auch eine Liste nach Tonart und Tempo.",
+          "Gleichauf"
+        ],
+        [
+          "Sagt es, warum",
+          "Ja, in Worten, während es geschieht: warum diese Platte, warum hier, warum so.",
+          "Es wurde keines gefunden, das es tut. djay zeigt die Stellen, die es gewählt hat. Mixxx erklärt seine Regeln im Handbuch.",
+          "Vorn"
+        ],
+        [
+          "Was als Nächstes spielen",
+          "Eine Liste mit dem Grund neben jeder Platte, etwa «die Töne passen zusammen» oder «im Takt». Es kennt seine eigenen Messungen und keine anderen DJs.",
+          "rekordbox: sechs Arten von Listen. VirtualDJ: was andere DJs als Nächstes gespielt haben, von Hunderttausenden von ihnen. Es wurde keines gefunden, das einen Grund zeigt.",
+          "Gleichauf"
+        ],
+        [
+          "Ein ganzes Set aus einem Satz",
+          "Ja: ein Ort, eine Dauer, eine Art Musik, und es spielt das Set. Du kannst auch sagen, was ein DJ mit zwei Händen tut.",
+          "VirtualDJ beantwortet einen getippten Wunsch mit einer Liste von Tracks, für zahlende Mitglieder.",
+          "Vorn"
+        ],
+        [
+          "Effekte, Loops, Stellen zum Zurückkehren",
+          "Echo, Raum, ein Filter und mehr, jeder mit einer Tiefe, die du ziehst. Loops und Stellen zum Zurückkehren. Kein Sampler.",
+          "VirtualDJ: mehr als 122 Effekte. Mixxx: 36 Stellen pro Platte und 64 Sampler. Serato Pro: mehr als 50 Effekte.",
+          "Hinten"
+        ],
+        [
+          "DJ-Hardware",
+          "Jeder MIDI-Controller, eingelernt, indem du ihn berührst. Noch hat es niemand mit einem echten ausprobiert.",
+          "VirtualDJ: Mehr als 300 Controller laufen, sobald sie eingesteckt sind. Serato: mehr als 150. rekordbox bereitet die Datenträger für Club-Player vor.",
+          "Hinten"
+        ],
+        [
+          "Vorhören im Kopfhörer",
+          "Nein.",
+          "Jedes installierte Programm, mit einem Controller, einer Soundkarte oder einem Splitterkabel.",
+          "Nicht da"
+        ],
+        [
+          "Ohne Controller",
+          "Dafür gemacht: das ganze Pult auf der Tastatur, mit der Maus oder mit einem Finger.",
+          "Mixxx legt auf der Tastatur eine Platte unter jede Hand. Die kostenlose Lizenz von VirtualDJ ist genau dafür da.",
+          "Gleichauf"
+        ],
+        [
+          "Hilfe beim ersten Mal",
+          "Jeder Schritt wird dort erklärt, wo er geschieht, und ein Chat beantwortet, was etwas ist. Kein Kurs.",
+          "djay: eine einfache Ansicht und eine Videoschule auf dem iPhone. VirtualDJ: Videos im Programm. In keinem Desktop-Programm wurden Lektionen gefunden.",
+          "Gleichauf"
+        ],
+        [
+          "Deine Musik in Ordnung halten",
+          "Playlists, von Hand oder aus einem Satz, auf jedem Gerät, wenn du dich anmeldest.",
+          "rekordbox: Playlists, die nach Regeln gefüllt werden, Tags, und dieselbe Bibliothek auf bis zu acht Geräten. Engine DJ übernimmt die Bibliotheken von vier anderen Programmen.",
+          "Hinten"
+        ],
+        [
+          "Video, Licht, Liedtexte, Senden",
+          "Nichts davon.",
+          "VirtualDJ: Video, Bühnenlicht, Karaoke und vier Arten zu senden.",
+          "Nicht da"
+        ],
+        [
+          "Was der Hersteller darüber sagt, wie es funktioniert",
+          "Ein Whitepaper in sechzehn Artikeln, mit seinen Quellen, seinen Zählungen und dem, was man nicht weiss.",
+          "Mixxx: Das ganze Programm kann gelesen werden, und sein Handbuch gibt seine Regeln an. Für die anderen wurden kein Paper und keine gemessene Genauigkeit gefunden.",
+          "Gleichauf"
+        ]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "Worin jedes von ihnen am besten ist",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "djay",
+          "body": "Es hört am meisten in einem Track, und sein automatischer Mix ist der einzige, der nach den Teilen eines Songs wählt und dir zeigt, wo. Stimme und Schlagzeug getrennt auf dem Handy."
+        },
+        {
+          "title": "rekordbox",
+          "body": "Der Weg in die Club-Player, die meisten Arten von Vorschlägen, und eine einzige Bibliothek auf bis zu acht Geräten."
+        },
+        {
+          "title": "Serato DJ",
+          "body": "Vier Teile eines Songs getrennt, während er spielt, auch in der kostenlosen Version, und fünf Streamingdienste auf einmal."
+        },
+        {
+          "title": "Traktor",
+          "body": "Einmal bezahlt, kein Abo. Vier Decks, von denen jedes ein Track, Teile eines Tracks, Samples oder ein Live-Eingang sein kann."
+        },
+        {
+          "title": "VirtualDJ",
+          "body": "Vorschläge aus dem, was andere DJs wirklich gespielt haben, bis zu 99 Decks, Video, Licht und Karaoke, und kostenlos ohne Controller."
+        },
+        {
+          "title": "Mixxx",
+          "body": "Ganz kostenlos, das einzige installierte unter Linux, und sein Handbuch sagt klar, was sein automatischer Mix nicht berücksichtigt."
+        },
+        {
+          "title": "Engine DJ",
+          "body": "Mixen aus Streamingdiensten ohne Computer: Es läuft in den Playern."
+        },
+        {
+          "title": "You.DJ und Transitions DJ",
+          "body": "Sie starten im Browser, ohne dass etwas installiert wird, und You.DJ bringt Musik mit."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "make",
+      "heading": "Machen",
+      "paragraphs": [
+        "Neben den Studios Ableton Live, Logic Pro, GarageBand, FL Studio, BandLab, Soundtrap und Bitwig Studio, den Generatoren Suno, Udio und Stable Audio, und Strudel, wo Musik als Code geschrieben wird.",
+        "Vorn in 3 Zeilen, gleichauf in 6, hinten oder nicht da in 16. Hier liegt Klangy am weitesten hinten. Ein Studio gibt dir jeden Klang und jedes Detail, und Suno singt. Klangy beginnt am anderen Ende: Zuerst ist ein ganzes Stück da, und dann änderst du es."
+      ]
+    },
+    {
+      "kind": "table",
+      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "rows": [
+        [
+          "Wo es läuft",
+          "Im Browser, auch auf dem Handy.",
+          "BandLab: Web, iPhone und Android. Soundtrap, FL Studio Web, Suno, Udio, Stable Audio und Strudel laufen im Browser. Bitwig läuft unter Linux.",
+          "Gleichauf"
+        ],
+        [
+          "Preis",
+          "Nichts.",
+          "GarageBand und Strudel sind ganz kostenlos. Suno gibt 50 Credits am Tag, für private Nutzung. Ableton Live beginnt bei 79 Franken, Logic Pro kostet 199.99 Dollar.",
+          "Gleichauf"
+        ],
+        ["Ohne Konto", "Ja.", "Strudel, und Abletons Lektionen «Learning Music».", "Gleichauf"],
+        [
+          "Die erste Minute",
+          "Sag einen Satz oder drück auf einen Ring, und es spielt ein Stück, das du ändern kannst.",
+          "Suno und Udio: Aus einer Beschreibung wird in Sekunden ein Song. Strudel: ein Klang nach einem Klick.",
+          "Gleichauf"
+        ],
+        [
+          "Ein Song aus einer Beschreibung, mit Gesang",
+          "Nein. Es schreibt nach Regeln, und es kann nicht singen.",
+          "Suno: bis zu acht Minuten, mit gesungenen Worten. Udio singt auch. Stable Audio macht Musik ohne Gesang.",
+          "Nicht da"
+        ],
+        [
+          "Ein Stück aus einer Beschreibung, als Noten, die du ändern kannst",
+          "Ja: Was es macht, sind von Anfang an Noten, und jede steht dir offen.",
+          "Es wurde keines gefunden. Suno macht aus einem Teil nachträglich Noten. Die Spieler von Logic und der Akkordgenerator von FL Studio schreiben Noten und nehmen keine Beschreibung an.",
+          "Vorn"
+        ],
+        [
+          "Eine neue Fassung einer Aufnahme",
+          "Aus einem Satz, in 32 Stilen: «als Tango». Von jeder Aufnahme, die darin ist, oder von deiner eigenen Datei.",
+          "Suno: ein Cover, eine längere Fassung, ein Remix oder ein Stück aus mehreren, von Musik, an der du die Rechte hast. Udio: ein Remix, mit einem Regler dafür, wie weit er sich entfernt.",
+          "Hinten"
+        ],
+        [
+          "In der Art eines Komponisten",
+          "Es zeigt, welcher Akkord bei Satie, Bach oder Chopin auf welchen folgt und was anders ist als bei allen anderen, und schreibt neue Musik mit denselben Gewohnheiten.",
+          "Udio nimmt einen Song, den du hochlädst, als Stil. Es wurde keines gefunden, das zeigt, woraus ein Stil besteht.",
+          "Vorn"
+        ],
+        [
+          "Sagt es, was es getan hat",
+          "Ja, in Worten: was sich geändert hat.",
+          "Es wurde keines gefunden, das erklärt, während es geschieht, warum ein Teil passt. Ableton lehrt es in einem Kurs.",
+          "Vorn"
+        ],
+        [
+          "Musik lernen",
+          "Kein Kurs. Was etwas ist, wird dort erklärt, wo du ihm begegnest.",
+          "Ableton «Learning Music»: zehn Kapitel im Browser, kostenlos. GarageBand: 40 Lektionen für Klavier und Gitarre, die deinem Spiel zuhören. Strudel: ein Workshop, in dem jedes Beispiel spielt.",
+          "Hinten"
+        ],
+        [
+          "Instrumente und Klänge",
+          "Eigene Stimmen und eigenes Schlagzeug, vom Browser erzeugt. Keine Klangbibliothek und keine Plug-ins.",
+          "Bitwig Studio: 188 Instrumente und Effekte. BandLab: 436 Instrumente. FL Cloud: mehr als 2 Millionen Klänge.",
+          "Hinten"
+        ],
+        [
+          "Hilfe bei den Tönen",
+          "Jede Taste, die du drückst, liegt in der Tonart.",
+          "Logic: Spieler für Bass, Klavier und Synthesizer, die deinen Akkorden folgen. Ableton: zwölf Generatoren. FL Studio: ein Akkordgenerator, der die Akkorde behält, die dir gefallen.",
+          "Hinten"
+        ],
+        [
+          "Schlagzeug",
+          "Ein Schlag auf jedem Ring, den du drückst, auch auf der Tastatur, und aus einem Satz ein Beat zu einer Aufnahme.",
+          "GarageBand: 28 Schlagzeuger. Logic: Schlagzeuger, deren Stil und Fills du einstellst.",
+          "Hinten"
+        ],
+        [
+          "Dich selbst aufnehmen",
+          "Deine Stimme, oder was du spielst, als ein Teil.",
+          "Logic: mehrere Takes zusammengesetzt, Timing und Tonhöhe korrigiert. GarageBand: bis zu 255 Spuren.",
+          "Hinten"
+        ],
+        [
+          "Schlagzeug, Bass und Stimme getrennt",
+          "Nur das Schlagzeug.",
+          "Suno: bis zu 12 Teile. Logic: sechs Teile, und einzelne Trommeln. FL Studio: vier, in jeder Edition. BandLab: vier, ohne Bezahlung.",
+          "Hinten"
+        ],
+        [
+          "Dasselbe Ergebnis noch einmal",
+          "Noch nicht.",
+          "Udio schreibt eine Zahl auf, die dasselbe Ergebnis noch einmal gibt. In Strudel ist der Code das Stück.",
+          "Nicht da"
+        ],
+        [
+          "Wem es gehört",
+          "Dir. Wo es als Aufnahme begann, sagt die Lizenz dieser Aufnahme, wie ihr Musiker zu nennen ist.",
+          "Stable Audio: Es gehört dir, zum Verkaufen, auch im kostenlosen Abo. Suno: Es gehört dir mit einem bezahlten Abo. Udio: Was gemacht wird, gehört Udio, ist für private Nutzung und kann nicht heruntergeladen werden.",
+          "Gleichauf"
+        ],
+        [
+          "Woraus es gelernt hat",
+          "Kein Modell macht den Klang: Es schreibt nach Regeln. Die Gewohnheiten eines Komponisten werden aus den Stücken gezählt, die daneben genannt sind.",
+          "Stable Audio gibt an, dass seine Modelle aus vollständig lizenzierter Musik gelernt haben. Suno gibt an, dass seine neuesten mit Warner, BMG und Believe gemacht wurden.",
+          "Gleichauf"
+        ],
+        [
+          "Ein Zeichen auf dem, was eine Maschine gemacht hat",
+          "Noch nicht.",
+          "Suno fügt eines hinzu, das eine Maschine lesen kann.",
+          "Nicht da"
+        ],
+        [
+          "Eine Zeitleiste, und live spielen",
+          "Ein einziges Stück aus Ringen. Keine Spuren nebeneinander und keine Clips zum Starten.",
+          "Ableton Live und Bitwig: Clips zum Starten und eine Zeitleiste in einem Projekt. Strudel: Code, der geändert wird, während er spielt.",
+          "Hinten"
+        ],
+        [
+          "Abmischen und Mastern",
+          "Ein paar Effekte. Kein Mischpult und kein Mastering.",
+          "Logic: ein Assistent, der mastert, und Dolby Atmos. BandLab: Mastering von selbst, vier Arten ohne Bezahlung.",
+          "Nicht da"
+        ],
+        [
+          "Zusammenarbeiten",
+          "Ein Link: Wer ihn öffnet, hört das Stück und kann von dort weitermachen. Nicht zwei Menschen zugleich.",
+          "Soundtrap: mehrere Menschen in einem Projekt, mit Video und Chat. BandLab: ein Netzwerk zum Veröffentlichen.",
+          "Hinten"
+        ],
+        [
+          "Mitnehmen",
+          "Eine WAV-Datei.",
+          "Suno: WAV, MP3, einzelne Teile und Noten. Die Studios schreiben jedes Format.",
+          "Hinten"
+        ],
+        [
+          "Hardware",
+          "Ein MIDI-Keyboard.",
+          "Ableton: Push und Move, eigene Instrumente. Bitwig: Spannungen für modulare Synthesizer.",
+          "Hinten"
+        ],
+        ["Musik als Code", "Noch nicht.", "Strudel.", "Nicht da"]
+      ]
+    },
+    {
+      "kind": "cards",
+      "heading": "Worin jedes von ihnen am besten ist",
+      "columns": 2,
+      "cards": [
+        {
+          "title": "Ableton Live",
+          "body": "Clips zum Live-Spielen und eine Zeitleiste in einem Projekt, eigene Instrumente zum Anfassen, und ein kostenloser Kurs im Browser, der bei null beginnt."
+        },
+        {
+          "title": "Logic Pro",
+          "body": "Spieler für Bass, Klavier, Synthesizer und Schlagzeug, die deinen Akkorden folgen, das feinste Zerlegen einer Aufnahme unter den Studios, und Mastering im Programm."
+        },
+        {
+          "title": "GarageBand",
+          "body": "Ganz kostenlos, mit Lektionen, die deinem Spiel zuhören, und 28 Schlagzeugern."
+        },
+        {
+          "title": "FL Studio",
+          "body": "Einmal bezahlt, mit jeder späteren Version. Zerlegen einer Aufnahme in jeder Edition, und eine Version im Browser mit Lektionen."
+        },
+        {
+          "title": "BandLab",
+          "body": "Ein Studio, ein Netzwerk und ein Weg auf die Streamingdienste in einem, im Web und auf Handys."
+        },
+        {
+          "title": "Soundtrap",
+          "body": "Mehrere Menschen zur selben Zeit in einem Projekt, mit Video und Chat, und Material für Schulen."
+        },
+        {
+          "title": "Bitwig Studio",
+          "body": "Das einzige installierte Studio hier, das unter Linux läuft, mit VST- und CLAP-Plug-ins und einer modularen Welt im Innern."
+        },
+        {
+          "title": "Suno",
+          "body": "Ein ganzer Song mit Gesang aus einer Beschreibung, bis zu acht Minuten, und bis zu zwölf Teile davon getrennt."
+        },
+        {
+          "title": "Udio",
+          "body": "Der einzige Generator, der eine Zahl aufschreibt, die dasselbe Ergebnis noch einmal gibt. Was darin gemacht wird, kann nicht heruntergeladen werden."
+        },
+        {
+          "title": "Stable Audio",
+          "body": "Gibt an, nur aus lizenzierter Musik gelernt zu haben, lässt dich im kostenlosen Abo verkaufen, was du machst, und seine kleineren Modelle können auf deinem eigenen Rechner laufen. Es singt nicht."
+        },
+        {
+          "title": "Strudel",
+          "body": "Freie und offene Software, kein Konto, und ein Klang nach einem Klick. Musik als Code, geändert, während sie spielt."
+        }
+      ]
+    },
+    {
+      "kind": "definitions",
+      "anchor": "nobody",
+      "heading": "Was keines von ihnen tut, oder nur eines",
+      "blurb": "Jede Zeile wurde gegen das geprüft, was auf ihren Seiten gelesen wurde. «Keines» heisst keines der 27, so weit das reicht. Wo eines von ihnen es tut, nennt die Zeile es.",
+      "items": [
+        {
+          "term": "Sagen, warum ein Stück spielt, bei jedem Stück",
+          "detail": "Klangy tut es. Spotify tut es in einer Testfunktion, für zahlende Mitglieder auf Englisch."
+        },
+        {
+          "term": "Sagen, warum es so mischt, wie es mischt",
+          "detail": "Klangy tut es, in Worten, während es geschieht. Es wurde kein DJ-Programm und kein Streamingdienst gefunden, der es tut."
+        },
+        {
+          "term": "Eine Playlist aus einem Satz, ohne zu zahlen",
+          "detail": "Klangy tut es, und ohne Konto."
+        },
+        {
+          "term": "Zwei Menschen hören zusammen, und keiner von beiden zahlt",
+          "detail": "Klangy tut es, über einen Link."
+        },
+        {
+          "term": "Zwei Platten von Hand mixen, in der App, in der du hörst",
+          "detail": "Klangy tut es. Anderswo geschieht das Mixen in einem getrennten DJ-Programm."
+        },
+        {
+          "term": "Das Recht, alles zu remixen, was darin ist",
+          "detail": "Klangy gibt es, weil jede Aufnahme darin durch ihre Lizenz frei ist. Darum hat es auch so wenige."
+        },
+        {
+          "term": "Tonart und Tempo bei jedem Stück gezeigt",
+          "detail": "Klangy tut es."
+        },
+        {
+          "term": "Musik aus einer Beschreibung, die von Anfang an offene Noten ist",
+          "detail": "Klangy tut es. Es kann nicht singen, und es klingt nicht wie eine Platte, die im Studio gemacht wurde."
+        },
+        {
+          "term": "Ein Kurs im Programm, der das Mixen Schritt für Schritt lehrt",
+          "detail": "Klangy auch nicht. Es erklärt jeden Schritt dort, wo er geschieht."
+        },
+        {
+          "term": "Ein Zeichen auf dem, was mit Hilfe einer Maschine gemacht wurde, in jeder Datei",
+          "detail": "Klangy auch nicht, noch nicht. Von den 27 gibt nur Suno eines an."
+        },
+        {
+          "term": "Eine Zeitleiste und Live-Code in einem Programm",
+          "detail": "Klangy hat noch keines von beiden."
+        }
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "behind",
+      "heading": "Wo Klangy hinten liegt, und was wir dagegen tun",
+      "paragraphs": [
+        "Hören: die Musik. 205 Aufnahmen sind sehr wenig. Wir fügen nur Aufnahmen hinzu, die geteilt und remixt werden dürfen, was langsam geht, und es ist der Grund für alles, was Klangy mit ihnen tun darf. Als Nächstes kommen bessere Dateien, deine eigene Sammlung dort, wo du sie aufbewahrst, und Apps für Handys.",
+        "Mixen: Ein DJ braucht die Stimme und den Bass einer Platte je für sich, die nächste Platte im Kopfhörer, bevor der Raum sie hört, und einen Controller, der einfach funktioniert. Klangy hat keines der drei. Es muss auch hören, wo jemand singt, und einem Tempo folgen, das sich ändert.",
+        "Machen: Klänge, Gesang und Kontrolle über den einzelnen Teil. Hier ist der Abstand am grössten. Wir bauen auf das, was die anderen nicht haben: ein Stück, das du von der ersten Sekunde an ändern kannst, und ein Programm, das sagt, was es getan hat.",
+        "Die Seite «Was als Nächstes kommt» nennt die Reihenfolge und sagt, was gebaut ist."
+      ]
+    },
+    {
+      "kind": "prose",
+      "anchor": "checked",
+      "heading": "Wie das geprüft wurde",
+      "paragraphs": [
+        "Am 31. Dezember 2026 haben wir für jedes der 27 die eigenen Seiten der Hersteller gelesen: Hilfeseiten, Handbücher, Preisseiten und Versionshinweise, und Fachpresse, wo die Seite eines Herstellers nicht gelesen werden konnte. Preise sind in US-Dollar, wie sie einem Leser in den USA gezeigt werden, ausser eine Zeile sagt Franken.",
+        "«Es wurde keines gefunden» heisst, was es sagt: Wir haben gesucht und es nicht gefunden. Es beweist nicht, dass etwas fehlt. Einige Seiten liessen sich nicht öffnen, darunter das Handbuch von Serato und die Preisseiten von Tidal, SoundCloud und Traktor. Wo eine Tatsache allein auf der Erinnerung beruhte, haben wir sie weggelassen.",
+        "Programme ändern sich jeden Monat. Wenn hier etwas falsch oder veraltet ist, sag es uns, und wir korrigieren es."
       ]
     }
   ],
   "sources": [
     {
+      "label": "Spotify: Abos, und wie Empfehlungen entstehen",
+      "href": "https://www.spotify.com/us/safetyandprivacy/understanding-recommendations"
+    },
+    {
       "label": "Spotify: Prompted Playlists",
-      "href": "https://techcrunch.com/2026/01/22/spotify-brings-ai-powered-prompted-playlists-to-the-u-s-and-canada/"
+      "href": "https://newsroom.spotify.com/2026-01-22/prompted-playlists-expansion/"
     },
     {
-      "label": "Spotify: Mix",
-      "href": "https://techcrunch.com/2025/08/19/spotifys-latest-feature-lets-you-add-your-own-transitions-to-playlists"
+      "label": "Apple Music",
+      "href": "https://www.apple.com/apple-music/"
     },
     {
-      "label": "Spotify: About",
-      "href": "https://newsroom.spotify.com/company-info/"
+      "label": "Apple Music for Artists: Vergütungssatz",
+      "href": "https://artists.apple.com/support/1124-apple-music-insights-royalty-rate"
     },
     {
-      "label": "Apple Music: AutoMix",
-      "href": "https://www.macrumors.com/2025/06/12/ios-26-automix-apple-music/"
+      "label": "YouTube Music: Hilfe",
+      "href": "https://support.google.com/youtubemusic/answer/6313529?hl=en"
     },
     {
-      "label": "SoundCloud: About",
-      "href": "https://soundcloud.com/company/about-us"
+      "label": "SoundCloud: wie Empfehlungen entstehen (Bericht, Juni 2024)",
+      "href": "https://pages.soundcloud.com/en/transparency-reports/resources/Recommendations_on_SoundCloud_Report_2024.06.25_English.pdf"
     },
     {
-      "label": "djay",
-      "href": "https://www.algoriddim.com/djay-pro-mac/releasenotes"
+      "label": "Tidal: Hilfe",
+      "href": "https://support.tidal.com/hc/en-us"
     },
     {
-      "label": "rekordbox: Stems",
-      "href": "https://rekordbox.com/en/2025/12/rekordbox-v728-release-information/"
+      "label": "Bandcamp: über Bandcamp",
+      "href": "https://bandcamp.com/about"
     },
     {
-      "label": "Ableton Live: Stem Separation",
-      "href": "https://www.ableton.com/en/stem-separation-in-ableton-live/"
+      "label": "Qobuz: die Streaming-Angebote",
+      "href": "https://help.qobuz.com/en/articles/10135-the-streaming-subscription-offers"
+    },
+    {
+      "label": "djay: was neu ist in djay Pro 6",
+      "href": "https://help.algoriddim.com/topic/using-djay/whats-new-djay-pro-6"
+    },
+    {
+      "label": "rekordbox 7.3.0: Handbuch",
+      "href": "https://cdn.rekordbox.com/files/20261125175011/rekordbox7.3.0_manual_EN.pdf"
+    },
+    {
+      "label": "Serato DJ Pro",
+      "href": "https://serato.com/dj/pro"
+    },
+    {
+      "label": "Traktor Pro: Handbuch",
+      "href": "https://docs.native-instruments.com/online-guides/traktor-pro-manual/en/traktor-overview"
+    },
+    {
+      "label": "VirtualDJ: Funktionen",
+      "href": "https://www.virtualdj.com/products/virtualdj/features.html"
+    },
+    {
+      "label": "Mixxx 2.6: Handbuch",
+      "href": "https://manual.mixxx.org/2.6/en/chapters/djing_with_mixxx.html"
+    },
+    {
+      "label": "Engine DJ",
+      "href": "https://enginedj.com/software/enginedj-os"
+    },
+    {
+      "label": "You.DJ",
+      "href": "https://you.dj/en/free-dj-software"
+    },
+    {
+      "label": "Transitions DJ",
+      "href": "https://dj.app/"
+    },
+    {
+      "label": "Ableton Live: die Editionen",
+      "href": "https://www.ableton.com/en/live/compare-editions/"
+    },
+    {
+      "label": "Ableton: Learning Music",
+      "href": "https://learningmusic.ableton.com/"
     },
     {
       "label": "Logic Pro",
-      "href": "https://apple.com/newsroom/2024/05/logic-pro-takes-music-making-to-the-next-level-with-new-ai-features"
+      "href": "https://www.apple.com/logic-pro/"
     },
     {
-      "label": "Suno",
-      "href": "https://thenextweb.com/news/suno-v6-warner-bmg-believe-licensed-models"
+      "label": "GarageBand",
+      "href": "https://www.apple.com/mac/garageband/"
+    },
+    {
+      "label": "FL Studio: die Editionen",
+      "href": "https://www.image-line.com/fl-studio/compare-editions/"
+    },
+    {
+      "label": "BandLab: Mitgliedschaft",
+      "href": "https://www.bandlab.com/membership"
+    },
+    {
+      "label": "Soundtrap",
+      "href": "https://www.soundtrap.com/musicmakers"
+    },
+    {
+      "label": "Bitwig Studio",
+      "href": "https://www.bitwig.com/overview/"
+    },
+    {
+      "label": "Suno: Preise",
+      "href": "https://suno.com/pricing"
+    },
+    {
+      "label": "Suno: Studio 2.0",
+      "href": "https://suno.com/blog/studio-2"
+    },
+    {
+      "label": "Udio: Hilfe",
+      "href": "https://help.udio.com/en/"
+    },
+    {
+      "label": "Stable Audio",
+      "href": "https://stability.ai/stable-audio"
+    },
+    {
+      "label": "Strudel: Fragen und Antworten",
+      "href": "https://strudel.cc/learn/faq/"
     }
-  ],
-  "description": "Klangy ist jung und klein. Für vieles ist ein anderes Programm das richtige, und diese Seite sagt, welches. Geprüft am 28. Dezember 2026."
+  ]
 }
