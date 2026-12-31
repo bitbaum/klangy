@@ -40,7 +40,7 @@ function about(kind: Kind, id: string, word: (english: string) => string) {
     return id === "you"
       ? {
           title: word("A playlist for you"),
-          description: word("On Klangy. Nothing to install, no account."),
+          description: word(`On ${brand.name}. Nothing to install, no account.`),
         }
       : null;
   if (kind === "piece") {
