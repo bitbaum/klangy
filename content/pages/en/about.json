@@ -128,6 +128,10 @@
           "answer": "No. It also works without an account. With one, your playlists are on every device."
         },
         {
+          "question": "Can I send a playlist to somebody?",
+          "answer": "Yes. Every playlist has \"Send to somebody\": say for whom it is, add a few words, and send the link. Whoever opens it is met by your words and can play it at once, without an account. Your words travel in the link itself; Klangy does not keep them."
+        },
+        {
           "question": "Which music is in it?",
           "answer": "185 recordings that may be shared, from Gesualdo and Chopin to techno and drum and bass. The songs from the radio are not among them. You can add files of your own: they stay on your device, and Klangy mixes them with the others."
         },

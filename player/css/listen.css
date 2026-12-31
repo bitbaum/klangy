@@ -178,6 +178,31 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mnum-k { font-size: var(--step--2); color: var(--color-text-faint, var(--color-text-muted)); }
 .mnum-bar { position: relative; height: 0.3rem; border-radius: 999px; background: var(--color-line-strong); }
 .mnum-bar i { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%; background: var(--color-accent); }
+/* a playlist given to somebody: the few words of whoever sends it, under the buttons of the playlist */
+.mgive { grid-column: 1 / -1; display: grid; gap: 0.35rem; max-width: 26rem; margin-top: 0.8rem; padding: 0.9rem 1rem 1rem; border: 1px solid var(--color-line-strong); border-radius: 1rem; }
+.mgive label { margin-top: 0.3rem; font-size: var(--step--2); color: var(--color-text-muted); }
+.mgive :is(input, textarea) { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 1px solid var(--color-line-strong); border-radius: 0.7rem; background: var(--color-surface); color: var(--color-text); font: inherit; resize: vertical; }
+.mgive :is(input, textarea):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.mgive .mstage-actions { margin-top: 0.5rem; }
+.mgive .mset-note:empty { display: none; }
+/* and the page that meets whoever opens the link: nothing of Klangy before the words and one button */
+.gift { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c1) 34%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--c2) 26%, transparent), transparent 70%), var(--color-ground); animation: gift-in 0.5s ease-out; }
+.gift[hidden] { display: none; }
+.gifted, .gifted body { overflow: hidden; }
+.gift-in { display: grid; justify-items: center; gap: 0.9rem; width: min(100%, 26rem); text-align: center; }
+.gift-covers { display: flex; justify-content: center; margin-bottom: 0.6rem; }
+.gift-covers .cover { width: 4.5rem; margin-left: -1.1rem; box-shadow: 0 0 0 3px var(--color-ground), 0 0.6rem 1.6rem rgba(0, 0, 0, 0.28); }
+.gift-covers .cover:first-child { margin-left: 0; }
+.gift-title { margin: 0; font: italic 400 var(--step-3)/1.05 var(--font-serif); overflow-wrap: anywhere; }
+.gift-note { margin: 0.2rem 0 0; font: 400 var(--step-1)/1.4 var(--font-serif); overflow-wrap: anywhere; }
+.gift-from { margin: 0; color: var(--color-text-muted); font: italic 400 var(--step-0)/1.3 var(--font-serif); }
+.gift-n, .gift-foot { margin: 0; color: var(--color-text-muted); font-size: var(--step--2); }
+.gift-acts { display: grid; gap: 0.4rem; justify-items: center; margin-top: 0.8rem; }
+.gift-acts .btn.primary { min-width: 12rem; min-height: 3.25rem; font-size: var(--step-0); }
+.gift-acts .btn { min-height: 2.75rem; }
+.gift-foot { margin-top: 1.2rem; }
+@keyframes gift-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gift { animation: none; } }
 /* the drums of its bar: three rows of sixteen steps, the stronger the stroke the fuller; a little air before each beat */
 .mbar { display: grid; gap: 0.35rem; max-width: 30rem; }
 .mbar-row { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; font-size: var(--step--2); color: var(--color-text-muted); }

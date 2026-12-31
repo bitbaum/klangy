@@ -6,6 +6,15 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **A playlist for somebody.** Every playlist now has "Send to somebody": say for whom it
+  is, add a few words and your name, and send the link with whatever you write to people
+  with. Whoever opens it is met by your words and one button, "Play it", before anything
+  else. No account, nothing to install. Your words travel in the link itself, in the part
+  no server is sent: Klangy does not keep them. {#give-a-playlist}
+- **Say whom it is for, and Klangy makes it.** "A playlist for my friend Anna, she wrote me
+  a heartfelt New Year message" is now read as a present: warm music, called "For Anna",
+  with "Send to Anna" beside it. Before, it looked for a performer called Anna and played
+  a New Year's party. {#for-somebody}
 - **Klangy hears how a record moves.** For every record that runs on a grid it now measures
   the drums of its bar: where in sixteen steps the bass drum strikes, where the snare, where
   the hi-hat. A techno record has the bass drum on every beat, a dubstep record once a bar,

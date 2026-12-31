@@ -128,6 +128,10 @@
           "answer": "Não. Também funciona sem conta. Com uma, suas playlists estão em todos os aparelhos."
         },
         {
+          "question": "Posso enviar uma playlist para alguém?",
+          "answer": "Sim. Toda playlist tem “Enviar para alguém”: diga para quem é, escreva algumas palavras e envie o link. Quem abre lê primeiro as suas palavras e pode tocar na hora, sem conta. Suas palavras viajam no próprio link; o Klangy não as guarda."
+        },
+        {
           "question": "Que música tem?",
           "answer": "185 gravações que podem ser compartilhadas, de Gesualdo e Chopin a techno e drum and bass. As músicas do rádio não estão entre elas. Você pode adicionar arquivos seus: eles ficam no seu aparelho, e o Klangy os mixa com os outros."
         },
