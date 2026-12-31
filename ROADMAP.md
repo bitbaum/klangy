@@ -47,6 +47,7 @@ described as built unless it is.
 - [x] A whole set for a place and an hour, from one sentence {#a-whole-set}
 - [x] The same piece in another style as the second record: "make it a tango" {#same-piece-anew}
 - [x] The drums of a recording by themselves, or everything but the drums {#drums-apart}
+- [x] How a record is built, on its ring and on its page: intro, break, drop and outro {#chapters}
 - [x] Say what a DJ does with two hands: a loop, a scratch, the bass handed over, a build-up and the drop {#say-it-like-a-dj}
 - [x] The whole desk on the computer's keyboard, and any MIDI controller taught by touch {#desk-hands}
 - [x] Going over to the other deck with one key, in five ways {#desk-over}

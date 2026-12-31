@@ -9,7 +9,7 @@
 //   eight pads  tap and it stays, hold and it goes with the hand; the same keys on the keyboard (soundkit's KEYS)
 //   a sentence  what should come onto this side, or what should happen to what is on it; what it did and no button shows is
 //               written under it and goes at a press
-window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
+window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, chapter, clock, keyName, lexicon, hearing, open, odds, about, ends, playlists, quietOthers, studio }) {
   const host = $("#stage"), view = host.closest("[data-view]"), app = $("#ma"), C = window.KlangyCover;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const B = window.KlangyBooth({ signal, sk, cat, own, rec, P, flow, odds, quietOthers });
@@ -69,12 +69,12 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       <p class="sd-wait">${esc(i ? t("Put something on the left. Then you see here what goes with it, and why.") : t("What goes with the right record comes here."))}</p>
       <div class="rec">
         <i class="sd-light" aria-hidden="true"></i>
-        <div class="rec-rim" role="slider" tabindex="0" aria-label="${spoken(t("Place in the piece"), i)}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim-all"/></svg><svg class="rim-done" viewBox="0 0 200 200" aria-hidden="true"><path/></svg></div>
+        <div class="rec-rim" role="slider" tabindex="0" aria-label="${spoken(t("Place in the piece"), i)}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="rim-all"/></svg><svg class="rim-done" viewBox="0 0 200 200" aria-hidden="true"><path/></svg><svg class="rim-marks" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
         <div class="rec-plate"><span class="rec-disc"><span class="rec-label"></span></span><i class="rec-shine" aria-hidden="true"></i></div>
         <i class="rec-ring" aria-hidden="true"></i>
         <button type="button" class="rec-play" aria-pressed="false">${`<svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg>`}</button>
         <svg class="rec-arm" viewBox="0 0 70 150" aria-hidden="true"><circle cx="54" cy="16" r="11"/><path d="M54 16v78l-26 38"/><path class="arm-head" d="M31 125l-11 15 8 6 11-15z"/></svg>
-        <span class="rec-left" aria-hidden="true"></span>
+        <span class="rec-left" aria-hidden="true"></span><span class="rec-part" aria-hidden="true"></span>
         <button type="button" class="corner sd-choose">${icon("M5 7h14M5 12h14M5 17h9")}<span>${esc(t("Choose"))}</span></button>
         <button type="button" class="corner sd-start">${icon("M7 6v12M18 6.5v11L9.5 12z")}<span>${esc(t("To the start"))}</span></button>
         <button type="button" class="corner sd-next">${icon("M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5")}<span>${esc(t("Another"))}</span></button>
@@ -107,7 +107,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
       <button type="button" class="btn small quiet st-all-below">${esc(t("More controls"))}</button>
     </div>
     ${sideHtml(1)}`;
-  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), hows: $(".hows", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
+  const sides = $$(".sd", host), parts = sides.map((el) => ({ el, rim: $(".rec-rim", el), done: $(".rim-done", el), plate: $(".rec-plate", el), disc: $(".rec-disc", el), arm: $(".rec-arm", el), left: $(".rec-left", el), part: $(".rec-part", el), light: $(".sd-light", el), say: $(".sd-say > input", el), did: $(".sd-did", el), laid: $(".sd-on", el), hows: $(".hows", el), ideas: $(".sd-ideas", el), pick: $(".pick", el) }));
   const coach = $("#st-coach"), fade = $("#st-fade"), steps = $$(".drum-disc > svg > circle", host); let stepsNow = sk.STEPS;
   // the letters as this keyboard prints them
   const letters = () => $$("[data-key]", host).forEach((k) => { k.textContent = keys[k.dataset.key] || ""; });
@@ -602,8 +602,14 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     on($(".rec-play", el), "click", () => press(i));
     on($(".sd-start", el), "click", () => { active = i; B.seek(i, 0); });
     const goTo = (e) => { const r = rim.getBoundingClientRect(), a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) + Math.PI / 2; return (((a / (2 * Math.PI)) % 1) + 1) % 1; };
-    on(rim, "pointerdown", (e) => { const s = B.state(i); if (!s.loaded) return; e.preventDefault(); active = i; B.seek(i, goTo(e) * s.seconds); });
-    on(rim, "keydown", (e) => { const by = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key], s = B.state(i); if (!by || !s.loaded) return; e.preventDefault(); e.stopPropagation(); B.seek(i, Math.max(0, Math.min(s.seconds - 1, s.position + by))); });
+    // a press near where a chapter begins lands on its first beat: that is where a DJ wants to be, and a finger is not that exact
+    on(rim, "pointerdown", (e) => { const s = B.state(i); if (!s.loaded) return; e.preventDefault(); active = i; const at = goTo(e) * s.seconds, near = built[i].find((c) => Math.abs(c.from - at) < s.seconds * NEAR); B.seek(i, near ? near.from : at); });
+    on(rim, "keydown", (e) => {
+      const by = { ArrowRight: 10, ArrowUp: 10, ArrowLeft: -10, ArrowDown: -10 }[e.key], hop = { PageDown: 1, PageUp: -1 }[e.key], s = B.state(i); if ((!by && !hop) || !s.loaded) return;
+      e.preventDefault(); e.stopPropagation();
+      const to = by ? s.position + by : (hop > 0 ? built[i].find((c) => c.from > s.position + 0.5) : built[i].findLast((c) => c.from < s.position - 2))?.from; // by chapters: the next one, or back to where this one began
+      if (to !== undefined) B.seek(i, Math.max(0, Math.min(s.seconds - 1, to)));
+    });
   });
   const quietPilot = () => { if (B.pilot()) B.setPilot(false); };
   function press(i) { active = i; if (B.side(i).track) B.toggle(i); }
@@ -733,6 +739,22 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   // ---- drawing: what changes seldom when it changes, what moves on every frame while anything moves
   let active = 0; // on a phone, the side whose pads and list are shown
   const rims = [0, 0]; // the outline that is drawn: none yet
+  // ---- the chapters of a record (soundkit's chaptersOf): where it comes in, takes itself away, breaks loose and goes
+  const built = [[], []], builtOf = [0, 0], NEAR = 0.012, SOON = 20; // NEAR: how far a press may be from a chapter and still mean it, of the whole ring; SOON: from so many seconds before, what comes is said
+  function drawMarks(i, seconds) {
+    const h = B.side(i).heard; if (builtOf[i] === h) return; builtOf[i] = h;
+    built[i] = h && seconds ? sk.chaptersOf(h) : [];
+    const at = (c, r) => { const a = (2 * Math.PI * c.from) / seconds - Math.PI / 2; return [(100 + r * Math.cos(a)).toFixed(1), (100 + r * Math.sin(a)).toFixed(1)]; };
+    $(".rim-marks", parts[i].rim).innerHTML = built[i].slice(1).map((c) => { const [x1, y1] = at(c, 84), [x2, y2] = at(c, 98), [cx, cy] = at(c, 91); return c.drop ? `<circle cx="${cx}" cy="${cy}" r="4.4"/>` : `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; }).join("");
+    parts[i].part.textContent = "";
+  }
+  /** What a record is doing at `at`, or what it is about to do: "Break", "Drop in 0:12". Nothing while it simply plays. */
+  function partNow(i, at) {
+    const list = built[i]; if (!list.length) return "";
+    const next = list.find((c) => c.from > at), now = sk.chapterAt(list, at);
+    if (next && (next.drop || next.kind !== "full") && next.from - at <= SOON) return t("{what} in {when}", { what: chapter(next), when: clock(next.from - at) });
+    return now && now.kind !== "full" ? chapter(now) : "";
+  }
   function drawRim(i) {
     const s = B.side(i); if (rims[i] === s.peaks) return; rims[i] = s.peaks;
     const n = 168, pk = s.peaks; let d = "";
@@ -836,7 +858,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
         $(".sd-by", el).textContent = (show?.of ? by.reverse() : by).filter(Boolean).join(" · ");
         $(".rec-label", el).innerHTML = show ? C.art(show, true) : ""; queue[i] = queue[i].filter((y) => y !== show);
       }
-      drawRim(i);
+      drawRim(i); drawMarks(i, st.seconds);
       if (is === "coming") p.done.style.setProperty("--p", String(s.part ?? 0)); // what is still being made: its rim fills
       const btn = $(".rec-play", el); btn.setAttribute("aria-pressed", String(st.playing)); btn.disabled = !x; btn.setAttribute("aria-label", st.playing ? (i ? t("Stop the right record") : t("Stop the left record")) : i ? t("Play the right record") : t("Play the left record"));
       p.rim.setAttribute("aria-valuemax", String(Math.round(st.seconds)));
@@ -959,6 +981,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
         p.most = Math.max(0.05, heard, (p.most || 0) * 0.9985);
         const loud = heard / p.most;
         p.light.style.opacity = (st.playing ? Math.min(1, (0.28 + 0.72 * (reduceMotion ? 0.4 : loud ** 1.4)) * (0.3 + 0.7 * gains[i]) + (building?.deck === i ? 0.5 * rise : 0)) : 0.12).toFixed(3);
+        if (often) { const doing = partNow(i, at); if (p.part.textContent !== doing) p.part.textContent = doing; }
         if (often) { p.left.textContent = `−${clock(Math.max(0, st.seconds - at))}`; p.rim.setAttribute("aria-valuenow", String(Math.round(at))); p.rim.setAttribute("aria-valuetext", t("{at} of {all}", { at: clock(at), all: clock(st.seconds) })); }
       });
       if (going || document.activeElement !== fade) fade.value = String(x);

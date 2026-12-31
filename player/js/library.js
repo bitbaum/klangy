@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula, gift }) {
+window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula, gift, chapter, soundOf }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -190,6 +190,17 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
     return part(t("The drums of its bar"), `<div class="mbar" role="img" aria-label="${esc(says)}">${row(t("Bass drum"), b.low)}${row(t("Snare"), b.snare)}${row(t("Hi-hat"), b.high)}</div>
       <p>${esc(says)}</p><p class="fx-note">${esc(t("Measured in this recording, as the average of all its bars."))}</p>`);
   }
+  /** How a record is built, into the part of its page that waits for it: nothing where it has no steady beat. */
+  async function builtPart(x, host) {
+    const h = await soundOf(x.id).catch(() => null), list = h ? sk.chaptersOf(h) : [], all = h?.seconds || 0;
+    if (!list.length || !all || !host.isConnected || host.dataset.of !== x.id) return;
+    const strip = list.map((c) => `<i class="${c.drop ? "drop" : c.kind}" style="--w:${((c.to - c.from) / all).toFixed(4)};--v:${c.level.toFixed(2)}"></i>`).join("");
+    const steps = list.map((c) => `<li><button type="button" class="btn small" data-at="${esc(x.id)} ${c.from.toFixed(2)}"><span>${clock(c.from)}</span> ${esc(chapter(c))}</button></li>`).join("");
+    host.innerHTML = `<h3>${esc(t("How it is built"))}</h3><div class="mbuilt" aria-hidden="true">${strip}</div><ol class="mbuilt-steps">${steps}</ol>
+      <p>${esc(t("Intro: it is still coming in. Break: most of it is taken away. Drop: it breaks loose. Outro: it is going. Press one to hear it from there."))}</p>
+      <p class="fx-note">${esc(t("Measured in this recording: how loud and how low each beat is, eight bars at a time."))}</p>`;
+    host.hidden = false;
+  }
   // what goes on top of a piece, or under it, by what each would bring: the same offers as on the empty side in Mix
   const BRINGS = { beat: t("gives it a beat"), ground: t("lies quietly under it"), tune: t("puts a tune on top"), step: t("stays in step"), next: t("comes well after it"), turn: t("nobody would expect it") };
   const besideRow = (x, y, why) => `<li data-piece="${esc(y.id)}"><button type="button" class="moffer-play" data-mpick="${esc(y.id)}" aria-label="${esc(t("Play {title}", y))}">${C.html(y)}${C.icon}</button><span class="mtrack-body"><a class="mtrack-title" href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a><span class="mtrack-meta">${esc(why)} · ${esc(y.composer)}</span></span><button type="button" class="btn small" data-hear="${esc(x.id)} ${esc(y.id)}">${esc(t("Hear both"))}</button><button type="button" class="mset-x" data-both="${esc(x.id)} ${esc(y.id)}" aria-label="${esc(t("Make one track of them"))}" title="${esc(t("Make one track of them"))}">${ICON.remix}</button></li>`;
@@ -217,8 +228,9 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
         <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}" title="${esc(t("Put into"))}">${ICON.add}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button></div>`;
       rest.innerHTML = part(t("Goes with it"), partners.length ? `<ul class="mgoes">${partners.map((p) => besideRow(x, p.track, BRINGS[p.kind])).join("")}</ul>` : "")
         + part(t("Hear it as"), inManners(x)) + FORMULA
-        + numbers(measured([x]), true) + barPart(x) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
+        + numbers(measured([x]), true) + barPart(x) + `<section class="you-part" id="prof-built" data-of="${esc(x.id)}" hidden></section>` + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
       map.only([x.id, ...partners.map((p) => p.track.id)]); map.star(x.id, partners.map((p) => p.track.id));
+      void builtPart(x, $("#prof-built", rest));
       void formula.show($(".fx", rest), { ids: [x.id], title: t("The formula"), face: x, play: () => (P.track()?.id === x.id ? P.toggle() : P.pick(x.id)) });
     } else {
       const all = [...a.wrote, ...a.plays], m = measured(all), near = new Map(), heard = all.filter((y) => taste.all()[y.id]?.n > 0).length;
