@@ -34,7 +34,7 @@ voice, for much that happens, for glare. From 0.5 on a piece may be in a set for
 
 ## What it found
 
-Of 185 recordings, 24 are restful, and two thirds of them are ambient. Slow piano is not
+Of 205 recordings, 24 are restful, and two thirds of them are ambient (17). Slow piano is not
 among them: its notes die away, and every new one comes out of the quiet. Before this was
 measured the first piece for "music to fall asleep" was a sarod solo, one of the five most
 sudden recordings here, because a label said "Serene".

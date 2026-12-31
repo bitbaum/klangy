@@ -51,6 +51,11 @@ from the origin in `RECORDINGS_ORIGIN` (tlonix.com when it is not set).
 3. Write its entry in `player/data/music.json`.
 4. `player/tools/music/analyse.mjs` measures it, `player/tools/ear` lets the music
    model hear it, `player/tools/music/credits.mjs` writes the credits.
+5. In bitbaum/tlonix, `node scripts/music-from-klangy.mjs <this checkout>/player/`
+   takes the catalogue over for that site and writes the credits beside the files.
+   Its test (`scripts/music.test.ts`) fails unless files, catalogue and credits
+   change in one pull request. That one is merged first; the entry here follows
+   once the files are served.
 
 ### Words
 

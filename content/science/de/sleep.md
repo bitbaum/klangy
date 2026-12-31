@@ -11,7 +11,7 @@ Wenn jemand nicht schlafen kann, darf die Musik nichts falsch machen. Darum habe
 
 Musik hilft Menschen, das Gefühl zu haben, besser geschlafen zu haben, am deutlichsten, wenn sie sie wochenlang jede Nacht hören. Für Schlaf, der mit Geräten gemessen wird, ist das nicht gezeigt.[^1] Darum verspricht dir Klangy keine Minuten.
 
-Wie langsam ein Stück ist, sagt fast nichts. Gut zum Schlafen nennen Hörende Musik, die nicht hell ist und in der wenig geschieht.[^2]
+Wie langsam ein Stück ist, sagt fast nichts. Gut zum Schlafen nennen Hörende Musik, die nicht hell ist, in der wenig geschieht und die keinen klaren Puls hat.[^2]
 
 Und was Schlafende weckt, ist der Sprung und nicht die Höhe. Menschen erwachten von Geräuschen, die etwa 17 Dezibel über dem standen, was vorher da war, egal wie laut sie waren.[^3]
 
@@ -25,9 +25,9 @@ title: Wie weit Klänge herausstechen, etwa einmal pro Minute, in Dezibel (die m
 series Dezibel: Dubstep=15, Techno=15, Ambient=17, Klassik=20, Klavier=23, Welt=25
 ```
 
-Langsames Klavier gehört zum Plötzlichsten, was wir haben. Seine Töne verklingen, also kommt jeder neue aus der Stille. Dubstep sticht weniger heraus, weil er nie still ist. Er hält aus einem anderen Grund wach: wegen seines Beats.
+Langsames Klavier gehört zum Plötzlichsten, was wir haben. Seine Töne verklingen, also kommt jeder neue aus der Stille. Dubstep sticht weniger heraus, weil er nie still ist. Er hält aus einem anderen Grund wach: wegen seines Beats. Das gilt auch für ein leises Schlagzeug. Ein Beat, den man mitzählen kann und in dem ein Schlagzeug spielt, heisst hier nicht erholsam, wie sanft es auch geschlagen wird; bis Ende 2026 war eine Drum-and-Bass-Platte als erholsam durchgegangen.
 
-Alles zusammengenommen sind 24 von 185 Aufnahmen erholsam, und 16 davon sind Ambient. Kein Klavierstück ist darunter.
+Alles zusammengenommen sind 24 von 205 Aufnahmen erholsam, und 17 davon sind Ambient. Kein Klavierstück ist darunter.
 
 ## Was Klangy daraus macht
 

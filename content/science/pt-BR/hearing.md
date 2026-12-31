@@ -25,9 +25,9 @@ Uma pessoa ao piano, não. O tempo espera antes de uma nota aguda e se apressa n
 Um programa sempre encontra uma batida, até no barulho do mar. Por isso conta outro número: o quanto ele tem certeza. O Klangy verifica, de dezesseis em dezesseis tempos, quantas vezes um toque cai mesmo onde ele espera. Só onde isso acontece muito ele leva uma peça junto com uma bateria. Onde não, ele diz isso e deixa o tempo em paz.
 
 ```stats
-185 | gravações medidas
-46 | com batida regular
-14,7 | horas de música
+205 | gravações medidas
+74 | com batida regular
+16,5 | horas de música
 ```
 
 ## O que não se sabe

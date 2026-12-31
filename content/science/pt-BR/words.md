@@ -19,7 +19,7 @@ Um nome de quem ele não tem gravações também é um desejo. “Como Aphex Twi
 
 ## Dez sentimentos
 
-Cada uma das 185 gravações tem um ou mais de dez sentimentos: escura, onírica, melancólica, apaixonada, brincalhona, psicodélica, sagrada, serena, terna, vasta. Eles foram postos à mão, pelo que se sabe de cada obra. Ao lado está o que foi medido no som: quanta coisa acontece, se ele é claro, se há uma batida. Um desejo é comparado com as duas coisas.
+Cada uma das 205 gravações tem um ou mais de dez sentimentos: escura, onírica, melancólica, apaixonada, brincalhona, psicodélica, sagrada, serena, terna, vasta. Eles foram postos à mão, pelo que se sabe de cada obra. Ao lado está o que foi medido no som: quanta coisa acontece, se ele é claro, se há uma batida. Um desejo é comparado com as duas coisas.
 
 ## Quando as palavras são novas
 

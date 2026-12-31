@@ -6,6 +6,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Twenty pieces by Nihilore.** Drum and bass, dubstep, glitch, techno and ambient from
+  one artist who gives all of their music under CC BY 4.0: 205 recordings now, 74 of
+  them with a steady beat, which is what Mix needs most. Their feelings were not guessed
+  from titles: each got the words of the pieces it sounds nearest to, by the music
+  model's ear. Titles are as the artist gave them. {#nihilore}
 - **The next record comes in on a phrase, and its drop lands as the old one leaves.**
   When Klangy mixes, the next record now always begins on the first bar of one of its
   own eight-bar phrases, so the two records change together and not past each other
@@ -51,6 +56,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Fixed
 
+- **A steady beat with drums in it is not music to fall asleep to.** One drum and bass
+  record with soft drums had passed for restful, and three of the new pieces would have
+  joined it in the set for sleeping. A beat that can be counted and has drums in it now
+  counts against rest, however gently it is struck: listeners rate music with a clearer
+  pulse as keeping awake. 24 of 205 recordings are restful, 17 of them ambient. {#no-lullaby-with-drums}
 - **"Play from here" on a record's page starts there.** The buttons under "How it is
   built" began the record at its beginning unless it was the one playing: a place
   asked for in the same breath as the record was lost. Now the record starts at the

@@ -11,7 +11,7 @@ Quando alguém não consegue dormir, a música não pode fazer nada errado. Por 
 
 A música ajuda as pessoas a sentir que dormiram melhor, principalmente quando a usam toda noite por semanas. Para o sono medido com aparelhos, isso não foi mostrado.[^1] Por isso o Klangy não promete minuto nenhum.
 
-O quanto uma peça é lenta não diz quase nada. O que as pessoas acham bom para dormir é uma música que não é brilhante e em que acontece pouco.[^2]
+O quanto uma peça é lenta não diz quase nada. O que as pessoas acham bom para dormir é uma música que não é brilhante, em que acontece pouco e que não tem um pulso claro.[^2]
 
 E o que acorda é o degrau e não a altura. As pessoas acordavam com sons que ficavam cerca de 17 decibéis acima do que havia antes, qualquer que fosse o volume.[^3]
 
@@ -25,9 +25,9 @@ title: O quanto os sons se destacam, mais ou menos uma vez por minuto, em decib�
 series Decibéis: Dubstep=15, Techno=15, Ambient=17, Clássica=20, Piano=23, Mundo=25
 ```
 
-O piano lento está entre o que temos de mais repentino. As notas dele se apagam, e cada nota nova sai do silêncio. O dubstep se destaca menos porque nunca se cala. Ele tira o sono por outro motivo: a batida.
+O piano lento está entre o que temos de mais repentino. As notas dele se apagam, e cada nota nova sai do silêncio. O dubstep se destaca menos porque nunca se cala. Ele tira o sono por outro motivo: a batida. Isso vale também para uma bateria suave. Uma batida que dá para contar e em que toca uma bateria não é chamada de repousante aqui, por mais suave que seja; até o fim de 2026, um disco de drum and bass passava por repousante.
 
-Juntando tudo, 24 de 185 gravações são repousantes, e 16 delas são ambient. Nenhuma peça de piano está entre elas.
+Juntando tudo, 24 de 205 gravações são repousantes, e 17 delas são ambient. Nenhuma peça de piano está entre elas.
 
 ## O que o Klangy faz com isso
 

@@ -19,7 +19,7 @@ Un nom dont il n’a aucun enregistrement est aussi un souhait. « Comme Aphex 
 
 ## Dix sentiments
 
-Chacun des 185 enregistrements porte un ou plusieurs de dix sentiments : sombre, onirique, mélancolique, passionné, joueur, psychédélique, sacré, serein, tendre, vaste. Ils ont été attribués à la main, d’après ce qu’on sait de chaque œuvre. À côté se trouve ce qui a été mesuré dans le son : combien il s’y passe de choses, s’il est clair, s’il y a un beat. Un souhait est comparé aux deux.
+Chacun des 205 enregistrements porte un ou plusieurs de dix sentiments : sombre, onirique, mélancolique, passionné, joueur, psychédélique, sacré, serein, tendre, vaste. Ils ont été attribués à la main, d’après ce qu’on sait de chaque œuvre. À côté se trouve ce qui a été mesuré dans le son : combien il s’y passe de choses, s’il est clair, s’il y a un beat. Un souhait est comparé aux deux.
 
 ## Quand les mots sont nouveaux
 

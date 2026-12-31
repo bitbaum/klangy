@@ -25,9 +25,9 @@ Una persona al piano no. El pulso espera antes de una nota alta y se apresura en
 Un programa siempre encuentra un pulso, hasta en el ruido del mar. Por eso importa otro número: lo seguro que está. Klangy comprueba, de dieciséis en dieciséis pulsos, cuántas veces cae de verdad un golpe donde lo espera. Solo donde eso pasa a menudo lleva una pieza junto a una batería. Donde no, lo dice y deja el pulso en paz.
 
 ```stats
-185 | grabaciones medidas
-46 | con un ritmo regular
-14,7 | horas de música
+205 | grabaciones medidas
+74 | con un ritmo regular
+16,5 | horas de música
 ```
 
 ## Lo que no se sabe

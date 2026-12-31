@@ -19,7 +19,7 @@ A name it has no recordings of is a wish too. “Like Aphex Twin” becomes what
 
 ## Ten feelings
 
-Each of the 185 recordings carries one or more of ten feelings: dark, dreamlike, melancholic, passionate, playful, psychedelic, sacred, serene, tender, vast. They were set by hand, from what is known of each work. Beside them stands what was measured in the sound: how much happens, how bright it is, whether there is a beat. A wish is compared with both.
+Each of the 205 recordings carries one or more of ten feelings: dark, dreamlike, melancholic, passionate, playful, psychedelic, sacred, serene, tender, vast. They were set by hand, from what is known of each work. Beside them stands what was measured in the sound: how much happens, how bright it is, whether there is a beat. A wish is compared with both.
 
 ## When the words are new
 
