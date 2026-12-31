@@ -64,10 +64,10 @@ A playlist can be given to one person by a link. Whoever opens it is met by the 
 
 Two things go against Klangy. It learns taste only from what you play to the end. That cannot tell a piece you loved from one that ran while you slept, and such a rule narrows. And the playlists contradict one “restful” set for everybody: real night music is far more varied.
 
+Part of that is changed since the day this was written. A piece left in the first half minute counts for little, and one left after a real listen for more. What plays in a set to fall asleep to is not counted as taste. And a piece heard about a dozen times rests for three weeks before it is offered again.
+
 Not built yet:
 
-- Next: an early skip counts for little, a late one for more, and plays in a sleep set not as taste.
-- Next: a piece heard a few times returns soon; one heard about a dozen times rests for some weeks.
 - Next: every offer holds one piece from a feeling you have not played lately, marked as such.
 - Next: you can answer a reason with “not that”, and what Klangy learned changes.
 

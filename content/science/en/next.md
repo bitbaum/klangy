@@ -9,21 +9,20 @@ Before building further we read what others have measured, and wrote it down in 
 ## Where the research goes against us
 
 - Our own number. We wrote that how rough a mix sounds has almost nothing to do with how well its notes agree, a correlation of 0.04. In the one listening test there is, 34 trained listeners rated pairs with matched keys far above pairs left as they were. We had compared two measures with each other, and not with people.
-- Bending. Klangy lets a recording run up to a fifth faster or slower, and moves its notes by up to three. In 1,557 real DJ mixes, 86.1 plays in 100 stayed within 5% of the record's own speed, and 2.5 in 100 were moved to another key. We counted what Klangy really does: in sets it played by itself, 74 changes in 100 stayed within 5%. Bending costs more now, and it is 86 in 100.
+- Bending. Klangy lets a recording run up to a fifth faster or slower, and moves its notes by up to three. In 1,557 real DJ mixes, 86.1 plays in 100 stayed within 5% of the record's own speed, and 2.5 in 100 were moved to another key. We counted what Klangy really does: in sets it played by itself, 74 changes in 100 stayed within 5%. Bending costs more now, and it is 86 in 100. Its notes are now moved by one at most.
 - Never the same way twice. Klangy avoided going over the same way twice running. But a surprise pleases most when the listener felt sure of what was coming. Sameness is what sets it up. That is changed: the plain way is gone three times, and then another one.
 - One loudness. Every recording is brought to the same loudness when it is taken in. Yet loudness is much of what makes a set rise and fall.
 - Singing. Nothing in Klangy's mixing knows where somebody sings. In one test, a sung line cut in the middle was the worst thing a join could do.
-- Taste. Klangy learns from what you play to the end. That cannot tell a piece you loved from one that ran while you slept.
+- Taste. Klangy learns from what you play to the end. That cannot tell a piece you loved from one that ran while you slept. A set for sleeping no longer counts.
 - Surprise. We wrote that music made by rules seldom surprises. In a small study with 8 people, the way of playing that could not surprise was put down soonest.
 
-Three things changed on the day this was written. Two stand above. The third is about sleep. We read that listeners call music with a clear pulse music that keeps awake, looked at our set for sleeping, and found a drum and bass record in it. A steady beat with drums in it no longer counts as restful.
+Several things changed on the day this was written. Two stand above. One is about sleep. We read that listeners call music with a clear pulse music that keeps awake, looked at our set for sleeping, and found a drum and bass record in it. A steady beat with drums in it no longer counts as restful. And two things from the list that stood here are built: a piece left in the first half minute counts for little and one left after a real listen for more, and a piece heard about a dozen times rests for three weeks.
 
 ## What we build next
 
 In Mix, in this order:
 
 - Hear where somebody sings. Never leave in the middle of a sung line, and never let two lead voices sing at once.
-- One note up or down at most, and another record before more.
 - Measure rub again, in the way that matched listeners, and keep “the notes agree” beside it.
 - Let loudness rise and fall with the set, and match it where two records meet.
 - Sixteen-bar boundaries where a record has them.
@@ -36,8 +35,6 @@ In what Klangy hears:
 
 In listening:
 
-- An early skip counts for little, and a set for sleeping does not count as taste.
-- A piece heard about a dozen times rests for a while.
 - “Not that” as an answer to a reason.
 
 In Make:

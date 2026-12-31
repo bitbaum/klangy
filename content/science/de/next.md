@@ -9,21 +9,20 @@ Bevor wir weiterbauten, haben wir gelesen, was andere gemessen haben, und es in 
 ## Wo die Forschung gegen uns spricht
 
 - Unsere eigene Zahl. Wir schrieben, wie rau eine Mischung klingt, habe fast nichts damit zu tun, wie gut ihre Töne übereinstimmen, Korrelation 0,04. Im einzigen Hörtest, den es gibt, bewerteten 34 geschulte Hörende Paare mit angepassten Tonarten weit über Paaren, die blieben, wie sie waren. Wir hatten zwei Masse miteinander verglichen und nicht mit Menschen.
-- Biegen. Klangy lässt eine Aufnahme bis zu ein Fünftel schneller oder langsamer laufen und verschiebt ihre Töne um bis zu drei. In 1557 echten DJ-Mixes blieben 86,1 von 100 gespielten Platten höchstens 5% neben ihrem eigenen Tempo, und 2,5 von 100 wurden in eine andere Tonart verschoben. Wir haben gezählt, was Klangy wirklich tut: In Sets, die es von selbst spielte, blieben 74 von 100 Wechseln innerhalb von 5%. Biegen kostet jetzt mehr, und es sind 86 von 100.
+- Biegen. Klangy lässt eine Aufnahme bis zu ein Fünftel schneller oder langsamer laufen und verschiebt ihre Töne um bis zu drei. In 1557 echten DJ-Mixes blieben 86,1 von 100 gespielten Platten höchstens 5% neben ihrem eigenen Tempo, und 2,5 von 100 wurden in eine andere Tonart verschoben. Wir haben gezählt, was Klangy wirklich tut: In Sets, die es von selbst spielte, blieben 74 von 100 Wechseln innerhalb von 5%. Biegen kostet jetzt mehr, und es sind 86 von 100. Ihre Töne werden jetzt höchstens um einen verschoben.
 - Nie zweimal derselbe Weg. Klangy mied es, zweimal hintereinander auf demselben Weg hinüberzugehen. Aber eine Überraschung gefällt am besten, wenn die Hörenden sich sicher waren, was kommt. Das Gleiche bereitet sie vor. Das ist geändert: Der schlichte Weg wird dreimal gegangen, und dann ein anderer.
 - Eine einzige Lautstärke. Jede Aufnahme wird auf dieselbe Lautstärke gebracht, sobald sie in Klangy kommt. Dabei ist die Lautstärke viel von dem, was ein Set steigen und fallen lässt.
 - Gesang. Wenn Klangy mischt, weiss nichts darin, wo jemand singt. In einem Test war eine mittendrin abgeschnittene gesungene Zeile das Schlimmste, was ein Übergang tun konnte.
-- Geschmack. Klangy lernt aus dem, was du zu Ende hörst. Das kann ein Stück, das du geliebt hast, nicht von einem unterscheiden, das lief, während du schliefst.
+- Geschmack. Klangy lernt aus dem, was du zu Ende hörst. Das kann ein Stück, das du geliebt hast, nicht von einem unterscheiden, das lief, während du schliefst. Ein Set zum Einschlafen zählt nicht mehr.
 - Überraschung. Wir schrieben, dass Musik aus Regeln selten überrascht. In einer kleinen Studie mit 8 Personen wurde die Art zu spielen, die nicht überraschen konnte, am frühesten weggelegt.
 
-Drei Dinge haben sich an dem Tag geändert, an dem das geschrieben wurde. Zwei stehen oben. Das dritte betrifft den Schlaf. Wir lasen, dass Hörende Musik mit einem klaren Puls Musik nennen, die wach hält, schauten unser Set zum Einschlafen an und fanden darin eine Drum-and-Bass-Platte. Ein gleichmässiger Beat, in dem ein Schlagzeug spielt, gilt nicht mehr als erholsam.
+Mehrere Dinge haben sich an dem Tag geändert, an dem das geschrieben wurde. Zwei stehen oben. Eines betrifft den Schlaf. Wir lasen, dass Hörende Musik mit einem klaren Puls Musik nennen, die wach hält, schauten unser Set zum Einschlafen an und fanden darin eine Drum-and-Bass-Platte. Ein gleichmässiger Beat, in dem ein Schlagzeug spielt, gilt nicht mehr als erholsam. Und zwei Dinge von der Liste, die hier stand, sind gebaut: Ein Stück, das in der ersten halben Minute verlassen wird, zählt wenig und eines, das nach echtem Zuhören verlassen wird, mehr, und ein Stück, das etwa ein Dutzend Mal gehört wurde, ruht drei Wochen.
 
 ## Was wir als Nächstes bauen
 
 Beim Mixen, in dieser Reihenfolge:
 
 - Hören, wo jemand singt. Nie mitten in einer gesungenen Zeile gehen und nie zwei Hauptstimmen zugleich singen lassen.
-- Höchstens ein Ton nach oben oder unten, und eine andere Platte, bevor es mehr wird.
 - Die Reibung neu messen, so, wie es zu den Hörenden passte, und «die Töne stimmen überein» daneben behalten.
 - Die Lautstärke mit dem Set steigen und fallen lassen und sie angleichen, wo sich zwei Platten treffen.
 - Grenzen von sechzehn Takten, wo eine Platte sie hat.
@@ -36,8 +35,6 @@ Bei dem, was Klangy hört:
 
 Beim Hören:
 
-- Frühes Weiterspringen zählt wenig, und ein Set zum Einschlafen zählt nicht als Geschmack.
-- Ein Stück, das etwa ein Dutzend Mal gehört wurde, ruht eine Weile.
 - «Das nicht» als Antwort auf einen Grund.
 
 Beim Machen:

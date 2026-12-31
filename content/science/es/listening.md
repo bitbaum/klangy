@@ -64,10 +64,10 @@ Una lista se puede regalar a una persona con un enlace. Quien lo abre encuentra 
 
 Dos cosas van en contra de Klangy. Aprende el gusto solo de lo que escuchas hasta el final. Eso no distingue una pieza que te encantó de una que sonó mientras dormías, y una regla así estrecha. Y las listas contradicen un único set «reparador» para todos: la música real de la noche es mucho más variada.
 
+Parte de eso ha cambiado desde el día en que esto se escribió. Una pieza que se deja en el primer medio minuto cuenta poco, y una que se deja después de escucharla de verdad cuenta más. Lo que suena en un set para dormir no cuenta como gusto. Y una pieza oída alrededor de una docena de veces descansa tres semanas antes de volver a ofrecerse.
+
 Aún sin construir:
 
-- Lo siguiente: un salto temprano cuenta poco, uno tardío cuenta más, y lo que suena en un set para dormir no cuenta como gusto.
-- Lo siguiente: una pieza oída unas pocas veces vuelve pronto; una oída alrededor de una docena de veces descansa unas semanas.
 - Lo siguiente: cada propuesta lleva una pieza de un sentimiento que no has escuchado últimamente, marcada como tal.
 - Lo siguiente: puedes responder a una razón con «eso no», y lo que Klangy aprendió cambia.
 

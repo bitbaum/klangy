@@ -12,13 +12,11 @@ We read what others have measured before building further. The white paper's fir
 says what is known, its last article says where that goes against what is built. In order:
 
 - [ ] Mix hears where somebody sings: never out in the middle of a sung line, never two lead voices at once
-- [ ] One note up or down at most, and another record before more
 - [ ] Rub measured again in the way that matched listeners, with "the notes agree" kept beside it
 - [ ] Loudness that rises and falls with a set, matched where two records meet
 - [ ] Sixteen-bar boundaries where a record has them
 - [ ] A small trained beat program beside the arithmetic, for music played by hand
 - [ ] Half or double tempo chosen from the drum pattern; chapters whose cuts can move
-- [ ] An early skip counts for little, a set for sleeping does not count as taste, and a piece heard a dozen times rests
 - [ ] "Not that" as an answer to a reason
 - [ ] Make: two or three versions of each part, "again, exactly", one dial from straight to off-beat
 - [ ] A label on every made piece: what it was made from and what you changed
@@ -26,6 +24,8 @@ says what is known, its last article says where that goes against what is built.
 - [x] Records are bent less: 86 changes in 100 within 5% of a record's own speed, as in real DJ mixes {#bend-less}
 - [x] The plain way over is gone three times, then another one {#plain-then-other}
 - [x] A steady beat with drums in it is not music to fall asleep to {#no-lullaby-with-drums}
+- [x] A record's notes are moved by one at most, and another record before more {#one-note}
+- [x] A piece left early counts for little, a set for sleeping does not count as taste, and a piece heard a dozen times rests {#taste-when}
 
 ### A home of its own {#home}
 

@@ -64,10 +64,10 @@ Uma playlist pode ser dada a uma pessoa por um link. Quem abre encontra as palav
 
 Duas coisas vão contra o Klangy. Ele aprende o gosto só com o que você ouve até o fim. Isso não distingue uma peça que você amou de uma que tocou enquanto você dormia, e uma regra assim estreita. E as playlists contradizem um único set “repousante” para todo mundo: a música de noite de verdade é muito mais variada.
 
+Parte disso mudou desde o dia em que isto foi escrito. Uma peça deixada no primeiro meio minuto conta pouco, e uma deixada depois de ser ouvida de verdade conta mais. O que toca num set para dormir não conta como gosto. E uma peça ouvida cerca de uma dúzia de vezes descansa três semanas antes de ser oferecida de novo.
+
 Ainda não construído:
 
-- A seguir: pular cedo conta pouco, pular tarde conta mais, e o que toca num set para dormir não conta como gosto.
-- A seguir: uma peça ouvida algumas vezes volta logo; uma ouvida cerca de uma dúzia de vezes descansa por algumas semanas.
 - A seguir: toda sugestão traz uma peça de um sentimento que você não tem ouvido ultimamente, marcada como tal.
 - A seguir: você pode responder a um motivo com “isso não”, e o que o Klangy aprendeu muda.
 

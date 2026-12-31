@@ -64,10 +64,10 @@ Une playlist peut être offerte à une personne par un lien. Qui l’ouvre est a
 
 Deux choses parlent contre Klangy. Il n’apprend le goût que de ce que vous écoutez jusqu’au bout. Cela ne distingue pas un morceau que vous avez adoré d’un morceau qui a tourné pendant que vous dormiez, et une telle règle rétrécit. Et les playlists contredisent un seul set « reposant » pour tout le monde : la vraie musique de nuit est bien plus variée.
 
+Une partie de cela a changé depuis le jour où ceci a été écrit. Un morceau quitté dans la première demi-minute compte peu, et un morceau quitté après une vraie écoute compte plus. Ce qui tourne dans un set pour dormir ne compte pas comme du goût. Et un morceau entendu une douzaine de fois se repose trois semaines avant d’être proposé de nouveau.
+
 Pas encore construit :
 
-- Ensuite : passer tôt au suivant compte peu, y passer tard compte plus, et les écoutes dans un set pour dormir ne comptent pas comme du goût.
-- Ensuite : un morceau entendu quelques fois revient vite ; un morceau entendu une douzaine de fois se repose quelques semaines.
 - Ensuite : chaque proposition contient un morceau d’un sentiment que vous n’avez pas écouté dernièrement, signalé comme tel.
 - Ensuite : vous pouvez répondre à une raison par « pas ça », et ce que Klangy a appris change.
 

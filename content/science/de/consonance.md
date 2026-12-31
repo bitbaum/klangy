@@ -53,11 +53,10 @@ Unser Artikel über das Zusammenpassen sagt, die gemessene Rauheit von 894 Misch
 
 Ein Teil ist zweifelhaft. Eine Korrelation nahe null sagt vielleicht mehr über unser Mass für Rauheit als über Musik. Solche Masse reichen gegenüber Hörenden von 0,77 bis 0,19, und der Artikel sagt nicht, wie unseres berechnet wurde. Wenn es den ganzen Klang einer vollen Mischung nahm, mass es vor allem, wie dicht und hell die Platten sind (Schlagzeug, Hi-Hats, Verzerrung), und das hat nichts mit der Tonart zu tun. Und für Hörende ist der Satz falsch: Im Test schlug das Anpassen nach Tonartnamen das Nichtanpassen bei weitem. Die Übereinstimmung der Töne gehört zu Harmonizität und Vertrautheit, sie kann also fast nichts mit Rauheit zu tun haben und für das Ohr trotzdem zählen. Wir haben zwei Masse miteinander verglichen, nicht mit Menschen. Darum wird die Zahl neu gemessen.
 
-Klangy verschiebt ein Stück ausserdem um bis zu drei Halbtöne, wo DJs selten über einen hinausgehen. Seine acht Takte mit neuem Schlagzeug unter alter Musik liegen am kurzen Ende von 15 bis 20 Sekunden.
+Klangy verschob ein Stück ausserdem um bis zu drei Halbtöne, wo DJs selten über einen hinausgehen. Seit dem Tag, an dem das geschrieben wurde, ist es höchstens einer, und eine andere Platte, bevor es mehr wird. Seine acht Takte mit neuem Schlagzeug unter alter Musik liegen am kurzen Ende von 15 bis 20 Sekunden.
 
 - Als Nächstes: die 894 Mischungen neu messen, so, wie es zu den Hörenden passte: aus den 15 bis 25 stärksten Teiltönen, abzüglich der eigenen Rauheit jeder Platte.
 - Als Nächstes: ein Mass für Harmonizität neben der Rauheit, beide an Hörenden geprüft.
-- Als Nächstes: höchstens ein Halbton als Normalfall, und eine andere Platte, bevor mehr verschoben wird.
 - Noch nicht gebaut: sechzehn Takte ohne Harmonie zwischen entfernten Tonarten.
 
 ## Was man nicht weiss

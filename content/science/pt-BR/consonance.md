@@ -53,11 +53,10 @@ Nosso artigo sobre o que combina diz que a aspereza medida de 894 misturas “qu
 
 Parte é duvidosa. Uma correlação perto de zero pode dizer mais sobre a nossa medida de aspereza do que sobre a música. Essas medidas vão de 0,77 a 0,19 diante dos ouvintes, e o artigo não diz como a nossa foi calculada. Se ela pegou o som inteiro de uma mistura cheia, mediu principalmente o quanto os discos são densos e brilhantes (bateria, chimbais, distorção), o que não tem nada a ver com tom. E a frase está errada para os ouvintes: no teste, ajustar pelo nome do tom ganhou de longe de não ajustar. A concordância das notas pertence à harmonicidade e à familiaridade, então pode quase não ter relação com a aspereza e mesmo assim importar para o ouvido. Comparamos duas medidas uma com a outra, não com pessoas. Por isso o número será medido de novo.
 
-O Klangy também move uma peça em até três semitons, onde os DJs raramente passam de um. Seus oito compassos de bateria nova sob a música antiga ficam na ponta curta dos 15 a 20 segundos.
+O Klangy também movia uma peça em até três semitons, onde os DJs raramente passam de um. Desde o dia em que isto foi escrito é um no máximo, e outro disco antes de ir além. Seus oito compassos de bateria nova sob a música antiga ficam na ponta curta dos 15 a 20 segundos.
 
 - A seguir: medir de novo as 894 misturas do jeito que concordou com os ouvintes: a partir dos 15 a 25 parciais mais fortes, menos a aspereza própria de cada disco.
 - A seguir: uma medida de harmonicidade ao lado da aspereza, cada uma conferida com ouvintes.
-- A seguir: um semitom no máximo como caso normal, e outro disco antes de um deslocamento maior.
 - Ainda não construído: dezesseis compassos sem harmonia entre tons distantes.
 
 ## O que não se sabe

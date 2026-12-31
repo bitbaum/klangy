@@ -85,16 +85,18 @@ const notHere = (names) => names.map((n) => (LANG === "de" ? n.charAt(0).toUpper
     P.cue(); // what the first press will play has its name on the button before it
     // somebody's own pieces come a moment later: they can be picked and stand in a set, and never come by chance
     own.on((what) => { if (what === "list") P.also(own.tracks()); });
-    resolveReady({ P, sk, cat, own, audio, word, licence, clock, taste, rec, moment: (tk) => weigh(tk, now()), hour: () => now().time });
+    const aside = { is: () => false }; // the page says when what plays is a set to fall asleep to (js/sleep.js)
+    resolveReady({ P, sk, cat, own, audio, word, licence, clock, taste, rec, aside, moment: (tk) => weigh(tk, now()), hour: () => now().time });
     // a piece counts when it is left: how much of it was really heard, jumps not included
     let on = null;
     const listen = (e) => {
       const tk = P.track(), at = P.position();
       if (on && on.id !== tk.id) { if (!on.told) tell(); on = null; }
       on ??= { id: tk.id, of: tk.seconds || P.duration(), heard: 0, at, chosen: P.queue().manual && !P.list().length };
+      if (aside.is()) on.aside = true; // at any moment of it: the last piece of such a night ends after the night has
       if (e === "time") { const d = at - on.at; if (d > 0 && d < 1.5) on.heard += d; on.at = at; }
     };
-    const tell = () => { taste.played(on.id, { heard: on.heard, of: on.of, chosen: on.chosen && on.heard >= 5, day: sk.dayNumber(siteMoment().date) }); on.told = true; };
+    const tell = () => { taste.played(on.id, { heard: on.heard, of: on.of, chosen: on.chosen && on.heard >= 5, day: sk.dayNumber(siteMoment().date), aside: !!on.aside }); on.told = true; };
     addEventListener("pagehide", () => { if (on && !on.told && on.heard > 0.7 * on.of) tell(); });
     P.subscribe(listen);
     if ("mediaSession" in navigator) {

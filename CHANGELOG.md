@@ -64,6 +64,21 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **What you leave early counts for little.** Klangy learns what you like from what you
+  play. Until now a piece you left in its first minute counted against it, and one you
+  left later did not count at all: the wrong way round. On a large service about a
+  quarter of all plays are skipped within five seconds, so leaving at once says "not
+  this, not now". Now a piece left in the first half minute counts for little, and one
+  left after a real listen for more. What plays in a set to fall asleep to is not
+  counted at all: a piece that ran while you slept is not one you love. And a piece
+  you have heard about a dozen times rests for three weeks before it is offered again,
+  while one that is new to you comes back after two days. All of it stays in your
+  browser, as before. {#taste-when}
+- **One note at most.** When two records sound together, Klangy can move the notes of
+  one so that they agree. It moved them by up to three; in recorded DJ mixes hardly
+  anybody moves a record at all. Now it is one at most, and where that is not enough
+  the DJ takes another record. In sets it played by itself, 8 changes in 434 had been
+  moved by three notes; now none is moved by more than one. {#one-note}
 - **Records are bent less.** We read that in 1,557 recorded DJ mixes 86 plays in 100 were
   within 5% of the record's own speed, and counted what Klangy does: in sets it played
   by itself, 74 changes in 100. Making a record faster or slower now costs more when
