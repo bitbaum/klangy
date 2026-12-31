@@ -342,7 +342,7 @@
 .drum-dials .dial { --dial: 2.4rem; display: grid; justify-items: center; align-content: start; gap: 0.25rem; min-width: 0; min-height: 3.75rem; padding: 0.15rem 0; border: 0; border-radius: 10px; background: none; color: var(--color-text-muted); font: 400 0.72rem/1.1 var(--font-sans); text-align: center; cursor: pointer; }
 .drum-dials .dial:hover { color: var(--color-text); }
 .stage:not(.drums) :is(.drum-why, .drum-dials) { display: none; }
-.drum-kinds { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: 400 var(--step--2)/1 var(--font-sans); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-line-strong); cursor: pointer; }
+.drum-kinds { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--color-text-muted); font: 400 var(--step--2)/1 var(--font-sans); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-line-strong); cursor: pointer; }
 #drum-list { position: absolute; z-index: 5; inset: auto -0.5rem calc(100% + 0.4rem); padding: 0.8rem; border: 1px solid var(--color-line-strong); border-radius: 16px; background: var(--color-surface-raised); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6); }
 .wires { display: none; }
 .stage.all .wires { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }

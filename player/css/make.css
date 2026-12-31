@@ -188,8 +188,9 @@
 .num { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
 .num .btn { min-width: 2.2rem; min-height: 2.4rem; padding: 0; border-color: transparent; background: none; font-size: 1.1rem; }
 .num .btn:hover { background: rgba(var(--fg-rgb), 0.1); }
-.num > span { flex: none; min-width: 2.2rem; display: grid; justify-items: center; gap: 0.15rem; }
-.num output { font: 500 0.9rem/1 var(--font-sans); white-space: nowrap; }
+.num > span { flex: 0 1 auto; min-width: 2.2rem; display: grid; justify-items: center; gap: 0.15rem; }
+/* a key's name may take two lines ("ми-бемоль мажор"): the button beside it stays where a hand finds it */
+.num output { font: 500 0.9rem/1.1 var(--font-sans); text-align: center; text-wrap: balance; }
 .num small { font: 400 0.68rem/1 var(--font-sans); color: var(--color-text-faint); white-space: nowrap; }
 @container (max-width: 17.5rem) { .num .btn { min-width: 1.75rem; } } /* the name of a key is longer than "A minor": "C# mineur" */
 .mk-out { container-type: inline-size; display: flex; gap: 0.3rem; }
