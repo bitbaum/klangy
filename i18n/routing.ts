@@ -1,16 +1,20 @@
-import { defineLanguages } from "@bitbaum/langkit";
+import { defineLanguages, type LanguageCode } from "@bitbaum/langkit";
+import codes from "./languages.json";
 import { defineRouting } from "next-intl/routing";
 
 /**
- * The languages this product speaks — the one list every other file reads.
- * The fleet's @bitbaum/langkit knows each language's own name, how it is
- * read and what it falls back to; this file only chooses which ones.
+ * The languages this product speaks. The one list is `i18n/languages.json`,
+ * English first: this file, the player, the checks and the live check all read
+ * it, and `node scripts/languages.mjs` writes what has to name them elsewhere.
+ * The fleet's @bitbaum/langkit knows each language's own name, how it is read
+ * and what it falls back to. A language is added with
+ * `node scripts/languages.mjs add <code>` (docs/languages.md).
  *
  * English is the source every translation is made from. German follows Swiss
  * spelling (ss, never ß); `langkit check` in `verify` enforces it.
  */
 export const languages = defineLanguages({
-  locales: ["en", "de", "fr", "es", "pt-BR"],
+  locales: codes as [LanguageCode, ...LanguageCode[]],
   defaultLocale: "en",
 });
 

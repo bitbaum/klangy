@@ -29,7 +29,7 @@
         "href": "/#ask=uma noite de chuva, sem canto"
       },
       "image": {
-        "src": "/img/about/pt-BR/listen.webp",
+        "src": "/img/about/pt/listen.webp",
         "alt": "A página Ouvir: um campo para uma frase, e toda a música como luzes num disco"
       }
     },
@@ -46,7 +46,7 @@
         "href": "/#mix"
       },
       "image": {
-        "src": "/img/about/pt-BR/mix.webp",
+        "src": "/img/about/pt/mix.webp",
         "alt": "A página Mixar: dois discos lado a lado, e o que vem a seguir com o motivo"
       }
     },
@@ -63,7 +63,7 @@
         "href": "/#ask=Para Elisa como dubstep"
       },
       "image": {
-        "src": "/img/about/pt-BR/make.webp",
+        "src": "/img/about/pt/make.webp",
         "alt": "A página Criar: uma peça como anéis num disco, com suas partes e estilos"
       }
     },

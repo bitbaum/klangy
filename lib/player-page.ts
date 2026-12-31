@@ -12,7 +12,7 @@ import { PLAYER_LANGUAGES } from "./player";
 import { brand } from "./site";
 
 export type Kind = "piece" | "by" | "for" | "with";
-type Language = "en" | (typeof PLAYER_LANGUAGES)[number];
+type Language = string;
 const LANGUAGES: Language[] = ["en", ...PLAYER_LANGUAGES];
 
 const read = (file: string) => readFileSync(join(process.cwd(), "player", file), "utf8");

@@ -1,9 +1,24 @@
 /**
  * The player is the static app in player/ (scripts/stage.mjs copies it into
  * public/). These are its addresses: the English one at the root, one for each
- * other language. Pages with accounts live beside it, in the same five languages.
+ * other language. Pages with accounts live beside it, in the same languages
+ * (i18n/languages.json, the one list).
  */
-export const PLAYER_LANGUAGES = ["de", "fr", "es", "pt-BR"] as const;
+import codes from "../i18n/languages.json";
+
+export const PLAYER_LANGUAGES: readonly string[] = codes.slice(1);
+
+/**
+ * Addresses a language had before: Portuguese was under /pt-BR until 31 December
+ * 2026. A link that was sent to somebody keeps working (proxy.ts sends it on).
+ */
+export const MOVED: Readonly<Record<string, string>> = { "pt-BR": "pt" };
+/** Where an address under a language's old code lives now, or null. */
+export function movedTo(pathname: string): string | null {
+  const first = pathname.split("/")[1] ?? "";
+  const now = MOVED[first];
+  return now ? `/${now}${pathname.slice(first.length + 1)}` : null;
+}
 
 const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${code}`)]);
 

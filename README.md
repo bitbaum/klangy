@@ -24,7 +24,7 @@ domain, CC0, CC BY or CC BY-SA, each with its source: `player/audio/CREDITS.txt`
 | Where                                                                              | What                                                                    |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | [`@bitbaum/soundkit`](https://github.com/bitbaum/kits/tree/main/packages/soundkit) | The engine: sets, likeness, taste, mixing, the studio. Improve it there |
-| `player/`                                                                          | The app a person sees: static files, five languages, no framework       |
+| `player/`                                                                          | The app a person sees: static files, every language, no framework      |
 | `app/`, `lib/`                                                                     | The server around it: accounts, what is new, health, security headers   |
 | `scripts/stage.mjs`                                                                | Puts `player/` and the two packages it uses into `public/`              |
 | `scripts/look.mjs`                                                                 | Opens the player in a real browser and says what is cut off or faint    |

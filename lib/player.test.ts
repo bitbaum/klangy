@@ -2,15 +2,15 @@ import { join } from "node:path";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { locales } from "@/i18n/routing";
-import { frontDoor, isPlayer, PLAYER_LANGUAGES } from "./player";
+import { localeNames, locales } from "@/i18n/routing";
+import { frontDoor, isPlayer, movedTo, PLAYER_LANGUAGES } from "./player";
 
 const read = (file: string) => readFileSync(new URL(`../player/${file}`, import.meta.url), "utf8");
 const pages = ["index.html", ...PLAYER_LANGUAGES.map((code) => `${code}/index.html`)];
 
 describe("the player's addresses", () => {
   it("are the root and one for each language, and nothing else", () => {
-    for (const path of ["/", "/de", "/de/", "/pt-BR", "/piece/x-1", "/es/by/satie"])
+    for (const path of ["/", "/de", "/de/", "/pt", "/piece/x-1", "/es/by/satie"])
       expect(isPlayer(path)).toBe(true);
     for (const path of ["/for/you", "/de/for/you", "/for/you/", "/with/you", "/fr/with/you"])
       expect(isPlayer(path)).toBe(true);
@@ -21,10 +21,24 @@ describe("the player's addresses", () => {
   });
 
   it("are the languages the player is written in", () => {
-    const listed = JSON.parse(read("i18n/locales.json")) as { code: string }[];
+    const listed = JSON.parse(read("i18n/locales.json")) as { code: string; name: string }[];
     expect(listed.map((l) => l.code)).toEqual(["en", ...PLAYER_LANGUAGES]);
-    // and the pages beside it speak the same ones
-    expect([...locales].sort()).toEqual(["en", ...PLAYER_LANGUAGES].sort());
+    // and the pages beside it speak the same ones, under the same names
+    expect([...locales]).toEqual(["en", ...PLAYER_LANGUAGES]);
+    expect(listed.map((l) => l.name)).toEqual(locales.map((l) => localeNames[l]));
+  });
+
+  it("names a language without a country while it has one form only", () => {
+    for (const name of Object.values(localeNames)) expect(name).not.toMatch(/[()]/);
+  });
+
+  it("sends an address under a language's old code to the new one", () => {
+    expect(movedTo("/pt-BR")).toBe("/pt");
+    expect(movedTo("/pt-BR/science/floor")).toBe("/pt/science/floor");
+    expect(movedTo("/pt-BR/for/you")).toBe("/pt/for/you");
+    expect(movedTo("/pt/science")).toBe(null);
+    expect(movedTo("/")).toBe(null);
+    expect(isPlayer("/pt-BR")).toBe(false);
   });
 });
 
@@ -138,7 +152,7 @@ describe("the front door", () => {
   it("shows what it is to whoever comes for the first time, in their language", () => {
     expect(door("/")).toBe("en");
     expect(door("/de")).toBe("de");
-    expect(door("/pt-BR/")).toBe("pt-BR");
+    expect(door("/pt/")).toBe("pt");
   });
   it("lets through whoever has been in, or comes for something", () => {
     expect(door("/", "", true)).toBeNull();

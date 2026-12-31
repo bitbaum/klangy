@@ -12,7 +12,7 @@ const t = langkit.createFormatter({ locale: LANG, messages: self.MSG });
 
 // The languages (i18n/locales.json; tools/i18n/build.py --check keeps the two equal). English is the root; every other
 // language is a folder one level down whose page carries <base href="/">, so shared files are found from either.
-const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt-BR","Português"]];
+const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt","Português"]];
 
 // A piece and a person have an address of their own: /piece/<id>, /by/<name>, in another language /de/piece/<id>. The desktop
 // serves these files from the computer itself, and so will the phone apps: where only files have addresses it is ?piece=<id>.
