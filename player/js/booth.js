@@ -424,7 +424,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
   }
 
   /** How side `i` comes in beside the other one: made to fit, where it fits best, or where somebody put it. */
-  const enters = (i) => lay(i, side[i].placed ? { from: st(i).position } : {});
+  const enters = (i, beats = 0) => lay(i, side[i].placed ? { from: st(i).position } : beats ? { beats } : {});
   /** So fast from now on, where nothing else says how fast: not in step with the other one any more. */
   function setPace(i, rate) {
     if (!E || !side[i].track) return;
@@ -611,9 +611,11 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
     if (!E || !side[to].track) return false;
     quietOthers();
     [0, 1].forEach((i) => forwards(i));
-    const f = !st(to).playing && st(other(to)).playing ? enters(to) : null, o = other(to);
+    const o = other(to);
     // one that floats builds up in the time of whatever comes
     const how = { style, ...(style === "rise" ? climbs(beats(to) && !beats(o) ? to : o) : { bars: beats(o) || beats(to) ? 8 : 6 }), ...long };
+    // it is told how long the way is: it comes in so that it opens up when the other one is gone
+    const f = !st(to).playing && st(o).playing ? enters(to, style === "cut" || style === "spin" ? 0 : how.bars * (side[o].heard?.metre || 4)) : null;
     return E.desk.go(to, f ? { ...how, from: f.from, apart: fitting && f.comes === "after" } : how);
   }
   /** How a build-up is counted: in the beats of side `i`, four bars of them, or two where four would take longer than anybody holds their breath. */
@@ -765,7 +767,7 @@ window.KlangyBooth = function booth({ signal, sk, cat, own, rec, P, flow, odds, 
 
   // ---- who mixes, and what comes next: js/dj.js
   const mixer = KlangyDj({
-    sk, pool: () => own.all().tracks.filter((x) => x.sound), sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, tell: () => tell(),
+    sk, pool: () => own.all().tracks.filter((x) => x.sound), sound: () => E, side, st, air, held: (i) => hand[i].on, over, matcher: () => rec.matcher, odds, gone: () => gone, load, go, landing: () => fit, tell: () => tell(),
     begin: (x = P.track() ?? cat.tracks[Math.floor(Math.random() * cat.tracks.length)]) => pick(x, 0),
   });
   const setPilot = (on) => mixer.setMode(on ? "auto" : "together"), pilot = { get on() { return mixer.mode() === "auto"; } };

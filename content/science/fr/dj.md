@@ -16,6 +16,12 @@ Parmi les disques qui y mènent, Klangy prend celui qui suit le mieux : au pas,
 
 Au début d’une phrase, de préférence là où la musique s’éclaircit et laisse de la place. Un morceau composé avec une fin peut finir.
 
+## Où le suivant entre
+
+La musique de danse est faite de phrases de huit mesures, et presque tout y change sur la première mesure d’une phrase. Le disque suivant entre donc sur la première mesure d’une de ses propres phrases, au moment où une phrase de l’ancien commence. À partir de là, les deux tournent leurs pages ensemble. Avant, Klangy prenait n’importe quelle mesure où le disque était plein et où les notes s’accordaient : sur les 37 paires de disques qu’il superpose avec ce qui est ici, le nouveau commençait sur la première mesure d’une phrase dans 16. Maintenant dans les 37.
+
+Quand un disque le permet, Klangy compte aussi à rebours. Il sait combien de mesures dure le passage, et place le nouveau disque pour que son drop tombe exactement sur le temps où l’ancien a disparu. Il ne le fait que là où ce qui mène à ce moment suffit à porter la salle, et jamais de façon que le nouveau disque se retrouve seul dans son break. Avec les disques qui sont ici, c’est un changement sur cinq. Dans les autres, le nouveau disque commence simplement par une partie pleine.
+
 ## Comment passer
 
 - **Les basses changent de main.** Les deux disques tournent, et au milieu la basse passe de l’un à l’autre. La manière calme.

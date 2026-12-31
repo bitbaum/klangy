@@ -3,7 +3,7 @@
 // carries it out. Together it proposes, and one press does it; where nobody answers, the next one comes at the end, so that it
 // is never silent. By hand it says nothing. js/dj-card.js puts the plan into words.
 // `pool` gives all pieces it may choose from. `sound` gives the booth's engine, null until something was pressed; the rest are the booth's own questions and hands.
-window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matcher, odds, gone, load, begin, go, tell }) {
+window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matcher, odds, gone, load, begin, go, landing, tell }) {
   const MODES = ["auto", "together", "hand"], KEPT = "klangy:dj";
   const LOADS = 34; // so many seconds before it is heard, the next one is put on
   const other = (i) => (i ? 0 : 1);
@@ -132,8 +132,9 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     if (!go(way.style, o, { bars: way.bars })) return;
     ways.unshift(way.style); ways.splice(4);
     if (touched?.until) untouch();
-    note({ what: "over", why: way.why, title: plan.next.track.title });
-    doing = { why: way.why, title: plan.next.track.title, to: o };
+    const lands = landing()?.to === o ? landing().now.lands : null;
+    note({ what: "over", why: way.why, title: plan.next.track.title, lands });
+    doing = { why: way.why, title: plan.next.track.title, to: o, lands };
   }
 
   // ---- what somebody says to it

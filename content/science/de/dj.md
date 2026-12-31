@@ -16,6 +16,12 @@ Von den Platten, die dorthin führen, nimmt Klangy die, die am besten folgt: im 
 
 Am Anfang einer Phrase, am liebsten dort, wo die Musik dünner wird und Platz lässt. Ein Stück, das mit einem Schluss komponiert ist, darf enden.
 
+## Wo die nächste hereinkommt
+
+Tanzmusik ist in Phrasen von acht Takten gebaut, und fast alles in ihr ändert sich auf dem ersten Takt einer Phrase. Darum kommt die nächste Platte auf dem ersten Takt einer ihrer eigenen Phrasen herein, in dem Moment, in dem eine Phrase der alten beginnt. Von da an blättern die beiden zusammen um. Vorher nahm Klangy irgendeinen Takt, an dem die Platte voll war und die Töne passten: Von den 37 Plattenpaaren, die es aus dem, was hier ist, übereinanderlegt, begann die neue in 16 auf dem ersten Takt einer Phrase. Jetzt in allen 37.
+
+Wo eine Platte es zulässt, zählt Klangy auch rückwärts. Es weiss, wie viele Takte der Weg hinüber dauert, und legt die neue Platte so, dass ihr Drop genau auf den Schlag fällt, auf dem die alte weg ist. Das tut es nur, wo das, was bis dahin zu hören ist, den Raum trägt, und nie so, dass die neue Platte in ihrem Break allein dastünde. Mit den Platten, die hier sind, ist das ein Wechsel von fünf. Bei den anderen beginnt die neue Platte einfach mit einem vollen Teil.
+
 ## Wie man hinübergeht
 
 - **Die Bässe wechseln.** Beide Platten laufen, und in der Mitte geht der Bass von der einen zur anderen. Der ruhige Weg.

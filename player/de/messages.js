@@ -271,6 +271,8 @@ self.MSG = {
 "It takes {own} of them for four fifths of the music. Elsewhere {usual}.": "Für vier Fünftel der Musik braucht es {own} davon. Sonst {usual}.",
 "It turns somewhere new, before it gets dull.": "Es biegt woandershin ab, bevor es langweilig wird.",
 "It waits and it hurries, as hands do.": "Er wartet und eilt, wie Hände es tun.",
+"It was put so that all of it plays on the beat the other one is gone.": "Sie wurde so gelegt, dass sie ganz da ist auf dem Schlag, auf dem die andere weg ist.",
+"It was put so that it breaks loose on the beat the other one is gone.": "Sie wurde so gelegt, dass ihr Drop auf den Schlag fällt, auf dem die andere weg ist.",
 "It was written with an ending, so it may end. Then the next one begins.": "Es wurde mit einem Schluss geschrieben, also darf es enden. Dann beginnt das nächste.",
 "It went over to {title}.": "Es ging zu {title} über.",
 "Its drums keep to no usual pattern.": "Sein Schlagzeug folgt keinem üblichen Muster.",
