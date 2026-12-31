@@ -16,6 +16,12 @@ Of the records that go there, Klangy takes the one that follows best: in step, w
 
 At the beginning of a phrase, best where the music thins out and leaves room. A piece that was composed with an ending is left to end.
 
+## Where the next one comes in
+
+Dance music is built in phrases of eight bars, and almost everything in it changes on the first bar of one. So the next record comes in on the first bar of one of its own phrases, at the moment a phrase of the old one begins. From then on the two turn their pages together. Before, Klangy took any bar where the record was full and its notes agreed: of the 37 pairs of records it lays over each other from what is here, the new one began on the first bar of a phrase in 16. Now it does in all 37.
+
+Where a record allows it, Klangy also counts backwards. It knows how many bars the way over takes, and puts the new record so that it breaks loose on the very beat the old one is gone. It does that only where what leads up to that moment is enough to carry the room, and never so that the new record would be left alone in its break. With the records that are here that is one change in five. In the others the new record simply begins with a full part.
+
 ## How to go over
 
 - **The basses change hands.** Both records run, and halfway the bass goes from one to the other. The calm way.

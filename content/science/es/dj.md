@@ -16,6 +16,12 @@ De los discos que van hacia allí, Klangy toma el que mejor sigue: al paso, con 
 
 Al principio de una frase, mejor donde la música se aligera y deja sitio. Una pieza compuesta con un final puede terminar.
 
+## Dónde entra el siguiente
+
+La música de baile está hecha de frases de ocho compases, y casi todo en ella cambia en el primer compás de una frase. Por eso el disco siguiente entra en el primer compás de una de sus propias frases, en el momento en que empieza una frase del anterior. Desde ahí los dos pasan página juntos. Antes, Klangy tomaba cualquier compás en el que el disco estuviera lleno y las notas encajaran: de los 37 pares de discos que superpone con lo que hay aquí, el nuevo empezaba en el primer compás de una frase en 16. Ahora en los 37.
+
+Donde un disco lo permite, Klangy también cuenta hacia atrás. Sabe cuántos compases dura el paso, y coloca el disco nuevo para que su drop caiga justo en el tiempo en que el anterior ya no está. Solo lo hace donde lo que lleva hasta ese momento basta para sostener la sala, y nunca de modo que el disco nuevo se quede solo en su break. Con los discos que hay aquí, es un cambio de cada cinco. En los demás, el disco nuevo empieza simplemente con una parte llena.
+
 ## Cómo pasar
 
 - **Los bajos cambian de manos.** Los dos discos suenan, y a la mitad el bajo pasa de uno al otro. La manera tranquila.

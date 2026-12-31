@@ -25,7 +25,10 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
     air: t("Nothing had changed for a while, so it let some air in."),
   };
   const PLAYS = [[0, t("By the book")], [0.55, t("Playful")], [1, t("Wild")]];
-  const deed = (d) => (d.what === "over" ? `${t("It went over to {title}.", d)} ${WAY[d.why] ?? ""}` : TRICK[d.why] ?? "");
+  // where the new record was put so that it opens up on the beat the old one is gone
+  const LANDS = { drop: t("It was put so that it breaks loose on the beat the other one is gone."), full: t("It was put so that all of it plays on the beat the other one is gone.") };
+  const landed = (d) => (LANDS[d.lands] ? ` ${LANDS[d.lands]}` : "");
+  const deed = (d) => (d.what === "over" ? `${t("It went over to {title}.", d)} ${WAY[d.why] ?? ""}${landed(d)}` : TRICK[d.why] ?? "");
   const TOUCH = { hangs: t("Its last notes hang in a big room."), trips: t("It stumbles over its last beat.") };
   const where = ({ at, why }) => why === "ending" ? t("At its end.") : why === "thins" ? t("At {at}, where the music thins out and leaves room.", { at: clock(at) }) : t("At {at}, where a new phrase begins.", { at: clock(at) });
   const big = (s) => s.charAt(0).toLocaleUpperCase(LANG) + s.slice(1);
@@ -75,7 +78,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
      */
     says({ p, doing, set, plays }) {
       const rows = set?.about ? [[t("Set"), `${set.name}. ${set.about}`]] : [], names = (l) => l.map((s) => cut(s.track.title)).join(", ");
-      if (doing?.what === "over") rows.push([t("Now"), `${t("Going over to {title}.", { title: cut(doing.title) })} ${WAY[doing.why] ?? ""}`.trim()]);
+      if (doing?.what === "over") rows.push([t("Now"), `${t("Going over to {title}.", { title: cut(doing.title) })} ${WAY[doing.why] ?? ""}${landed(doing)}`.trim()]);
       else if (doing) rows.push([t("Now"), TRICK[doing.why] ?? ""]);
       else if (plays) rows.push([t("Now"), p && p.play >= 0.4 ? t("{title} plays. Klangy may do one thing to it, where the music asks for it.", { title: cut(plays.title) }) : t("{title} plays as it was made. Nothing is done to it.", { title: cut(plays.title) })]);
       if (p) rows.push([t("Next"), [t("{title} comes {when}.", { title: cut(p.next.track.title), when: when(p) }), where(p.leave), WAY[p.way.why], reasons(p.next.because), p.next.crosses ? t("This leaves {from} for {to}.", p.next.crosses) : ""].filter(Boolean).join(" ")]);

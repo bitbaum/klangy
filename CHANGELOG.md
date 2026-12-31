@@ -6,6 +6,13 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **The next record comes in on a phrase, and its drop lands as the old one leaves.**
+  When Klangy mixes, the next record now always begins on the first bar of one of its
+  own eight-bar phrases, so the two records change together and not past each other
+  (measured on what is here: 16 of 37 pairs before, 37 of 37 now). And where a record
+  allows it, Klangy counts backwards: it puts the new record so that it breaks loose on
+  the very beat the old one is gone, and says so in its card. With today's records that
+  is one change in five. Nobody has judged it by ear yet. {#drop-lands}
 - **A room has people in it.** When you listen together you now see who is there by the
   name they gave ("Here with you: Anna"), and what somebody did ("Anna put on
   Candlepower", "Anna paused"), also on the small sign over the player while you are on

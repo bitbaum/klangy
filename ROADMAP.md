@@ -48,6 +48,8 @@ described as built unless it is.
 - [x] The same piece in another style as the second record: "make it a tango" {#same-piece-anew}
 - [x] The drums of a recording by themselves, or everything but the drums {#drums-apart}
 - [x] How a record is built, on its ring and on its page: intro, break, drop and outro {#chapters}
+- [x] The next record comes in on a phrase, and where it can its drop lands as the old one leaves {#drop-lands}
+- [ ] Two drops at once, and a short taste of the next record before it comes {#double-drop}
 - [x] Say what a DJ does with two hands: a loop, a scratch, the bass handed over, a build-up and the drop {#say-it-like-a-dj}
 - [x] The whole desk on the computer's keyboard, and any MIDI controller taught by touch {#desk-hands}
 - [x] Going over to the other deck with one key, in five ways {#desk-over}
