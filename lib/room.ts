@@ -10,8 +10,11 @@
  *
  * Rooms are kept in memory and nowhere else. After a restart the listeners come
  * back by themselves, find the room empty, and the first of them puts back what
- * it knew: every one of them holds the whole of it. This keeps and logs no
- * names, no addresses and nothing a listener heard.
+ * it knew: every one of them holds the whole of it.
+ *
+ * Who listens may give a name and say a few words to the others. A name lasts
+ * as long as its listener is here; words are passed on to who is here at that
+ * moment and are kept nowhere. Nothing of it is logged, and no address.
  */
 import { cleanRoom, type Room } from "@bitbaum/soundkit";
 
@@ -24,12 +27,51 @@ export const LISTENERS = 60;
 export const FORGOTTEN_AFTER = 12 * 60 * 60_000;
 /** So often a line goes to every listener, so that nothing between closes a quiet connection. */
 export const BEAT = 25_000;
+/** The most a name, and what somebody says, may be: in characters. */
+export const NAME_LONG = 40;
+export const WORDS_LONG = 200;
+/** So many names are told; the number says how many are here beyond them. */
+const NAMES = 12;
 
-/** What a listener is told: the room (null where there is none yet), which change it is, who is here, and the clock. */
-export type Told = { room: Room | null; rev: number; here: number; now: number };
+/**
+ * Text somebody typed, as one line: nothing that cannot be seen or that turns
+ * the writing around, no runs of space, and not longer than `most`.
+ */
+export function oneLine(value: unknown, most: number): string {
+  if (typeof value !== "string") return "";
+  const plain = value
+    .replace(/[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069\ufeff]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return [...plain].slice(0, most).join("").trim();
+}
 
-type Hears = (told: Told) => void;
-type Kept = { room: Room | null; rev: number; touched: number; listeners: Set<Hears> };
+/**
+ * What a listener is told: the room (null where there is none yet), which
+ * change it is and who made it (empty: somebody without a name), how many are
+ * here and the names of those who gave one, and the clock.
+ */
+export type Told = {
+  room: Room | null;
+  rev: number;
+  by: string;
+  here: number;
+  names: string[];
+  now: number;
+};
+/** What somebody said to the room: passed on, never kept. */
+export type Said = { said: { from: string; words: string }; now: number };
+
+type Hears = (line: Told | Said) => void;
+/** A listener's place: known by a name only the server and that listener have. */
+type Seat = { hears: Hears; name: string };
+type Kept = {
+  room: Room | null;
+  rev: number;
+  by: string;
+  touched: number;
+  seats: Map<string, Seat>;
+};
 
 // One process serves every route, but a bundler may give each route its own copy of this file.
 const shelf = globalThis as typeof globalThis & { __rooms?: Map<string, Kept> };
@@ -38,13 +80,20 @@ const rooms = (shelf.__rooms ??= new Map<string, Kept>());
 const told = (kept: Kept | undefined, now: number): Told => ({
   room: kept?.room ?? null,
   rev: kept?.rev ?? 0,
-  here: kept?.listeners.size ?? 0,
+  by: kept?.by ?? "",
+  here: kept?.seats.size ?? 0,
+  names: kept
+    ? [...kept.seats.values()]
+        .map((seat) => seat.name)
+        .filter(Boolean)
+        .slice(0, NAMES)
+    : [],
   now,
 });
 
 function forget(now: number) {
   for (const [name, kept] of rooms)
-    if (!kept.listeners.size && now - kept.touched > FORGOTTEN_AFTER) rooms.delete(name);
+    if (!kept.seats.size && now - kept.touched > FORGOTTEN_AFTER) rooms.delete(name);
 }
 
 /** The room under `name`, made where there is room for one more; null where there is not. */
@@ -53,14 +102,14 @@ function keep(name: string, now: number): Kept | null {
   if (kept) return kept;
   if (rooms.size >= ROOMS) forget(now);
   if (rooms.size >= ROOMS) return null;
-  kept = { room: null, rev: 0, touched: now, listeners: new Set() };
+  kept = { room: null, rev: 0, by: "", touched: now, seats: new Map() };
   rooms.set(name, kept);
   return kept;
 }
 
 const say = (kept: Kept, now: number) => {
   const line = told(kept, now);
-  for (const hears of kept.listeners) hears(line);
+  for (const seat of kept.seats.values()) seat.hears(line);
 };
 
 /** What the room is now. */
@@ -68,15 +117,22 @@ export const tell = (name: string, now = Date.now()): Told => told(rooms.get(nam
 
 /**
  * One listener did something: what they sent is the room from now, by the
- * server's clock. "bad": it is not a room. "full": there are too many rooms.
+ * server's clock. `seat` says which of them, where they listen. "bad": it is
+ * not a room. "full": there are too many rooms.
  */
-export function put(name: string, value: unknown, now = Date.now()): Told | "bad" | "full" {
+export function put(
+  name: string,
+  value: unknown,
+  now = Date.now(),
+  seat = "",
+): Told | "bad" | "full" {
   const clean = cleanRoom(value);
   if (!clean) return "bad";
   const kept = keep(name, now);
   if (!kept) return "full";
   kept.room = { ...clean, since: now };
   kept.rev++;
+  kept.by = kept.seats.get(seat)?.name ?? "";
   kept.touched = now;
   say(kept, now);
   return told(kept, now);
@@ -84,32 +140,67 @@ export function put(name: string, value: unknown, now = Date.now()): Told | "bad
 
 /**
  * Listens in a room until `gone` says the listener has left: what `hears` is
- * given first is the room as it is, then every change. "full" where the room,
- * or the house, has no place left.
+ * given first is the room as it is, then every change and what is said. Gives
+ * the listener's seat, or "full" where the room, or the house, has no place
+ * left.
  */
 export function listen(
   name: string,
   hears: Hears,
   gone: AbortSignal,
   now = Date.now(),
-): "ok" | "full" {
+): { seat: string } | "full" {
   const kept = keep(name, now);
-  if (!kept || kept.listeners.size >= LISTENERS) return "full";
-  kept.listeners.add(hears);
+  if (!kept || kept.seats.size >= LISTENERS) return "full";
+  const seat = crypto.randomUUID();
+  kept.seats.set(seat, { hears, name: "" });
   kept.touched = now;
   say(kept, now); // the others see that somebody came, and the newcomer hears the room
   gone.addEventListener(
     "abort",
     () => {
       const at = Date.now();
-      kept.listeners.delete(hears);
+      kept.seats.delete(seat);
       kept.touched = at;
       // a room nobody ever put music in was only somebody waiting at a door
-      if (!kept.listeners.size && !kept.room) rooms.delete(name);
+      if (!kept.seats.size && !kept.room) rooms.delete(name);
       else say(kept, at);
     },
     { once: true },
   );
+  return { seat };
+}
+
+/** The listener on `seat` says what they are called (nothing: no name any more). False: nobody sits there. */
+export function called(name: string, seat: string, who: unknown, now = Date.now()): boolean {
+  const kept = rooms.get(name);
+  const place = kept?.seats.get(seat);
+  if (!kept || !place) return false;
+  const next = oneLine(who, NAME_LONG);
+  if (next === place.name) return true;
+  place.name = next;
+  say(kept, now);
+  return true;
+}
+
+/**
+ * The listener on `seat` says something: the others who are here hear it, and
+ * it is kept nowhere. "none": nobody sits there. "bad": nothing was said.
+ */
+export function speak(
+  name: string,
+  seat: string,
+  value: unknown,
+  now = Date.now(),
+): "ok" | "bad" | "none" {
+  const kept = rooms.get(name);
+  const place = kept?.seats.get(seat);
+  if (!kept || !place) return "none";
+  const words = oneLine(value, WORDS_LONG);
+  if (!words) return "bad";
+  kept.touched = now;
+  const line: Said = { said: { from: place.name, words }, now };
+  for (const [other, { hears }] of kept.seats) if (other !== seat) hears(line);
   return "ok";
 }
 
@@ -132,11 +223,17 @@ export function stream(name: string, gone: AbortSignal): ReadableStream<Uint8Arr
       leave(); // the listener is gone, and the stream with them
     }
   };
-  const heard = listen(name, (line) => send(`data: ${JSON.stringify(line)}\n\n`), left.signal);
+  // What is said goes under a name of its own, so a page that knows nothing of it does not take it for a room.
+  const heard = listen(
+    name,
+    (line) => send(`${"said" in line ? "event: said\n" : ""}data: ${JSON.stringify(line)}\n\n`),
+    left.signal,
+  );
   if (heard === "full") {
     to.close();
     return "full";
   }
+  send(`event: seat\ndata: ${JSON.stringify(heard.seat)}\n\n`);
   const beat = setInterval(() => send(": still here\n\n"), BEAT);
   left.signal.addEventListener(
     "abort",

@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **A room has people in it.** When you listen together you now see who is there by the
+  name they gave ("Here with you: Anna"), and what somebody did ("Anna put on
+  Candlepower", "Anna paused"), also on the small sign over the player while you are on
+  another page. And you can say a few words to each other, typed or spoken. A name
+  lasts as long as its listener is in the room; words go to those who are there at that
+  moment and are kept nowhere. {#room-words}
 - **Listening together.** Under every playlist there is "Listen together": it gives you a
   link, and whoever opens it hears what you hear, at the same moment, wherever they are.
   Anyone in the room can pause, skip, jump or put something else on, and everybody hears

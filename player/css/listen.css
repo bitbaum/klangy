@@ -190,6 +190,14 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mwith-here::before, .with-tab::before, #mset-with.on::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.45rem; border-radius: 50%; background: var(--color-accent); vertical-align: 0.05em; }
 .with-tab { position: absolute; left: 50%; bottom: calc(100% + 0.4rem); translate: -50% 0; min-height: 2rem; padding: 0 0.85rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font: 500 var(--step--2)/1 var(--font-sans); white-space: nowrap; box-shadow: 0 0.3rem 0.9rem rgba(0, 0, 0, 0.18); cursor: pointer; }
 .with-tab[hidden], .ma-bar.whole .with-tab { display: none; }
+.with-tab.word { max-width: min(calc(100vw - 1.5rem), 26rem); overflow: hidden; text-overflow: ellipsis; border-color: var(--color-accent); }
+.mwith-words { display: grid; gap: 0.3rem; max-height: 9.5rem; margin: 0.4rem 0 0; padding: 0; overflow-y: auto; list-style: none; font-size: var(--step--1); line-height: 1.35; overflow-wrap: anywhere; }
+.mwith-words[hidden], .mwith-talk[hidden] { display: none; }
+.mwith-words b { margin-inline-end: 0.3rem; font-weight: 600; }
+.mwith-words .did { color: var(--color-text-muted); font-style: italic; }
+.mwith-talk { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
+.mwith-talk > input, .mwith-talk > .say-box { flex: 1; min-width: 0; }
+.mwith-talk > .btn { min-height: 2.75rem; }
 .together .ma-bar:not(.whole) { position: relative; } /* so that the sign sits on the player on a wide screen as on a phone */
 .mgive .mset-note:empty { display: none; }
 /* and the page that meets whoever opens the link: nothing of Klangy before the words and one button */
