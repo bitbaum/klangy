@@ -132,6 +132,10 @@
           "answer": "Oui. Chaque playlist a « Envoyer à quelqu’un » : dis pour qui elle est, ajoute quelques mots et envoie le lien. La personne qui l’ouvre lit d’abord tes mots et peut écouter tout de suite, sans compte. Tes mots voyagent dans le lien lui-même ; Klangy ne les garde pas."
         },
         {
+          "question": "Puis-je écouter avec quelqu’un qui est ailleurs ?",
+          "answer": "Oui. Sous chaque playlist, il y a « Écouter ensemble ». Tu reçois un lien ; qui l’ouvre entend ce que tu entends, au même instant. Chacun dans la pièce peut mettre en pause, passer au suivant ou mettre autre chose. Aucun compte n’est nécessaire."
+        },
+        {
           "question": "Quelle musique y trouve-t-on ?",
           "answer": "185 enregistrements qu’on peut partager, de Gesualdo et Chopin à la techno et à la drum and bass. Les chansons de la radio n’y sont pas. Vous pouvez ajouter vos propres fichiers : ils restent sur votre appareil, et Klangy les mixe avec les autres."
         },

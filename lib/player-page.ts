@@ -11,7 +11,7 @@ import { artistsOf, type Catalogue } from "@bitbaum/soundkit";
 import { PLAYER_LANGUAGES } from "./player";
 import { brand } from "./site";
 
-export type Kind = "piece" | "by" | "for";
+export type Kind = "piece" | "by" | "for" | "with";
 type Language = "en" | (typeof PLAYER_LANGUAGES)[number];
 const LANGUAGES: Language[] = ["en", ...PLAYER_LANGUAGES];
 
@@ -20,8 +20,13 @@ const read = (file: string) => readFileSync(join(process.cwd(), "player", file),
 export const catalogue = JSON.parse(read("data/music.json")) as Catalogue;
 const pieces = new Map(catalogue.tracks.map((track) => [track.id, track]));
 const people = new Map(artistsOf(catalogue).map((person) => [person.id, person]));
-/** `for`: the one address a playlist is sent to somebody at (GIVEN in ./player). */
-export const names = { piece: [...pieces.keys()], by: [...people.keys()], for: ["you"] };
+/** `for`: the one address a playlist is sent to somebody at; `with`: the one a room opens at (GIVEN, TOGETHER in ./player). */
+export const names = {
+  piece: [...pieces.keys()],
+  by: [...people.keys()],
+  for: ["you"],
+  with: ["you"],
+};
 
 /** The player's own words (player/i18n, keyed by a hash of the English). */
 function wordsOf(language: Language): (english: string) => string {
@@ -36,10 +41,10 @@ function about(kind: Kind, id: string, word: (english: string) => string) {
   const list = (label: string, values: readonly string[] = []) =>
     values.length ? `${word(label)}: ${values.map(word).join(", ")}.` : "";
   // What a messenger shows of the link. Whom it is for and what was written stay after "#": no server is sent them.
-  if (kind === "for")
+  if (kind === "for" || kind === "with")
     return id === "you"
       ? {
-          title: word("A playlist for you"),
+          title: word(kind === "for" ? "A playlist for you" : "Listen together"),
           description: word(`On ${brand.name}. Nothing to install, no account.`),
         }
       : null;
@@ -95,9 +100,9 @@ export function playerPage(kind: Kind, id: string, code: string): string | null 
       /(<(?:link rel="(?:canonical|alternate)"|meta property="og:url")[^>]*(?:href|content)="https:\/\/[^/"]+)(\/[^"]*)/g,
       (_, tag, path) => `${tag}${path === "/" ? "" : path}/${kind}/${id}`,
     );
-  // one playlist of millions that could be sent: nothing for a search engine
+  // one playlist of millions that could be sent, or the door to any room: nothing for a search engine
   const whole =
-    kind === "for"
+    kind === "for" || kind === "with"
       ? page.replace("<head>", '<head>\n<meta name="robots" content="noindex">')
       : page;
   return whole.includes("<base ") ? whole : whole.replace("<head>", '<head>\n<base href="/">');

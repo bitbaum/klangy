@@ -64,6 +64,7 @@ described as built unless it is.
 - [ ] Many more recordings that may be shared
 - [x] On a phone it is an app: the player as the whole screen, menus from below, on the home screen {#in-the-hand}
 - [ ] Android and iOS, in their shops
-- [ ] Listening together: the same music at the same moment, as in one room
+- [x] Listening together: the same music at the same moment, as in one room {#listen-together}
+- [ ] In a room: who is there by name, a word to each other, and asking for the next piece in words
 - [x] The Tlonix desktop takes its music app from here {#tlonix-window}
 - [x] Opens without a network, and a playlist can be kept on the device {#offline}

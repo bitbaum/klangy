@@ -1,0 +1,160 @@
+/**
+ * Rooms: people who listen to the same music at the same moment.
+ *
+ * A room is what its listeners agree on (which pieces, which of them plays,
+ * from where, since when: soundkit's `Room`) under a name nobody can guess,
+ * which is in the link they share. The server keeps the newest of it, stamps it
+ * with its own clock, and tells everybody who listens the moment it changes.
+ * Where the music is, every listener works out alone (soundkit's
+ * `whereabouts`), so nothing is sent while a room simply plays.
+ *
+ * Rooms are kept in memory and nowhere else. After a restart the listeners come
+ * back by themselves, find the room empty, and the first of them puts back what
+ * it knew: every one of them holds the whole of it. This keeps and logs no
+ * names, no addresses and nothing a listener heard.
+ */
+import { cleanRoom, type Room } from "@bitbaum/soundkit";
+
+/** A room's name: made in the browser from random bytes, so long that it cannot be guessed. */
+export const ROOM_NAME = /^[a-z0-9]{16,32}$/;
+/** So many rooms at once, and so many listeners in one. */
+export const ROOMS = 2000;
+export const LISTENERS = 60;
+/** A room nobody listened in or touched for so long is forgotten. */
+export const FORGOTTEN_AFTER = 12 * 60 * 60_000;
+/** So often a line goes to every listener, so that nothing between closes a quiet connection. */
+export const BEAT = 25_000;
+
+/** What a listener is told: the room (null where there is none yet), which change it is, who is here, and the clock. */
+export type Told = { room: Room | null; rev: number; here: number; now: number };
+
+type Hears = (told: Told) => void;
+type Kept = { room: Room | null; rev: number; touched: number; listeners: Set<Hears> };
+
+// One process serves every route, but a bundler may give each route its own copy of this file.
+const shelf = globalThis as typeof globalThis & { __rooms?: Map<string, Kept> };
+const rooms = (shelf.__rooms ??= new Map<string, Kept>());
+
+const told = (kept: Kept | undefined, now: number): Told => ({
+  room: kept?.room ?? null,
+  rev: kept?.rev ?? 0,
+  here: kept?.listeners.size ?? 0,
+  now,
+});
+
+function forget(now: number) {
+  for (const [name, kept] of rooms)
+    if (!kept.listeners.size && now - kept.touched > FORGOTTEN_AFTER) rooms.delete(name);
+}
+
+/** The room under `name`, made where there is room for one more; null where there is not. */
+function keep(name: string, now: number): Kept | null {
+  let kept = rooms.get(name);
+  if (kept) return kept;
+  if (rooms.size >= ROOMS) forget(now);
+  if (rooms.size >= ROOMS) return null;
+  kept = { room: null, rev: 0, touched: now, listeners: new Set() };
+  rooms.set(name, kept);
+  return kept;
+}
+
+const say = (kept: Kept, now: number) => {
+  const line = told(kept, now);
+  for (const hears of kept.listeners) hears(line);
+};
+
+/** What the room is now. */
+export const tell = (name: string, now = Date.now()): Told => told(rooms.get(name), now);
+
+/**
+ * One listener did something: what they sent is the room from now, by the
+ * server's clock. "bad": it is not a room. "full": there are too many rooms.
+ */
+export function put(name: string, value: unknown, now = Date.now()): Told | "bad" | "full" {
+  const clean = cleanRoom(value);
+  if (!clean) return "bad";
+  const kept = keep(name, now);
+  if (!kept) return "full";
+  kept.room = { ...clean, since: now };
+  kept.rev++;
+  kept.touched = now;
+  say(kept, now);
+  return told(kept, now);
+}
+
+/**
+ * Listens in a room until `gone` says the listener has left: what `hears` is
+ * given first is the room as it is, then every change. "full" where the room,
+ * or the house, has no place left.
+ */
+export function listen(
+  name: string,
+  hears: Hears,
+  gone: AbortSignal,
+  now = Date.now(),
+): "ok" | "full" {
+  const kept = keep(name, now);
+  if (!kept || kept.listeners.size >= LISTENERS) return "full";
+  kept.listeners.add(hears);
+  kept.touched = now;
+  say(kept, now); // the others see that somebody came, and the newcomer hears the room
+  gone.addEventListener(
+    "abort",
+    () => {
+      const at = Date.now();
+      kept.listeners.delete(hears);
+      kept.touched = at;
+      // a room nobody ever put music in was only somebody waiting at a door
+      if (!kept.listeners.size && !kept.room) rooms.delete(name);
+      else say(kept, at);
+    },
+    { once: true },
+  );
+  return "ok";
+}
+
+/** The same as a stream of server-sent events: one line of JSON for each thing told. */
+export function stream(name: string, gone: AbortSignal): ReadableStream<Uint8Array> | "full" {
+  const text = new TextEncoder();
+  const left = new AbortController();
+  const leave = () => left.abort();
+  let to!: ReadableStreamDefaultController<Uint8Array>;
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      to = controller; // called at once, so it is there for everything below
+    },
+    cancel: leave,
+  });
+  const send = (line: string) => {
+    try {
+      to.enqueue(text.encode(line));
+    } catch {
+      leave(); // the listener is gone, and the stream with them
+    }
+  };
+  const heard = listen(name, (line) => send(`data: ${JSON.stringify(line)}\n\n`), left.signal);
+  if (heard === "full") {
+    to.close();
+    return "full";
+  }
+  const beat = setInterval(() => send(": still here\n\n"), BEAT);
+  left.signal.addEventListener(
+    "abort",
+    () => {
+      clearInterval(beat);
+      try {
+        to.close();
+      } catch {
+        // closed already: the listener went first
+      }
+    },
+    { once: true },
+  );
+  gone.addEventListener("abort", leave, { once: true });
+  if (gone.aborted) leave();
+  return body;
+}
+
+/** For tests: how many rooms are kept, and a way to forget all of them. */
+export const kept = () => rooms.size;
+export const forgetAll = () => rooms.clear();

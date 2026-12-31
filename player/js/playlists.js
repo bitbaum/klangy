@@ -32,6 +32,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     $("#mset-save").hidden = !!set.kept; $("#mset-delete").hidden = !set.kept;
     $("#mset-play").disabled = $("#mset-mix").disabled = $("#mset-send").disabled = !list.length;
     if (!list.length) $("#mgive").hidden = true;
+    $("#mset-with").disabled = !list.length && !$("#mset-with").classList.contains("on"); // js/together.js; in a room it stays the way out
     $("#mset-send").textContent = set.to ? t("Send to {to}", { to: set.to }) : t("Send to somebody"); // made for somebody: the way to them is one press
     $("#mset-order").disabled = list.length < 3;
     $("#mset-empty").hidden = !!list.length;

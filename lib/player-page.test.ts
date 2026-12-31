@@ -47,3 +47,15 @@ describe("the page a playlist is sent to somebody at", () => {
     expect(playerPage("for", "anna", "en")).toBeNull();
   });
 });
+
+describe("the page a room of listeners opens at", () => {
+  it("says what it is where the link is shown, and is the player itself", () => {
+    const page = playerPage("with", "you", "de") ?? "";
+    expect(page).toContain("<title>Zusammen hören");
+    expect(page).toMatch(/rel="canonical" href="https:\/\/[^/"]+\/de\/with\/you"/);
+    expect(page).toContain('<meta name="robots" content="noindex">');
+    expect(page).toContain("js/together.js");
+    expect(playerPage("with", "you", "en")).toContain("<title>Listen together");
+    expect(playerPage("with", "abcdefghij0123456789", "en")).toBeNull();
+  });
+});

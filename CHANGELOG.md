@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Listening together.** Under every playlist there is "Listen together": it gives you a
+  link, and whoever opens it hears what you hear, at the same moment, wherever they are.
+  Anyone in the room can pause, skip, jump or put something else on, and everybody hears
+  it, as in a room with one record player. No account. In our own test two listeners
+  were a tenth to a fifth of a second apart. What a room agrees on is kept in memory
+  while it lasts and nowhere else; your own files stay with you. {#listen-together}
 - **Klangy knows how a record is built.** Intro, break, drop and outro are measured in
   every record with a steady beat. In Mix they are marks on the record's ring, a dot where
   it breaks loose; a press near one lands exactly on it, Page Up and Page Down go from

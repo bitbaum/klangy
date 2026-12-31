@@ -14,6 +14,12 @@ export const limits = {
   /** A question to the guide in Mix, for anybody: by address. */
   guide: slidingWindow({ limit: 60, windowMs: 60 * 60_000 }),
   modelProbe: slidingWindow({ limit: 20, windowMs: 10 * 60_000 }),
+  /** Listening together, for anybody: by address. Every pause, skip and jump of one listener is one. */
+  roomPut: slidingWindow({ limit: 1200, windowMs: 60 * 60_000 }),
+  /** What a room is now: asked on the way in, and a few times an hour to set the clock. */
+  roomRead: slidingWindow({ limit: 600, windowMs: 60 * 60_000 }),
+  /** A connection that stays open; it is asked for again whenever it broke. */
+  roomListen: slidingWindow({ limit: 240, windowMs: 60 * 60_000 }),
 };
 export function tooMany(result: LimitResult): Response {
   return Response.json(

@@ -1,0 +1,221 @@
+// Listening together: people in different places hear the same piece at the same moment.
+// What a room is and where its music is, soundkit decides (together.ts). The server keeps the newest of it and tells
+// everybody who listens (lib/room.ts). Here: starting a room, joining one, and keeping this player where the room is.
+// Anybody in a room may pause, skip or put something else on, as in a room with one record player.
+window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gift }) {
+  const on = (el, ev, fn) => el.addEventListener(ev, fn, { signal });
+  const opener = $("#mset-with"), panel = $("#mwith"), tab = $("#with-tab");
+  if (!opener || !panel || !tab) return { arrive: async () => false, name: () => "" };
+  let local = null; try { local = window.localStorage; } catch {}
+  const ME = "klangy:gift-from"; // the name somebody signs with: the same as under a playlist they send
+  const ROOM = /^[a-z0-9]{16,32}$/, WITHIN = 0.6, LOOK = 4000, CLOCK = 5 * 60_000;
+  const at = (name) => `/api/room/${name}`;
+  const mineOnly = (id) => id.startsWith("own:"); // somebody's own files: nobody else has them
+  const lengthOf = (id) => byId.get(id)?.seconds ?? 0;
+
+  // ---- the room this player is in: its name (empty: none), what it agrees on, and how far this clock is from the shared one
+  // (set: that has been measured; before it has, nobody is moved by a clock that may be wrong)
+  let name = "", room = null, rev = 0, fresh = true, apart = 0, set = false, here = 1, stream = null, raw = null, quiet = false, soon = 0, looking = 0, clocking = 0, again = 0;
+  const shared = () => Date.now() + apart;
+  const mine = () => ({ id: P.track()?.id ?? "", position: P.position(), playing: P.playing() });
+  /** Does to this player what the room asks, without that counting as something this listener did. */
+  const quietly = (fn) => { quiet = true; try { fn(); } finally { quiet = false; } };
+
+  /** The pieces of the room are this player's list, and the list that is shown. */
+  function lined() {
+    if (P.list().join() !== room.ids.join()) quietly(() => raw.setList(room.ids, false));
+    if (lists.now()?.ids.join() !== room.ids.join()) lists.show({ name: t("Together"), ids: [...room.ids] }, false, true);
+  }
+  /** Brings this player to where the room is. `sure`: also while it is still fetching. */
+  function follow(sure = false) {
+    if (!name || !room || !set) return;
+    const where = sk.whereabouts(room, lengthOf, shared());
+    if (!where) return;
+    if (where.over) { if (P.playing()) quietly(() => raw.pause()); return; }
+    if (P.waiting() && !sure) return; // nothing to measure yet
+    const todo = sk.catchUp(where, mine(), WITHIN);
+    quietly(() => {
+      if (todo?.pick) raw.pick(todo.pick); // it starts by itself
+      if (todo?.seek !== undefined) raw.seek(todo.seek);
+      if (todo && (todo.play ?? (todo.pick ? where.playing : undefined)) === false) raw.pause();
+      else if (todo?.play) void raw.play();
+      raw.stopAfter(where.next === null); // after the room's last piece it is quiet here as well, not something by chance
+    });
+  }
+  /** What the server tells: the room as it is now, and how many listen. */
+  function hear(told) {
+    here = Math.max(1, told.here);
+    if (told.room && (fresh || told.rev > rev)) { fresh = false; rev = told.rev; room = told.room; lined(); follow(true); }
+    else if (!told.room && room) { fresh = true; void send(); } // the server forgot the room (it was started anew): this listener still knows it
+    paint();
+  }
+  const sent = (body) => fetch(at(name), { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  /** This listener did something: what they hear now is the room from now. */
+  async function send() {
+    if (!name) return;
+    const m = mine();
+    if (!m.id) return;
+    if (mineOnly(m.id)) return say(t("Your own files stay with you: the others do not hear this one."));
+    const list = P.list().filter((id) => !mineOnly(id)), next = sk.roomOf(list.includes(m.id) ? list : (room?.ids ?? []), m, shared(), room?.at ?? -1);
+    room = next; lined(); // for this listener it is so at once
+    try {
+      const r = await sent({ ids: next.ids, at: next.at, from: next.from, playing: next.playing });
+      if (!r.ok) throw new Error(String(r.status));
+      const told = await r.json();
+      if (name && told.room) { rev = told.rev; room = told.room; here = Math.max(1, told.here); fresh = false; say(""); paint(); }
+    } catch { say(t("The room could not be reached. What you do is not heard by the others for now.")); }
+  }
+  const said = () => { if (quiet || !name) return; clearTimeout(soon); soon = setTimeout(() => void send(), 120); };
+
+  // ---- this player, while it is in a room: whatever is done to it is said to the room
+  const ACTS = ["play", "pause", "toggle", "next", "previous", "pick", "seek", "setList", "surprise"];
+  function take() {
+    raw = { stopAfter: P.stopAfter };
+    for (const k of ACTS) { const was = P[k]; raw[k] = was; P[k] = (...a) => { const r = was(...a); said(); return r; }; }
+  }
+  function give() { if (!raw) return; for (const k of ACTS) P[k] = raw[k]; raw = null; }
+
+  /** Sets this clock by the server's: of three answers, the one that came back quickest. */
+  async function clock() {
+    let best = Infinity;
+    for (let k = 0; k < 3 && name; k++) {
+      try {
+        const asked = Date.now(), r = await fetch(at(name), { cache: "no-store" }), told = await r.json(), back = Date.now();
+        if (r.ok && back - asked < best) { best = back - asked; apart = sk.clockApart(asked, told.now, back); set = true; }
+      } catch {}
+    }
+    return set;
+  }
+  function listen() {
+    stream?.close();
+    stream = new EventSource(`${at(name)}?live=1`);
+    stream.onopen = () => { fresh = true; };
+    stream.onmessage = (e) => { try { hear(JSON.parse(e.data)); } catch {} };
+    // a connection that broke comes back by itself; one that was refused does not, so it is asked for again later
+    stream.onerror = () => { if (stream?.readyState === 2 && name) { clearTimeout(again); again = setTimeout(listen, 15_000); } };
+  }
+  function enter(as) {
+    name = as; rev = 0; fresh = true; here = 1;
+    take();
+    looking = setInterval(follow, LOOK);
+    clocking = setInterval(() => void clock(), CLOCK);
+    document.documentElement.classList.add("together");
+  }
+  function leave() {
+    stream?.close(); stream = null;
+    for (const id of [soon, again]) clearTimeout(id);
+    for (const id of [looking, clocking]) clearInterval(id);
+    if (raw) quietly(() => raw.stopAfter(false));
+    give();
+    name = ""; room = null; set = false;
+    document.documentElement.classList.remove("together");
+    if (/^#with\b/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
+    panel.hidden = true; opener.setAttribute("aria-expanded", "false");
+    paint();
+  }
+  /** A room of what is in the list that is shown, from where this player is. */
+  async function start() {
+    const ids = (lists.now()?.ids ?? []).filter((id) => !mineOnly(id));
+    if (!ids.length) return false;
+    if (!ids.includes(P.track()?.id) || !P.playing()) P.setList(ids); // the room begins with its music playing
+    enter([...crypto.getRandomValues(new Uint8Array(20))].map((b) => (b % 36).toString(36)).join(""));
+    await clock();
+    await send();
+    listen();
+    return true;
+  }
+  /** Into a room that is there, as it was `told` a moment ago. All of it at once: a phone starts sound only inside the press that asked for it. */
+  function join(as, told) {
+    enter(as);
+    room = told.room; lined(); follow(true);
+    listen();
+    void clock();
+  }
+
+  // ---- what is seen of it: the button under a playlist, the panel with the link, and a sign on the player while it lasts
+  const f = {};
+  const HERE = () => (here <= 1 ? t("Nobody else is here yet.") : here === 2 ? t("One other is listening.") : t("{n} others are listening.", { n: here - 1 }));
+  function build() {
+    const sheet = !!navigator.share;
+    const copyToo = sheet ? `<button type="button" class="btn small" id="mwith-copy">${esc(t("Copy the link"))}</button>` : "";
+    panel.innerHTML = `<p class="mwith-title">${esc(t("You are listening together."))}</p>
+      <p class="mwith-here" id="mwith-here" role="status"></p>
+      <p class="mset-note">${esc(t("Whoever opens the link hears what you hear, at the same moment. Anyone in the room can pause, skip or put something else on."))}</p>
+      <label for="mwith-from">${esc(t("Your name, if you like"))}</label><input id="mwith-from" type="text" maxlength="40" autocomplete="off">
+      <div class="mstage-actions"><button type="button" class="btn small primary" id="mwith-send">${esc(sheet ? t("Send the link") : t("Copy the link"))}</button>${copyToo}<button type="button" class="btn small quiet" id="mwith-leave">${esc(t("Leave the room"))}</button></div>
+      <input type="text" id="mwith-link" readonly hidden aria-label="${esc(t("The link"))}">
+      <p class="mset-note" id="mwith-say" role="status"></p>`;
+    Object.assign(f, { here: $("#mwith-here"), from: $("#mwith-from"), link: $("#mwith-link"), say: $("#mwith-say") });
+    f.from.value = local?.getItem(ME) ?? "";
+  }
+  build();
+  function say(text) { if (f.say) f.say.textContent = text; }
+  function paint() {
+    const inside = !!name;
+    opener.textContent = inside ? t("Together") : t("Listen together");
+    opener.classList.toggle("on", inside);
+    tab.hidden = !inside;
+    if (inside) { tab.textContent = t("Together · {n}", { n: here }); f.here.textContent = HERE(); }
+  }
+  function link() {
+    const u = new URL(TOGETHER, WEB), from = f.from.value.trim().slice(0, 40), p = new URLSearchParams({ room: name });
+    if (from) p.set("from", from);
+    try { if (from) local?.setItem(ME, from); } catch {}
+    u.hash = `with&${p}`;
+    return u.href;
+  }
+  async function copy(href) {
+    try { await navigator.clipboard.writeText(href); f.link.hidden = true; say(t("Copied. Send it to whoever should listen with you.")); }
+    catch { f.link.hidden = false; f.link.value = href; f.link.focus(); f.link.select(); say(t("Copy this link and send it.")); }
+  }
+  async function hand(byHand) {
+    const href = link();
+    if (byHand || !navigator.share) return copy(href);
+    try { await navigator.share({ title: t("Listen together"), text: t("Listen with me, right now."), url: href }); say(t("Sent.")); }
+    catch (e) { if (e?.name !== "AbortError") await copy(href); }
+  }
+  const unfold = () => { panel.hidden = false; opener.setAttribute("aria-expanded", "true"); };
+  on(opener, "click", async () => {
+    if (name) { panel.hidden = !panel.hidden; opener.setAttribute("aria-expanded", String(!panel.hidden)); return; }
+    opener.disabled = true;
+    const begun = await start();
+    opener.disabled = false;
+    paint();
+    if (begun) { unfold(); say(""); $("#mwith-send").focus({ preventScroll: true }); }
+  });
+  on(panel, "click", (e) => {
+    if (e.target.closest("#mwith-send")) void hand(false);
+    else if (e.target.closest("#mwith-copy")) void hand(true);
+    else if (e.target.closest("#mwith-leave")) { leave(); opener.focus(); }
+  });
+  on(tab, "click", () => { open("listen"); unfold(); panel.scrollIntoView({ block: "center" }); });
+  P.subscribe((e) => {
+    if (!name) { if (e === "change") paint(); return; }
+    if (e === "ready") setTimeout(follow, 250); // it has what it fetched: now it can be put exactly
+  });
+  signal.addEventListener("abort", () => { if (name) leave(); });
+  paint();
+
+  /** Somebody opened a link into a room: they are met, and one press brings them in. True where the address was such a link. */
+  async function arrive() {
+    if (!/^#with&/.test(location.hash)) return false;
+    const p = new URLSearchParams(location.hash.slice(6)), as = p.get("room") ?? "", from = (p.get("from") ?? "").trim().slice(0, 40);
+    if (!ROOM.test(as)) return false;
+    let told = null;
+    try { const asked = Date.now(), r = await fetch(at(as), { cache: "no-store" }); if (r.ok) { told = await r.json(); apart = sk.clockApart(asked, told.now, Date.now()); set = true; } } catch {}
+    const list = (told?.room?.ids ?? []).map((id) => byId.get(id)).filter(Boolean);
+    if (!list.length) {
+      gift.greet({ list: [], title: t("Listen together"), line: t("Nobody is in this room any more."), go: t("Listen by yourself"), then: () => leave(), see: "" });
+      return true;
+    }
+    const where = sk.whereabouts(told.room, lengthOf, told.now), now = byId.get(where?.id) ?? list[0];
+    const line = where?.over ? t("The music in this room has ended. You can start it again.")
+      : from ? t("{from} is listening to {title} right now.", { from, title: now.title }) : t("Somebody is listening to {title} right now.", { title: now.title });
+    gift.greet({
+      list: [now, ...list.filter((x) => x !== now)], title: t("Listen together"), line, go: t("Listen along"), see: "",
+      then: () => { join(as, told); unfold(); paint(); },
+    });
+    return true;
+  }
+  return { arrive, leave, name: () => name };
+};

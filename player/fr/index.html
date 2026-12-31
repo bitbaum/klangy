@@ -60,6 +60,7 @@
 <script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
 <script src="js/gift.js" defer></script>
+<script src="js/together.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
 <script src="js/say.js" defer></script>
@@ -157,8 +158,10 @@
             <button type="button" class="btn small" id="mset-save">Enregistrer</button>
             <button type="button" class="btn small" id="mset-mix">Mixer</button>
             <button type="button" class="btn small" id="mset-send" aria-expanded="false" aria-controls="mgive">Envoyer à quelqu’un</button>
+            <button type="button" class="btn small" id="mset-with" aria-expanded="false" aria-controls="mwith">Écouter ensemble</button>
           </div>
           <form class="mgive" id="mgive" hidden></form>
+          <div class="mgive mwith" id="mwith" hidden></div>
         </div>
         <p class="mset-empty" id="mset-empty" hidden>Encore vide. Appuyez sur + à côté d’un morceau, ou faites-le glisser sur le nom d’une playlist.</p>
         <ol class="mset-list" id="mset-list"></ol>
@@ -291,6 +294,7 @@
 </main>
 
 <section class="ma-bar mstage" id="music-stage" aria-label="En cours de lecture" tabindex="-1">
+  <button type="button" class="with-tab" id="with-tab" hidden></button>
   <button type="button" class="nw-open" id="nw-open" aria-label="Ouvrir le lecteur"></button>
   <button type="button" class="ma-ic" id="nw-shut" aria-label="Fermer le lecteur"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
   <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
