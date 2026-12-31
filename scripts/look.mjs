@@ -30,7 +30,10 @@ const option = (name) => {
 const pictures = option("pictures");
 const only = option("only")?.split(",");
 const languages =
-  option("languages")?.split(",") ?? (option("sizes") ? ["en"] : ["en", "de", "fr", "es", "pt-BR"]);
+  option("languages")?.split(",") ??
+  (option("sizes")
+    ? ["en"]
+    : JSON.parse(readFileSync(new URL("../i18n/languages.json", import.meta.url), "utf8")));
 const say = (line) => process.stdout.write(`${line}\n`);
 const nap = (ms) => new Promise((done) => setTimeout(done, ms));
 

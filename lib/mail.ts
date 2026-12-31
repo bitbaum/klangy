@@ -1,10 +1,7 @@
 import { createAuthMailer, spacedCode } from "@bitbaum/accountkit/auth/mail";
 import { createTranslator } from "next-intl";
-import de from "@/messages/de.json";
 import en from "@/messages/en.json";
-import es from "@/messages/es.json";
-import fr from "@/messages/fr.json";
-import ptBR from "@/messages/pt-BR.json";
+import { TABLES } from "@/messages";
 import { withFallback } from "@bitbaum/langkit";
 import { defaultLocale, toLocale, type Locale } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
@@ -18,12 +15,12 @@ import { SITE } from "@/lib/site";
 export type AuthMail = "verify" | "magicLink" | "reset";
 
 type Messages = typeof en;
-const MESSAGES: Record<Locale, Messages> = {
+/** English, and every other language over it (messages/index.ts is written from i18n/languages.json). */
+const MESSAGES: Partial<Record<Locale, Messages>> = {
   en,
-  de: withFallback(en, de) as Messages,
-  fr: withFallback(en, fr) as Messages,
-  es: withFallback(en, es) as Messages,
-  "pt-BR": withFallback(en, ptBR) as Messages,
+  ...Object.fromEntries(
+    Object.entries(TABLES).map(([code, table]) => [code, withFallback(en, table) as Messages]),
+  ),
 };
 
 /**
@@ -49,7 +46,7 @@ const escapeHtml = (value: string) =>
   );
 
 export function renderAuthMail(kind: AuthMail, url: string, locale: Locale, code?: string) {
-  const t = createTranslator({ locale, messages: MESSAGES[locale], namespace: "Mail" });
+  const t = createTranslator({ locale, messages: MESSAGES[locale] ?? en, namespace: "Mail" });
   const values = { site: SITE.title };
   const subject = t(`${kind}.subject`, values);
   const lead = t(`${kind}.lead`, values);

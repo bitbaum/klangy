@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { type NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { ENTERED, FRONT_DOOR, frontDoor, isPlayer } from "./lib/player";
+import { ENTERED, FRONT_DOOR, frontDoor, isPlayer, movedTo } from "./lib/player";
 import { contentSecurityPolicy, newNonce, PLAYER_POLICY } from "./lib/security";
 
 const handleI18nRouting = createMiddleware(routing);
@@ -23,6 +23,13 @@ const handleI18nRouting = createMiddleware(routing);
  */
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  // A language that has another code now: the old address leads to the new one, with all it carried.
+  const moved = movedTo(pathname);
+  if (moved) {
+    const to = new URL(request.url);
+    to.pathname = moved;
+    return NextResponse.redirect(to, 308);
+  }
   // Who comes for the first time sees what it is: the page /about, at the player's own address.
   const first = frontDoor({
     pathname,

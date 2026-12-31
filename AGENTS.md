@@ -102,7 +102,9 @@ role:grant` changes it. People may be pseudonymous: never require a real name.
 - Rate limits are limitkit, keyed on the proxy's hop (`lib/limits.ts`). Never
   key on the first `X-Forwarded-For` entry.
 - Every string on the pages beside the player is in `messages/`, in the player's
-  five languages (`i18n/routing.ts`); `pnpm run check:messages` (`langkit check`, part of `verify`) fails on a
+  languages. **The languages are one list, `i18n/languages.json`**: never list them
+  anywhere else by hand (`node scripts/languages.mjs` writes what has to name them,
+  `--check` is part of `verify`; a new one: `docs/languages.md`); `pnpm run check:messages` (`langkit check`, part of `verify`) fails on a
   missing, extra or empty key, a dropped `{argument}` or `<tag>`, a plural
   without a form the language needs, or a ß in German. German uses Swiss spelling (ss,
   never ß). Link with `@/i18n/navigation`, never `next/link`.
@@ -158,9 +160,9 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - **A shared React piece in the player is an island**: a component of a `@bitbaum` package
   in `web/`, bundled into `js/vendor/islands.js`, handed its place and its words by a small
   script in `player/js/` (`account.js`, `say.js`). The plain page works without it.
-- **Words in the player are translated five times.** After changing a sentence in
+- **Words in the player are translated into every language.** After changing a sentence in
   `player/index.html` or a `t("…")` in `player/js/`: `python3 -I player/tools/i18n/build.py`,
-  translate the new keys in `player/i18n/{de,fr,es,pt-BR}.json`, then `--build` and `--check`.
+  translate the new keys in every `player/i18n/<code>.json`, then `--build` and `--check`.
   Words offered to press or shown as an example of what to say (`HOURS`, `EXAMPLES` in
   `player/js/music-page.js`) have to be understood in every one: `vitest run lib/words.test.ts`.
 - **Before a push**, since the full check runs only at GitHub: prettier on the files you

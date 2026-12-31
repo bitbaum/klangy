@@ -1,4 +1,4 @@
-// Written by tools/i18n/build.py from i18n/pt-BR.json: the words scripts write, English -> this language.
+// Written by tools/i18n/build.py from i18n/pt.json: the words scripts write, English -> this language.
 self.MSG = {
 "3 to 6 minutes": "de 3 a 6 minutos",
 "A controller": "Um controlador",

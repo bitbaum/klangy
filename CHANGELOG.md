@@ -64,6 +64,11 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Portuguese is called Português, everywhere.** The pages called it "Português (Brasil)"
+  and the player "Português": two lists, kept by hand. Now there is one list of
+  languages, and the pages, the player and the checks read it. Its address is `/pt`
+  now; a link under `/pt-BR` still opens. Adding a language is one command that says what
+  is left to translate. {#one-language-list}
 - **What you leave early counts for little.** Klangy learns what you like from what you
   play. Until now a piece you left in its first minute counted against it, and one you
   left later did not count at all: the wrong way round. On a large service about a

@@ -41,6 +41,6 @@ self.addEventListener("fetch", (e) => {
   if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   if (/^\/audio\/[^/]+\.mp3$/.test(url.pathname)) { e.respondWith(kept(request).then((hit) => hit || fetch(request))); return; }
   // the side pages (account, sign-in) are a person's own: never put aside
-  if (request.mode === "navigate" && !/^\/(de|fr|es|pt-BR)?\/?$|^\/(piece|by)\//.test(url.pathname)) return;
+  if (request.mode === "navigate" && !/^\/(de|fr|es|pt)?\/?$|^\/(piece|by)\//.test(url.pathname)) return;
   e.respondWith(shell(request));
 });
