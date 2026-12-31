@@ -18,6 +18,8 @@ export const limits = {
   roomPut: slidingWindow({ limit: 1200, windowMs: 60 * 60_000 }),
   /** What a room is now: asked on the way in, and a few times an hour to set the clock. */
   roomRead: slidingWindow({ limit: 600, windowMs: 60 * 60_000 }),
+  /** A name given, or a few words said to the others in a room. */
+  roomSay: slidingWindow({ limit: 600, windowMs: 60 * 60_000 }),
   /** A connection that stays open; it is asked for again whenever it broke. */
   roomListen: slidingWindow({ limit: 240, windowMs: 60 * 60_000 }),
 };

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { forgetAll } from "@/lib/room";
-import { GET, PUT } from "./route";
+import { GET, POST, PUT } from "./route";
 
 const NAME = "abcdefghij0123456789";
 const at = (name: string, more = "") => `https://klangy.test/api/room/${name}${more}`;
@@ -16,6 +16,28 @@ const say = (name: string, body: unknown, ip: string) =>
     }),
     of(name),
   );
+const tellRoom = (name: string, body: unknown, ip: string) =>
+  POST(
+    new Request(at(name), {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-forwarded-for": ip },
+      body: typeof body === "string" ? body : JSON.stringify(body),
+    }),
+    of(name),
+  );
+/** What a listener's open connection gives, one thing at a time: its kind ("" for the room itself) and what it holds. */
+const lines = (live: Response) => {
+  const reader = live.body!.getReader();
+  const text = new TextDecoder();
+  return {
+    reader,
+    async next(): Promise<{ kind: string; data: unknown }> {
+      const sent = text.decode((await reader.read()).value);
+      const kind = /^event: (\w+)\n/.exec(sent)?.[1] ?? "";
+      return { kind, data: JSON.parse(sent.slice(sent.indexOf("data: ") + 6)) };
+    },
+  };
+};
 const room = {
   ids: ["satie-gymnopedie-1", "bach-goldberg-aria"],
   at: 0,
@@ -61,17 +83,59 @@ describe("/api/room/<name>", () => {
     const live = await ask(NAME, "203.0.113.23", "?live=1", gone.signal);
     expect(live.headers.get("content-type")).toContain("text/event-stream");
     expect(live.headers.get("cache-control")).toContain("no-transform");
-    const reader = live.body!.getReader();
-    const text = new TextDecoder();
-    const line = async () => JSON.parse(text.decode((await reader.read()).value).slice(6));
+    const { reader, next } = lines(live);
 
-    expect(await line()).toMatchObject({ rev: 1, here: 1, room });
+    expect(await next()).toMatchObject({ kind: "", data: { rev: 1, here: 1, room } });
+    expect(await next()).toMatchObject({ kind: "seat", data: expect.any(String) });
     await say(NAME, { ...room, at: 1, from: 0, playing: false }, "203.0.113.24");
-    expect(await line()).toMatchObject({ rev: 2, here: 1, room: { at: 1, playing: false } });
+    expect(await next()).toMatchObject({
+      kind: "",
+      data: { rev: 2, here: 1, room: { at: 1, playing: false } },
+    });
 
     gone.abort();
     expect((await reader.read()).done).toBe(true);
     expect((await (await ask(NAME, "203.0.113.23")).json()).here).toBe(0);
+  });
+
+  it("lets who listens give a name and say a few words, and nobody else", async () => {
+    await say(NAME, room, "203.0.113.30");
+    const gone = new AbortController();
+    const anna = lines(await ask(NAME, "203.0.113.30", "?live=1", gone.signal));
+    await anna.next();
+    const a = (await anna.next()).data as string;
+    const ben = lines(await ask(NAME, "203.0.113.31", "?live=1", gone.signal));
+    await ben.next();
+    const b = (await ben.next()).data as string;
+    expect((await anna.next()).data).toMatchObject({ here: 2, names: [] }); // Ben came
+
+    expect((await tellRoom(NAME, { seat: a, name: "Anna" }, "203.0.113.30")).status).toBe(200);
+    expect((await ben.next()).data).toMatchObject({ names: ["Anna"] });
+    await anna.next();
+
+    // what Anna does is told with her name, and what Ben says reaches her and is not sent back to him
+    await say(NAME, { ...room, at: 1, seat: a }, "203.0.113.30");
+    expect((await ben.next()).data).toMatchObject({ rev: 2, by: "Anna" });
+    await anna.next();
+    expect((await tellRoom(NAME, { seat: b, words: "good choice" }, "203.0.113.31")).status).toBe(
+      200,
+    );
+    expect(await anna.next()).toMatchObject({
+      kind: "said",
+      data: { said: { from: "", words: "good choice" } },
+    });
+
+    for (const [body, status] of [
+      [{ seat: "no-such-seat", words: "hello" }, 409],
+      [{ seat: "no-such-seat", name: "Eve" }, 409],
+      [{ words: "hello" }, 400],
+      [{ seat: a, words: "  " }, 400],
+      ["not json", 400],
+    ] as const)
+      expect((await tellRoom(NAME, body, "203.0.113.32")).status).toBe(status);
+    expect((await tellRoom("short", { seat: a, words: "hello" }, "203.0.113.32")).status).toBe(404);
+    expect((await (await ask(NAME, "203.0.113.32")).json()).names).toEqual(["Anna"]);
+    gone.abort();
   });
 
   it("rations one address, and no other with it", async () => {
