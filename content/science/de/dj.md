@@ -34,7 +34,7 @@ Wo eine Platte es zulässt, zählt Klangy auch rückwärts. Es weiss, wie viele 
 - **Schlag um Schlag.** Zwei Takte lang ist es ein Schlag von der einen und ein Schlag von der anderen, bis nur die neue übrig ist. Nur wenn du es verspielt haben wolltest.
 - **Sie läuft aus.** Können zwei Beats nicht im Schritt gehen, wird die alte Platte langsamer wie eine, der man den Strom nimmt, und die neue beginnt in der Stille.
 
-Zweimal hintereinander derselbe Weg ist eine Gewohnheit und keine Idee, darum meidet Klangy das.
+Nach Lehrbuch geht Klangy den schlichten Weg wieder und wieder, und nach dreimal einen anderen. Erst das Gleiche macht diesen einen Wechsel zum Ereignis.
 
 ## Welcher Weg genommen wird
 

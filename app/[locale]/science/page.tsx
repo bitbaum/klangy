@@ -3,8 +3,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Words } from "@/components/Words";
 import { Link } from "@/i18n/navigation";
 import { toLocale } from "@/i18n/routing";
-import { articles, wordsPage } from "@/lib/pages";
+import { parts, wordsPage } from "@/lib/pages";
 import { ROUTES } from "@/lib/routes";
+import { SITE } from "@/lib/site";
 
 type Params = { params: Promise<{ locale: string }> };
 
@@ -19,17 +20,23 @@ export default async function SciencePage({ params }: Params) {
   const t = await getTranslations("Science");
   return (
     <Words page={wordsPage("science", locale)}>
-      <ul className="words-list">
-        {articles(locale).map((entry) => (
-          <li key={entry.slug}>
-            <Link href={`${ROUTES.science}/${entry.slug}`}>
-              <h2>{entry.title}</h2>
-              <p>{entry.summary}</p>
-              <small>{t("minutes", { n: entry.readingMinutes })}</small>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {parts(locale).map((part) => (
+        <section key={part.id} className="words-group">
+          <h2>{t(`parts.${part.id}.title`, { site: SITE.title })}</h2>
+          <p>{t(`parts.${part.id}.lead`, { site: SITE.title })}</p>
+          <ul className="words-list">
+            {part.articles.map((entry) => (
+              <li key={entry.slug}>
+                <Link href={`${ROUTES.science}/${entry.slug}`}>
+                  <h3>{entry.title}</h3>
+                  <p>{entry.summary}</p>
+                  <small>{t("minutes", { n: entry.readingMinutes })}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </Words>
   );
 }

@@ -34,7 +34,7 @@ Quand un disque le permet, Klangy compte aussi à rebours. Il sait combien de me
 - **Temps par temps.** Pendant deux mesures, c’est un temps de l’un et un temps de l’autre, jusqu’à ce qu’il ne reste que le nouveau. Seulement si vous l’avez demandé joueur.
 - **Il ralentit et s’arrête.** Quand deux beats ne peuvent pas marcher au pas, l’ancien disque ralentit comme si on lui coupait le courant, et le nouveau commence dans le silence.
 
-Deux fois de suite la même manière, c’est une habitude et pas une idée, alors Klangy l’évite.
+Dans les règles, Klangy reprend la manière simple encore et encore, et après trois fois une autre. C’est ce qui reste pareil qui fait de ce changement un événement.
 
 ## Quel chemin est pris
 

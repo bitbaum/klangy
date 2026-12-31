@@ -50,18 +50,21 @@ export function wordsPage(name: (typeof PAGES)[number], locale: Locale): WordsPa
   ) as WordsPage;
 }
 
-/** The articles on how it works, in the order in which they build on each other. */
-export const ARTICLES = [
-  "words",
-  "hearing",
-  "fit",
-  "drums",
-  "dj",
-  "night",
-  "sleep",
-  "formula",
-  "making",
+/**
+ * The white paper's three parts: what others have measured, what is done with it
+ * here, and what follows. In each, the articles in the order in which they build
+ * on each other.
+ */
+export const PARTS = [
+  { id: "known", slugs: ["floor", "mixes", "consonance", "machine", "listening", "beginner"] },
+  {
+    id: "does",
+    slugs: ["words", "hearing", "fit", "drums", "dj", "night", "sleep", "formula", "making"],
+  },
+  { id: "next", slugs: ["next"] },
 ] as const;
+
+export const ARTICLES: readonly string[] = PARTS.flatMap((part) => part.slugs);
 
 /** content/science/<language>/<slug>.md; `ask` is what to say to Klangy to hear it. */
 export function article(slug: string, locale: Locale) {
@@ -72,6 +75,14 @@ export function article(slug: string, locale: Locale) {
 }
 
 export const articles = (locale: Locale) => ARTICLES.map((slug) => article(slug, locale)!);
+
+/** The parts with their articles, and where each part's first article stands in the whole. */
+export const parts = (locale: Locale) =>
+  PARTS.map((part, i) => ({
+    id: part.id,
+    from: PARTS.slice(0, i).reduce((n, before) => n + before.slugs.length, 0),
+    articles: part.slugs.map((slug) => article(slug, locale)!),
+  }));
 
 /** All articles as one document: footnotes numbered throughout and gathered at the end. */
 export function paper(locale: Locale) {

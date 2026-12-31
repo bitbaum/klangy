@@ -34,7 +34,7 @@ Where a record allows it, Klangy also counts backwards. It knows how many bars t
 - **Beat for beat.** For two bars it is a beat of the one and a beat of the other, until only the new one is left. Only where you asked for playful.
 - **It runs down.** When the two beats cannot walk in step, the old record slows like one whose power is cut, and the new one starts in the silence.
 
-The same way twice in a row is a habit and not an idea, so Klangy avoids it.
+By the book Klangy goes the plain way again and again, and after three times another one. Sameness is what makes that one change an event.
 
 ## Which way is taken
 

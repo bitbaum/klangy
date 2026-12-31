@@ -34,7 +34,7 @@ Donde un disco lo permite, Klangy también cuenta hacia atrás. Sabe cuántos co
 - **Pulso a pulso.** Durante dos compases suena un pulso de uno y un pulso del otro, hasta que solo queda el nuevo. Solo si lo pediste juguetón.
 - **Se apaga.** Cuando dos ritmos no pueden ir al paso, el disco viejo se frena como uno al que le cortan la corriente, y el nuevo empieza en el silencio.
 
-La misma manera dos veces seguidas es una costumbre y no una idea, así que Klangy la evita.
+Según el manual, Klangy repite la manera sencilla una y otra vez, y después de tres veces usa otra. Lo igual es lo que hace de ese cambio un acontecimiento.
 
 ## Qué camino se toma
 
