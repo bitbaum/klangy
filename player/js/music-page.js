@@ -189,6 +189,7 @@ onPage((signal) => {
     }
     const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
+    const gift = window.KlangyGift({ signal, sk, P, byId, minutes, lists });
     // ---- all the music on one record (js/atlas.js)
     const records = [];
     /** `stay`: what is touched is played, and the page stays as it is. `face`: the piece it is about, where that is not what
@@ -243,11 +244,14 @@ onPage((signal) => {
      * from the piece `than`; `steer` says where to, where that is not in the words ("the opposite").
      */
     function built(words, take, than, steer) {
-      const plain = plainOf(words), wish = helped.get(words.trim()) || sk.readWish(bare(plain), cat, lexicon(plain)), likes = odds();
+      // "for my friend Anna, she wrote me such a kind letter": whom it is for is not what it should sound like (soundkit's giftIn)
+      const plain = plainOf(words), given = sk.giftIn(plain), read = (said) => sk.readWish(bare(said), cat, lexicon(plain));
+      const wish = helped.get(words.trim()) || (given ? sk.asGift(read(given.words), plain) : read(plain)), likes = odds();
       const made = sk.makeSet(cat, plain, { minutes: Number($("#ask-min").value), day, take, wish, hidden: P.queue().hidden, cost: match.cost, odds: sk.isEmptyWish(wish) ? (x) => likes(x) * moment(x) : likes, lang: LANG, beside: byId.get(than), steer });
       const ids = made.tracks.map((x) => x.id);
       if (take && ids[0] === onAir()) ids.push(ids.shift()); // a new set does not begin with what plays
-      return { name: words.trim() || t("For this hour"), ids, ask: words || " ", take, wish, relaxed: made.relaxed, ...(made.steer && { steer: made.steer, than }) };
+      const name = given ? (given.to ? t("For {to}", { to: given.to }) : t("For somebody")) : words.trim() || t("For this hour");
+      return { name, ids, ask: words || " ", take, wish, relaxed: made.relaxed, ...(given && { to: given.to }), ...(made.steer && { steer: made.steer, than }) };
     }
     /** The recording that is heard, by its id; of a version, the one it was made from. */
     const onAir = () => { const x = heard(); return x ? byId.get((x.of ?? x).id)?.id : undefined; };
@@ -466,7 +470,7 @@ onPage((signal) => {
     window.KlangyCounted = formula;
 
     // ---- all the music as a table, and the page of a piece or a person (js/library.js)
-    library = window.KlangyLibrary({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula });
+    library = window.KlangyLibrary({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown: () => paintStage(), step, titled, root, placeAt, formula, gift });
     on(window, "popstate", (e) => { library.readAddress(true); main.scrollTop = e.state?.y ?? 0; });
     on(app, "click", (e) => {
       const a = e.target.closest("a[data-go]");

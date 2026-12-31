@@ -1,7 +1,7 @@
 // All the music as one table to search, narrow and sort, with the tempo and the key a DJ looks for, and the page of a piece or
 // a person with the record of js/atlas.js beside it. js/music-page.js calls it with what it knows. What fits what, what a
 // search finds and what a recording measures is @bitbaum/soundkit's; here it only gets a face and an address.
-window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula }) {
+window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, word, clock, licence, keyName, odds, open, show, record, minutes, byId, bare, lexicon, understood, onShown, step, titled, root, placeAt, formula, gift }) {
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal });
   const C = window.KlangyCover, match = rec.matcher, used = sk.usedValues(cat);
   const people = new Map(sk.artistsOf(cat).map((a) => [a.id, a]));
@@ -244,7 +244,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
     sel = sk.cleanSelection(cat, raw); q = p.get("q") || ""; qEl.value = q; ours = p.get("yours") === "1";
     view = pageAt(location.href);
     const shared = !again && sk.setFromParams(p, cat);
-    if (shared) show({ name: shared.name || t("A set for you"), ids: shared.ids }, false);
+    if (shared) { show({ name: shared.name || gift.nameOf(), ids: shared.ids }, false); gift.open(shared.ids); } // whoever was sent it is met by it
     else open(view.piece || view.artist || q || ours || sk.isNarrowed(sel) ? "all" : placeAt(), true);
     paintList(); paintProfile(); onShown();
   }

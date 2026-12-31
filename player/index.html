@@ -57,6 +57,7 @@
 <script src="js/sky.js" defer></script>
 <script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
+<script src="js/gift.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
 <script src="js/say.js" defer></script>
@@ -153,7 +154,9 @@
             <button type="button" class="btn small" id="mset-again">Another one</button>
             <button type="button" class="btn small" id="mset-save">Save</button>
             <button type="button" class="btn small" id="mset-mix">Mix it</button>
+            <button type="button" class="btn small" id="mset-send" aria-expanded="false" aria-controls="mgive">Send to somebody</button>
           </div>
+          <form class="mgive" id="mgive" hidden></form>
         </div>
         <p class="mset-empty" id="mset-empty" hidden>Empty so far. Press + beside any piece, or drag it onto the name of a playlist.</p>
         <ol class="mset-list" id="mset-list"></ol>
@@ -317,6 +320,7 @@
 </section>
 </div>
 <div class="mmenu madd" id="madd" role="group" aria-label="Put into a playlist" hidden></div>
+<section class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden></section>
 <div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-open" hidden>See it</button><button type="button" class="btn small quiet" id="mset-undo">Undo</button></div>
 </body>
 </html>

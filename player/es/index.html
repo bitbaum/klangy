@@ -59,6 +59,7 @@
 <script src="js/sky.js" defer></script>
 <script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
+<script src="js/gift.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
 <script src="js/say.js" defer></script>
@@ -155,7 +156,9 @@
             <button type="button" class="btn small" id="mset-again">Otro</button>
             <button type="button" class="btn small" id="mset-save">Guardar</button>
             <button type="button" class="btn small" id="mset-mix">Mezclar</button>
+            <button type="button" class="btn small" id="mset-send" aria-expanded="false" aria-controls="mgive">Enviar a alguien</button>
           </div>
+          <form class="mgive" id="mgive" hidden></form>
         </div>
         <p class="mset-empty" id="mset-empty" hidden>Aún vacía. Pulsa + junto a una pieza o arrástrala al nombre de una lista.</p>
         <ol class="mset-list" id="mset-list"></ol>
@@ -319,6 +322,7 @@
 </section>
 </div>
 <div class="mmenu madd" id="madd" role="group" aria-label="Añadir a una lista" hidden></div>
+<section class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden></section>
 <div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-open" hidden>Ver</button><button type="button" class="btn small quiet" id="mset-undo">Deshacer</button></div>
 </body>
 </html>

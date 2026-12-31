@@ -128,6 +128,10 @@
           "answer": "Nein. Es geht auch ohne Konto. Mit einem sind deine Playlists auf jedem Gerät."
         },
         {
+          "question": "Kann ich jemandem eine Playlist schicken?",
+          "answer": "Ja. Jede Playlist hat «Jemandem schicken»: Sag, für wen sie ist, schreib ein paar Worte dazu und schick den Link. Wer ihn öffnet, liest zuerst deine Worte und kann sofort abspielen, ohne Konto. Deine Worte reisen im Link selbst; Klangy bewahrt sie nicht auf."
+        },
+        {
           "question": "Welche Musik ist drin?",
           "answer": "185 Aufnahmen, die geteilt werden dürfen, von Gesualdo und Chopin bis Techno und Drum and Bass. Die Lieder aus dem Radio sind nicht dabei. Eigene Dateien kannst du hinzufügen: Sie bleiben auf deinem Gerät, und Klangy mischt sie mit den anderen."
         },

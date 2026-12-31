@@ -30,7 +30,9 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
     $("#mset-note").textContent = [t("{n} pieces, {min} minutes.", { n: list.length, min: minutes(list) }), understood(set)].filter(Boolean).join(" ");
     $("#mset-again").hidden = !set.ask && !set.near;
     $("#mset-save").hidden = !!set.kept; $("#mset-delete").hidden = !set.kept;
-    $("#mset-play").disabled = $("#mset-mix").disabled = !list.length;
+    $("#mset-play").disabled = $("#mset-mix").disabled = $("#mset-send").disabled = !list.length;
+    if (!list.length) $("#mgive").hidden = true;
+    $("#mset-send").textContent = set.to ? t("Send to {to}", { to: set.to }) : t("Send to somebody"); // made for somebody: the way to them is one press
     $("#mset-order").disabled = list.length < 3;
     $("#mset-empty").hidden = !!list.length;
     listEl.innerHTML = list.map((x, i) => {
