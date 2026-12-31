@@ -8,7 +8,7 @@ Einen Beat unter ein Lied zu legen, ist leicht. Schwer ist, dass er klingt, als 
 
 ## Wie schnell?
 
-So schnell wie das Stück, halb so schnell oder doppelt. Dazwischen geht nichts im Schritt. Atmet das Stück, wird sein Spiel ein wenig mit dem Schlagzeug mitgezogen. Kann niemand ein Stück sicher zählen, sagt Klangy, dass kein Schlagzeug gut dazu passt.
+So schnell wie das Stück, halb so schnell oder doppelt. Dazwischen geht nichts im Schritt. Atmet das Stück, wird sein Spiel ein wenig mit dem Schlagzeug mitgezogen. Kann niemand ein Stück sicher zählen, sagt DJoyride, dass kein Schlagzeug gut dazu passt.
 
 ## Wann?
 

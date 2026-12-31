@@ -6,7 +6,7 @@ date: 2026-12-31
 
 Put on a techno record and clap along. You have the beat within seconds, and so has a program. Now put on a slow piano piece. You still find it. The best program claps firmly, often in the wrong place.
 
-How Klangy measures stands in “How a program hears a recording”. This is about how good measuring can be.
+How DJoyride measures stands in “How a program hears a recording”. This is about how good measuring can be.
 
 ## Clapping along
 
@@ -45,22 +45,22 @@ Stretching changes the speed of a recording and keeps its pitch. In the one larg
 
 ## Free to study, not free to use
 
-What a trained program has learned sits in a file of numbers, its weights. Many of the best weights carry a non-commercial licence: anybody may study them, nobody may build them into something that earns money. Klangy has to be able to earn its keep one day, so such weights are closed to it.
+What a trained program has learned sits in a file of numbers, its weights. Many of the best weights carry a non-commercial licence: anybody may study them, nobody may build them into something that earns money. DJoyride has to be able to earn its keep one day, so such weights are closed to it.
 
 That rules out the long-standing standard tool for beats[^12] and the large models that name the kind and mood of music.[^13] The author of the splitting program above calls the licence of its weights unclear.[^10] The beat program of 2024 is the exception: its small version, 8 megabytes, loses about one point.[^1]
 
 For “sounds like”, one small model with free weights found the right song among its first ten for 47.5 in 100 descriptions, against 31.7 for another free one.[^14] Only its makers have measured that.
 
-## What Klangy does with it
+## What DJoyride does with it
 
-Today Klangy works out beats, notes and chapters by arithmetic, with no trained model. The tests support three of its habits. Drums run as fast as the piece, half as fast or twice: the very factor the tempo tests show. Klangy compares the twelve notes of two records and trusts no key name, rightly, when the best program gets one key in three wrong. Its bass plays a note that sounds in the music in 96 of 100 beats, and no chord network is shown to beat that.
+Today DJoyride works out beats, notes and chapters by arithmetic, with no trained model. The tests support three of its habits. Drums run as fast as the piece, half as fast or twice: the very factor the tempo tests show. DJoyride compares the twelve notes of two records and trusts no key name, rightly, when the best program gets one key in three wrong. Its bass plays a note that sounds in the music in 96 of 100 beats, and no chord network is shown to beat that.
 
-Three things go against us. For beats played by hand Klangy uses a method from 2007. The tests suggest a trained program is clearly better, above all at the first beat of the bar. Our chapters are fixed windows of eight bars, and the method that scored 64.4 lets the cuts move. And two claims have no published test behind them. “No recording is bent by more than a fifth of its speed” rests on our own ears. How often our mark for a drop is right, nobody has counted.
+Three things go against us. For beats played by hand DJoyride uses a method from 2007. The tests suggest a trained program is clearly better, above all at the first beat of the bar. Our chapters are fixed windows of eight bars, and the method that scored 64.4 lets the cuts move. And two claims have no published test behind them. “No recording is bent by more than a fifth of its speed” rests on our own ears. How often our mark for a drop is right, nobody has counted.
 
 What follows:
 
 - Next: run the small beat program beside our arithmetic, and trust a beat less where the two disagree.
-- Next: choose between half and double tempo from the drum pattern Klangy already measures.
+- Next: choose between half and double tempo from the drum pattern DJoyride already measures.
 - Next: let chapter cuts move, with eight bars preferred.
 - Next: to match two tempos, speed the slower record up first.
 - Not built yet: a record taken apart into clean drums, bass and voice, which waits for weights that are clearly free.

@@ -8,7 +8,7 @@ Poner un ritmo debajo de una canción es fácil. Lo difícil es que suene como s
 
 ## ¿A qué velocidad?
 
-A la de la pieza, a la mitad o al doble. Entre medias nada va al paso. Si la pieza respira, la batería la lleva un poco consigo. Si nadie puede contar una pieza con seguridad, Klangy dice que ninguna batería le va bien.
+A la de la pieza, a la mitad o al doble. Entre medias nada va al paso. Si la pieza respira, la batería la lleva un poco consigo. Si nadie puede contar una pieza con seguridad, DJoyride dice que ninguna batería le va bien.
 
 ## ¿Cuándo?
 

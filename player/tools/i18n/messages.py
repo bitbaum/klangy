@@ -250,7 +250,7 @@ def js_messages(code):
     return out
 
 
-ORIGIN = "https://klangy.orangecat.ch/"
+ORIGIN = "https://djoyride.com/"
 
 
 def address(locale, name):

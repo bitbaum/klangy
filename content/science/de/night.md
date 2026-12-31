@@ -9,7 +9,7 @@ try: Ein einstündiges DJ-Set für einen Technoclub
 
 ## Die Form einer Nacht
 
-Klangy kennt vier Formen: Die Leute kommen an, die Tanzfläche ist voll, die Letzten gehen nach Hause, und eine ganze Nacht von Anfang bis Ende. Jede ist eine Kurve, wie wach der Raum sein soll. Das ist die für eine ganze Nacht:
+DJoyride kennt vier Formen: Die Leute kommen an, die Tanzfläche ist voll, die Letzten gehen nach Hause, und eine ganze Nacht von Anfang bis Ende. Jede ist eine Kurve, wie wach der Raum sein soll. Das ist die für eine ganze Nacht:
 
 ```chart
 kind: line
@@ -21,7 +21,7 @@ Sie steigt, holt Luft, ist nach zwei Dritteln auf dem Höhepunkt und landet sanf
 
 ## Warum nicht einfach eins nach dem anderen
 
-Nimmt man immer die beste nächste Platte, sind die guten früh weg, und die schweren Übergänge häufen sich am Ende. Darum lässt Klangy viele Reihenfolgen nebeneinander wachsen. Nach jedem Schritt behält es die sechzehn besten und lässt den Rest fallen. In der Informatik heisst das Strahlsuche. Was zählt:
+Nimmt man immer die beste nächste Platte, sind die guten früh weg, und die schweren Übergänge häufen sich am Ende. Darum lässt DJoyride viele Reihenfolgen nebeneinander wachsen. Nach jedem Schritt behält es die sechzehn besten und lässt den Rest fallen. In der Informatik heisst das Strahlsuche. Was zählt:
 
 - wie nah jede Platte an der Kurve ist,
 - ob die Beats zweier Nachbarn im Schritt gehen,
@@ -32,7 +32,7 @@ Für den Technoclub ergab das 18 Platten, und 16 der 17 Übergänge gehen im Sch
 
 ## Wenn es nicht genug gibt
 
-Neun unserer Aufnahmen sind Techno. Das ist keine Stunde. Also helfen andere aus, die nahe kommen, und Klangy sagt, wie viele wirklich das sind, was du verlangt hast.
+Neun unserer Aufnahmen sind Techno. Das ist keine Stunde. Also helfen andere aus, die nahe kommen, und DJoyride sagt, wie viele wirklich das sind, was du verlangt hast.
 
 ## Was man nicht weiss
 

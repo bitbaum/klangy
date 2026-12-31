@@ -9,13 +9,13 @@ Alguien dice «una noche de lluvia, sin canto». Nada en esa frase es un género
 
 ## Lo que dice una frase
 
-Klangy la lee con listas de palabras en cinco idiomas, en el navegador, al instante. Lo que encuentra lo ordena en tres clases:
+DJoyride la lee con listas de palabras en cinco idiomas, en el navegador, al instante. Lo que encuentra lo ordena en tres clases:
 
 - **Lo que tiene que ser así.** «Sin canto» descarta piezas, y también «piano» o «menos de cuatro minutos».
 - **Cómo se debe sentir.** «Una noche de lluvia» es algo melancólico, algo onírico y tranquilo. Cada lugar, hora y ocasión que conoce es una mezcla así.
-- **Lo que lo estropearía.** Nadie dice «y sin lamentos, por favor» al pedir música para una boda. Klangy lo añade.
+- **Lo que lo estropearía.** Nadie dice «y sin lamentos, por favor» al pedir música para una boda. DJoyride lo añade.
 
-También un nombre del que no tiene grabaciones es un deseo. «Como Aphex Twin» se convierte en aquello a lo que su música se acerca, y Klangy dice que no tiene nada suyo.
+También un nombre del que no tiene grabaciones es un deseo. «Como Aphex Twin» se convierte en aquello a lo que su música se acerca, y DJoyride dice que no tiene nada suyo.
 
 ## Diez sentimientos
 
@@ -27,4 +27,4 @@ Si las listas no conocen una frase, la lee un modelo de lenguaje. No elige la m�
 
 ## Lo que no se sabe
 
-Si tu melancolía es la nuestra. Los sentimientos en la música cambian de una persona a otra y de una cultura a otra, y diez palabras son pocas. Por eso puedes decir qué debe cambiar, y por eso Klangy aprende de lo que escuchas hasta el final. Lo que aprende se queda en tu navegador.
+Si tu melancolía es la nuestra. Los sentimientos en la música cambian de una persona a otra y de una cultura a otra, y diez palabras son pocas. Por eso puedes decir qué debe cambiar, y por eso DJoyride aprende de lo que escuchas hasta el final. Lo que aprende se queda en tu navegador.

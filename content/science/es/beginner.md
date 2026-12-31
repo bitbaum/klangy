@@ -50,17 +50,17 @@ No encontramos ninguna resolución estadounidense sobre el fair use, la regla qu
 
 ## Qué modelos puede llevar una aplicación
 
-Klangy tiene que poder ganarse la vida algún día, y queremos decir de qué aprendió. Cada gran generador falla en una de las dos cosas. El modelo entrenado MusicGen, de hasta 3300 millones de números aprendidos, no se puede usar en nada que gane dinero.[^11] ACE-Step canta bajo una licencia que permite cualquier uso, pero su página no dice con qué se entrenó.[^12] Los generadores comerciales están cerrados.
+DJoyride tiene que poder ganarse la vida algún día, y queremos decir de qué aprendió. Cada gran generador falla en una de las dos cosas. El modelo entrenado MusicGen, de hasta 3300 millones de números aprendidos, no se puede usar en nada que gane dinero.[^11] ACE-Step canta bajo una licencia que permite cualquier uso, pero su página no dice con qué se entrenó.[^12] Los generadores comerciales están cerrados.
 
 En DDSP, en cambio, una red pequeña dirige una manera corriente de producir sonido, de modo que una melodía cantada se convierte en un violín mientras la altura y el volumen siguen bajo control. Su código se puede usar para cualquier cosa.[^13] Modelos así funcionaban en un navegador en 2021.[^14] No comprobamos la licencia de los instrumentos ya entrenados.
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
-Klangy hace su música con reglas y no lleva ningún modelo generador, como describen otros dos artículos de aquí.
+DJoyride hace su música con reglas y no lleva ningún modelo generador, como describen otros dos artículos de aquí.
 
-La investigación respalda tres cosas: cada parte se puede abrir y cambiar, sale una pieza entera con un final, y Klangy puede decir de dónde viene todo.
+La investigación respalda tres cosas: cada parte se puede abrir y cambiar, sale una pieza entera con un final, y DJoyride puede decir de dónde viene todo.
 
-También va en nuestra contra. Escribimos que Klangy rara vez sorprende, y en el estudio de los ocho botones la manera que no podía sorprender fue la que menos tiempo se tocó. Nuestro ejemplo, Para Elisa como un tango, es el tipo de música que los oyentes más rebajan en cuanto creen que la hizo una máquina. Y nada mide si nuestros catorce ritmos de batería te hacen mover.
+También va en nuestra contra. Escribimos que DJoyride rara vez sorprende, y en el estudio de los ocho botones la manera que no podía sorprender fue la que menos tiempo se tocó. Nuestro ejemplo, Para Elisa como un tango, es el tipo de música que los oyentes más rebajan en cuanto creen que la hizo una máquina. Y nada mide si nuestros catorce ritmos de batería te hacen mover.
 
 Lo que se sigue de esto:
 
@@ -75,7 +75,7 @@ Lo que se sigue de esto:
 
 Qué pasa en el primer minuto de un principiante: no encontramos ningún estudio sobre eso, ni ningún estudio controlado de las herramientas para principiantes más conocidas. Buscamos solo un rato, así que puede que se nos haya escapado alguno. Nadie ha medido si la gente llama suya una pieza hecha con una herramienta de reglas. Los estudios sobre etiquetas probaron palabras como «hecho por una máquina», no una etiqueta que nombre la fuente y tu propia parte.
 
-Lo primero lo podría medir Klangy por su cuenta: el tiempo desde que se abre la página hasta el primer sonido, y hasta la primera pieza guardada.
+Lo primero lo podría medir DJoyride por su cuenta: el tiempo desde que se abre la página hasta el primer sonido, y hasta la primera pieza guardada.
 
 [^1]: [Donahue, Simon y Dieleman](https://arxiv.org/abs/1810.05246), ACM Intelligent User Interfaces, 2019.
 

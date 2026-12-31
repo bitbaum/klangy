@@ -6,11 +6,11 @@ date: 2026-12-28
 
 Uma batida de techno combina com Chopin? Muita gente diria que não, porque os dois não têm nada em comum. Mas uma bateria quase não tem notas que possam raspar, e um noturno não tem bateria que possa tropeçar. O que um tem, falta no outro. É por isso que podem andar juntos.
 
-Então o Klangy não pergunta se duas peças se parecem. Ele faz outras três perguntas.
+Então o DJoyride não pergunta se duas peças se parecem. Ele faz outras três perguntas.
 
 ## As notas concordam?
 
-Duas notas bem ao lado uma da outra soam ásperas. O Klangy sabe, de cada peça, quanto soa cada uma das doze notas, e compara. Mover uma das duas algumas notas para cima ou para baixo ajuda muito, nos 17.020 pares que as 185 gravações formam:
+Duas notas bem ao lado uma da outra soam ásperas. O DJoyride sabe, de cada peça, quanto soa cada uma das doze notas, e compara. Mover uma das duas algumas notas para cima ou para baixo ajuda muito, nos 17.020 pares que as 185 gravações formam:
 
 ```chart
 kind: bar

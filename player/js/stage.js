@@ -28,7 +28,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     slow: [t("Slow down"), "M4 6c7 0 11 3 11 11M11 13.5l4 4 4-4"],
   };
   const MODE = {
-    auto: [t("Klangy mixes"), "M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z"],
+    auto: [t("DJoyride mixes"), "M5 12a7 7 0 1 0 7-7M12 1.5V8L8 5z"],
     together: [t("Together"), "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 19c0-3 2.3-5 5.5-5s5.5 2 5.5 5M15.5 14c3.3-.2 6 1.8 6 5"],
     hand: [t("You mix"), "M8 12.5V6a1.5 1.5 0 0 1 3 0v5M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 6.5-5.5 6.5S6.5 18.5 5 15l-1.3-2.8c-.5-1.3 1.2-2 2-.9L8 14"],
   };
@@ -95,7 +95,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     <header class="st-top"><p class="st-coach" id="st-coach" aria-live="polite"></p>
       <div class="st-acts"><button type="button" class="btn small st-go" data-mix-go aria-pressed="false"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button><button type="button" class="btn small st-go" data-mix-end aria-label="${esc(t("Stop, and back to the start"))}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/></svg></button><button type="button" class="btn small ends" hidden></button><button type="button" class="btn small" id="st-tape" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span>${esc(t("Record"))}</span></button><button type="button" class="btn small quiet" id="st-all" aria-pressed="false">${icon("M5 8h9M18 8h1M5 16h1M10 16h9M16 5.5v5M8 13.5v5")}<span>${esc(t("More controls"))}</span></button></div>
       <div class="modes" role="radiogroup" aria-label="${esc(t("Who mixes?"))}">${Object.entries(MODE).map(([m, [label, d]]) => `<button type="button" role="radio" data-mode="${m}" aria-checked="false">${icon(d)}<span>${esc(label)}</span></button>`).join("")}</div></header>
-    <details class="dj-says" id="st-says" open hidden><summary>${esc(t("What Klangy is doing, and why"))}</summary><dl></dl><div class="dj-steer"></div><div class="dj-ahead"></div></details>
+    <details class="dj-says" id="st-says" open hidden><summary>${esc(t("What DJoyride is doing, and why"))}</summary><dl></dl><div class="dj-steer"></div><div class="dj-ahead"></div></details>
     ${sideHtml(0)}
     <div class="mid">
       <section class="fitbox" aria-labelledby="fit-title"><header><h3 id="fit-title">${esc(t("Do they fit?"))}</h3><label class="sw"><input type="checkbox" id="fit-on" checked><i aria-hidden="true"></i><span>${esc(t("Make them fit"))}</span></label></header>
@@ -122,7 +122,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   const proposed = (i) => { const p = B.dj.plan(); return p && p.to === i && !B.side(i).track && !B.side(i).next ? p : null; };
   const pick = window.KlangyPicker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place: (i) => parts[i].pick, choose: put, both, dropAt, top: (i) => { const p = proposed(i); return p ? card.html(p) : ""; },
     more: { tabs: () => (B.dj.set() ? [["set", t("Your set"), () => sets.list(B.dj.set(), { pick: true, edit: true })]] : []), move: (i, by) => B.dj.move(i, by), drop: (i) => B.dj.drop(i) },
-    // one tap in an empty Mix: a set of one kind of music, planned, begun and mixed by Klangy
+    // one tap in an empty Mix: a set of one kind of music, planned, begun and mixed by DJoyride
     startSet: (kind) => window.KlangyActs?.startSet(kind) });
   const arriving = [null, null];
   /** Whether something lies on a side, or is on its way there: what is said there is said about that one. */
@@ -143,7 +143,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     return on;
   }
   /** Two pieces at once: the first plays, the second comes in on it, made to fit. */
-  /** A whole set, mixed by Klangy, together, or by hand: then it lies open beside the record. */
+  /** A whole set, mixed by DJoyride, together, or by hand: then it lies open beside the record. */
   function playNight(stops, mode = "auto", name = "", how = {}) {
     if (!stops.length) return;
     quietOthers(); open("decks"); B.engine().catch(() => {}); B.stop(); [0, 1].forEach(B.clear);
@@ -767,7 +767,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
   }
   /** A title as one says it: without its number in the catalogue. */
   const cut = (s, n = 34) => { const x = s.replace(/,? \(.*| ?, (BWV|B\.|op\.|Op\.|K\.|D\.).*/, "").replace(/: (Adagio|Allegro|Andante|Largo|Aria|first|Variation).*$/, "") || s; return x.length > n ? `${x.slice(0, n - 1).trimEnd()}…` : x; };
-  // what Klangy does, will do and why, in words; and its own hand on the control it moves
+  // what DJoyride does, will do and why, in words; and its own hand on the control it moves
   const says = $("#st-says"), saysRows = $("dl", says), saysDo = $(".dj-steer", says), saysAhead = $(".dj-ahead", says), hand = window.KlangyHand(); let saysNow = "", saysKey = "", saysSet = "";
   function paintSays() {
     const p = B.dj.plan(), doing = B.dj.doing(), at = B.air(), on = B.dj.mode() !== "hand" && !!(p || doing || (B.dj.set() && at >= 0));
@@ -778,7 +778,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     // what can be said about it with a tap, where the card with the same buttons is not on the page already
     const steer = p && (B.pilot() || (!proposed(0) && !proposed(1))) ? card.key(p) : "";
     if (steer !== saysKey) { saysKey = steer; saysDo.innerHTML = steer ? card.steer(p) : ""; }
-    // the set itself, where the page is a player (a phone, while Klangy mixes): what is to come can be moved and taken out here
+    // the set itself, where the page is a player (a phone, while DJoyride mixes): what is to come can be moved and taken out here
     const set = B.dj.set(), ahead = set ? `${set.rev}/${set.stop}/${set.stops.length}` : "";
     if (ahead !== saysSet) { saysSet = ahead; saysAhead.innerHTML = set ? sets.list(set, { edit: true }) : ""; }
     // the slider while it goes over; the effect it holds, or the record itself where the effects are put away
@@ -798,7 +798,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     if (going?.style === "join") return going.startsIn > 0.25 ? t("{title} comes in on the next bar.", { title: cut(B.side(going.to).track.title) }) : t("Now you hear both.");
     if (going && B.fitting() && B.fit()?.now.comes === "after") return t("{title} takes over: both at once would be noise.", { title: cut(B.side(going.to).track?.title || "") });
     if (going) return t("Going over to {title}.", { title: cut(B.side(going.to).track?.title || "") });
-    if (B.pilot()) { const p = B.dj.plan(); return p && p.left < 90 ? t("{title} comes {when}.", { title: card.title(p), when: card.when(p) }) : t("Klangy is mixing. Touch anything and it is yours again."); }
+    if (B.pilot()) { const p = B.dj.plan(); return p && p.left < 90 ? t("{title} comes {when}.", { title: card.title(p), when: card.when(p) }) : t("DJoyride is mixing. Touch anything and it is yours again."); }
     if (at < 0) return a.track || b.track ? t("Press a record to play it.") : t("Put something on: tap a piece, or say what it should be.");
     const free = other(at), x = B.side(at).track;
     if (!B.side(free).track) return B.gone().length ? t("{title} has the floor. What comes next?", { title: cut(x.title) }) : free ? t("Now tap something on the right, and hear both.") : t("Now tap something on the left, and hear both.");
@@ -1133,7 +1133,7 @@ window.KlangyStage = function stage({ signal, sk, cat, own, rec, P, flow, word, 
     },
     /** Two pieces from elsewhere, the second laid over the first. */
     both,
-    /** A set from elsewhere: Klangy mixes it, in its order. */
+    /** A set from elsewhere: DJoyride mixes it, in its order. */
     playSet: (list) => playNight(list.map((track) => ({ track }))),
     playNight, sets,
     /** What the DJ answers about its own work: why this, what it just did ("did"), what comes next. "" where it has nothing in mind. */

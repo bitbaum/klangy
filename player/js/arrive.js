@@ -1,11 +1,11 @@
-// What a listener kept before Klangy had an address of its own comes along, once: playlists, taste, and the tracks they
+// What a listener kept before DJoyride had an address of its own comes along, once: playlists, taste, and the tracks they
 // made. Nothing that is already here is written over.
 // - On the web it was kept by tlonix.com/music.html. A press on that page leads here with it behind the # of the link, a
 //   part no server is ever sent:
-//   https://klangy.orangecat.ch/#from-tlonix=<encoded JSON: {"sets":"…","taste":"…","adventure":"…","prefs":"…","made":[…]}>
+//   https://djoyride.com/#from-tlonix=<encoded JSON: {"sets":"…","taste":"…","adventure":"…","prefs":"…","made":[…]}>
 // - In the desktop's window it was kept at the address that window still has, under the old names. The old ones stay:
 //   whoever goes back to an older system finds them there.
-// A wish may come with the link too, also behind the #: https://klangy.orangecat.ch/#ask=a%20rainy%20night
+// A wish may come with the link too, also behind the #: https://djoyride.com/#ask=a%20rainy%20night
 /** Puts the tracks from before with the others, once the studio's store is open (js/studio.js). */
 let tracksArrive = async () => {};
 {

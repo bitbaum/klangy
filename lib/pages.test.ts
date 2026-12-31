@@ -18,7 +18,7 @@ const shape = (value: unknown): unknown =>
       : typeof value;
 const numbers = (text: string) => (text.match(/=\d+(\.\d+)?/g) ?? []).join(" ");
 
-describe("the pages about Klangy", () => {
+describe("the pages about DJoyride", () => {
   it.each(PAGES)("%s is there in every language, with the same parts", (name) => {
     const english = shape(wordsPage(name, "en"));
     for (const locale of locales) expect(shape(wordsPage(name, locale)), locale).toEqual(english);

@@ -177,6 +177,17 @@ body::before {
   font: 400 1.35rem/1 var(--font-serif);
   letter-spacing: 0;
 }
+/* The name in a header: DJ is loud, the rest of it light (components/Wordmark.tsx, player/index.html). */
+.wm {
+  font: italic 400 1em/1 var(--font-serif);
+  white-space: nowrap;
+}
+.wm b {
+  margin-inline-end: 0.05em;
+  font: 800 0.92em/1 var(--font-sans);
+  letter-spacing: -0.03em;
+  color: var(--accent-ink);
+}
 .beta {
   margin-inline-start: 0.1rem;
   font: 400 0.75rem/1 var(--font-sans);
@@ -312,7 +323,7 @@ body::before {
   }
 }
 
-/* The pages that tell about Klangy (components/Words.tsx): @bitbaum/sitekit's
+/* The pages that tell about DJoyride (components/Words.tsx): @bitbaum/sitekit's
    sections and bip-kit's articles, in the player's two voices. */
 .words {
   width: min(100%, 80rem);
@@ -373,7 +384,7 @@ body::before {
   color: var(--accent-ink);
 }
 /*
- * The comparison: what it is about, Klangy, the best of the others, where Klangy stands.
+ * The comparison: what it is about, DJoyride, the best of the others, where DJoyride stands.
  * On a phone a row is a card, each answer under the name of its column, which
  * @bitbaum/sitekit writes on the cell (data-label).
  */

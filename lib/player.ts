@@ -52,7 +52,7 @@ export function isPlayer(pathname: string): boolean {
 
 /**
  * The front door. Somebody who comes to the player's own address for the first
- * time, with nothing in their hand, sees what Klangy is (the page /about) and
+ * time, with nothing in their hand, sees what DJoyride is (the page /about) and
  * goes in from there. Whoever has been in, or comes for something (a search, a
  * piece, a shared set), is let straight through. The player sets `ENTERED`
  * when it opens (player/js/base.js); a page beside it sets it when somebody

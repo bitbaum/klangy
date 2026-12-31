@@ -4,7 +4,7 @@ summary: Beats, notes and colour, measured once for every recording. And why it 
 date: 2026-12-28
 ---
 
-Before Klangy can say that two pieces go together, it has to know them. Every recording is listened to once, by a program that writes down what it heard as numbers.
+Before DJoyride can say that two pieces go together, it has to know them. Every recording is listened to once, by a program that writes down what it heard as numbers.
 
 ## What it measures
 
@@ -16,13 +16,13 @@ Before Klangy can say that two pieces go together, it has to know them. Every re
 
 ## Two kinds of time
 
-A machine keeps time exactly. There one tempo and one starting point describe a whole track, and Klangy looks for those two numbers.
+A machine keeps time exactly. There one tempo and one starting point describe a whole track, and DJoyride looks for those two numbers.
 
-Somebody at a piano does not. The beat waits before a high note and hurries through a run. Klangy follows such a beat from stroke to stroke, with a method that Daniel Ellis described in 2007.[^1] Of all the ways to lay beats through a piece, it takes the one that falls on the strongest strokes and stays the most even.
+Somebody at a piano does not. The beat waits before a high note and hurries through a run. DJoyride follows such a beat from stroke to stroke, with a method that Daniel Ellis described in 2007.[^1] Of all the ways to lay beats through a piece, it takes the one that falls on the strongest strokes and stays the most even.
 
 ## Knowing that you do not know
 
-A program always finds a beat, even in the sound of the sea. So one more number matters: how sure it is. Klangy checks how often a stroke really falls where it expects one, for every stretch of sixteen beats. Only where that is high does it draw a piece along with drums. Where it is not, it says so and leaves the beat alone.
+A program always finds a beat, even in the sound of the sea. So one more number matters: how sure it is. DJoyride checks how often a stroke really falls where it expects one, for every stretch of sixteen beats. Only where that is high does it draw a piece along with drums. Where it is not, it says so and leaves the beat alone.
 
 ```stats
 205 | recordings measured

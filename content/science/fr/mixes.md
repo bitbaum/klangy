@@ -55,17 +55,17 @@ Quelques limites ont été mesurées, mais jamais sur deux disques de danse à l
 
 Les DJ enseignent davantage : le double drop, où les drops de deux disques tombent au même moment ; le tease, quelques mesures du disque suivant jouées en avance ; un nombre pour l’énergie de chaque disque. Les DJ le disent, personne ne l’a mesuré, et leurs manuels n’ont pas pu être lus en entier.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
 D’abord, ce qu’il fait aujourd’hui.
 
-Soutenu, plus fermement que tout ce que Klangy fait d’autre : partir au début d’une phrase de huit mesures, et faire entrer le disque suivant sur la première mesure d’une de ses propres phrases. Ne jamais laisser le nouveau disque seul dans son break, c’est la troisième règle des DJ ci-dessus. Laisser les basses changer de main, sans jamais deux batteurs à la fois, est soutenu indirectement, par les chiffres ci-dessus sur le décalage et la basse.
+Soutenu, plus fermement que tout ce que DJoyride fait d’autre : partir au début d’une phrase de huit mesures, et faire entrer le disque suivant sur la première mesure d’une de ses propres phrases. Ne jamais laisser le nouveau disque seul dans son break, c’est la troisième règle des DJ ci-dessus. Laisser les basses changer de main, sans jamais deux batteurs à la fois, est soutenu indirectement, par les chiffres ci-dessus sur le décalage et la basse.
 
 Non testé : compter à rebours pour que le drop du nouveau disque tombe quand l’ancien a disparu. Personne ne l’a comparé à une entrée simple. La liste des manières de passer, leur ordre, et un set qui respire relèvent du métier, et les tests d’écoute laissent penser que le genre de fondu est ce qui compte le moins.
 
-Remis en question : les notes qui s’accordent. Dans le seul test, avec 34 auditeurs exercés, les mix réglés pour frotter le moins ont été jugés plus agréables que les mix accordés par tonalité.[^10] Et « Quand deux morceaux vont ensemble » laisse plier un enregistrement jusqu’à un cinquième de sa vitesse et déplacer ses notes. Les DJ font beaucoup moins de l’un et de l’autre. Nous avons compté ce que Klangy fait vraiment. Dans des sets qu’il a joués tout seul, avec 453 changements où deux beats marchent au pas, 74 sur 100 restaient à moins de 5 % de la vitesse propre du disque. Depuis le jour où ceci a été écrit, plier coûte plus cher, et c’est 86 sur 100, comme chez les DJ.
+Remis en question : les notes qui s’accordent. Dans le seul test, avec 34 auditeurs exercés, les mix réglés pour frotter le moins ont été jugés plus agréables que les mix accordés par tonalité.[^10] Et « Quand deux morceaux vont ensemble » laisse plier un enregistrement jusqu’à un cinquième de sa vitesse et déplacer ses notes. Les DJ font beaucoup moins de l’un et de l’autre. Nous avons compté ce que DJoyride fait vraiment. Dans des sets qu’il a joués tout seul, avec 453 changements où deux beats marchent au pas, 74 sur 100 restaient à moins de 5 % de la vitesse propre du disque. Depuis le jour où ceci a été écrit, plier coûte plus cher, et c’est 86 sur 100, comme chez les DJ.
 
-Un manque : le chant. Les règles de mixage de Klangy n’en parlent pas. Deux programmes publiés tiennent deux chanteurs à l’écart l’un de l’autre.[^5][^11]
+Un manque : le chant. Les règles de mixage de DJoyride n’en parlent pas. Deux programmes publiés tiennent deux chanteurs à l’écart l’un de l’autre.[^5][^11]
 
 Puis ce qui en découle et n’est pas construit.
 
@@ -77,7 +77,7 @@ Puis ce qui en découle et n’est pas construit.
 
 Presque tout cela, c’est de la house et de la trance, et la méthode marchait mal sur la techno. Personne n’a compté combien dure d’habitude un passage. Personne n’a mesuré comment un set monte et descend en une heure : un tour d’horizon de 2025 n’a trouvé aucun travail de ce genre.[^12] La roue des tonalités que les DJ apprennent n’a pas été testée sur des auditeurs.
 
-Une partie, Klangy pourrait la compter lui-même. Le genre de passage change-t-il le nombre de fois où vous passez au suivant dans les 30 secondes qui suivent, ou appuyez sur « Une autre transition » ? Et quand vous mixez à la main, combien de fois tombez-vous sur ses marques, à côté des 24 et 74 sur 100 des DJ ?
+Une partie, DJoyride pourrait la compter lui-même. Le genre de passage change-t-il le nombre de fois où vous passez au suivant dans les 30 secondes qui suivent, ou appuyez sur « Une autre transition » ? Et quand vous mixez à la main, combien de fois tombez-vous sur ses marques, à côté des 24 et 74 sur 100 des DJ ?
 
 [^1]: [Kim, Choi, Sacks, Yang, Nam](https://mir-aidj.github.io/djmix-analysis/), ISMIR, 2020.
 

@@ -6,7 +6,7 @@ date: 2026-12-31
 
 Ponha um disco de techno e bata palmas junto. Você pega a batida em segundos, e um programa também. Agora ponha uma peça lenta de piano. Você ainda a encontra. O melhor programa bate palmas com firmeza, muitas vezes no lugar errado.
 
-Como o Klangy mede está em “Como um programa ouve uma gravação”. Aqui se trata de quão boa a medição pode ser.
+Como o DJoyride mede está em “Como um programa ouve uma gravação”. Aqui se trata de quão boa a medição pode ser.
 
 ## Bater palmas junto
 
@@ -45,22 +45,22 @@ Esticar muda a velocidade de uma gravação e mantém a altura das notas. No ún
 
 ## Livre para estudar, não para usar
 
-O que um programa treinado aprendeu fica num arquivo de números, os seus pesos. Muitos dos melhores pesos têm uma licença não comercial: qualquer um pode estudá-los, ninguém pode colocá-los em algo que ganhe dinheiro. O Klangy precisa poder se sustentar um dia, então esses pesos estão fechados para ele.
+O que um programa treinado aprendeu fica num arquivo de números, os seus pesos. Muitos dos melhores pesos têm uma licença não comercial: qualquer um pode estudá-los, ninguém pode colocá-los em algo que ganhe dinheiro. O DJoyride precisa poder se sustentar um dia, então esses pesos estão fechados para ele.
 
 Isso exclui a ferramenta que há muito tempo é o padrão para batidas[^12] e os grandes modelos que dizem o tipo e o clima da música.[^13] O autor do programa de separação acima diz que a licença dos pesos dele não é clara.[^10] O programa de batida de 2024 é a exceção: a versão pequena, de 8 megabytes, perde cerca de um ponto.[^1]
 
 Para o “soa como”, um modelo pequeno com pesos livres encontrou a canção certa entre as dez primeiras em 47,5 de cada 100 descrições, contra 31,7 de outro modelo livre.[^14] Só quem o fez mediu isso.
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
-Hoje o Klangy descobre tempos, notas e capítulos fazendo contas, sem nenhum modelo treinado. Os testes apoiam três dos seus hábitos. A bateria anda na velocidade da peça, na metade ou no dobro: justamente o fator que os testes de andamento mostram. O Klangy compara as doze notas de dois discos e não confia em nenhum nome de tom, com razão, quando o melhor programa erra um tom em cada três. O baixo dele toca uma nota que soa na música em 96 de cada 100 tempos, e não se mostrou que alguma rede de acordes supere isso.
+Hoje o DJoyride descobre tempos, notas e capítulos fazendo contas, sem nenhum modelo treinado. Os testes apoiam três dos seus hábitos. A bateria anda na velocidade da peça, na metade ou no dobro: justamente o fator que os testes de andamento mostram. O DJoyride compara as doze notas de dois discos e não confia em nenhum nome de tom, com razão, quando o melhor programa erra um tom em cada três. O baixo dele toca uma nota que soa na música em 96 de cada 100 tempos, e não se mostrou que alguma rede de acordes supere isso.
 
-Três coisas vão contra nós. Para tempos tocados à mão, o Klangy usa um método de 2007. Os testes sugerem que um programa treinado é claramente melhor, principalmente no primeiro tempo do compasso. Nossos capítulos são janelas fixas de oito compassos, e o método que marcou 64,4 deixa os cortes se moverem. E duas afirmações não têm nenhum teste publicado por trás. “Nenhuma gravação é dobrada em mais de um quinto da sua velocidade” se apoia nos nossos próprios ouvidos. Quantas vezes a nossa marca de um drop está certa, ninguém contou.
+Três coisas vão contra nós. Para tempos tocados à mão, o DJoyride usa um método de 2007. Os testes sugerem que um programa treinado é claramente melhor, principalmente no primeiro tempo do compasso. Nossos capítulos são janelas fixas de oito compassos, e o método que marcou 64,4 deixa os cortes se moverem. E duas afirmações não têm nenhum teste publicado por trás. “Nenhuma gravação é dobrada em mais de um quinto da sua velocidade” se apoia nos nossos próprios ouvidos. Quantas vezes a nossa marca de um drop está certa, ninguém contou.
 
 O que decorre disso:
 
 - A seguir: rodar o pequeno programa de batida ao lado das nossas contas, e confiar menos num tempo onde os dois discordam.
-- A seguir: escolher entre a metade e o dobro do andamento a partir do padrão de bateria que o Klangy já mede.
+- A seguir: escolher entre a metade e o dobro do andamento a partir do padrão de bateria que o DJoyride já mede.
 - A seguir: deixar os cortes dos capítulos se moverem, com preferência por oito compassos.
 - A seguir: para igualar dois andamentos, primeiro acelerar o disco mais lento.
 - Ainda não construído: um disco separado em bateria, baixo e voz limpos, o que espera por pesos claramente livres.

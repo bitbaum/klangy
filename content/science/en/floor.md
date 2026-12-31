@@ -4,7 +4,7 @@ summary: Bass, a break before the drop, and a rhythm that is not too clever. Tas
 date: 2026-12-31
 ---
 
-A room is dancing. The DJ takes the bass drum away, and almost everybody stops. Then it comes back, and the floor moves more than before. Researchers have measured it. This is what they found, and where it goes against what Klangy does today.
+A room is dancing. The DJ takes the bass drum away, and almost everybody stops. Then it comes back, and the floor moves more than before. Researchers have measured it. This is what they found, and where it goes against what DJoyride does today.
 
 ## How much rhythm
 
@@ -52,13 +52,13 @@ Listeners pressed a button harder or softer as their feeling changed, and said a
 
 People who switched from favourite songs to ones they liked less enjoyed those less while they played. Afterwards they rated the varied sequence higher than one of favourites only.[^16]
 
-## What Klangy does with it
+## What DJoyride does with it
 
-The research supports much of what Klangy does today. A new record comes in on the first bar of a phrase and, where it can, breaks loose on the beat the old one is gone: a drop where it is expected. Only one bass sounds at a time. A set has one height, and after two records that lift comes one to rest on.
+The research supports much of what DJoyride does today. A new record comes in on the first bar of a phrase and, where it can, breaks loose on the beat the old one is gone: a drop where it is expected. Only one bass sounds at a time. A set has one height, and after two records that lift comes one to rest on.
 
 Two things it does not support:
 
-- Klangy avoided going over the same way twice in a row. The chord study points the other way: sameness builds the certainty that a surprise then spends. Since the day this was written, the plain way is gone three times running, and then another one.
+- DJoyride avoided going over the same way twice in a row. The chord study points the other way: sameness builds the certainty that a surprise then spends. Since the day this was written, the plain way is gone three times running, and then another one.
 - Every recording is brought to the same loudness when it is taken in. That flattens the curve a set was planned on.
 
 Not built yet:
@@ -74,7 +74,7 @@ How long a build-up should be. We found no study that changes its length, delays
 
 Whether the curve of syncopation holds for whole records. How long a set may stay the same before it needs a turn. Whether the peak or the average counts most in memory: the two studies disagree.
 
-Klangy could answer some of this, with your consent. It knows the length of every build-up, and could see whether listeners stay or skip in the sixteen bars after the drop.
+DJoyride could answer some of this, with your consent. It knows the length of every build-up, and could see whether listeners stay or skip in the sixteen bars after the drop.
 
 [^1]: [Witek, Clarke, Wallentin, Kringelbach, Vuust](https://doi.org/10.1371/journal.pone.0094446), PLOS ONE, 2014.
 

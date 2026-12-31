@@ -4,7 +4,7 @@ summary: El bajo, un break antes del drop y un ritmo no demasiado ingenioso. El 
 date: 2026-12-31
 ---
 
-Una sala baila. El DJ quita el bombo, y casi todos se paran. Luego vuelve, y la pista se mueve más que antes. Hay investigadores que lo han medido. Esto es lo que encontraron, y dónde contradice lo que Klangy hace hoy.
+Una sala baila. El DJ quita el bombo, y casi todos se paran. Luego vuelve, y la pista se mueve más que antes. Hay investigadores que lo han medido. Esto es lo que encontraron, y dónde contradice lo que DJoyride hace hoy.
 
 ## Cuánto ritmo
 
@@ -52,13 +52,13 @@ Unos oyentes apretaban un botón con más o menos fuerza según cambiaba lo que 
 
 Quienes pasaban de sus canciones favoritas a otras que les gustaban menos las disfrutaban menos mientras sonaban. Después valoraban la secuencia variada por encima de una hecha solo de favoritas.[^16]
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
-La investigación respalda mucho de lo que Klangy hace hoy. Un disco nuevo entra en el primer compás de una frase y, donde puede, estalla en el tiempo en que el anterior ya no está: un drop donde se lo espera. Solo suena un bajo a la vez. Un set tiene una sola cima, y después de dos discos que levantan viene uno para descansar.
+La investigación respalda mucho de lo que DJoyride hace hoy. Un disco nuevo entra en el primer compás de una frase y, donde puede, estalla en el tiempo en que el anterior ya no está: un drop donde se lo espera. Solo suena un bajo a la vez. Un set tiene una sola cima, y después de dos discos que levantan viene uno para descansar.
 
 Dos cosas no las respalda:
 
-- Klangy evitaba pasar de la misma manera dos veces seguidas. El estudio de los acordes apunta hacia el otro lado: lo igual construye la certeza que una sorpresa gasta después. Desde el día en que esto se escribió, la manera sencilla se repite tres veces seguidas, y después viene otra.
+- DJoyride evitaba pasar de la misma manera dos veces seguidas. El estudio de los acordes apunta hacia el otro lado: lo igual construye la certeza que una sorpresa gasta después. Desde el día en que esto se escribió, la manera sencilla se repite tres veces seguidas, y después viene otra.
 - Cada grabación se lleva al mismo volumen cuando se incorpora. Eso aplana la curva sobre la que se planeó un set.
 
 Aún sin construir:
@@ -74,7 +74,7 @@ Cuánto debe durar una subida. No encontramos ningún estudio que cambie su dura
 
 Si la curva de la síncopa vale para discos enteros. Cuánto tiempo puede seguir igual un set antes de necesitar un giro. Si en el recuerdo cuenta más el pico o la media: los dos estudios no coinciden.
 
-Klangy podría responder a parte de esto, con tu consentimiento. Conoce la duración de cada subida, y podría ver si los oyentes se quedan o saltan en los dieciséis compases después del drop.
+DJoyride podría responder a parte de esto, con tu consentimiento. Conoce la duración de cada subida, y podría ver si los oyentes se quedan o saltan en los dieciséis compases después del drop.
 
 [^1]: [Witek, Clarke, Wallentin, Kringelbach, Vuust](https://doi.org/10.1371/journal.pone.0094446), PLOS ONE, 2014.
 

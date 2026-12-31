@@ -6,11 +6,11 @@ date: 2026-12-28
 
 Does a techno beat go with Chopin? Many would say no, because the two are nothing alike. But drums have hardly a note that could rub, and a nocturne has no drums that could stumble. What one has, the other lacks. That is why they can go together.
 
-So Klangy does not ask whether two pieces are alike. It asks three other questions.
+So DJoyride does not ask whether two pieces are alike. It asks three other questions.
 
 ## Do the notes agree?
 
-Two notes that lie right beside each other make a rough sound. For each piece Klangy knows how strongly all twelve notes sound, and compares. Moving one of the two up or down by a few notes helps a great deal, over all 17,020 pairs among the 185 recordings:
+Two notes that lie right beside each other make a rough sound. For each piece DJoyride knows how strongly all twelve notes sound, and compares. Moving one of the two up or down by a few notes helps a great deal, over all 17,020 pairs among the 185 recordings:
 
 ```chart
 kind: bar

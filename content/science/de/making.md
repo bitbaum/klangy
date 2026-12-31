@@ -5,7 +5,7 @@ date: 2026-12-28
 try: Für Elise als Tango
 ---
 
-Die meisten Programme, die aus einem Satz Musik machen, wurden mit einer riesigen Zahl von Liedern trainiert. Klangy geht einen anderen Weg. Es kennt Regeln, und es hört der Aufnahme zu, die vor ihm liegt.
+Die meisten Programme, die aus einem Satz Musik machen, wurden mit einer riesigen Zahl von Liedern trainiert. DJoyride geht einen anderen Weg. Es kennt Regeln, und es hört der Aufnahme zu, die vor ihm liegt.
 
 ## Was mit Für Elise geschieht
 
@@ -14,7 +14,7 @@ Die meisten Programme, die aus einem Satz Musik machen, wurden mit einer riesige
 3. **Es schreibt den Rest:** einen Bass, Akkorde und Schlagzeug, aus den Tönen, die im Stück klingen, damit sie dazu passen.
 4. **Es baut eine Ordnung:** einen Anfang, eine Pause, einen Drop, ein Ende. Jeder Stil hat seine eigene.
 
-Ein Stil ist ein Rezept: wie schnell, welches Schlagzeug, wie viel Raum, wie schmutzig. Klangy hat 32 davon. «Wie Burial» heisst Night Garage: langsam, knisternd, mit Stimmen weit weg. Nichts von ihm wird benutzt. Eine Art, Musik zu machen, gehört niemandem.
+Ein Stil ist ein Rezept: wie schnell, welches Schlagzeug, wie viel Raum, wie schmutzig. DJoyride hat 32 davon. «Wie Burial» heisst Night Garage: langsam, knisternd, mit Stimmen weit weg. Nichts von ihm wird benutzt. Eine Art, Musik zu machen, gehört niemandem.
 
 ## Was dafür spricht
 

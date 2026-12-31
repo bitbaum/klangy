@@ -5,7 +5,7 @@ import { DEFAULT_ROLE } from "@/lib/auth/roles";
 
 /**
  * Product locale adapter; controls and their states/styles belong to accountkit.
- * Klangy says "du" in German, and a listener's page does not say that they are a customer.
+ * DJoyride says "du" in German, and a listener's page does not say that they are a customer.
  */
 export function useSharedAuth() {
   const labels = authLabelsFor(useLocale(), { informal: true });

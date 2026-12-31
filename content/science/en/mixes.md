@@ -55,17 +55,17 @@ Some limits have been measured, though never on two dance records at once.
 
 DJs teach more: the double drop, where two records break loose at the same moment; the tease, a few bars of the next record played early; a number for each record's energy. DJs say so, nobody has measured it, and their handbooks could not be read in full.
 
-## What Klangy does with it
+## What DJoyride does with it
 
 First, what it does today.
 
-Supported, more firmly than anything else Klangy does: leaving at the start of an eight-bar phrase, and bringing the next record in on the first bar of one of its own. Never leaving the new record alone in its break is the DJs' third rule above. Letting the basses change hands, with never two drummers at once, is supported indirectly, by the timing and bass numbers above.
+Supported, more firmly than anything else DJoyride does: leaving at the start of an eight-bar phrase, and bringing the next record in on the first bar of one of its own. Never leaving the new record alone in its break is the DJs' third rule above. Letting the basses change hands, with never two drummers at once, is supported indirectly, by the timing and bass numbers above.
 
 Untested: counting backwards so that the new record breaks loose as the old one is gone. Nobody has compared it with a plain entry. The list of ways over, the order they are used in, and a set that breathes are craft, and the listening tests suggest the kind of fade matters least.
 
-Questioned: notes that agree. In the one test, with 34 trained listeners, mixes tuned to rub least were rated more pleasant than mixes matched by key.[^10] And “When two pieces fit” lets a recording be bent by up to a fifth of its speed and its notes be moved. DJs do far less of both. We counted what Klangy really does. In sets it played by itself, with 453 changes in step, 74 in 100 stayed within 5% of the record's own speed. Since the day this was written bending costs more, and it is 86 in 100, as with the DJs.
+Questioned: notes that agree. In the one test, with 34 trained listeners, mixes tuned to rub least were rated more pleasant than mixes matched by key.[^10] And “When two pieces fit” lets a recording be bent by up to a fifth of its speed and its notes be moved. DJs do far less of both. We counted what DJoyride really does. In sets it played by itself, with 453 changes in step, 74 in 100 stayed within 5% of the record's own speed. Since the day this was written bending costs more, and it is 86 in 100, as with the DJs.
 
-A gap: singing. Klangy's mixing rules do not mention it. Two published programs keep two singers apart.[^5][^11]
+A gap: singing. DJoyride's mixing rules do not mention it. Two published programs keep two singers apart.[^5][^11]
 
 Second, what follows and is not built.
 
@@ -77,7 +77,7 @@ Second, what follows and is not built.
 
 Nearly all of this is house and trance, and the method did not work well on techno. Nobody has counted how long a way over usually is. Nobody has measured how a set rises and falls over an hour: an overview from 2025 found no such work.[^12] The wheel of keys that DJs learn has not been tested on listeners.
 
-Some of it Klangy could count itself. Does the kind of way over change how often you skip in the 30 seconds after, or press “Another way over”? And when you mix by hand, how often do you land on its marks, beside the DJs' 24 and 74 in 100?
+Some of it DJoyride could count itself. Does the kind of way over change how often you skip in the 30 seconds after, or press “Another way over”? And when you mix by hand, how often do you land on its marks, beside the DJs' 24 and 74 in 100?
 
 [^1]: [Kim, Choi, Sacks, Yang, Nam](https://mir-aidj.github.io/djmix-analysis/), ISMIR, 2020.
 

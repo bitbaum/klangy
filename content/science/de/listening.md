@@ -52,24 +52,24 @@ Bei Gründen ist es weniger klar. Bei 71 Personen änderte es, dass Gründe geze
 
 Mehr als hundert Studierende wählten je ein Lied für eine Freundin oder einen Freund, für jemanden aus der Familie oder für ihre Partnerin oder ihren Partner. Wer das Lied bekam, fühlte sich der schenkenden Person näher, wenn das Lied zeigte, was diese liebte, als wenn es ausgesucht war, um ihnen selbst zu gefallen.[^16] Wir wissen das aus einer Forschungszusammenfassung; die Nähe wurde sofort gemessen. Für uns ist Musik schenken eine bewusste Handlung für einen Menschen, kein Strom dessen, was du spielst.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
-Heute setzt Klangy zehn Gefühle von Hand und misst den Rest. Die Forschung stützt diese Teilung. Aber ein von Hand gesetztes Gefühl sagt, was ein Stück ausdrückt, nicht, was du fühlen wirst, und das darf Klangy nicht versprechen.
+Heute setzt DJoyride zehn Gefühle von Hand und misst den Rest. Die Forschung stützt diese Teilung. Aber ein von Hand gesetztes Gefühl sagt, was ein Stück ausdrückt, nicht, was du fühlen wirst, und das darf DJoyride nicht versprechen.
 
-Klangy benutzt nicht, was andere hören. Darum macht keine Schleife das Gespielte noch mehr gespielt, und der Wettbewerb zeigt, dass die Menge wenig dazu beiträgt, einen Satz zu lesen. Der Preis: weniger genaue Vorschläge, in einem Katalog, der für dich grösstenteils neu ist.
+DJoyride benutzt nicht, was andere hören. Darum macht keine Schleife das Gespielte noch mehr gespielt, und der Wettbewerb zeigt, dass die Menge wenig dazu beiträgt, einen Satz zu lesen. Der Preis: weniger genaue Vorschläge, in einem Katalog, der für dich grösstenteils neu ist.
 
 Du kannst sagen, was anders sein soll, und der nächste Vorschlag ändert sich. Das ist die Art Steuerung, die am besten abschnitt.
 
 Eine Playlist lässt sich einem Menschen mit einem Link schenken. Wer ihn öffnet, liest zuerst die Worte der Person, die schenkt, bevor etwas spielt. Die Liedstudie spricht dafür: Es zählt, dass das Geschenk etwas von der Person zeigt, die schenkt.
 
-Zwei Dinge sprechen gegen Klangy. Es lernt Geschmack nur aus dem, was du zu Ende hörst. Das kann ein Stück, das du geliebt hast, nicht von einem unterscheiden, das lief, während du schliefst, und so eine Regel macht eng. Und die Playlists widersprechen einem einzigen «erholsamen» Set für alle: Echte Nachtmusik ist viel vielfältiger.
+Zwei Dinge sprechen gegen DJoyride. Es lernt Geschmack nur aus dem, was du zu Ende hörst. Das kann ein Stück, das du geliebt hast, nicht von einem unterscheiden, das lief, während du schliefst, und so eine Regel macht eng. Und die Playlists widersprechen einem einzigen «erholsamen» Set für alle: Echte Nachtmusik ist viel vielfältiger.
 
 Ein Teil davon ist seit dem Tag geändert, an dem das geschrieben wurde. Ein Stück, das in der ersten halben Minute verlassen wird, zählt wenig, und eines, das nach echtem Zuhören verlassen wird, mehr. Was in einem Set zum Einschlafen läuft, zählt nicht als Geschmack. Und ein Stück, das etwa ein Dutzend Mal gehört wurde, ruht drei Wochen, bevor es wieder angeboten wird.
 
 Noch nicht gebaut:
 
 - Als Nächstes: Jeder Vorschlag enthält ein Stück aus einem Gefühl, das du in letzter Zeit nicht gespielt hast, und es ist so gekennzeichnet.
-- Als Nächstes: Du kannst auf einen Grund mit «das nicht» antworten, und was Klangy gelernt hat, ändert sich.
+- Als Nächstes: Du kannst auf einen Grund mit «das nicht» antworten, und was DJoyride gelernt hat, ändert sich.
 
 ## Was man nicht weiss
 
@@ -77,7 +77,7 @@ Ob eine geschenkte Playlist zwei Menschen mit der Zeit näherbringt. Wir fanden 
 
 Wann ein Grund hilft. Jedes Ergebnis ist eine einzige Studie, keine mit einer App wie dieser.
 
-Die Zahlen oben kommen von sehr grossen Diensten. Zwei Fragen könnte Klangy selbst beantworten, innerhalb eines Browsers: Nach wie vielen Malen wird ein Stück nicht mehr zu Ende gehört, und an welcher Stelle einer Aufnahme wird weitergesprungen?
+Die Zahlen oben kommen von sehr grossen Diensten. Zwei Fragen könnte DJoyride selbst beantworten, innerhalb eines Browsers: Nach wie vielen Malen wird ein Stück nicht mehr zu Ende gehört, und an welcher Stelle einer Aufnahme wird weitergesprungen?
 
 [^1]: [Taruffi & Koelsch](https://doi.org/10.1371/journal.pone.0110490), PLOS ONE, 2014.
 

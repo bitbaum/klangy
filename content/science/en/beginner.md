@@ -50,17 +50,17 @@ We found no American ruling on fair use, the rule there that allows some use wit
 
 ## Which models an app can carry
 
-Klangy has to be able to earn its keep one day, and we want to say what it learned from. Each large generator fails one of the two. The trained MusicGen model, up to 3.3 billion learned numbers, may not be used in anything that earns money.[^11] ACE-Step sings under a licence that allows any use, but its page does not say what it was trained on.[^12] The commercial generators are closed.
+DJoyride has to be able to earn its keep one day, and we want to say what it learned from. Each large generator fails one of the two. The trained MusicGen model, up to 3.3 billion learned numbers, may not be used in anything that earns money.[^11] ACE-Step sings under a licence that allows any use, but its page does not say what it was trained on.[^12] The commercial generators are closed.
 
 In DDSP, by contrast, a small network steers ordinary sound-making, so a sung line becomes a violin while pitch and loudness stay under control. Its code may be used for anything.[^13] Such models ran in a browser in 2021.[^14] We did not check the licence of the ready-trained instruments.
 
-## What Klangy does with it
+## What DJoyride does with it
 
-Klangy makes its music by rules and holds no generator model, as two other articles here describe.
+DJoyride makes its music by rules and holds no generator model, as two other articles here describe.
 
-The research supports three things: every part can be opened and changed, a whole piece with an ending comes out, and Klangy can say where everything comes from.
+The research supports three things: every part can be opened and changed, a whole piece with an ending comes out, and DJoyride can say where everything comes from.
 
-It also goes against us. We wrote that Klangy seldom surprises, and in the eight-button study the way that could not surprise was played shortest. Our example, Für Elise as a tango, is the kind of music listeners mark down most once they believe a machine made it. And nothing measures whether our fourteen drum beats make you move.
+It also goes against us. We wrote that DJoyride seldom surprises, and in the eight-button study the way that could not surprise was played shortest. Our example, Für Elise as a tango, is the kind of music listeners mark down most once they believe a machine made it. And nothing measures whether our fourteen drum beats make you move.
 
 What follows:
 
@@ -75,7 +75,7 @@ What follows:
 
 What happens in a beginner's first minute: we found no study of it, and no controlled study of the best-known beginner tools. We searched only briefly, so we may have missed some. Nobody has measured whether people call a piece from a rule-based tool their own. The label studies tested words like “made by a machine”, not a label that names the source and your own part.
 
-Klangy could measure the first itself: the time from opening the page to the first sound, and to the first kept piece.
+DJoyride could measure the first itself: the time from opening the page to the first sound, and to the first kept piece.
 
 [^1]: [Donahue, Simon and Dieleman](https://arxiv.org/abs/1810.05246), ACM Intelligent User Interfaces, 2019.
 

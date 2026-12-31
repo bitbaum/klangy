@@ -9,7 +9,7 @@ try: Un set DJ d’une heure pour un club techno
 
 ## La forme d’une nuit
 
-Klangy connaît quatre formes : les gens arrivent, la piste est pleine, les derniers rentrent, et une nuit entière du début à la fin. Chacune est une courbe qui dit à quel point la salle doit être éveillée. Voici celle d’une nuit entière :
+DJoyride connaît quatre formes : les gens arrivent, la piste est pleine, les derniers rentrent, et une nuit entière du début à la fin. Chacune est une courbe qui dit à quel point la salle doit être éveillée. Voici celle d’une nuit entière :
 
 ```chart
 kind: line
@@ -21,7 +21,7 @@ Elle monte, respire, atteint son sommet aux deux tiers et se pose en douceur.
 
 ## Pourquoi pas simplement l’un après l’autre
 
-Si l’on prend toujours le meilleur disque suivant, les bons sont vite partis et les passages difficiles s’entassent à la fin. Klangy laisse donc grandir beaucoup d’ordres côte à côte. Après chaque pas, il garde les seize meilleurs et laisse tomber le reste. En informatique, cela s’appelle une recherche en faisceau. Ce qui compte :
+Si l’on prend toujours le meilleur disque suivant, les bons sont vite partis et les passages difficiles s’entassent à la fin. DJoyride laisse donc grandir beaucoup d’ordres côte à côte. Après chaque pas, il garde les seize meilleurs et laisse tomber le reste. En informatique, cela s’appelle une recherche en faisceau. Ce qui compte :
 
 - si chaque disque est proche de la courbe,
 - si les beats de deux voisins marchent au pas,
@@ -32,7 +32,7 @@ Pour le club techno, cela a donné 18 disques, avec 16 passages sur 17 au pas. C
 
 ## Quand il n’y en a pas assez
 
-Neuf de nos enregistrements sont de la techno. Cela ne fait pas une heure. D’autres, qui s’en approchent, viennent donc aider, et Klangy dit combien sont vraiment ce que vous avez demandé.
+Neuf de nos enregistrements sont de la techno. Cela ne fait pas une heure. D’autres, qui s’en approchent, viennent donc aider, et DJoyride dit combien sont vraiment ce que vous avez demandé.
 
 ## Ce qu’on ne sait pas
 

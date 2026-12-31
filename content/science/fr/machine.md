@@ -6,7 +6,7 @@ date: 2026-12-31
 
 Mettez un disque de techno et tapez dans vos mains. Vous tenez le temps en quelques secondes, et un programme aussi. Mettez maintenant un morceau de piano lent. Vous le trouvez encore. Le meilleur programme tape avec assurance, souvent au mauvais endroit.
 
-La façon dont Klangy mesure est décrite dans « Comment un programme écoute un enregistrement ». Ici, il s’agit de la qualité que la mesure peut atteindre.
+La façon dont DJoyride mesure est décrite dans « Comment un programme écoute un enregistrement ». Ici, il s’agit de la qualité que la mesure peut atteindre.
 
 ## Taper dans les mains
 
@@ -45,22 +45,22 @@ Séparer un enregistrement en batterie, basse, voix et le reste s’évalue en d
 
 ## Libre à étudier, pas libre à utiliser
 
-Ce qu’un programme entraîné a appris se trouve dans un fichier de nombres, ses poids. Beaucoup des meilleurs poids portent une licence non commerciale : tout le monde peut les étudier, personne ne peut les intégrer dans quelque chose qui rapporte de l’argent. Klangy doit pouvoir gagner sa vie un jour, ces poids lui sont donc fermés.
+Ce qu’un programme entraîné a appris se trouve dans un fichier de nombres, ses poids. Beaucoup des meilleurs poids portent une licence non commerciale : tout le monde peut les étudier, personne ne peut les intégrer dans quelque chose qui rapporte de l’argent. DJoyride doit pouvoir gagner sa vie un jour, ces poids lui sont donc fermés.
 
 Cela écarte l’outil qui fait depuis longtemps référence pour les temps[^12] et les grands modèles qui nomment le genre et l’humeur d’une musique.[^13] L’auteur du programme de séparation ci-dessus dit que la licence de ses poids n’est pas claire.[^10] Le programme pour les temps de 2024 est l’exception : sa petite version, 8 mégaoctets, perd environ un point.[^1]
 
 Pour « sonne comme », un petit modèle aux poids libres a trouvé la bonne chanson parmi ses dix premières pour 47,5 descriptions sur 100, contre 31,7 pour un autre modèle libre.[^14] Seuls ses auteurs l’ont mesuré.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
-Aujourd’hui, Klangy trouve les temps, les notes et les chapitres par le calcul, sans modèle entraîné. Les tests soutiennent trois de ses habitudes. La batterie va aussi vite que le morceau, deux fois moins vite ou deux fois plus : exactement le facteur que montrent les tests de tempo. Klangy compare les douze notes de deux disques et ne se fie à aucun nom de tonalité, à raison, puisque le meilleur programme se trompe sur une tonalité sur trois. Sa basse joue une note qui sonne dans la musique dans 96 temps sur 100, et rien ne montre qu’un réseau d’accords fasse mieux.
+Aujourd’hui, DJoyride trouve les temps, les notes et les chapitres par le calcul, sans modèle entraîné. Les tests soutiennent trois de ses habitudes. La batterie va aussi vite que le morceau, deux fois moins vite ou deux fois plus : exactement le facteur que montrent les tests de tempo. DJoyride compare les douze notes de deux disques et ne se fie à aucun nom de tonalité, à raison, puisque le meilleur programme se trompe sur une tonalité sur trois. Sa basse joue une note qui sonne dans la musique dans 96 temps sur 100, et rien ne montre qu’un réseau d’accords fasse mieux.
 
-Trois choses parlent contre nous. Pour les temps joués à la main, Klangy utilise une méthode de 2007. Les tests laissent penser qu’un programme entraîné est nettement meilleur, surtout pour le premier temps de la mesure. Nos chapitres sont des fenêtres fixes de huit mesures, et la méthode qui a obtenu 64,4 laisse bouger les coupes. Et deux affirmations n’ont aucun test publié derrière elles. « Aucun enregistrement n’est plié de plus d’un cinquième de sa vitesse » repose sur nos propres oreilles. Combien de fois notre marque pour un drop est juste, personne ne l’a compté.
+Trois choses parlent contre nous. Pour les temps joués à la main, DJoyride utilise une méthode de 2007. Les tests laissent penser qu’un programme entraîné est nettement meilleur, surtout pour le premier temps de la mesure. Nos chapitres sont des fenêtres fixes de huit mesures, et la méthode qui a obtenu 64,4 laisse bouger les coupes. Et deux affirmations n’ont aucun test publié derrière elles. « Aucun enregistrement n’est plié de plus d’un cinquième de sa vitesse » repose sur nos propres oreilles. Combien de fois notre marque pour un drop est juste, personne ne l’a compté.
 
 Ce qui en découle :
 
 - Ensuite : faire tourner le petit programme pour les temps à côté de notre calcul, et moins se fier à un temps là où les deux ne sont pas d’accord.
-- Ensuite : choisir entre le demi-tempo et le double d’après le motif de batterie que Klangy mesure déjà.
+- Ensuite : choisir entre le demi-tempo et le double d’après le motif de batterie que DJoyride mesure déjà.
 - Ensuite : laisser bouger les coupes entre chapitres, avec une préférence pour huit mesures.
 - Ensuite : pour accorder deux tempos, accélérer d’abord le disque le plus lent.
 - Pas encore construit : un disque séparé en batterie, basse et voix propres, ce qui attend des poids clairement libres.

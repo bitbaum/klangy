@@ -9,13 +9,13 @@ Quelqu’un dit « une nuit de pluie, sans chant ». Rien dans cette phrase n�
 
 ## Ce que dit une phrase
 
-Klangy la lit avec des listes de mots en cinq langues, dans le navigateur, aussitôt. Il range ce qu’il trouve en trois sortes :
+DJoyride la lit avec des listes de mots en cinq langues, dans le navigateur, aussitôt. Il range ce qu’il trouve en trois sortes :
 
 - **Ce qui doit être ainsi.** « Sans chant » écarte des morceaux, comme « piano » ou « moins de quatre minutes ».
 - **Ce qu’on doit ressentir.** « Une nuit de pluie », c’est un peu mélancolique, un peu onirique, et calme. Chaque lieu, chaque heure, chaque occasion qu’il connaît est un tel mélange.
-- **Ce qui gâcherait tout.** Personne ne précise « et pas de lamentation » en demandant de la musique pour un mariage. Klangy l’ajoute.
+- **Ce qui gâcherait tout.** Personne ne précise « et pas de lamentation » en demandant de la musique pour un mariage. DJoyride l’ajoute.
 
-Un nom dont il n’a aucun enregistrement est aussi un souhait. « Comme Aphex Twin » devient ce dont sa musique est proche, et Klangy dit qu’il n’a rien de lui.
+Un nom dont il n’a aucun enregistrement est aussi un souhait. « Comme Aphex Twin » devient ce dont sa musique est proche, et DJoyride dit qu’il n’a rien de lui.
 
 ## Dix sentiments
 
@@ -27,4 +27,4 @@ Si les listes ne connaissent pas une phrase, un modèle de langage la lit. Il ne
 
 ## Ce qu’on ne sait pas
 
-Si votre mélancolie est la nôtre. Les sentiments en musique varient d’une personne et d’une culture à l’autre, et dix mots, c’est peu. C’est pourquoi vous pouvez dire ce qui doit changer, et pourquoi Klangy apprend de ce que vous écoutez jusqu’au bout. Ce qu’il apprend reste dans votre navigateur.
+Si votre mélancolie est la nôtre. Les sentiments en musique varient d’une personne et d’une culture à l’autre, et dix mots, c’est peu. C’est pourquoi vous pouvez dire ce qui doit changer, et pourquoi DJoyride apprend de ce que vous écoutez jusqu’au bout. Ce qu’il apprend reste dans votre navigateur.

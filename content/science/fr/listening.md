@@ -52,24 +52,24 @@ Pour les raisons, c’est moins clair. Avec 71 personnes, montrer des raisons a 
 
 Plus de cent étudiants ont chacun choisi une chanson pour un ami, un membre de leur famille ou un partenaire. Les destinataires se sentaient plus proches de la personne qui offrait quand la chanson montrait ce que cette personne aimait que quand elle était choisie pour leur plaire.[^16] Nous le savons par un résumé de recherche ; la proximité a été mesurée tout de suite. Pour nous, offrir de la musique est un geste voulu pour une personne, pas un flux de ce que vous écoutez.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
-Aujourd’hui, Klangy attribue dix sentiments à la main et mesure le reste. La recherche soutient ce partage. Mais un sentiment attribué à la main dit ce qu’un morceau exprime, pas ce que vous ressentirez, et Klangy ne doit pas le promettre.
+Aujourd’hui, DJoyride attribue dix sentiments à la main et mesure le reste. La recherche soutient ce partage. Mais un sentiment attribué à la main dit ce qu’un morceau exprime, pas ce que vous ressentirez, et DJoyride ne doit pas le promettre.
 
-Klangy n’utilise l’écoute de personne d’autre. Aucune boucle ne fait donc que ce qui est écouté le soit encore plus, et le concours montre que la foule ajoute peu à la lecture d’une phrase. Le prix : des propositions moins justes, dans un catalogue en grande partie nouveau pour vous.
+DJoyride n’utilise l’écoute de personne d’autre. Aucune boucle ne fait donc que ce qui est écouté le soit encore plus, et le concours montre que la foule ajoute peu à la lecture d’une phrase. Le prix : des propositions moins justes, dans un catalogue en grande partie nouveau pour vous.
 
 Vous pouvez dire ce qui doit être différent, et la proposition suivante change. C’est le genre de commande qui a le mieux marché.
 
 Une playlist peut être offerte à une personne par un lien. Qui l’ouvre est accueilli par les mots de la personne qui l’offre, avant que rien ne joue. L’étude sur les chansons parle pour cela : ce qui compte, c’est que le cadeau montre quelque chose de la personne qui l’offre.
 
-Deux choses parlent contre Klangy. Il n’apprend le goût que de ce que vous écoutez jusqu’au bout. Cela ne distingue pas un morceau que vous avez adoré d’un morceau qui a tourné pendant que vous dormiez, et une telle règle rétrécit. Et les playlists contredisent un seul set « reposant » pour tout le monde : la vraie musique de nuit est bien plus variée.
+Deux choses parlent contre DJoyride. Il n’apprend le goût que de ce que vous écoutez jusqu’au bout. Cela ne distingue pas un morceau que vous avez adoré d’un morceau qui a tourné pendant que vous dormiez, et une telle règle rétrécit. Et les playlists contredisent un seul set « reposant » pour tout le monde : la vraie musique de nuit est bien plus variée.
 
 Une partie de cela a changé depuis le jour où ceci a été écrit. Un morceau quitté dans la première demi-minute compte peu, et un morceau quitté après une vraie écoute compte plus. Ce qui tourne dans un set pour dormir ne compte pas comme du goût. Et un morceau entendu une douzaine de fois se repose trois semaines avant d’être proposé de nouveau.
 
 Pas encore construit :
 
 - Ensuite : chaque proposition contient un morceau d’un sentiment que vous n’avez pas écouté dernièrement, signalé comme tel.
-- Ensuite : vous pouvez répondre à une raison par « pas ça », et ce que Klangy a appris change.
+- Ensuite : vous pouvez répondre à une raison par « pas ça », et ce que DJoyride a appris change.
 
 ## Ce qu’on ne sait pas
 
@@ -77,7 +77,7 @@ Si une playlist offerte en cadeau rapproche deux personnes avec le temps. Nous n
 
 Quand une raison aide. Chaque résultat est une seule étude, aucune sur une application comme celle-ci.
 
-Les chiffres ci-dessus viennent de très grands services. Deux questions auxquelles Klangy pourrait répondre lui-même, dans un seul navigateur : après combien d’écoutes un morceau n’est-il plus écouté jusqu’au bout, et à quel moment d’un enregistrement passe-t-on au suivant ?
+Les chiffres ci-dessus viennent de très grands services. Deux questions auxquelles DJoyride pourrait répondre lui-même, dans un seul navigateur : après combien d’écoutes un morceau n’est-il plus écouté jusqu’au bout, et à quel moment d’un enregistrement passe-t-on au suivant ?
 
 [^1]: [Taruffi & Koelsch](https://doi.org/10.1371/journal.pone.0110490), PLOS ONE, 2014.
 

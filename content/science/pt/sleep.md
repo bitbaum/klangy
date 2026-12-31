@@ -9,7 +9,7 @@ Quando alguém não consegue dormir, a música não pode fazer nada errado. Por 
 
 ## O que se sabe
 
-A música ajuda as pessoas a sentir que dormiram melhor, principalmente quando a usam toda noite por semanas. Para o sono medido com aparelhos, isso não foi mostrado.[^1] Por isso o Klangy não promete minuto nenhum.
+A música ajuda as pessoas a sentir que dormiram melhor, principalmente quando a usam toda noite por semanas. Para o sono medido com aparelhos, isso não foi mostrado.[^1] Por isso o DJoyride não promete minuto nenhum.
 
 O quanto uma peça é lenta não diz quase nada. O que as pessoas acham bom para dormir é uma música que não é brilhante, em que acontece pouco e que não tem um pulso claro.[^2]
 
@@ -29,7 +29,7 @@ O piano lento está entre o que temos de mais repentino. As notas dele se apagam
 
 Juntando tudo, 24 de 205 gravações são repousantes, e 17 delas são ambient. Nenhuma peça de piano está entre elas.
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
 Um set para dormir começa com a mais viva dessas peças e termina com a mais quieta. Ele vai baixando devagar e para depois de 45 minutos. Prefere ser curto a ser preenchido com algo que acorde você.
 

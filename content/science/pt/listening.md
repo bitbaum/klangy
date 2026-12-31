@@ -52,24 +52,24 @@ Os motivos são menos claros. Com 71 pessoas, mostrar motivos mudou como elas ju
 
 Mais de cem estudantes escolheram, cada um, uma canção para um amigo, parente ou parceiro. Quem recebeu se sentiu mais perto de quem deu quando a canção mostrava o que quem deu amava do que quando era escolhida para agradar a quem recebia.[^16] Sabemos disso por um resumo de pesquisas; a proximidade foi medida na hora. Para nós, dar música é um ato pensado para uma pessoa, não um feed do que você ouve.
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
-Hoje o Klangy põe dez sentimentos à mão e mede o resto. A pesquisa apoia essa divisão. Mas um sentimento posto à mão diz o que uma peça expressa, não o que você vai sentir, e isso o Klangy não deve prometer.
+Hoje o DJoyride põe dez sentimentos à mão e mede o resto. A pesquisa apoia essa divisão. Mas um sentimento posto à mão diz o que uma peça expressa, não o que você vai sentir, e isso o DJoyride não deve prometer.
 
-O Klangy não usa a escuta de mais ninguém. Assim nenhum círculo faz o que já é ouvido ser mais ouvido, e o concurso mostra que a multidão acrescenta pouco à leitura de uma frase. O preço: sugestões menos precisas, num catálogo quase todo novo para você.
+O DJoyride não usa a escuta de mais ninguém. Assim nenhum círculo faz o que já é ouvido ser mais ouvido, e o concurso mostra que a multidão acrescenta pouco à leitura de uma frase. O preço: sugestões menos precisas, num catálogo quase todo novo para você.
 
 Você pode dizer o que deve mudar, e a próxima sugestão muda. Esse é o tipo de controle que se saiu melhor.
 
 Uma playlist pode ser dada a uma pessoa por um link. Quem abre encontra as palavras de quem deu antes de qualquer coisa tocar. O estudo das canções fala a favor disso: o que conta é que o presente mostre algo de quem dá.
 
-Duas coisas vão contra o Klangy. Ele aprende o gosto só com o que você ouve até o fim. Isso não distingue uma peça que você amou de uma que tocou enquanto você dormia, e uma regra assim estreita. E as playlists contradizem um único set “repousante” para todo mundo: a música de noite de verdade é muito mais variada.
+Duas coisas vão contra o DJoyride. Ele aprende o gosto só com o que você ouve até o fim. Isso não distingue uma peça que você amou de uma que tocou enquanto você dormia, e uma regra assim estreita. E as playlists contradizem um único set “repousante” para todo mundo: a música de noite de verdade é muito mais variada.
 
 Parte disso mudou desde o dia em que isto foi escrito. Uma peça deixada no primeiro meio minuto conta pouco, e uma deixada depois de ser ouvida de verdade conta mais. O que toca num set para dormir não conta como gosto. E uma peça ouvida cerca de uma dúzia de vezes descansa três semanas antes de ser oferecida de novo.
 
 Ainda não construído:
 
 - A seguir: toda sugestão traz uma peça de um sentimento que você não tem ouvido ultimamente, marcada como tal.
-- A seguir: você pode responder a um motivo com “isso não”, e o que o Klangy aprendeu muda.
+- A seguir: você pode responder a um motivo com “isso não”, e o que o DJoyride aprendeu muda.
 
 ## O que não se sabe
 
@@ -77,7 +77,7 @@ Se uma playlist dada de presente aproxima duas pessoas com o tempo. Não encontr
 
 Quando um motivo ajuda. Cada resultado é um único estudo, nenhum com um aplicativo como este.
 
-Os números acima vêm de serviços muito grandes. Duas perguntas o Klangy poderia responder sozinho, dentro de um navegador: depois de quantas escutas uma peça deixa de ser ouvida até o fim, e em que momento de uma gravação as pessoas pulam?
+Os números acima vêm de serviços muito grandes. Duas perguntas o DJoyride poderia responder sozinho, dentro de um navegador: depois de quantas escutas uma peça deixa de ser ouvida até o fim, e em que momento de uma gravação as pessoas pulam?
 
 [^1]: [Taruffi & Koelsch](https://doi.org/10.1371/journal.pone.0110490), PLOS ONE, 2014.
 

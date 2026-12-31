@@ -1,4 +1,4 @@
-// The chat: one place to say anything to, on every page, and Klangy does it. What a sentence means is decided in
+// The chat: one place to say anything to, on every page, and DJoyride does it. What a sentence means is decided in
 // @bitbaum/soundkit; here it is handed to whatever carries it out: a set for a club (js/dj.js), who mixes, the records in
 // Mix, Make, the player. What nobody here understands, and every question, a model reads on the web (/api/guide): it
 // answers in words and may give orders, in the few kinds there are (ORDERS). The thread itself is @bitbaum/chatkit's (web/guide.tsx).
@@ -51,7 +51,7 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
     return heardAfter(heard, none);
   }
 
-  // ---- orders, from a model: each has words the rest of Klangy knows, in plain English
+  // ---- orders, from a model: each has words the rest of DJoyride knows, in plain English
   const ORDERS = {
     set: ({ words, minutes, shape }) => offered(words, { minutes, shape }),
     play: async ({ words }) => { const was = now().heard; asks.play({ words }); return { answer: await heardAfter(was) }; },
@@ -69,7 +69,9 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
     words: [...cat.genres, ...(cat.vibes || []), ...cat.moods],
     /** Does what was said, and says what it did: { answer, night? }. Null where a model has to read it. */
     async say(said) {
-      const words = sk.plainlyPut(said, LANG), who = sk.whoMixes(words, LANG), dj = stage.booth.dj;
+      const words = sk.plainlyPut(said, LANG), dj = stage.booth.dj;
+      // "let DJoyride mix": the word lists in @bitbaum/soundkit know the app by its former name
+      const who = sk.whoMixes(words.replace(/\bdj ?oyride\b/gi, "klangy"), LANG);
       if (who) { mode(who); return { answer: DONE[who] }; }
       if (sk.isYes(words, LANG) && dj.plan()) { const { next } = dj.plan(); dj.take(); return { answer: t("{title} comes next.", next.track) }; }
       // everything, not only the record it would be said to
@@ -82,12 +84,12 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
       await hearing.ready();
       return known(words) ? { answer: await onPage(words) } : null;
     },
-    /** A set of one kind of music, begun at once and mixed by Klangy: what one tap in an empty Mix asks for. */
+    /** A set of one kind of music, begun at once and mixed by DJoyride: what one tap in an empty Mix asks for. */
     startSet(kind, minutes = 45) {
       const night = planned(kind, { minutes });
       if (!night) return false;
       // only what is of that kind: a techno set that is filled up with dubstep is not what was asked for. When it is
-      // through, Klangy goes on by itself and says where it goes. Where there is too little of exactly that, the
+      // through, DJoyride goes on by itself and says where it goes. Where there is too little of exactly that, the
       // nearest is played, and it is said.
       const exact = night.stops.filter((s) => s.own !== false).map(({ at, ...s }) => s), enough = exact.length >= 4;
       // and one kind of music it is: where what was found is of many kinds (a word that nothing here answers to),

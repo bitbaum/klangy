@@ -7,7 +7,7 @@ window.KlangyNightCard = function nightCard({ C, clock, sk, card }) {
     closes: t("It comes down slowly, so that the last ones go home happy."),
     night: t("It climbs, is at its height two thirds of the way, and lands softly."),
   };
-  const WHO = [["auto", t("Klangy mixes")], ["together", t("Together")], ["hand", t("You mix")]];
+  const WHO = [["auto", t("DJoyride mixes")], ["together", t("Together")], ["hand", t("You mix")]];
   const FEW = 5; // so many are shown before somebody asks for all
   /** How awake the set is from its beginning to its end, as a line; every record is a dot on it. */
   function shape({ stops, seconds }) {

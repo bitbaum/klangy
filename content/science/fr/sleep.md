@@ -9,7 +9,7 @@ Quand quelqu’un n’arrive pas à dormir, la musique ne doit rien faire de tra
 
 ## Ce qu’on sait
 
-La musique aide les gens à sentir qu’ils ont mieux dormi, surtout quand ils l’écoutent chaque nuit pendant des semaines. Pour le sommeil mesuré avec des appareils, cela n’a pas été montré.[^1] Klangy ne vous promet donc aucune minute.
+La musique aide les gens à sentir qu’ils ont mieux dormi, surtout quand ils l’écoutent chaque nuit pendant des semaines. Pour le sommeil mesuré avec des appareils, cela n’a pas été montré.[^1] DJoyride ne vous promet donc aucune minute.
 
 La lenteur d’un morceau ne dit presque rien. Ce que les gens trouvent bon pour dormir, c’est une musique qui n’est pas brillante, où il se passe peu de choses et qui n’a pas de pulsation nette.[^2]
 
@@ -29,7 +29,7 @@ Le piano lent est parmi ce que nous avons de plus soudain. Ses notes s’éteign
 
 Tout compris, 24 enregistrements sur 205 sont reposants, et 17 d’entre eux sont de l’ambient. Aucun morceau de piano n’en fait partie.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
 Un set pour dormir commence par le plus vif de ces morceaux et finit par le plus calme. Il baisse lentement et s’arrête après 45 minutes. Il préfère être court plutôt que rempli de quelque chose qui vous réveille.
 

@@ -1,11 +1,11 @@
 // Choosing what goes onto a record, in the very place where that record is missing (js/stage.js puts one on each side).
 // It answers the question somebody has there: what goes with what is playing? The pieces come in kinds, by what each
-// would bring, and every one says why: what it brings and what Klangy changes so that it fits. Which ones, and what
+// would bring, and every one says why: what it brings and what DJoyride changes so that it fits. Which ones, and what
 // has to be changed, is worked out in @bitbaum/soundkit (partnersFor, fitOver) from what was measured in the recordings.
 window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, lexicon, odds, playlists, place, choose, both, dropAt, show, more, versions, top, startSet }) {
-  // the kinds of music there is enough of for a set: one tap on one, and Klangy plays it
+  // the kinds of music there is enough of for a set: one tap on one, and DJoyride plays it
   const KINDS = !startSet ? [] : ["Techno", "Drum & Bass", "Dubstep", "IDM", "Ambient", "Piano", "Classical"].filter((g) => cat.tracks.filter((x) => x.sound && x.genres?.includes(g)).length >= 6);
-  const setsHtml = () => (KINDS.length ? `<div class="pk-sets"><p class="pk-h">${esc(t("Let Klangy play a set"))}</p><form class="pk-setask" data-set-ask><input type="text" name="set" autocomplete="off" enterkeyhint="go" placeholder="${esc(t("hard techno, Berghain, Burial…"))}" aria-label="${esc(t("What mix should Klangy play?"))}"><button type="submit" class="btn small primary">${esc(t("Play it"))}</button><output></output></form><div class="pk-lean">${KINDS.map((g) => `<button type="button" class="chip" data-set="${esc(g)}">${esc(word(g))}</button>`).join("")}</div></div>` : "");
+  const setsHtml = () => (KINDS.length ? `<div class="pk-sets"><p class="pk-h">${esc(t("Let DJoyride play a set"))}</p><form class="pk-setask" data-set-ask><input type="text" name="set" autocomplete="off" enterkeyhint="go" placeholder="${esc(t("hard techno, Berghain, Burial…"))}" aria-label="${esc(t("What mix should DJoyride play?"))}"><button type="submit" class="btn small primary">${esc(t("Play it"))}</button><output></output></form><div class="pk-lean">${KINDS.map((g) => `<button type="button" class="chip" data-set="${esc(g)}">${esc(word(g))}</button>`).join("")}</div></div>` : "");
   const C = window.KlangyCover, { byId } = own;
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
   const look = [0, 1].map(() => ({ tab: "fit", take: 0, feel: "", beat: "", lean: "", words: "", found: null, more: 40, next: [] }));
@@ -29,7 +29,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
   }
   /** The pieces that are that way, where one was asked for. */
   const leaning = (i, list) => { const a = beside(i), way = wayOf(i); return way && a ? list.filter((x) => leans(way, a, x) > 0.15) : list; };
-  /** The way that was asked for. Where Klangy proposes the next record itself, its own card has these buttons, and they steer it. */
+  /** The way that was asked for. Where DJoyride proposes the next record itself, its own card has these buttons, and they steer it. */
   const wayOf = (i) => (beside(i)?.sound?.notes && !top?.(i) ? look[i].lean : "");
   const leanHtml = (i) => `<div class="pk-lean" role="group" aria-label="${esc(t("Which way it should go"))}">${Object.entries(LEAN).map(([way, [label]]) => `<button type="button" class="chip" data-lean="${way}" aria-pressed="${look[i].lean === way}">${esc(label)}</button>`).join("")}</div>`;
   const find = (id) => byId.get(id);
@@ -149,14 +149,14 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
       const loved = (P.queue().liked || []).map((id) => byId.get(id)).filter(Boolean), kept = playlists(), mine = own.tracks().filter((x) => x.id !== beside(i)?.id).map(withPartner(i));
       // what fits best stands first, once there is something it could fit
       if (beside(i)?.sound?.notes) mine.sort((p, q) => (q.p?.suits ?? 0) - (p.p?.suits ?? 0));
-      return own.addHtml(more?.files) + `<p class="pk-note" data-own-says aria-live="polite">${esc(own.says() || t("It stays on this device and is sent nowhere. Klangy listens to it here, so it can say what fits."))}</p>`
+      return own.addHtml(more?.files) + `<p class="pk-note" data-own-says aria-live="polite">${esc(own.says() || t("It stays on this device and is sent nowhere. DJoyride listens to it here, so it can say what fits."))}</p>`
         + (mine.length ? group(t("Your music"), mine.slice(0, l.more).map(line(i))) + (mine.length > l.more ? `<i class="pk-more" data-more></i>` : "") + `<div class="pk-foot">${small("data-own-all", t("See all of it, and take pieces away"))}</div>` : `<h4 class="pk-kind">${esc(t("Where do I find music?"))}</h4>${own.whereHtml()}`)
         + (more?.mine?.(i) || "") + group(t("Loved"), loved.slice(0, 40).map(withPartner(i)).map(line(i)))
         + kept.map((k) => group(k.name, k.ids.map((id) => byId.get(id)).filter(Boolean).slice(0, 40).map(withPartner(i)).map(line(i)))).join("");
     }
     const all = offered(i), ways = beside(i)?.sound?.notes && !top?.(i) ? leanHtml(i) : "";
     if (!all.length && wayOf(i)) return (top?.(i) ?? "") + ways + none(t("Nothing here goes further that way and still fits. Tap it again to see everything."));
-    if (!all.length) return (top?.(i) ?? "") + anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("Klangy is still listening to it. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
+    if (!all.length) return (top?.(i) ?? "") + anew(i) + none(B.side(i ? 0 : 1).track?.mine ? t("DJoyride is still listening to it. In a moment it can say what goes with it.") : t("Nothing was measured in this piece, so anything may go with it."));
     const [first, ...rest] = all.map((k) => group(k.label, k.list.map(line(i))));
     return (beside(i) ? top?.(i) ?? "" : setsHtml() + showMe()) + ways + first + anew(i) + rest.join("") + `<div class="pk-foot">${small("data-others", t("Others"))}${small('data-tab="mine"', t("Your own music"))}</div>`;
   }
@@ -263,7 +263,7 @@ window.KlangyPicker = function picker({ signal, sk, cat, own, rec, P, B, word, l
       if (!f) return;
       e.preventDefault();
       const words = String(new FormData(f).get("set") || "").trim();
-      if (words && !startSet(words)) f.querySelector("output").textContent = t("Klangy found no music for that. Try a kind of music, a mood or an artist.");
+      if (words && !startSet(words)) f.querySelector("output").textContent = t("DJoyride found no music for that. Try a kind of music, a mood or an artist.");
     });
     on(el, "click", (e) => {
       // what was pressed, inside this place: the place itself says which tab it shows (data-tab), and is no button

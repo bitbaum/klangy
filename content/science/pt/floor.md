@@ -4,7 +4,7 @@ summary: Grave, um break antes do drop e um ritmo que não seja esperto demais. 
 date: 2026-12-31
 ---
 
-Uma sala está dançando. O DJ tira o bumbo, e quase todo mundo para. Depois ele volta, e a pista se mexe mais do que antes. Pesquisadores mediram isso. Aqui está o que encontraram, e onde isso vai contra o que o Klangy faz hoje.
+Uma sala está dançando. O DJ tira o bumbo, e quase todo mundo para. Depois ele volta, e a pista se mexe mais do que antes. Pesquisadores mediram isso. Aqui está o que encontraram, e onde isso vai contra o que o DJoyride faz hoje.
 
 ## Quanto ritmo
 
@@ -52,13 +52,13 @@ Ouvintes apertaram um botão com mais ou menos força conforme o sentimento muda
 
 Pessoas que trocaram canções favoritas por outras de que gostavam menos aproveitaram menos essas enquanto tocavam. Depois, avaliaram a sequência variada acima de uma só com favoritas.[^16]
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
-A pesquisa apoia muito do que o Klangy faz hoje. Um disco novo entra no primeiro compasso de uma frase e, onde dá, o drop dele cai no tempo em que o anterior já saiu: um drop onde se espera. Só um baixo soa de cada vez. Um set tem um auge, e depois de dois discos que levantam vem um para descansar.
+A pesquisa apoia muito do que o DJoyride faz hoje. Um disco novo entra no primeiro compasso de uma frase e, onde dá, o drop dele cai no tempo em que o anterior já saiu: um drop onde se espera. Só um baixo soa de cada vez. Um set tem um auge, e depois de dois discos que levantam vem um para descansar.
 
 Duas coisas ela não apoia:
 
-- O Klangy evitava passar do mesmo jeito duas vezes seguidas. O estudo dos acordes aponta para o outro lado: o igual constrói a certeza que uma surpresa depois gasta. Desde o dia em que isto foi escrito, o jeito simples se repete três vezes seguidas, e depois vem outro.
+- O DJoyride evitava passar do mesmo jeito duas vezes seguidas. O estudo dos acordes aponta para o outro lado: o igual constrói a certeza que uma surpresa depois gasta. Desde o dia em que isto foi escrito, o jeito simples se repete três vezes seguidas, e depois vem outro.
 - Toda gravação é levada ao mesmo volume quando é recebida. Isso achata a curva sobre a qual um set foi planejado.
 
 Ainda não construído:
@@ -74,7 +74,7 @@ Quanto um build-up deve durar. Não encontramos nenhum estudo que mude a duraç�
 
 Se a curva da síncope vale para discos inteiros. Por quanto tempo um set pode ficar igual antes de precisar virar. Se é o pico ou a média o que mais conta na memória: os dois estudos discordam.
 
-O Klangy poderia responder a parte disso, com o seu consentimento. Ele sabe a duração de cada build-up, e poderia ver se os ouvintes ficam ou pulam nos dezesseis compassos depois do drop.
+O DJoyride poderia responder a parte disso, com o seu consentimento. Ele sabe a duração de cada build-up, e poderia ver se os ouvintes ficam ou pulam nos dezesseis compassos depois do drop.
 
 [^1]: [Witek, Clarke, Wallentin, Kringelbach, Vuust](https://doi.org/10.1371/journal.pone.0094446), PLOS ONE, 2014.
 

@@ -8,7 +8,7 @@ Mettre un beat sous une chanson est facile. Le difficile, c’est qu’il ait l�
 
 ## À quelle vitesse ?
 
-Aussi vite que le morceau, deux fois moins vite, ou deux fois plus. Entre les deux, rien ne marche au pas. Si le morceau respire, son jeu est un peu entraîné par la batterie. Si personne ne peut le compter avec certitude, Klangy dit qu’aucune batterie ne va bien avec.
+Aussi vite que le morceau, deux fois moins vite, ou deux fois plus. Entre les deux, rien ne marche au pas. Si le morceau respire, son jeu est un peu entraîné par la batterie. Si personne ne peut le compter avec certitude, DJoyride dit qu’aucune batterie ne va bien avec.
 
 ## Quand ?
 

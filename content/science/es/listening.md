@@ -52,24 +52,24 @@ Las razones están menos claras. Con 71 personas, mostrar razones cambió cómo 
 
 Más de cien estudiantes eligieron cada uno una canción para un amigo, un familiar o su pareja. Quienes la recibían se sentían más cerca de quien la regalaba cuando la canción mostraba lo que esa persona amaba que cuando se había elegido pensando en el gusto de ellos.[^16] Lo sabemos por un resumen de investigación; la cercanía se midió en el momento. Para nosotros, regalar música es un acto deliberado para una persona, no un flujo de lo que pones.
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
-Hoy Klangy pone diez sentimientos a mano y mide el resto. La investigación respalda ese reparto. Pero un sentimiento puesto a mano dice lo que una pieza expresa, no lo que tú vas a sentir, y eso Klangy no debe prometerlo.
+Hoy DJoyride pone diez sentimientos a mano y mide el resto. La investigación respalda ese reparto. Pero un sentimiento puesto a mano dice lo que una pieza expresa, no lo que tú vas a sentir, y eso DJoyride no debe prometerlo.
 
-Klangy no usa la escucha de nadie más. Así ningún bucle hace que lo escuchado se escuche más, y el concurso muestra que la multitud añade poco a la lectura de una frase. El precio: propuestas menos acertadas, en un catálogo que en su mayor parte es nuevo para ti.
+DJoyride no usa la escucha de nadie más. Así ningún bucle hace que lo escuchado se escuche más, y el concurso muestra que la multitud añade poco a la lectura de una frase. El precio: propuestas menos acertadas, en un catálogo que en su mayor parte es nuevo para ti.
 
 Puedes decir qué debe cambiar, y la siguiente propuesta cambia. Ese es el tipo de control que salió mejor.
 
 Una lista se puede regalar a una persona con un enlace. Quien lo abre encuentra las palabras de quien la regala antes de que suene nada. El estudio de las canciones habla a favor: lo que cuenta es que el regalo muestre algo de quien lo hace.
 
-Dos cosas van en contra de Klangy. Aprende el gusto solo de lo que escuchas hasta el final. Eso no distingue una pieza que te encantó de una que sonó mientras dormías, y una regla así estrecha. Y las listas contradicen un único set «reparador» para todos: la música real de la noche es mucho más variada.
+Dos cosas van en contra de DJoyride. Aprende el gusto solo de lo que escuchas hasta el final. Eso no distingue una pieza que te encantó de una que sonó mientras dormías, y una regla así estrecha. Y las listas contradicen un único set «reparador» para todos: la música real de la noche es mucho más variada.
 
 Parte de eso ha cambiado desde el día en que esto se escribió. Una pieza que se deja en el primer medio minuto cuenta poco, y una que se deja después de escucharla de verdad cuenta más. Lo que suena en un set para dormir no cuenta como gusto. Y una pieza oída alrededor de una docena de veces descansa tres semanas antes de volver a ofrecerse.
 
 Aún sin construir:
 
 - Lo siguiente: cada propuesta lleva una pieza de un sentimiento que no has escuchado últimamente, marcada como tal.
-- Lo siguiente: puedes responder a una razón con «eso no», y lo que Klangy aprendió cambia.
+- Lo siguiente: puedes responder a una razón con «eso no», y lo que DJoyride aprendió cambia.
 
 ## Lo que no se sabe
 
@@ -77,7 +77,7 @@ Si una lista regalada acerca a dos personas con el tiempo. No encontramos ningú
 
 Cuándo ayuda una razón. Cada resultado es un solo estudio, ninguno con una aplicación como esta.
 
-Los números de más arriba vienen de servicios muy grandes. Dos preguntas las podría responder Klangy por su cuenta, dentro de un solo navegador: ¿después de cuántas escuchas deja una pieza de escucharse hasta el final, y en qué momento de una grabación llegan los saltos?
+Los números de más arriba vienen de servicios muy grandes. Dos preguntas las podría responder DJoyride por su cuenta, dentro de un solo navegador: ¿después de cuántas escuchas deja una pieza de escucharse hasta el final, y en qué momento de una grabación llegan los saltos?
 
 [^1]: [Taruffi & Koelsch](https://doi.org/10.1371/journal.pone.0110490), PLOS ONE, 2014.
 

@@ -1,5 +1,5 @@
 {
-  "title": "O que é o Klangy?",
+  "title": "O que é o DJoyride?",
   "first": "O app de música",
   "second": "com quem dá para conversar.",
   "lead": [
@@ -7,7 +7,7 @@
   ],
   "actions": [
     {
-      "label": "Abrir o Klangy",
+      "label": "Abrir o DJoyride",
       "href": "/#listen"
     },
     {
@@ -21,7 +21,7 @@
       "anchor": "listen",
       "heading": "Ouvir",
       "paragraphs": [
-        "Um sentimento, uma hora, um lugar, um nome: basta uma frase. O Klangy toca o que combina e diz por quê.",
+        "Um sentimento, uma hora, um lugar, um nome: basta uma frase. O DJoyride toca o que combina e diz por quê.",
         "O que você ouve até o fim ensina a ele do que você gosta. Isso fica no seu navegador."
       ],
       "cta": {
@@ -38,7 +38,7 @@
       "anchor": "mix",
       "heading": "Mixar",
       "paragraphs": [
-        "Dois discos, e alguém que sabe. O Klangy escolhe o que vem depois, faz os dois combinarem, passa na hora certa e diz o que faz e por quê.",
+        "Dois discos, e alguém que sabe. O DJoyride escolhe o que vem depois, faz os dois combinarem, passa na hora certa e diz o que faz e por quê.",
         "Assista, façam juntos ou assuma. Todas as ferramentas estão ali, para o mouse, o teclado e um controlador."
       ],
       "cta": {
@@ -73,7 +73,7 @@
       "heading": "Quem mixa?",
       "items": [
         {
-          "term": "O Klangy mixa",
+          "term": "O DJoyride mixa",
           "detail": "Para quem nunca fez. Ele faz tudo, e você ouve e lê o que um DJ pensa."
         },
         {
@@ -102,7 +102,7 @@
         },
         {
           "title": "Ao lado dos outros",
-          "body": "Spotify, djay, Ableton, Suno: o que fazem melhor, e quando o Klangy é a melhor escolha.",
+          "body": "Spotify, djay, Ableton, Suno: o que fazem melhor, e quando o DJoyride é a melhor escolha.",
           "action": {
             "label": "Comparar",
             "href": "/compare"
@@ -110,7 +110,7 @@
         },
         {
           "title": "Para onde vai",
-          "body": "O Klangy está em beta e muda quase todo dia. Veja o que é novo e o que vem.",
+          "body": "O DJoyride está em beta e muda quase todo dia. Veja o que é novo e o que vem.",
           "action": {
             "label": "O que vem a seguir",
             "href": "/roadmap"
@@ -129,7 +129,7 @@
         },
         {
           "question": "Posso enviar uma playlist para alguém?",
-          "answer": "Sim. Toda playlist tem “Enviar para alguém”: diga para quem é, escreva algumas palavras e envie o link. Quem abre lê primeiro as suas palavras e pode tocar na hora, sem conta. Suas palavras viajam no próprio link; o Klangy não as guarda."
+          "answer": "Sim. Toda playlist tem “Enviar para alguém”: diga para quem é, escreva algumas palavras e envie o link. Quem abre lê primeiro as suas palavras e pode tocar na hora, sem conta. Suas palavras viajam no próprio link; o DJoyride não as guarda."
         },
         {
           "question": "Posso ouvir com alguém que está em outro lugar?",
@@ -137,11 +137,11 @@
         },
         {
           "question": "Que música tem?",
-          "answer": "205 gravações que podem ser compartilhadas, de Gesualdo e Chopin a techno e drum and bass. As músicas do rádio não estão entre elas. Você pode adicionar arquivos seus: eles ficam no seu aparelho, e o Klangy os mixa com os outros."
+          "answer": "205 gravações que podem ser compartilhadas, de Gesualdo e Chopin a techno e drum and bass. As músicas do rádio não estão entre elas. Você pode adicionar arquivos seus: eles ficam no seu aparelho, e o DJoyride os mixa com os outros."
         },
         {
           "question": "Posso usar o que eu crio?",
-          "answer": "Sim, sob a licença da gravação de que foi feito. Ela fica ao lado de cada peça, e muitas vezes pede que você cite o artista. O que o Klangy escreve sem nenhuma gravação é seu, para qualquer coisa."
+          "answer": "Sim, sob a licença da gravação de que foi feito. Ela fica ao lado de cada peça, e muitas vezes pede que você cite o artista. O que o DJoyride escreve sem nenhuma gravação é seu, para qualquer coisa."
         },
         {
           "question": "Isso é uma IA?",

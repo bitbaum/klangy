@@ -6,11 +6,11 @@ date: 2026-12-28
 
 ¿Va un ritmo de techno con Chopin? Muchos dirían que no, porque no se parecen en nada. Pero una batería casi no tiene notas que puedan rozar, y un nocturno no tiene batería que pueda tropezar. Lo que tiene uno le falta al otro. Por eso pueden ir juntos.
 
-Klangy no pregunta, pues, si dos piezas se parecen. Hace otras tres preguntas.
+DJoyride no pregunta, pues, si dos piezas se parecen. Hace otras tres preguntas.
 
 ## ¿Concuerdan las notas?
 
-Dos notas que están una al lado de la otra suenan ásperas. Klangy sabe de cada pieza cuánto suena cada una de las doce notas, y compara. Mover una de las dos unas pocas notas hacia arriba o hacia abajo ayuda mucho, en las 17 020 parejas que forman las 185 grabaciones:
+Dos notas que están una al lado de la otra suenan ásperas. DJoyride sabe de cada pieza cuánto suena cada una de las doce notas, y compara. Mover una de las dos unas pocas notas hacia arriba o hacia abajo ayuda mucho, en las 17 020 parejas que forman las 185 grabaciones:
 
 ```chart
 kind: bar

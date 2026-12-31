@@ -1,12 +1,17 @@
 # Changelog
 
-What changed for the people who use Klangy, newest first.
+What changed for the people who use DJoyride, newest first.
 
 ## 2026-12-31
 
 ### Added
 
-- **Klangy in Russian, Japanese and Chinese.** The app, the pages beside it and all
+- **A new name and a new address: DJoyride, at djoyride.com.** The same app with the same
+  music; the old address leads here. What an account keeps comes along; you sign in
+  once more. A browser keeps things for one address only, so what only your browser
+  knew (playlists made without signing in, your own recordings, what it learned of your
+  taste) starts anew here, and a passkey has to be added again. {#djoyride}
+- **DJoyride in Russian, Japanese and Chinese.** The app, the pages beside it and all
   sixteen articles of the white paper. What the page offers to press is understood as
   in every other language, a key is called by its own name ("ля минор", "イ短調",
   "A小调"), and Russian is set in the same typefaces as the rest. What you type freely
@@ -18,7 +23,7 @@ What changed for the people who use Klangy, newest first.
   why people listen, and making music without having learned it. Each number comes with
   who measured it and on how many, each article says how sure it is, and 82 sources are
   named. A last article, "What follows from all this", lists where the research goes
-  against what Klangy does today (our own 0.04 among them) and what is built next, in
+  against what DJoyride does today (our own 0.04 among them) and what is built next, in
   order. The white paper is these three parts on one page. In five languages. {#what-is-known}
 - **Twenty pieces by Nihilore.** Drum and bass, dubstep, glitch, techno and ambient from
   one artist who gives all of their music under CC BY 4.0: 205 recordings now, 74 of
@@ -26,10 +31,10 @@ What changed for the people who use Klangy, newest first.
   from titles: each got the words of the pieces it sounds nearest to, by the music
   model's ear. Titles are as the artist gave them. {#nihilore}
 - **The next record comes in on a phrase, and its drop lands as the old one leaves.**
-  When Klangy mixes, the next record now always begins on the first bar of one of its
+  When DJoyride mixes, the next record now always begins on the first bar of one of its
   own eight-bar phrases, so the two records change together and not past each other
   (measured on what is here: 16 of 37 pairs before, 37 of 37 now). And where a record
-  allows it, Klangy counts backwards: it puts the new record so that it breaks loose on
+  allows it, DJoyride counts backwards: it puts the new record so that it breaks loose on
   the very beat the old one is gone, and says so in its card. With today's records that
   is one change in five. Nobody has judged it by ear yet. {#drop-lands}
 - **A room has people in it.** When you listen together you now see who is there by the
@@ -44,7 +49,7 @@ What changed for the people who use Klangy, newest first.
   it, as in a room with one record player. No account. In our own test two listeners
   were a tenth to a fifth of a second apart. What a room agrees on is kept in memory
   while it lasts and nowhere else; your own files stay with you. {#listen-together}
-- **Klangy knows how a record is built.** Intro, break, drop and outro are measured in
+- **DJoyride knows how a record is built.** Intro, break, drop and outro are measured in
   every record with a steady beat. In Mix they are marks on the record's ring, a dot where
   it breaks loose; a press near one lands exactly on it, Page Up and Page Down go from
   one to the next, and the record says what is coming: "Drop in 0:11". A record's page
@@ -53,17 +58,17 @@ What changed for the people who use Klangy, newest first.
   is, add a few words and your name, and send the link with whatever you write to people
   with. Whoever opens it is met by your words and one button, "Play it", before anything
   else. No account, nothing to install. Your words travel in the link itself, in the part
-  no server is sent: Klangy does not keep them. Where the link is shown, in a messenger
+  no server is sent: DJoyride does not keep them. Where the link is shown, in a messenger
   or a mail, it reads "A playlist for you". {#give-a-playlist}
-- **Say whom it is for, and Klangy makes it.** "A playlist for my friend Anna, she wrote me
+- **Say whom it is for, and DJoyride makes it.** "A playlist for my friend Anna, she wrote me
   a heartfelt New Year message" is now read as a present: warm music, called "For Anna",
   with "Send to Anna" beside it. Before, it looked for a performer called Anna and played
   a New Year's party. {#for-somebody}
-- **Klangy hears how a record moves.** For every record that runs on a grid it now measures
+- **DJoyride hears how a record moves.** For every record that runs on a grid it now measures
   the drums of its bar: where in sixteen steps the bass drum strikes, where the snare, where
   the hi-hat. A techno record has the bass drum on every beat, a dubstep record once a bar,
   and that is why the one does not simply follow the other, even at the same speed. When
-  Klangy picks the next record it prefers one whose bar moves like the one that plays, and
+  DJoyride picks the next record it prefers one whose bar moves like the one that plays, and
   says so: "both have the bass drum on every beat". {#bar-beat}
 - **The drums of its bar, on each record's page.** Three rows of sixteen steps, as they were
   measured in the recording, and one sentence that says what kind of bar it is. {#bar-on-page}
@@ -72,8 +77,8 @@ What changed for the people who use Klangy, newest first.
 
 - **Beside the others, row by row.** The comparison was one table that put a streaming
   service, a DJ program, a studio and a generator side by side. Now it has three, one
-  for each job, against 27 programs: for every row what Klangy does, who is best at it,
-  and whether Klangy is ahead, level, behind or does not have it. Counted today: ahead
+  for each job, against 27 programs: for every row what DJoyride does, who is best at it,
+  and whether DJoyride is ahead, level, behind or does not have it. Counted today: ahead
   in 14 of 65 rows, level in 18, behind or not there in 33. Everything was read on the
   makers' own pages on 31 December 2026, and where we found nothing the page says
   "none was found". On a phone each row is a card. {#row-by-row}
@@ -84,7 +89,7 @@ What changed for the people who use Klangy, newest first.
   languages, and the pages, the player and the checks read it. Its address is `/pt`
   now; a link under `/pt-BR` still opens. Adding a language is one command that says what
   is left to translate. {#one-language-list}
-- **What you leave early counts for little.** Klangy learns what you like from what you
+- **What you leave early counts for little.** DJoyride learns what you like from what you
   play. Until now a piece you left in its first minute counted against it, and one you
   left later did not count at all: the wrong way round. On a large service about a
   quarter of all plays are skipped within five seconds, so leaving at once says "not
@@ -94,17 +99,17 @@ What changed for the people who use Klangy, newest first.
   you have heard about a dozen times rests for three weeks before it is offered again,
   while one that is new to you comes back after two days. All of it stays in your
   browser, as before. {#taste-when}
-- **One note at most.** When two records sound together, Klangy can move the notes of
+- **One note at most.** When two records sound together, DJoyride can move the notes of
   one so that they agree. It moved them by up to three; in recorded DJ mixes hardly
   anybody moves a record at all. Now it is one at most, and where that is not enough
   the DJ takes another record. In sets it played by itself, 8 changes in 434 had been
   moved by three notes; now none is moved by more than one. {#one-note}
 - **Records are bent less.** We read that in 1,557 recorded DJ mixes 86 plays in 100 were
-  within 5% of the record's own speed, and counted what Klangy does: in sets it played
+  within 5% of the record's own speed, and counted what DJoyride does: in sets it played
   by itself, 74 changes in 100. Making a record faster or slower now costs more when
   the next one is chosen, and it is 86 in 100 here too. A few more changes come one
   after the other instead of in step. {#bend-less}
-- **The plain way over comes again.** By the book Klangy changed its way over every time:
+- **The plain way over comes again.** By the book DJoyride changed its way over every time:
   basses change hands, then a filter, then the basses again. A surprise pleases where
   you felt sure of what was coming, so sameness is what sets it up. Now the plain way is
   gone three times, and then another one. "Playful" and "wild" still go no way twice. {#plain-then-other}
@@ -133,34 +138,34 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
-- **On a phone, Mix is a player while Klangy mixes.** The two records, the slider with
-  Klangy's hand, what it is doing and why, a tap for "Livelier", "Calmer", "Something else",
+- **On a phone, Mix is a player while DJoyride mixes.** The two records, the slider with
+  DJoyride's hand, what it is doing and why, a tap for "Livelier", "Calmer", "Something else",
   and the set to come, where each record can be moved or taken out. The whole desk is one tap
   away, under "Together" or "You mix". {#pocket-set-player}
 - **Say what mix you want.** An empty Mix has a field for the whole mix: "hard techno",
-  "something for Berghain", "a drum and bass mix", an artist, a mood. Klangy plans it, keeps
+  "something for Berghain", "a drum and bass mix", an artist, a mood. DJoyride plans it, keeps
   it to one kind of music, begins it and mixes it; where nothing here is exactly that, it
   says so. {#say-the-mix}
-- **Klangy says what it is doing, and why.** While it mixes, a panel says what plays now,
+- **DJoyride says what it is doing, and why.** While it mixes, a panel says what plays now,
   what comes next, where it will go over, how and for what reason, and what comes after
   that. {#klangy-says}
-- **Klangy's own hand.** While it goes over from one record to the next, a second pointer
-  marked "Klangy" sits on the control it is moving. {#klangys-hand}
-- **One tap starts a mix.** An empty Mix now offers "Let Klangy play a set" with the kinds of
+- **DJoyride's own hand.** While it goes over from one record to the next, a second pointer
+  marked "DJoyride" sits on the control it is moving. {#klangys-hand}
+- **One tap starts a mix.** An empty Mix now offers "Let DJoyride play a set" with the kinds of
   music there is enough of: techno, drum and bass, dubstep, IDM, ambient, piano, classical.
-  One tap, and Klangy plays a set of only that kind and mixes it. {#one-tap-set}
+  One tap, and DJoyride plays a set of only that kind and mixes it. {#one-tap-set}
 - **The set ahead lies open, and is yours to change.** Under "Your set" every record that is
   still to come can be played earlier or later, or taken out. {#edit-set}
 - **What you say in Make stays, with what came of it.** Above the box you write in there is
-  now the conversation: your words, and what Klangy made or changed for them, or what it
+  now the conversation: your words, and what DJoyride made or changed for them, or what it
   could not do and what to try. Before, a sentence was gone the moment you sent it.
   {#make-talk}
-- **Klangy has more than one idea of how to go from one record to the next.** Eleven ways now,
+- **DJoyride has more than one idea of how to go from one record to the next.** Eleven ways now,
   three of them new: the drums change hands first and the music after, so there are never two
   drummers and never two tunes at once; for two bars it is a beat of the one and a beat of the
   other; and where two beats cannot walk in step, the old record runs down like one whose
   power is cut. Under what it proposes, "Another way over" asks for the next best. {#ways-over}
-- **How playful Klangy mixes is yours to say: by the book, playful, wild.** When it mixes by
+- **How playful DJoyride mixes is yours to say: by the book, playful, wild.** When it mixes by
   itself it also plays with the record: it lets it stumble into the part that breaks loose,
   leaves a last stroke ringing into a quiet part, lets air in where nothing has changed for
   long. Only at places the music itself gives, and it says what it did. {#playful}
@@ -168,9 +173,9 @@ What changed for the people who use Klangy, newest first.
   and come down again. {#hold-level}
 - **A change of the kind of music is said before it happens.** "This leaves Techno for
   Dubstep", with a button to stay where you are. {#says-crossing}
-- **Ask Klangy "why?", "what was that?" or "what comes next?"** and it answers from its own
+- **Ask DJoyride "why?", "what was that?" or "what comes next?"** and it answers from its own
   plan and from what it just did, in your language. {#asks-dj}
-- **Say which way the next record should go, with one tap.** Above what Klangy offers beside
+- **Say which way the next record should go, with one tap.** Above what DJoyride offers beside
   a record there are six buttons: more upbeat, calmer, darker, lighter, more synths, more
   acoustic. The lists below then hold only pieces that are so, compared with what plays, and
   each says it. {#which-way}
@@ -181,34 +186,34 @@ What changed for the people who use Klangy, newest first.
 - **How much of an effect, as a slider.** Whatever is on under a record (echo, under water…)
   gets a slider as wide as the record, with its number and a way to take it off: made for a
   thumb on a phone. The other controls there are larger too. {#effect-sliders}
-- **The address now opens with what Klangy is.** Whoever comes for the first time sees the
+- **The address now opens with what DJoyride is.** Whoever comes for the first time sees the
   three things it does, with a way in beside each. Whoever has been in before, or comes for a
   piece, a search or a shared set, lands in the player as before, and so does the installed
   app. {#front-door}
 - **Your own music stays.** Add files or a whole folder under "Your music" in All music, in
   Mix, in Make, or by dropping them on the page. They stay on this device and are sent
-  nowhere. Klangy listens to each one: beat, notes, how loud it is where. From then on it
+  nowhere. DJoyride listens to each one: beat, notes, how loud it is where. From then on it
   offers them in the mix, plans them into a set, and makes new versions of
   them. {#your-music-stays}
-- **What Klangy is, on a page of its own.** "What is Klangy?" shows Listen, Mix and Make,
+- **What DJoyride is, on a page of its own.** "What is DJoyride?" shows Listen, Mix and Make,
   who mixes, and answers the first questions. {#what-is-klangy}
 - **How it works.** Nine short articles: what is measured in a recording, when two pieces
   fit, how a DJ set is planned, what music for falling asleep must not do, and what nobody
   knows yet. All of it also as one white paper to print. {#how-it-works}
-- **Klangy beside the others.** Spotify, Apple Music, SoundCloud, djay, rekordbox, Serato,
-  Ableton Live, Logic Pro and Suno: what they do better, and what Klangy is
+- **DJoyride beside the others.** Spotify, Apple Music, SoundCloud, djay, rekordbox, Serato,
+  Ableton Live, Logic Pro and Suno: what they do better, and what DJoyride is
   for. {#beside-the-others}
-- **Say it, and Klangy does it.** "Ask Klangy" is on every page now. Say what you want to
+- **Say it, and DJoyride does it.** "Ask DJoyride" is on every page now. Say what you want to
   hear, what should happen to it, or who should mix, and it happens. Ask a question, and
   you get an answer. {#ask-klangy}
-- **A whole DJ set from one sentence.** "An hour-long DJ set for a techno club": Klangy
+- **A whole DJ set from one sentence.** "An hour-long DJ set for a techno club": DJoyride
   picks the records, puts them into an order that climbs, peaks and lands, and says why each
-  one follows. Let Klangy mix it, mix it together, or take the list and mix it
+  one follows. Let DJoyride mix it, mix it together, or take the list and mix it
   yourself. {#a-whole-set}
-- **Who mixes: Klangy, both of you, or you.** "Klangy mixes" does all of it by itself.
+- **Who mixes: DJoyride, both of you, or you.** "DJoyride mixes" does all of it by itself.
   "Together" proposes, and one press does it. "You mix" keeps quiet: every tool is
   yours. {#who-mixes}
-- **What comes next, and why.** While a record plays, Klangy proposes the next one, says
+- **What comes next, and why.** While a record plays, DJoyride proposes the next one, says
   why this one, what it does to the room, where it would leave the old one and how it
   would go over. Ask for something livelier, calmer, or a surprise. If you say nothing, it
   comes at the end, so it never falls silent. {#next-and-why}
@@ -216,29 +221,29 @@ What changed for the people who use Klangy, newest first.
   hold, pull to the right to turn it. The ring shows how far. {#dials}
 - **The drums have dials of their own**: how loud, how many of them, how fast, in how big
   a room, how rough. {#drum-dials}
-- **Klangy says what its drums are doing**: when all of them come in, how fast they go,
+- **DJoyride says what its drums are doing**: when all of them come in, how fast they go,
   and why they fit the piece or do not. {#drums-say-why}
 - **Things you can say, to press.** Under the box in Make there are wishes ready:
   "Für Elise like Burial", "Clair de Lune like Boards of Canada, distorted", "The
   Swan as jungle". Beside a piece of yours: "like Burial", "for strings". {#to-press}
-- **On the phone Klangy is an app.** What plays is one line above the menu. Tap it or
+- **On the phone DJoyride is an app.** What plays is one line above the menu. Tap it or
   push it up and it fills the screen: a turning record, the wave, love it, put it into
   a playlist, fall asleep to it. Pull it down to put it away, push it to the side for
   the next piece. Menus come up from below, and Make fits on one screen. {#in-the-hand}
-- **Klangy on your home screen**, from the page You, on Android and on the iPhone.
+- **DJoyride on your home screen**, from the page You, on Android and on the iPhone.
   {#home-screen}
 
 ### Changed
 
-- **Two records no longer get in each other's way.** Klangy decides what of the new
+- **Two records no longer get in each other's way.** DJoyride decides what of the new
   one is heard: all of it, only its drums, or all of it quietly underneath. Two that
   would be noise together come one after the other, and it says so. {#one-in-front}
 - **A pianist and a beat keep time.** Somebody who plays by hand is drawn along the
-  beat, stroke by stroke, whether it comes from a record or from Klangy's drums.
+  beat, stroke by stroke, whether it comes from a record or from DJoyride's drums.
   Waltzes and nocturnes get a beat in three. {#drawn-along}
 - **The suggestions are more different from each other**, with new kinds: "Lies
   quietly under it" and "Comes well after it". {#kinds-of-fit}
-- **Drums that fit the piece.** Klangy now listens to the whole recording before the
+- **Drums that fit the piece.** DJoyride now listens to the whole recording before the
   first stroke. The drums begin softly on the next bar and all of them come in where the
   music turns; where it is soft, few of them play. Their bass moves with the chords, and
   where nobody can say where the beat is, they wait. {#drums-that-fit}
@@ -246,7 +251,7 @@ What changed for the people who use Klangy, newest first.
 - **The drums are no longer louder than the music.** Behind somebody who plays alone they
   follow every passage up and down. {#drums-behind}
 
-- **Music to fall asleep to does not wake you.** Klangy has measured in every recording
+- **Music to fall asleep to does not wake you.** DJoyride has measured in every recording
   how far and how fast its sounds jump out of the quiet. For sleeping it takes only what
   stays even, begins with the liveliest and ends with the stillest. It gets slowly
   quieter (not on an iPhone, which forbids it) and stops after 45 minutes; a press lets
@@ -256,19 +261,19 @@ What changed for the people who use Klangy, newest first.
 
 - **"Calmer", "Livelier" and "Surprise me" in a set.** Tapping one while a set played did
   nothing: it broke on a slip in the code. {#steer-in-a-set}
-- **The play button in the middle of a transition.** Pausing while Klangy went over let
+- **The play button in the middle of a transition.** Pausing while DJoyride went over let
   the transition run on unheard, and pressing play left both records playing on top of each
   other for good. It now waits and goes on from where it was. {#pause-in-a-way-over}
 - **The golden play button shows its sign again.** While music played it was a blank gold
   disc: the pause sign was drawn gold on gold. {#golden-button}
-- **An effect can no longer get stuck.** One that Klangy turned on is turned off by Klangy
+- **An effect can no longer get stuck.** One that DJoyride turned on is turned off by DJoyride
   after its time, whatever happens in between. {#effect-stuck}
-- **Nothing is done to a record unless you ask.** "By the book" is now how Klangy mixes: no
+- **Nothing is done to a record unless you ask.** "By the book" is now how DJoyride mixes: no
   effects, and only the quiet ways from one record to the next. "Playful" does one thing in
   a record, where the music asks for it; "Wild" does more. {#by-the-book}
 - **"The same piece, made anew" is no longer offered in Mix.** A tango version of a record
   that plays did not sound good. Making a piece anew stays in Make. {#no-anew-in-mix}
-- **Klangy no longer drifts from techno into dubstep.** Mixing by itself it changed the kind
+- **DJoyride no longer drifts from techno into dubstep.** Mixing by itself it changed the kind
   of music every third or fourth record and jolted the energy up and down. It now stays with
   the kind that plays as long as there is any of it, takes small steps in how awake the next
   record is, and says so before it does change. {#stays-with-its-kind}
@@ -279,16 +284,16 @@ What changed for the people who use Klangy, newest first.
 - **"Others" and the feeling buttons in Mix do something again.** Every tap in the box of
   suggestions was taken for a change of tab, so they showed the same list. {#others-works}
 - **Two records together no longer break up.** On a busy computer the sound stopped and
-  started many times a second as soon as a second record was made to fit. Klangy now listens
+  started many times a second as soon as a second record was made to fit. DJoyride now listens
   to its own sound, and where it breaks a record runs as a real one does: made faster it also
   sounds a little higher. That costs the computer nothing, and the sound stays whole. "Keep
   the notes" brings the old way back. {#sound-stays-whole}
 - A record that gives only its drums no longer bursts in whole for a moment. {#only-drums-whole}
 - **"Dubstep version of Für Elise à la Burial"** forgot Burial. Now it sounds like
   Burial, with the drums of dubstep. {#a-la-burial}
-- **Klangy counts Bach right.** In a dozen pieces where one note is as long as the
+- **DJoyride counts Bach right.** In a dozen pieces where one note is as long as the
   next it took the wrong ones for the beat. {#counts-right}
-- **What happens to your words** is told exactly: a sentence Klangy cannot read by
+- **What happens to your words** is told exactly: a sentence DJoyride cannot read by
   itself goes to a language model that another company runs. {#your-words}
 - **A record sounds like its recording.** In Mix every record went through a device
   that can change its speed and its pitch, and it blurred the music even when nothing
@@ -313,7 +318,7 @@ What changed for the people who use Klangy, newest first.
 - **Say it, too.** "No drums", "only the drums", "swap the drums".
   {#say-the-drums}
 - **Say it your way.** "Crank up the tension", "hol mich zum Refrain", "fais
-  tourner ce passage": Klangy knows what you mean, even if nobody ever taught it
+  tourner ce passage": DJoyride knows what you mean, even if nobody ever taught it
   that sentence. A slip of the finger does no harm, and you can ask for two things
   at once. It works this out on your device; only what it cannot make out goes to
   a language model. {#say-it-your-way}
@@ -323,7 +328,7 @@ What changed for the people who use Klangy, newest first.
   leaves some of it. Say several things in a row and they happen one after the
   other, also while a record is still on its way. {#keep-talking}
 - **Say what bothers you.** "This is far too slow", "the drums are annoying", "too
-  gloomy": Klangy turns the other way, as far as you mean it.
+  gloomy": DJoyride turns the other way, as far as you mean it.
   {#what-bothers-you}
 - **Go on from what plays.** "Something calmer", "a bit darker", "even stranger":
   the next music sets out from the piece you are hearing. {#from-what-plays}
@@ -357,12 +362,12 @@ What changed for the people who use Klangy, newest first.
 - **Change what you hear with one sentence.** "Slower, with reverb", "add a
   beat", "mix it with something calm": the music goes on, and it happens to
   what plays. {#change-what-you-hear}
-- **Ready for the window on the Tlonix desktop.** There Klangy runs from the
+- **Ready for the window on the Tlonix desktop.** There DJoyride runs from the
   computer's own disk. It takes along the playlists, the taste and the tracks
   from the window that was there before, and it hears a keyboard or a DJ
   controller you plug in. {#tlonix-window}
-- **A feeling fits in a link.** Put `#ask=` and your words behind Klangy's
-  address, `klangy.orangecat.ch/#ask=a rainy night`, and send it to someone:
+- **A feeling fits in a link.** Put `#ask=` and your words behind DJoyride's
+  address, `djoyride.com/#ask=a rainy night`, and send it to someone:
   the music for it is ready when they open it. {#wish-in-a-link}
 
 ### Changed
@@ -376,7 +381,7 @@ What changed for the people who use Klangy, newest first.
 - **The music goes on until the record is there.** What plays on Listen or in
   Make no longer stops while a record in Mix is on its way. And "Mix it" puts a
   piece beside the one you are hearing. {#on-the-way-to-mix}
-- **The key of a piece is the key of all of it,** not of its beginning. Klangy now
+- **The key of a piece is the key of all of it,** not of its beginning. DJoyride now
   hears it right in about nine pieces out of ten; before, it was two out of three.
   Where it cannot tell, it says nothing. {#right-key}
 - **What you make in Make is on a record in moments.** It plays in Mix while the
@@ -409,7 +414,7 @@ What changed for the people who use Klangy, newest first.
   made more of it, and "turn the bass down" put a bass line in.
   {#not-the-opposite}
 - **"The bass is too loud" changes what you are hearing.** So does "make this song
-  slower". Klangy went to look for other music. {#what-i-hear}
+  slower". DJoyride went to look for other music. {#what-i-hear}
 - **"Slower" works on every record.** Once one was slowed down, the button lit
   up for the next one and nothing happened. {#slower-every-time}
 - **The name at the top leads home in your language, and the music goes on.**
@@ -422,7 +427,7 @@ What changed for the people who use Klangy, newest first.
 ### Changed
 
 - **Say what you are doing.** "Dinner with friends", "for the gym", "I can't
-  sleep", "a long drive", "it is raining": Klangy knows what that sounds like,
+  sleep", "a long drive", "it is raining": DJoyride knows what that sounds like,
   in five languages. Before, a word it did not know simply played the first
   pieces it had. And it says how it understood you. {#say-what-you-do}
 - **Not here? It says so, and plays what comes nearest.** Ask for jazz, or
@@ -449,7 +454,7 @@ What changed for the people who use Klangy, newest first.
   {#another-style}
 - **One ball bends the whole sound.** Left is dark, right is bright, up is a
   dream, down is dirt. {#bend-the-sound}
-- **New music has a beginning, a middle and an end.** What Klangy writes itself
+- **New music has a beginning, a middle and an end.** What DJoyride writes itself
   went through the same few chords from the first bar to the last. Now it begins
   quietly, comes to a tune, goes somewhere else, comes back and ends, and its
   chords and tunes move the way they do in real recordings. {#written-music}
@@ -464,7 +469,7 @@ What changed for the people who use Klangy, newest first.
   light up as they sound. Below stands what is unlike the rest of the music
   here, counted: few notes and much air, chords that never rest, a tune that
   walks. {#the-formula}
-- **New music by that formula.** One press under the picture, and Klangy writes
+- **New music by that formula.** One press under the picture, and DJoyride writes
   a piece nobody has heard, with those habits: which chord follows which, how far
   a tune steps, how often it rests. No note is taken from anybody, and in Make
   you see what the piece learned from. {#by-the-formula}
@@ -478,7 +483,7 @@ What changed for the people who use Klangy, newest first.
 - **No idea? Say so.** "Surprise me", "write me a song", "whatever": you always
   get something, in Listen and in Make. With a recording open in Make, "surprise
   me" plays it the way nobody would expect. {#surprise-me}
-- **As if Satie had written it.** Klangy reads the tune and the chords in a
+- **As if Satie had written it.** DJoyride reads the tune and the chords in a
   recording and plays them anew, the way Satie, Bach, Mozart, Beethoven,
   Chopin, Debussy or Gesualdo wrote. Or for a jazz trio, a guitar, a choir, a
   music box: eighteen ways without a machine. In Make, press a name under
@@ -504,10 +509,10 @@ What changed for the people who use Klangy, newest first.
 - **Back goes back.** Every page has its address, and the back button of the
   browser or the phone leads to where you were, at the same place on the page.
   {#back-goes-back}
-- **Straight from the icon.** An installed Klangy opens Mix, Make or All music
+- **Straight from the icon.** An installed DJoyride opens Mix, Make or All music
   from its icon: hold it, or press it with the right mouse button. {#shortcuts}
 - **A second piece on top.** In Make, choose another recording from a list
-  that says why it fits, or drag it onto the record. Klangy brings both into
+  that says why it fits, or drag it onto the record. DJoyride brings both into
   one key and one tempo. {#second-piece}
 - **Say it to what you make.** "No drums, slower", "drums like jungle", "more
   echo on the bass", "darker, like in a cave": done at once, and one press
@@ -576,11 +581,11 @@ What changed for the people who use Klangy, newest first.
   example "a slow beat, 1 note up and it fits". Tap one and you hear both.
   {#goes-with-it}
 - **"Do they fit?" has an answer.** Three lines between the records: the notes,
-  the beat, and the room each one takes. Klangy moves the second piece a few
+  the beat, and the room each one takes. DJoyride moves the second piece a few
   notes, runs it a little faster or slower and lets one bass wait, so nearly
   any two pieces fit. One switch turns that off, so you hear the difference.
   {#do-they-fit}
-- **Klangy hears a beat properly.** It now tells a machine's beat from
+- **DJoyride hears a beat properly.** It now tells a machine's beat from
   somebody playing freely, and finds the tempo to a hundredth. Before, it
   thought a nocturne had a steady beat and heard some techno at half its
   speed, so what it called fitting often did not. {#beat-heard}
@@ -679,14 +684,14 @@ What changed for the people who use Klangy, newest first.
 ### Added
 
 - **Mixing for somebody who never has.** Mix now opens on one button, "Start a
-  mix": Klangy puts two pieces that go together on the decks and plays the
+  mix": DJoyride puts two pieces that go together on the decks and plays the
   first, and you slide from one to the other. A guide beside the decks walks
   you through a first mix in six steps and shows where each thing is. Point at
   any control, or tap it, and it says what it does. You can also ask the guide
   anything, typed or spoken, in your language. The sound sliders and the drums
   are folded away until you want them, and the desk starts with its main
   controls only. {#first-mix}
-- **Klangy without a network.** Once opened, Klangy opens again with no
+- **DJoyride without a network.** Once opened, DJoyride opens again with no
   network. "Keep on this device" in a playlist's menu puts its recordings on
   the phone or computer, and they play in a tunnel or on a plane. What is kept
   stays on that device until you take it off. {#offline}
@@ -726,7 +731,7 @@ What changed for the people who use Klangy, newest first.
 - **You can sign in from the player.** "Sign in" is in the menu, and at the
   top of a phone's screen; signed in, it shows who you are. "About" leads to
   what is new and what comes next. {#account-door}
-- **Klangy has its own address.** The music app of tlonix.com, with everything
+- **DJoyride has its own address.** The music app of tlonix.com, with everything
   it could do there: sets from words, playlists, two decks and the studio, in
   English, German, French, Spanish and Portuguese. {#home}
 - **It hears what goes together.** A music model has listened to every
@@ -742,6 +747,6 @@ What changed for the people who use Klangy, newest first.
 
 - **"Make" says what is sent.** The page said nothing is sent. That was true
   until sentences could be read by a model; it now says so: the music is made
-  on your computer, and only a sentence Klangy does not understand, or one you
+  on your computer, and only a sentence DJoyride does not understand, or one you
   speak, goes to a model and is not kept. {#honest-make}
 - **"Sign in" steps aside.** On a phone, when you scroll. {#corner-away}

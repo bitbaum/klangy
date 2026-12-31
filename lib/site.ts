@@ -13,14 +13,23 @@
  */
 import { defineBrand } from "@bitbaum/design-tokens/brand";
 
+/**
+ * Where the product lived until 31 December 2026. It only leads to `brand.url`
+ * now; a request that still comes from there is accepted (lib/auth/server.ts).
+ */
+export const FORMER_URL = "https://klangy.orangecat.ch";
+
+/** The box env was written for the former address: that value no longer decides. */
+const fromEnv = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/+$/, "");
+
 export const brand = defineBrand({
-  name: "Klangy",
+  name: "DJoyride",
   slug: "klangy",
-  domain: "klangy.orangecat.ch",
+  domain: "djoyride.com",
   /** The one sentence the product claims. */
   promise: "Say what you feel, and hear it.",
   /** The public origin. The box env may override it (NEXT_PUBLIC_APP_URL). */
-  url: process.env.NEXT_PUBLIC_APP_URL || undefined,
+  url: fromEnv && fromEnv !== FORMER_URL ? fromEnv : undefined,
   sourceUrl: "https://github.com/bitbaum/klangy",
 });
 

@@ -9,7 +9,7 @@ When somebody cannot sleep, the music must not do anything wrong. So we first re
 
 ## What is known
 
-Music helps people feel that they slept better, most clearly when they use it every night for weeks. For sleep measured with instruments, that has not been shown.[^1] So Klangy promises you no minutes.
+Music helps people feel that they slept better, most clearly when they use it every night for weeks. For sleep measured with instruments, that has not been shown.[^1] So DJoyride promises you no minutes.
 
 How slow a piece is says next to nothing. What makes listeners call music good for sleeping is that it is not bright, that little happens and that it has no clear pulse.[^2]
 
@@ -29,7 +29,7 @@ Slow piano is among the most sudden music we have. Its notes die away, so every 
 
 Putting it all together, 24 of 205 recordings are restful, and 17 of them are ambient. No piano piece is among them.
 
-## What Klangy does with it
+## What DJoyride does with it
 
 A set for sleeping begins with the liveliest of these pieces and ends with the stillest. It gets slowly quieter and stops after 45 minutes. It would rather be short than filled up with something that wakes you.
 

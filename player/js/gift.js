@@ -1,6 +1,6 @@
 // A playlist given to somebody. Whoever sends it says for whom it is, a few words and from whom; these ride in the part of
 // the link after "#", which no server is ever sent (soundkit's dedicationToHash), so what one person writes to another is
-// in nobody's logs. Whoever opens the link is met by those words and one button before anything else of Klangy.
+// in nobody's logs. Whoever opens the link is met by those words and one button before anything else of DJoyride.
 // js/music-page.js makes it; js/library.js calls open() when a link brings a set.
 window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   const on = (el, type, fn, o) => el.addEventListener(type, fn, { signal, ...o });
@@ -16,7 +16,7 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   form.innerHTML = `<label for="mgive-to">${esc(t("For"))}</label><input id="mgive-to" type="text" maxlength="40" autocomplete="off" placeholder="${esc(t("a name"))}">
     <label for="mgive-note">${esc(t("A few words"))}</label><textarea id="mgive-note" maxlength="280" rows="3" placeholder="${esc(t("Thank you for what you wrote."))}"></textarea>
     <label for="mgive-from">${esc(t("From"))}</label><input id="mgive-from" type="text" maxlength="40" autocomplete="given-name" placeholder="${esc(t("your name"))}">
-    <p class="mset-note">${esc(t("Your words travel in the link itself. Klangy does not keep them."))}</p>
+    <p class="mset-note">${esc(t("Your words travel in the link itself. DJoyride does not keep them."))}</p>
     <div class="mstage-actions"><button type="submit" class="btn small primary">${esc(sheet ? t("Send") : t("Copy the link"))}</button>${copyToo}<button type="button" class="btn small quiet" id="mgive-not">${esc(t("Not now"))}</button></div>
     <input class="mgive-link" id="mgive-link" type="text" readonly hidden aria-label="${esc(t("The link"))}">
     <p class="mset-note" id="mgive-say" aria-live="polite"></p>`;
@@ -84,7 +84,7 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
       ${from ? `<p class="gift-from">${esc(from)}</p>` : ""}
       ${line ? `<p class="gift-n">${esc(line)}</p>` : ""}
       <div class="gift-acts"><button type="button" class="btn primary" id="gift-play">${esc(go)}</button>${second}</div>
-      <p class="gift-foot">${esc(t("On Klangy. Nothing to install, no account."))}</p>
+      <p class="gift-foot">${esc(t("On DJoyride. Nothing to install, no account."))}</p>
     </div>`;
     page.hidden = false; document.documentElement.classList.add("gifted");
     $("#gift-play").focus({ preventScroll: true });

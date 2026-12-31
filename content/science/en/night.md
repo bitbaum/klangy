@@ -9,7 +9,7 @@ try: An hour-long DJ set for a techno club
 
 ## The shape of a night
 
-Klangy knows four shapes: people arrive, the floor is full, the last ones go home, and a whole night from start to end. Each is a curve of how awake the room should be. This is the one for a whole night:
+DJoyride knows four shapes: people arrive, the floor is full, the last ones go home, and a whole night from start to end. Each is a curve of how awake the room should be. This is the one for a whole night:
 
 ```chart
 kind: line
@@ -21,7 +21,7 @@ It climbs, takes a breath, is at its height after two thirds, and lands softly.
 
 ## Why not simply one after the other
 
-If you always take the best next record, the good ones are gone early, and the hard changes pile up at the end. So Klangy lets many orders grow side by side. After each step it keeps the sixteen best and drops the rest. In computer science this is called a beam search. What counts:
+If you always take the best next record, the good ones are gone early, and the hard changes pile up at the end. So DJoyride lets many orders grow side by side. After each step it keeps the sixteen best and drops the rest. In computer science this is called a beam search. What counts:
 
 - how close each record is to the curve,
 - whether the beats of two neighbours walk in step,
@@ -32,7 +32,7 @@ For the techno club that gave 18 records, with 16 of the 17 changes in step. It 
 
 ## When there is not enough
 
-Nine of our recordings are techno. That is no hour. So others help out that come near, and Klangy says how many of them are really what you asked for.
+Nine of our recordings are techno. That is no hour. So others help out that come near, and DJoyride says how many of them are really what you asked for.
 
 ## What is not known
 

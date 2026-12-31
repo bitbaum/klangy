@@ -6,11 +6,11 @@ date: 2026-12-28
 
 Passt ein Technobeat zu Chopin? Viele würden Nein sagen, denn die beiden haben nichts gemeinsam. Aber ein Schlagzeug hat kaum Töne, die sich reiben könnten, und ein Nocturne hat kein Schlagzeug, das stolpern könnte. Was das eine hat, fehlt dem anderen. Darum können sie zusammengehen.
 
-Klangy fragt also nicht, ob zwei Stücke ähnlich sind. Es stellt drei andere Fragen.
+DJoyride fragt also nicht, ob zwei Stücke ähnlich sind. Es stellt drei andere Fragen.
 
 ## Stimmen die Töne überein?
 
-Zwei Töne, die direkt nebeneinander liegen, klingen rau. Klangy weiss für jedes Stück, wie stark alle zwölf Töne klingen, und vergleicht. Eines der beiden um ein paar Töne nach oben oder unten zu schieben, hilft sehr, über alle 17 020 Paare der 185 Aufnahmen:
+Zwei Töne, die direkt nebeneinander liegen, klingen rau. DJoyride weiss für jedes Stück, wie stark alle zwölf Töne klingen, und vergleicht. Eines der beiden um ein paar Töne nach oben oder unten zu schieben, hilft sehr, über alle 17 020 Paare der 185 Aufnahmen:
 
 ```chart
 kind: bar

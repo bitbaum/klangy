@@ -1,15 +1,15 @@
 {
-  "title": "Klangy neben den anderen",
-  "description": "Klangy Zeile für Zeile neben 27 Programmen zum Hören, Mixen und Machen von Musik: wo es vorn liegt, wo gleichauf und wo hinten. Gelesen auf den eigenen Seiten ihrer Hersteller am 31. Dezember 2026.",
+  "title": "DJoyride neben den anderen",
+  "description": "DJoyride Zeile für Zeile neben 27 Programmen zum Hören, Mixen und Machen von Musik: wo es vorn liegt, wo gleichauf und wo hinten. Gelesen auf den eigenen Seiten ihrer Hersteller am 31. Dezember 2026.",
   "first": "Drei Aufgaben, 27 Spezialisten.",
   "second": "Zeile für Zeile.",
   "lead": [
-    "Ein Streamingdienst ist zum Hören da, ein DJ-Programm zum Mixen, ein Studio zum Machen. Klangy tut alle drei Dinge, und es ist jung und klein. Darum steht es hier neben den Besten jeder Aufgabe, eine Sache nach der anderen.",
-    "Gezählt am 31. Dezember 2026: Von 65 Zeilen liegt Klangy in 14 vorn, in 18 gleichauf und in 33 hinten oder ist nicht da. Das Ziel ist, in jeder vorn zu liegen. Diese Seite wird es sagen, wenn es so weit ist."
+    "Ein Streamingdienst ist zum Hören da, ein DJ-Programm zum Mixen, ein Studio zum Machen. DJoyride tut alle drei Dinge, und es ist jung und klein. Darum steht es hier neben den Besten jeder Aufgabe, eine Sache nach der anderen.",
+    "Gezählt am 31. Dezember 2026: Von 65 Zeilen liegt DJoyride in 14 vorn, in 18 gleichauf und in 33 hinten oder ist nicht da. Das Ziel ist, in jeder vorn zu liegen. Diese Seite wird es sagen, wenn es so weit ist."
   ],
   "actions": [
     {
-      "label": "Klangy öffnen",
+      "label": "DJoyride öffnen",
       "href": "/#listen"
     },
     {
@@ -42,7 +42,7 @@
           "anchor": "nobody"
         },
         {
-          "label": "Wo Klangy hinten liegt, und was wir dagegen tun",
+          "label": "Wo DJoyride hinten liegt, und was wir dagegen tun",
           "anchor": "behind"
         },
         {
@@ -57,12 +57,12 @@
       "heading": "Hören",
       "paragraphs": [
         "Neben Spotify, Apple Music, YouTube Music, SoundCloud, Tidal, Bandcamp und Qobuz.",
-        "Vorn in 9 Zeilen, gleichauf in 3, hinten oder nicht da in 8. Der grösste Abstand ist die erste Zeile: Sie haben fast alle Musik, die es gibt, und Klangy hat 205 Aufnahmen."
+        "Vorn in 9 Zeilen, gleichauf in 3, hinten oder nicht da in 8. Der grösste Abstand ist die erste Zeile: Sie haben fast alle Musik, die es gibt, und DJoyride hat 205 Aufnahmen."
       ]
     },
     {
       "kind": "table",
-      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "columns": ["Was", "DJoyride", "Die Besten unter den anderen", "Wo DJoyride steht"],
       "rows": [
         [
           "Wie viel Musik",
@@ -144,7 +144,7 @@
         ],
         [
           "Deine eigenen Dateien",
-          "Sie bleiben auf deinem Gerät. Klangy misst sie dort und verwendet sie in Sets und im Mix.",
+          "Sie bleiben auf deinem Gerät. DJoyride misst sie dort und verwendet sie in Sets und im Mix.",
           "Apple Music und YouTube Music bewahren bis zu 100 000 deiner Songs für jedes deiner Geräte auf. YouTube Music tut es ohne Bezahlung.",
           "Hinten"
         ],
@@ -232,7 +232,7 @@
     },
     {
       "kind": "table",
-      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "columns": ["Was", "DJoyride", "Die Besten unter den anderen", "Wo DJoyride steht"],
       "rows": [
         [
           "Wo es läuft",
@@ -401,12 +401,12 @@
       "heading": "Machen",
       "paragraphs": [
         "Neben den Studios Ableton Live, Logic Pro, GarageBand, FL Studio, BandLab, Soundtrap und Bitwig Studio, den Generatoren Suno, Udio und Stable Audio, und Strudel, wo Musik als Code geschrieben wird.",
-        "Vorn in 3 Zeilen, gleichauf in 6, hinten oder nicht da in 16. Hier liegt Klangy am weitesten hinten. Ein Studio gibt dir jeden Klang und jedes Detail, und Suno singt. Klangy beginnt am anderen Ende: Zuerst ist ein ganzes Stück da, und dann änderst du es."
+        "Vorn in 3 Zeilen, gleichauf in 6, hinten oder nicht da in 16. Hier liegt DJoyride am weitesten hinten. Ein Studio gibt dir jeden Klang und jedes Detail, und Suno singt. DJoyride beginnt am anderen Ende: Zuerst ist ein ganzes Stück da, und dann änderst du es."
       ]
     },
     {
       "kind": "table",
-      "columns": ["Was", "Klangy", "Die Besten unter den anderen", "Wo Klangy steht"],
+      "columns": ["Was", "DJoyride", "Die Besten unter den anderen", "Wo DJoyride steht"],
       "rows": [
         [
           "Wo es läuft",
@@ -609,57 +609,57 @@
       "items": [
         {
           "term": "Sagen, warum ein Stück spielt, bei jedem Stück",
-          "detail": "Klangy tut es. Spotify tut es in einer Testfunktion, für zahlende Mitglieder auf Englisch."
+          "detail": "DJoyride tut es. Spotify tut es in einer Testfunktion, für zahlende Mitglieder auf Englisch."
         },
         {
           "term": "Sagen, warum es so mischt, wie es mischt",
-          "detail": "Klangy tut es, in Worten, während es geschieht. Es wurde kein DJ-Programm und kein Streamingdienst gefunden, der es tut."
+          "detail": "DJoyride tut es, in Worten, während es geschieht. Es wurde kein DJ-Programm und kein Streamingdienst gefunden, der es tut."
         },
         {
           "term": "Eine Playlist aus einem Satz, ohne zu zahlen",
-          "detail": "Klangy tut es, und ohne Konto."
+          "detail": "DJoyride tut es, und ohne Konto."
         },
         {
           "term": "Zwei Menschen hören zusammen, und keiner von beiden zahlt",
-          "detail": "Klangy tut es, über einen Link."
+          "detail": "DJoyride tut es, über einen Link."
         },
         {
           "term": "Zwei Platten von Hand mixen, in der App, in der du hörst",
-          "detail": "Klangy tut es. Anderswo geschieht das Mixen in einem getrennten DJ-Programm."
+          "detail": "DJoyride tut es. Anderswo geschieht das Mixen in einem getrennten DJ-Programm."
         },
         {
           "term": "Das Recht, alles zu remixen, was darin ist",
-          "detail": "Klangy gibt es, weil jede Aufnahme darin durch ihre Lizenz frei ist. Darum hat es auch so wenige."
+          "detail": "DJoyride gibt es, weil jede Aufnahme darin durch ihre Lizenz frei ist. Darum hat es auch so wenige."
         },
         {
           "term": "Tonart und Tempo bei jedem Stück gezeigt",
-          "detail": "Klangy tut es."
+          "detail": "DJoyride tut es."
         },
         {
           "term": "Musik aus einer Beschreibung, die von Anfang an offene Noten ist",
-          "detail": "Klangy tut es. Es kann nicht singen, und es klingt nicht wie eine Platte, die im Studio gemacht wurde."
+          "detail": "DJoyride tut es. Es kann nicht singen, und es klingt nicht wie eine Platte, die im Studio gemacht wurde."
         },
         {
           "term": "Ein Kurs im Programm, der das Mixen Schritt für Schritt lehrt",
-          "detail": "Klangy auch nicht. Es erklärt jeden Schritt dort, wo er geschieht."
+          "detail": "DJoyride auch nicht. Es erklärt jeden Schritt dort, wo er geschieht."
         },
         {
           "term": "Ein Zeichen auf dem, was mit Hilfe einer Maschine gemacht wurde, in jeder Datei",
-          "detail": "Klangy auch nicht, noch nicht. Von den 27 gibt nur Suno eines an."
+          "detail": "DJoyride auch nicht, noch nicht. Von den 27 gibt nur Suno eines an."
         },
         {
           "term": "Eine Zeitleiste und Live-Code in einem Programm",
-          "detail": "Klangy hat noch keines von beiden."
+          "detail": "DJoyride hat noch keines von beiden."
         }
       ]
     },
     {
       "kind": "prose",
       "anchor": "behind",
-      "heading": "Wo Klangy hinten liegt, und was wir dagegen tun",
+      "heading": "Wo DJoyride hinten liegt, und was wir dagegen tun",
       "paragraphs": [
-        "Hören: die Musik. 205 Aufnahmen sind sehr wenig. Wir fügen nur Aufnahmen hinzu, die geteilt und remixt werden dürfen, was langsam geht, und es ist der Grund für alles, was Klangy mit ihnen tun darf. Als Nächstes kommen bessere Dateien, deine eigene Sammlung dort, wo du sie aufbewahrst, und Apps für Handys.",
-        "Mixen: Ein DJ braucht die Stimme und den Bass einer Platte je für sich, die nächste Platte im Kopfhörer, bevor der Raum sie hört, und einen Controller, der einfach funktioniert. Klangy hat keines der drei. Es muss auch hören, wo jemand singt, und einem Tempo folgen, das sich ändert.",
+        "Hören: die Musik. 205 Aufnahmen sind sehr wenig. Wir fügen nur Aufnahmen hinzu, die geteilt und remixt werden dürfen, was langsam geht, und es ist der Grund für alles, was DJoyride mit ihnen tun darf. Als Nächstes kommen bessere Dateien, deine eigene Sammlung dort, wo du sie aufbewahrst, und Apps für Handys.",
+        "Mixen: Ein DJ braucht die Stimme und den Bass einer Platte je für sich, die nächste Platte im Kopfhörer, bevor der Raum sie hört, und einen Controller, der einfach funktioniert. DJoyride hat keines der drei. Es muss auch hören, wo jemand singt, und einem Tempo folgen, das sich ändert.",
         "Machen: Klänge, Gesang und Kontrolle über den einzelnen Teil. Hier ist der Abstand am grössten. Wir bauen auf das, was die anderen nicht haben: ein Stück, das du von der ersten Sekunde an ändern kannst, und ein Programm, das sagt, was es getan hat.",
         "Die Seite «Was als Nächstes kommt» nennt die Reihenfolge und sagt, was gebaut ist."
       ]

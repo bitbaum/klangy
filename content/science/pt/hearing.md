@@ -4,7 +4,7 @@ summary: Tempos, notas e cor, medidos uma vez em cada gravação. E por que impo
 date: 2026-12-28
 ---
 
-Antes de dizer que duas peças combinam, o Klangy precisa conhecê-las. Cada gravação é ouvida uma vez por um programa, que anota em números o que ouviu.
+Antes de dizer que duas peças combinam, o DJoyride precisa conhecê-las. Cada gravação é ouvida uma vez por um programa, que anota em números o que ouviu.
 
 ## O que ele mede
 
@@ -16,13 +16,13 @@ Antes de dizer que duas peças combinam, o Klangy precisa conhecê-las. Cada gra
 
 ## Dois tipos de tempo
 
-Uma máquina marca o tempo com exatidão. Aí um andamento e um ponto de partida descrevem uma peça inteira, e o Klangy procura esses dois números.
+Uma máquina marca o tempo com exatidão. Aí um andamento e um ponto de partida descrevem uma peça inteira, e o DJoyride procura esses dois números.
 
-Uma pessoa ao piano, não. O tempo espera antes de uma nota aguda e se apressa numa corrida. O Klangy segue esse tempo de toque em toque, com um método que Daniel Ellis descreveu em 2007.[^1] De todas as maneiras de pôr tempos numa peça, ele pega a que cai nos toques mais fortes e fica mais regular.
+Uma pessoa ao piano, não. O tempo espera antes de uma nota aguda e se apressa numa corrida. O DJoyride segue esse tempo de toque em toque, com um método que Daniel Ellis descreveu em 2007.[^1] De todas as maneiras de pôr tempos numa peça, ele pega a que cai nos toques mais fortes e fica mais regular.
 
 ## Saber que não se sabe
 
-Um programa sempre encontra uma batida, até no barulho do mar. Por isso conta outro número: o quanto ele tem certeza. O Klangy verifica, de dezesseis em dezesseis tempos, quantas vezes um toque cai mesmo onde ele espera. Só onde isso acontece muito ele leva uma peça junto com uma bateria. Onde não, ele diz isso e deixa o tempo em paz.
+Um programa sempre encontra uma batida, até no barulho do mar. Por isso conta outro número: o quanto ele tem certeza. O DJoyride verifica, de dezesseis em dezesseis tempos, quantas vezes um toque cai mesmo onde ele espera. Só onde isso acontece muito ele leva uma peça junto com uma bateria. Onde não, ele diz isso e deixa o tempo em paz.
 
 ```stats
 205 | gravações medidas

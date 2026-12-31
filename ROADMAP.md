@@ -1,6 +1,6 @@
 # Roadmap
 
-Where Klangy is going, in the order it is going there: what is still open first,
+Where DJoyride is going, in the order it is going there: what is still open first,
 then what is there already. Nothing is dated on purpose, and nothing is
 described as built unless it is.
 
@@ -29,7 +29,7 @@ says what is known, its last article says where that goes against what is built.
 
 ### Beside the specialists {#beside}
 
-The page "Klangy beside the others" compares it row by row with 27 programs for
+The page "DJoyride beside the others" compares it row by row with 27 programs for
 listening, mixing and making. On 31 December 2026 it was ahead in 14 of 65 rows, level
 in 18 and behind or not there in 33. What closes the gaps, in order (some of it is
 listed again further down, where it belongs):
@@ -39,14 +39,15 @@ listed again further down, where it belongs):
 - [ ] Files in better quality than MP3
 - [ ] The next record in headphones before the room hears it
 - [ ] Recorded instruments in Make, beside the ones the browser makes
-- [ ] How often Klangy hears tempo, key and structure right, counted on open test sets and published
+- [ ] How often DJoyride hears tempo, key and structure right, counted on open test sets and published
 - [ ] Lessons inside Mix and Make, step by step, on real pieces
 - [ ] What you made as notes and as single parts, for the studio you already have
 - [ ] A real DJ controller that works when it is plugged in
-- [x] Row by row beside 27 others: where Klangy is ahead, level and behind {#row-by-row}
+- [x] Row by row beside 27 others: where DJoyride is ahead, level and behind {#row-by-row}
 
 ### A home of its own {#home}
 
+- [x] A name and an address of its own: DJoyride, at djoyride.com {#djoyride}
 - [x] tlonix.com's music page leads here and brings a listener's playlists along {#from-tlonix}
 - [x] The player, the decks and the studio, in five languages {#player}
 - [x] Russian, Japanese and Chinese: the app, the pages and the white paper {#ru-ja-zh}
@@ -76,7 +77,7 @@ listed again further down, where it belongs):
 
 ### A desk to play by hand {#desk}
 
-- [ ] Your own music: it stays on your device, Klangy listens to it there, and says what goes with it
+- [ ] Your own music: it stays on your device, DJoyride listens to it there, and says what goes with it
 - [ ] The bass and the voice of a recording, each by itself
 - [ ] A recorded set that can be opened again and changed
 - [ ] Listening ahead in headphones
