@@ -4,7 +4,7 @@ summary: Temps, notes et couleur, mesurés une fois pour chaque enregistrement. 
 date: 2026-12-28
 ---
 
-Avant de pouvoir dire que deux morceaux vont ensemble, Klangy doit les connaître. Chaque enregistrement est écouté une fois, par un programme qui note en chiffres ce qu’il a entendu.
+Avant de pouvoir dire que deux morceaux vont ensemble, DJoyride doit les connaître. Chaque enregistrement est écouté une fois, par un programme qui note en chiffres ce qu’il a entendu.
 
 ## Ce qu’il mesure
 
@@ -16,13 +16,13 @@ Avant de pouvoir dire que deux morceaux vont ensemble, Klangy doit les connaîtr
 
 ## Deux sortes de temps
 
-Une machine tient le temps exactement. Un tempo et un point de départ décrivent alors tout le morceau, et Klangy cherche ces deux nombres.
+Une machine tient le temps exactement. Un tempo et un point de départ décrivent alors tout le morceau, et DJoyride cherche ces deux nombres.
 
-Quelqu’un au piano, non. Le temps attend avant une note haute et se presse dans un trait. Klangy suit un tel temps de frappe en frappe, avec une méthode décrite par Daniel Ellis en 2007.[^1] De toutes les façons de poser des temps dans un morceau, il prend celle qui tombe sur les frappes les plus fortes et reste la plus régulière.
+Quelqu’un au piano, non. Le temps attend avant une note haute et se presse dans un trait. DJoyride suit un tel temps de frappe en frappe, avec une méthode décrite par Daniel Ellis en 2007.[^1] De toutes les façons de poser des temps dans un morceau, il prend celle qui tombe sur les frappes les plus fortes et reste la plus régulière.
 
 ## Savoir qu’on ne sait pas
 
-Un programme trouve toujours un temps, même dans le bruit de la mer. Un autre nombre compte donc : à quel point il est sûr. Klangy vérifie, par groupes de seize temps, combien de fois une frappe tombe vraiment là où il l’attend. C’est seulement quand c’est souvent le cas qu’il entraîne un morceau avec une batterie. Sinon, il le dit et laisse le temps tranquille.
+Un programme trouve toujours un temps, même dans le bruit de la mer. Un autre nombre compte donc : à quel point il est sûr. DJoyride vérifie, par groupes de seize temps, combien de fois une frappe tombe vraiment là où il l’attend. C’est seulement quand c’est souvent le cas qu’il entraîne un morceau avec une batterie. Sinon, il le dit et laisse le temps tranquille.
 
 ```stats
 205 | enregistrements mesurés

@@ -1,15 +1,15 @@
 {
-  "title": "Klangy beside the others",
-  "description": "Klangy row by row beside 27 programs for listening, mixing and making music: where it is ahead, level and behind. Read on their makers' own pages on 31 December 2026.",
+  "title": "DJoyride beside the others",
+  "description": "DJoyride row by row beside 27 programs for listening, mixing and making music: where it is ahead, level and behind. Read on their makers' own pages on 31 December 2026.",
   "first": "Three jobs, 27 specialists.",
   "second": "Row by row.",
   "lead": [
-    "A streaming service is for listening, a DJ program for mixing, a studio for making. Klangy does all three, and it is young and small. So here it stands beside the best in each job, one thing at a time.",
-    "Counted on 31 December 2026: of 65 rows Klangy is ahead in 14, level in 18 and behind or not there in 33. The aim is to be ahead in every one. This page will say when that is so."
+    "A streaming service is for listening, a DJ program for mixing, a studio for making. DJoyride does all three, and it is young and small. So here it stands beside the best in each job, one thing at a time.",
+    "Counted on 31 December 2026: of 65 rows DJoyride is ahead in 14, level in 18 and behind or not there in 33. The aim is to be ahead in every one. This page will say when that is so."
   ],
   "actions": [
     {
-      "label": "Open Klangy",
+      "label": "Open DJoyride",
       "href": "/#listen"
     },
     {
@@ -42,7 +42,7 @@
           "anchor": "nobody"
         },
         {
-          "label": "Where Klangy is behind, and what we do about it",
+          "label": "Where DJoyride is behind, and what we do about it",
           "anchor": "behind"
         },
         {
@@ -57,12 +57,12 @@
       "heading": "Listening",
       "paragraphs": [
         "Beside Spotify, Apple Music, YouTube Music, SoundCloud, Tidal, Bandcamp and Qobuz.",
-        "Ahead in 9 rows, level in 3, behind or not there in 8. The largest gap is the first row: they have nearly all the music there is, and Klangy has 205 recordings."
+        "Ahead in 9 rows, level in 3, behind or not there in 8. The largest gap is the first row: they have nearly all the music there is, and DJoyride has 205 recordings."
       ]
     },
     {
       "kind": "table",
-      "columns": ["What", "Klangy", "The best of the others", "Klangy stands"],
+      "columns": ["What", "DJoyride", "The best of the others", "DJoyride stands"],
       "rows": [
         [
           "How much music",
@@ -144,7 +144,7 @@
         ],
         [
           "Your own files",
-          "They stay on your device. Klangy measures them there and uses them in sets and in the mix.",
+          "They stay on your device. DJoyride measures them there and uses them in sets and in the mix.",
           "Apple Music and YouTube Music keep up to 100,000 of your songs for every device you have. YouTube Music does it without payment.",
           "Behind"
         ],
@@ -232,7 +232,7 @@
     },
     {
       "kind": "table",
-      "columns": ["What", "Klangy", "The best of the others", "Klangy stands"],
+      "columns": ["What", "DJoyride", "The best of the others", "DJoyride stands"],
       "rows": [
         [
           "Where it runs",
@@ -401,12 +401,12 @@
       "heading": "Making",
       "paragraphs": [
         "Beside the studios Ableton Live, Logic Pro, GarageBand, FL Studio, BandLab, Soundtrap and Bitwig Studio, the generators Suno, Udio and Stable Audio, and Strudel, where music is written as code.",
-        "Ahead in 3 rows, level in 6, behind or not there in 16. This is where Klangy is furthest behind. A studio gives you every sound and every detail, and Suno sings. Klangy starts at the other end: first there is a whole piece, and then you change it."
+        "Ahead in 3 rows, level in 6, behind or not there in 16. This is where DJoyride is furthest behind. A studio gives you every sound and every detail, and Suno sings. DJoyride starts at the other end: first there is a whole piece, and then you change it."
       ]
     },
     {
       "kind": "table",
-      "columns": ["What", "Klangy", "The best of the others", "Klangy stands"],
+      "columns": ["What", "DJoyride", "The best of the others", "DJoyride stands"],
       "rows": [
         [
           "Where it runs",
@@ -609,57 +609,57 @@
       "items": [
         {
           "term": "Saying why a piece plays, for every piece",
-          "detail": "Klangy does. Spotify does it in one trial feature, for paying members in English."
+          "detail": "DJoyride does. Spotify does it in one trial feature, for paying members in English."
         },
         {
           "term": "Saying why it mixes the way it does",
-          "detail": "Klangy does, in words, as it happens. No DJ program and no streaming service was found to."
+          "detail": "DJoyride does, in words, as it happens. No DJ program and no streaming service was found to."
         },
         {
           "term": "A playlist from a sentence without paying",
-          "detail": "Klangy does, and without an account."
+          "detail": "DJoyride does, and without an account."
         },
         {
           "term": "Two people listening together, neither of them paying",
-          "detail": "Klangy does, by a link."
+          "detail": "DJoyride does, by a link."
         },
         {
           "term": "Mixing two records by hand inside the app you listen in",
-          "detail": "Klangy does. Elsewhere mixing happens in a separate DJ program."
+          "detail": "DJoyride does. Elsewhere mixing happens in a separate DJ program."
         },
         {
           "term": "The right to remix everything in it",
-          "detail": "Klangy gives it, because every recording in it is free by its licence. That is also why it has so few."
+          "detail": "DJoyride gives it, because every recording in it is free by its licence. That is also why it has so few."
         },
         {
           "term": "Key and tempo shown for every piece",
-          "detail": "Klangy does."
+          "detail": "DJoyride does."
         },
         {
           "term": "Music from a description that is open notes from the start",
-          "detail": "Klangy does. It cannot sing, and it does not sound like a record made in a studio."
+          "detail": "DJoyride does. It cannot sing, and it does not sound like a record made in a studio."
         },
         {
           "term": "A course inside the program that teaches mixing step by step",
-          "detail": "Klangy does not either. It explains each step where it happens."
+          "detail": "DJoyride does not either. It explains each step where it happens."
         },
         {
           "term": "A mark on what a machine helped to make, in every file",
-          "detail": "Klangy does not either, yet. Of the 27 only Suno states one."
+          "detail": "DJoyride does not either, yet. Of the 27 only Suno states one."
         },
         {
           "term": "A timeline and live code in one program",
-          "detail": "Klangy has neither yet."
+          "detail": "DJoyride has neither yet."
         }
       ]
     },
     {
       "kind": "prose",
       "anchor": "behind",
-      "heading": "Where Klangy is behind, and what we do about it",
+      "heading": "Where DJoyride is behind, and what we do about it",
       "paragraphs": [
-        "Listening: the music. 205 recordings is very little. We add only recordings that may be shared and remixed, which is slow, and it is the reason for everything Klangy may do with them. Next come better files, your own collection where you keep it, and apps for phones.",
-        "Mixing: a DJ needs the voice and the bass of a record by themselves, the next record in headphones before the room hears it, and a controller that simply works. Klangy has none of the three. It also has to hear where somebody sings, and to follow a tempo that changes.",
+        "Listening: the music. 205 recordings is very little. We add only recordings that may be shared and remixed, which is slow, and it is the reason for everything DJoyride may do with them. Next come better files, your own collection where you keep it, and apps for phones.",
+        "Mixing: a DJ needs the voice and the bass of a record by themselves, the next record in headphones before the room hears it, and a controller that simply works. DJoyride has none of the three. It also has to hear where somebody sings, and to follow a tempo that changes.",
         "Making: sounds, singing, and control over the single part. Here the distance is greatest. We build on what the others do not have: a piece you can change from the first second, and a program that says what it did.",
         "The page “What comes next” has the order, and says what is built."
       ]

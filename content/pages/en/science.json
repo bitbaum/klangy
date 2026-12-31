@@ -1,9 +1,9 @@
 {
-  "title": "How Klangy works",
+  "title": "How DJoyride works",
   "first": "How it works.",
   "second": "And what nobody knows yet.",
   "lead": [
-    "Klangy tells you why it does something. Here are the reasons behind the reasons: what we measured, what others have found out, and where we are guessing."
+    "DJoyride tells you why it does something. Here are the reasons behind the reasons: what we measured, what others have found out, and where we are guessing."
   ],
   "actions": [
     {
@@ -13,5 +13,5 @@
   ],
   "sections": [],
   "sources": [],
-  "description": "Klangy tells you why it does something. Here are the reasons behind the reasons: what we measured, what others have found out, and where we are guessing."
+  "description": "DJoyride tells you why it does something. Here are the reasons behind the reasons: what we measured, what others have found out, and where we are guessing."
 }

@@ -9,13 +9,13 @@ Alguém diz “uma noite de chuva, sem canto”. Nada nessa frase é um gênero,
 
 ## O que uma frase diz
 
-O Klangy a lê com listas de palavras em cinco idiomas, no navegador, na hora. Ele separa o que encontra em três tipos:
+O DJoyride a lê com listas de palavras em cinco idiomas, no navegador, na hora. Ele separa o que encontra em três tipos:
 
 - **O que tem de ser assim.** “Sem canto” descarta peças, e “piano” ou “menos de quatro minutos” também.
 - **Como deve ser a sensação.** “Uma noite de chuva” é um pouco melancólica, um pouco onírica, e calma. Cada lugar, hora e ocasião que ele conhece é uma mistura assim.
-- **O que estragaria tudo.** Ninguém diz “e nada de lamento, por favor” ao pedir música para um casamento. O Klangy acrescenta isso.
+- **O que estragaria tudo.** Ninguém diz “e nada de lamento, por favor” ao pedir música para um casamento. O DJoyride acrescenta isso.
 
-Um nome de quem ele não tem gravações também é um desejo. “Como Aphex Twin” vira aquilo de que a música dele está perto, e o Klangy diz que não tem nada dele.
+Um nome de quem ele não tem gravações também é um desejo. “Como Aphex Twin” vira aquilo de que a música dele está perto, e o DJoyride diz que não tem nada dele.
 
 ## Dez sentimentos
 
@@ -27,4 +27,4 @@ Se as listas não conhecem uma frase, um modelo de linguagem a lê. Ele não esc
 
 ## O que não se sabe
 
-Se a sua melancolia é a nossa. Os sentimentos na música mudam de pessoa para pessoa e de cultura para cultura, e dez palavras são poucas. Por isso você pode dizer o que deve mudar, e por isso o Klangy aprende com o que você ouve até o fim. O que ele aprende fica no seu navegador.
+Se a sua melancolia é a nossa. Os sentimentos na música mudam de pessoa para pessoa e de cultura para cultura, e dez palavras são poucas. Por isso você pode dizer o que deve mudar, e por isso o DJoyride aprende com o que você ouve até o fim. O que ele aprende fica no seu navegador.

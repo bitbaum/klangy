@@ -1,4 +1,4 @@
-// Klangy without a network. Registered by js/offline.js, on the web only.
+// DJoyride without a network. Registered by js/offline.js, on the web only.
 //
 // - The app itself (pages, scripts, styles, the catalogue) always comes from the network when there is one,
 //   so a release is never held back by this file; what came is put aside and used when there is none.

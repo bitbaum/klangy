@@ -45,15 +45,15 @@ Quando ouvintes treinados ouviram acordes sair de um tom e voltar depois de 3 a 
 
 Dois baixos dividem um filtro, a não ser que fiquem longe um do outro. As vozes se chocam de outro jeito: quando duas pessoas falavam ao mesmo tempo, os ouvintes entendiam menos quando as vozes eram parecidas, e deixar uma mais forte não ajudava de forma constante. Era confusão, não volume,[^10] e nenhum controle de graves e agudos tira isso. As duas regras são deduções: ninguém tocou dois baixos ou duas vozes cantadas numa transição de DJ e perguntou aos ouvintes.
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
-Hoje o Klangy compara quanto soa cada uma das doze notas em cada peça, e não nomes de tons, e os resultados apoiam isso. Ele deixa uma peça ficar na frente, com um baixo e uma voz de cada vez: a teoria da audição apoia isso, e nenhum teste.
+Hoje o DJoyride compara quanto soa cada uma das doze notas em cada peça, e não nomes de tons, e os resultados apoiam isso. Ele deixa uma peça ficar na frente, com um baixo e uma voz de cada vez: a teoria da audição apoia isso, e nenhum teste.
 
 Nosso artigo sobre o que combina diz que a aspereza medida de 894 misturas “quase não tinha a ver com o quanto as notas concordam no papel” (uma correlação de 0,04). Parte disso se mantém: nomes de tons são um guia fraco para a aspereza, e duas harmonias cheias ao mesmo tempo são ásperas, faça-se o que se fizer.
 
 Parte é duvidosa. Uma correlação perto de zero pode dizer mais sobre a nossa medida de aspereza do que sobre a música. Essas medidas vão de 0,77 a 0,19 diante dos ouvintes, e o artigo não diz como a nossa foi calculada. Se ela pegou o som inteiro de uma mistura cheia, mediu principalmente o quanto os discos são densos e brilhantes (bateria, chimbais, distorção), o que não tem nada a ver com tom. E a frase está errada para os ouvintes: no teste, ajustar pelo nome do tom ganhou de longe de não ajustar. A concordância das notas pertence à harmonicidade e à familiaridade, então pode quase não ter relação com a aspereza e mesmo assim importar para o ouvido. Comparamos duas medidas uma com a outra, não com pessoas. Por isso o número será medido de novo.
 
-O Klangy também movia uma peça em até três semitons, onde os DJs raramente passam de um. Desde o dia em que isto foi escrito é um no máximo, e outro disco antes de ir além. Seus oito compassos de bateria nova sob a música antiga ficam na ponta curta dos 15 a 20 segundos.
+O DJoyride também movia uma peça em até três semitons, onde os DJs raramente passam de um. Desde o dia em que isto foi escrito é um no máximo, e outro disco antes de ir além. Seus oito compassos de bateria nova sob a música antiga ficam na ponta curta dos 15 a 20 segundos.
 
 - A seguir: medir de novo as 894 misturas do jeito que concordou com os ouvintes: a partir dos 15 a 25 parciais mais fortes, menos a aspereza própria de cada disco.
 - A seguir: uma medida de harmonicidade ao lado da aspereza, cada uma conferida com ouvintes.
@@ -61,7 +61,7 @@ O Klangy também movia uma peça em até três semitons, onde os DJs raramente p
 
 ## O que não se sabe
 
-Se discos em tons vizinhos se misturam melhor do que discos em tons distantes: não se encontrou nenhum teste de escuta com discos sobrepostos. O Klangy poderia agrupar seus 17.020 pares pela distância entre os tons. Se os 15 a 20 segundos valem para a música de dança. E como nossas medidas se saem diante de ouvidos: mesmo 50 das nossas misturas avaliadas por alguns ouvintes já seriam mais do que existe publicado para qualquer coisa que não seja house.
+Se discos em tons vizinhos se misturam melhor do que discos em tons distantes: não se encontrou nenhum teste de escuta com discos sobrepostos. O DJoyride poderia agrupar seus 17.020 pares pela distância entre os tons. Se os 15 a 20 segundos valem para a música de dança. E como nossas medidas se saem diante de ouvidos: mesmo 50 das nossas misturas avaliadas por alguns ouvintes já seriam mais do que existe publicado para qualquer coisa que não seja house.
 
 [^1]: [Plomp e Levelt](https://doi.org/10.1121/1.1909741), Journal of the Acoustical Society of America, 1965.
 

@@ -177,3 +177,6 @@ select { max-width: 100%; }
 .mtrack-state .i-pause, .on .mtrack-state .i-play { display: none; }
 .on .mtrack-state .i-pause { display: inline-block; stroke: currentColor; stroke-width: 2; }
 .mtrack-empty { padding: 1.2rem; border: 1px dashed var(--color-line); border-radius: var(--radius-small); color: var(--color-text-muted); font-size: var(--step--1); }
+/* The name in a header: DJ is loud, the rest of it light (components/Wordmark.tsx, player/index.html). */
+.wm { font: italic 400 1em/1 var(--font-serif); white-space: nowrap; }
+.wm b { margin-inline-end: 0.05em; font: 800 0.92em/1 var(--font-sans); letter-spacing: -0.03em; color: var(--accent-ink); }

@@ -1,5 +1,5 @@
 {
-  "title": "Qu’est-ce que Klangy ?",
+  "title": "Qu’est-ce que DJoyride ?",
   "first": "L’application de musique",
   "second": "à qui l’on peut parler.",
   "lead": [
@@ -7,7 +7,7 @@
   ],
   "actions": [
     {
-      "label": "Ouvrir Klangy",
+      "label": "Ouvrir DJoyride",
       "href": "/#listen"
     },
     {
@@ -21,7 +21,7 @@
       "anchor": "listen",
       "heading": "Écouter",
       "paragraphs": [
-        "Un sentiment, une heure, un lieu, un nom : une phrase suffit. Klangy joue ce qui convient et vous dit pourquoi.",
+        "Un sentiment, une heure, un lieu, un nom : une phrase suffit. DJoyride joue ce qui convient et vous dit pourquoi.",
         "Ce que vous écoutez jusqu’au bout lui apprend ce que vous aimez. Cela reste dans votre navigateur."
       ],
       "cta": {
@@ -38,7 +38,7 @@
       "anchor": "mix",
       "heading": "Mixer",
       "paragraphs": [
-        "Deux disques, et quelqu’un qui sait faire. Klangy choisit ce qui vient ensuite, accorde les deux, passe au bon moment, et dit ce qu’il fait et pourquoi.",
+        "Deux disques, et quelqu’un qui sait faire. DJoyride choisit ce qui vient ensuite, accorde les deux, passe au bon moment, et dit ce qu’il fait et pourquoi.",
         "Regardez-le faire, faites-le ensemble, ou prenez la main. Tous les outils sont là, pour la souris, le clavier et un contrôleur."
       ],
       "cta": {
@@ -73,7 +73,7 @@
       "heading": "Qui mixe ?",
       "items": [
         {
-          "term": "Klangy mixe",
+          "term": "DJoyride mixe",
           "detail": "Pour qui ne l’a jamais fait. Il fait tout, et vous entendez et lisez ce que pense un DJ."
         },
         {
@@ -102,7 +102,7 @@
         },
         {
           "title": "À côté des autres",
-          "body": "Spotify, djay, Ableton, Suno : ce qu’ils font mieux, et quand Klangy est le meilleur choix.",
+          "body": "Spotify, djay, Ableton, Suno : ce qu’ils font mieux, et quand DJoyride est le meilleur choix.",
           "action": {
             "label": "Comparer",
             "href": "/compare"
@@ -110,7 +110,7 @@
         },
         {
           "title": "Où cela va",
-          "body": "Klangy est en bêta et change presque chaque jour. Voyez ce qui est nouveau et ce qui vient.",
+          "body": "DJoyride est en bêta et change presque chaque jour. Voyez ce qui est nouveau et ce qui vient.",
           "action": {
             "label": "Ce qui vient ensuite",
             "href": "/roadmap"
@@ -129,7 +129,7 @@
         },
         {
           "question": "Puis-je envoyer une playlist à quelqu’un ?",
-          "answer": "Oui. Chaque playlist a « Envoyer à quelqu’un » : dis pour qui elle est, ajoute quelques mots et envoie le lien. La personne qui l’ouvre lit d’abord tes mots et peut écouter tout de suite, sans compte. Tes mots voyagent dans le lien lui-même ; Klangy ne les garde pas."
+          "answer": "Oui. Chaque playlist a « Envoyer à quelqu’un » : dis pour qui elle est, ajoute quelques mots et envoie le lien. La personne qui l’ouvre lit d’abord tes mots et peut écouter tout de suite, sans compte. Tes mots voyagent dans le lien lui-même ; DJoyride ne les garde pas."
         },
         {
           "question": "Puis-je écouter avec quelqu’un qui est ailleurs ?",
@@ -137,11 +137,11 @@
         },
         {
           "question": "Quelle musique y trouve-t-on ?",
-          "answer": "205 enregistrements qu’on peut partager, de Gesualdo et Chopin à la techno et à la drum and bass. Les chansons de la radio n’y sont pas. Vous pouvez ajouter vos propres fichiers : ils restent sur votre appareil, et Klangy les mixe avec les autres."
+          "answer": "205 enregistrements qu’on peut partager, de Gesualdo et Chopin à la techno et à la drum and bass. Les chansons de la radio n’y sont pas. Vous pouvez ajouter vos propres fichiers : ils restent sur votre appareil, et DJoyride les mixe avec les autres."
         },
         {
           "question": "Puis-je utiliser ce que je crée ?",
-          "answer": "Oui, sous la licence de l’enregistrement dont c’est tiré. Elle est indiquée à côté de chaque morceau, et demande souvent de citer l’artiste. Ce que Klangy écrit sans aucun enregistrement est à vous, pour tout usage."
+          "answer": "Oui, sous la licence de l’enregistrement dont c’est tiré. Elle est indiquée à côté de chaque morceau, et demande souvent de citer l’artiste. Ce que DJoyride écrit sans aucun enregistrement est à vous, pour tout usage."
         },
         {
           "question": "Est-ce une IA ?",

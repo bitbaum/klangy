@@ -9,7 +9,7 @@ Muitas vezes a gente sabe em poucos segundos quem escreveu alguma coisa. O que �
 
 ## O que contamos
 
-Em cada gravação, o Klangy segue os acordes de compasso em compasso e a melodia de nota em nota. Depois conta: que acorde segue qual, com que frequência vem um novo, o quanto a melodia anda, quantas notas ela tem, o quanto fica fora do tom.
+Em cada gravação, o DJoyride segue os acordes de compasso em compasso e a melodia de nota em nota. Depois conta: que acorde segue qual, com que frequência vem um novo, o quanto a melodia anda, quantas notas ela tem, o quanto fica fora do tom.
 
 ## O que se destaca
 
@@ -27,7 +27,7 @@ series Todos aqui: Chopin=31, Bach=57
 - **Satie** precisa de pouco espaço. Suas melodias cabem em 13 teclas de piano, onde o comum são 17 ou 18, e têm poucas notas.
 - **Gesualdo** vagueia. Precisa de sete acordes para o que outros dizem com cinco, e fica em menor.
 
-Você encontra isso na página de cada artista, como “A fórmula”. Com os mesmos números o Klangy consegue escrever algo novo que se move do mesmo jeito.
+Você encontra isso na página de cada artista, como “A fórmula”. Com os mesmos números o DJoyride consegue escrever algo novo que se move do mesmo jeito.
 
 ## O que não se sabe
 

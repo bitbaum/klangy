@@ -4,33 +4,33 @@
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Klangy：気分を言葉に、それを聴く</title>
+<title>DJoyride：気分を言葉に、それを聴く</title>
 <meta name="description" content="気分を言葉にすれば、それが聴けます。Gesualdoからアンビエントまでの自由に使える録音、あなたの言葉からつくるセット、ミックスのための2つのデッキ、ひとことでどんな曲もリミックスするスタジオ、そしてすべての曲の出典。">
 <meta name="theme-color" content="#040405">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Klangy">
+<meta name="apple-mobile-web-app-title" content="DJoyride">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Klangy">
+<meta property="og:title" content="DJoyride">
 <meta property="og:description" content="気分を言葉にすれば、それが聴けます。Gesualdoからアンビエントまでの自由に使える録音、あなたの言葉からつくるセット、ミックスのための2つのデッキ、ひとことでどんな曲もリミックスするスタジオ、そしてすべての曲の出典。">
-<meta property="og:url" content="https://klangy.orangecat.ch/ja">
-<link rel="canonical" href="https://klangy.orangecat.ch/ja">
+<meta property="og:url" content="https://djoyride.com/ja">
+<link rel="canonical" href="https://djoyride.com/ja">
 <!-- i18n: the same page in each language -->
-<link rel="alternate" hreflang="en" href="https://klangy.orangecat.ch/">
-<link rel="alternate" hreflang="de" href="https://klangy.orangecat.ch/de">
-<link rel="alternate" hreflang="fr" href="https://klangy.orangecat.ch/fr">
-<link rel="alternate" hreflang="es" href="https://klangy.orangecat.ch/es">
-<link rel="alternate" hreflang="pt" href="https://klangy.orangecat.ch/pt">
-<link rel="alternate" hreflang="ru" href="https://klangy.orangecat.ch/ru">
-<link rel="alternate" hreflang="ja" href="https://klangy.orangecat.ch/ja">
-<link rel="alternate" hreflang="zh" href="https://klangy.orangecat.ch/zh">
-<link rel="alternate" hreflang="x-default" href="https://klangy.orangecat.ch/">
-<meta property="og:image" content="https://klangy.orangecat.ch/img/og.png">
+<link rel="alternate" hreflang="en" href="https://djoyride.com/">
+<link rel="alternate" hreflang="de" href="https://djoyride.com/de">
+<link rel="alternate" hreflang="fr" href="https://djoyride.com/fr">
+<link rel="alternate" hreflang="es" href="https://djoyride.com/es">
+<link rel="alternate" hreflang="pt" href="https://djoyride.com/pt">
+<link rel="alternate" hreflang="ru" href="https://djoyride.com/ru">
+<link rel="alternate" hreflang="ja" href="https://djoyride.com/ja">
+<link rel="alternate" hreflang="zh" href="https://djoyride.com/zh">
+<link rel="alternate" hreflang="x-default" href="https://djoyride.com/">
+<meta property="og:image" content="https://djoyride.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Klangy：気分を言葉に、それを聴く">
+<meta property="og:image:alt" content="DJoyride：気分を言葉に、それを聴く">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
@@ -95,8 +95,8 @@
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
-<nav class="ma-nav" aria-label="Klangy">
-  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy <small>ベータ</small></span></a>
+<nav class="ma-nav" aria-label="DJoyride">
+  <a class="ma-home" href="/" title="DJoyride"><img src="img/icon.svg" alt="" width="28" height="28"><span><span class="wm"><b>DJ</b>oyride</span> <small>ベータ</small></span></a>
   <div class="ma-tabs">
     <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>聴く</span></button>
     <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>すべての音楽</span></button>
@@ -106,11 +106,11 @@
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>概要</span></button>
   </div>
   <div class="mkept"><span class="mf-label">プレイリスト</span><div class="mkept-list"></div></div>
-  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>Klangyに聞く</span></button>
+  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>DJoyrideに聞く</span></button>
   <div class="ma-acct" id="ma-acct" hidden></div>
 </nav>
 <aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
-  <div class="chat-top"><h2 id="chat-title">Klangyに聞く</h2><button type="button" class="ma-ic" id="chat-x" aria-label="閉じる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="chat-top"><h2 id="chat-title">DJoyrideに聞く</h2><button type="button" class="ma-ic" id="chat-x" aria-label="閉じる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
   <div class="guide-help" id="guide-help"><p class="guide-say">何かを指すか、指で長押しすると、説明が出ます。</p>
     <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> 指したものを説明</label></div>
   <div class="guide-chat" id="guide-chat" hidden></div>
@@ -118,7 +118,7 @@
 
 <main id="main" class="ma-main">
 <section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
-  <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
+  <a class="ma-mark" href="/" title="DJoyride"><img src="img/icon.svg" alt="" width="28" height="28"><span class="wm"><b>DJ</b>oyride</span></a>
   <div class="sky" aria-hidden="true"></div>
   <div class="ma-in li">
     <div class="li-head">
@@ -181,7 +181,7 @@
         <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>忘れて</button></p>
       </section>
       <div class="mkept mkept-here"><span class="mf-label">プレイリスト</span><div class="mkept-list"></div></div>
-      <p class="about-links li-about"><a data-more="about" href="/en/about">Klangyとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
+      <p class="about-links li-about"><a data-more="about" href="/en/about">DJoyrideとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
     </div>
   </div>
 </section>
@@ -267,26 +267,26 @@
       <h2 class="you-title" id="you-title">あなたと音楽</h2>
       <p class="you-lead" id="you-lead"></p>
       <button type="button" class="btn small" id="you-new" hidden>まだ聴いていないものをかけて</button>
-      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Klangyをホーム画面に追加</button><p>Klangyをアプリとして使うには：Safariで「共有」を押し、「ホーム画面に追加」を選んでください。</p></div>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">DJoyrideをホーム画面に追加</button><p>DJoyrideをアプリとして使うには：Safariで「共有」を押し、「ホーム画面に追加」を選んでください。</p></div>
     </div>
     <div class="li-disc"><div id="you-atlas"></div></div>
     <div class="li-rest">
       <div id="you-body"></div>
       <p class="you-note">これはすべて、あなたが再生したものをもとに、このブラウザの中で計算しています。どこにも送られません。</p>
-      <p><button type="button" class="btn small quiet" data-show="about">Klangyについて</button></p>
+      <p><button type="button" class="btn small quiet" data-show="about">DJoyrideについて</button></p>
     </div>
   </div>
 </section>
 
 <section class="ma-view" data-view="about" aria-labelledby="how-title" hidden>
   <div class="ma-in about">
-    <h2 class="you-title" id="how-title">Klangyは音楽を知っています。あなたについて学んだことは、あなたの手元に残ります。</h2>
-    <p class="about-links about-more"><a data-more="about" href="/en/about">Klangyとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
+    <h2 class="you-title" id="how-title">DJoyrideは音楽を知っています。あなたについて学んだことは、あなたの手元に残ります。</h2>
+    <p class="about-links about-more"><a data-more="about" href="/en/about">DJoyrideとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
     <div class="about-parts">
       <section><h3>聴くのはプログラム</h3><p>どの録音も一度測ってあります。どれくらい動きがあるか、どれくらい明るく、どれくらい広がりがあるか、音色、始まりと終わりのキー、ビートがあればそのビート。こうして合うものを見つけ、その理由を伝えます。</p></section>
-      <section><h3>説明は人の手で</h3><p>気分は、それぞれの作品について知られていることをもとに、1曲ずつ付けました。間違いがあれば、<a href="https://github.com/bitbaum/klangy/issues">教えてください</a>。あなたの言葉は、このページにある単純な単語リストで読み取ります。ウェブ版では、リストにない文や声で話した文は、別の会社が運営する言語モデルに送られます。かけているレコードについてたずねたときは、その曲名もいっしょに送られます。Klangyはそれを保存しません。あなたが再生するものから、何をすすめるかを学びます。その内容はこのブラウザに保存され、どこにも送られず、「忘れて」を1回押せば空になります。</p></section>
+      <section><h3>説明は人の手で</h3><p>気分は、それぞれの作品について知られていることをもとに、1曲ずつ付けました。間違いがあれば、<a href="https://github.com/bitbaum/klangy/issues">教えてください</a>。あなたの言葉は、このページにある単純な単語リストで読み取ります。ウェブ版では、リストにない文や声で話した文は、別の会社が運営する言語モデルに送られます。かけているレコードについてたずねたときは、その曲名もいっしょに送られます。DJoyrideはそれを保存しません。あなたが再生するものから、何をすすめるかを学びます。その内容はこのブラウザに保存され、どこにも送られず、「忘れて」を1回押せば空になります。</p></section>
       <section><h3>自由に再利用できます</h3><p>すべてパブリックドメインか、共有とリミックスを認めるライセンスのもとにあり、出典がそばに書いてあります。プレーヤー、セット、デッキはオープンソースです：<a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>。</p></section>
-      <section><h3>ベータ</h3><p>Klangyは動いていて、ほぼ毎日変わっています。次の予定：録音を増やすこと、曲の声だけを取り出すこと、スマホ用のアプリ。</p></section>
+      <section><h3>ベータ</h3><p>DJoyrideは動いていて、ほぼ毎日変わっています。次の予定：録音を増やすこと、曲の声だけを取り出すこと、スマホ用のアプリ。</p></section>
     </div>
     <p class="about-links" id="ma-langs"></p>
     <p class="about-links"><a data-more="changelog" href="/en/changelog">新しくなったこと</a> · <a data-more="roadmap" href="/en/roadmap">これからの予定</a></p>

@@ -5,7 +5,7 @@
 //   pnpm run look --pictures DIR                and keeps a picture of everything it saw
 //   pnpm run look --only mix --sizes 390x844    one part of it: listen, day, mix, make
 //   pnpm run look --languages de,fr             two of the languages
-//   pnpm run look --site https://klangy.orangecat.ch
+//   pnpm run look --site https://djoyride.com
 //
 // CHROME names the browser (google-chrome if it does not). The recordings are not in this
 // repository, so a hum of the same length is played in their place, muted. How well words can be

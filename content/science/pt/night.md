@@ -9,7 +9,7 @@ try: Um set de DJ de uma hora para um clube de techno
 
 ## A forma de uma noite
 
-O Klangy conhece quatro formas: as pessoas chegam, a pista está cheia, os últimos vão para casa, e uma noite inteira do começo ao fim. Cada uma é uma curva de quanto a sala deve estar desperta. Esta é a de uma noite inteira:
+O DJoyride conhece quatro formas: as pessoas chegam, a pista está cheia, os últimos vão para casa, e uma noite inteira do começo ao fim. Cada uma é uma curva de quanto a sala deve estar desperta. Esta é a de uma noite inteira:
 
 ```chart
 kind: line
@@ -21,7 +21,7 @@ Ela sobe, respira, chega ao auge depois de dois terços e pousa com suavidade.
 
 ## Por que não simplesmente um depois do outro
 
-Se a gente pega sempre o melhor disco seguinte, os bons acabam cedo e as passagens difíceis se juntam no fim. Por isso o Klangy deixa muitas ordens crescerem lado a lado. Depois de cada passo ele fica com as dezesseis melhores e larga o resto. Na computação isso se chama busca em feixe. O que conta:
+Se a gente pega sempre o melhor disco seguinte, os bons acabam cedo e as passagens difíceis se juntam no fim. Por isso o DJoyride deixa muitas ordens crescerem lado a lado. Depois de cada passo ele fica com as dezesseis melhores e larga o resto. Na computação isso se chama busca em feixe. O que conta:
 
 - o quanto cada disco está perto da curva,
 - se as batidas de dois vizinhos andam no mesmo passo,
@@ -32,7 +32,7 @@ Para o clube de techno saíram 18 discos, com 16 das 17 passagens no mesmo passo
 
 ## Quando não há o bastante
 
-Nove das nossas gravações são techno. Isso não dá uma hora. Então outras que chegam perto ajudam, e o Klangy diz quantas são mesmo o que você pediu.
+Nove das nossas gravações são techno. Isso não dá uma hora. Então outras que chegam perto ajudam, e o DJoyride diz quantas são mesmo o que você pediu.
 
 ## O que não se sabe
 

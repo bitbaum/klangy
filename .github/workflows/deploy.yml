@@ -58,4 +58,4 @@ jobs:
           fi
           gzip -9n player.tar
           gh release create "$name" player.tar.gz --target "$GITHUB_SHA" --title "The player, $(date -u +%F)" \
-            --notes "Klangy's player as plain files, as it runs on the web. Any web server can show it; the recordings are not in it."
+            --notes "DJoyride's player as plain files, as it runs on the web. Any web server can show it; the recordings are not in it."

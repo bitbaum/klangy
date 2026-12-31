@@ -6,7 +6,7 @@ date: 2026-12-31
 
 Leg eine Techno-Platte auf und klatsch mit. Du hast den Beat in Sekunden, und ein Programm auch. Leg jetzt ein langsames Klavierstück auf. Du findest ihn immer noch. Das beste Programm klatscht entschieden, oft an der falschen Stelle.
 
-Wie Klangy misst, steht in «Wie ein Programm eine Aufnahme hört». Hier geht es darum, wie gut Messen sein kann.
+Wie DJoyride misst, steht in «Wie ein Programm eine Aufnahme hört». Hier geht es darum, wie gut Messen sein kann.
 
 ## Mitklatschen
 
@@ -45,22 +45,22 @@ Dehnen ändert das Tempo einer Aufnahme und lässt ihre Tonhöhe, wie sie ist. I
 
 ## Frei zum Studieren, nicht frei zum Verwenden
 
-Was ein trainiertes Programm gelernt hat, steckt in einer Datei voller Zahlen, seinen Gewichten. Viele der besten Gewichte tragen eine nichtkommerzielle Lizenz: Alle dürfen sie studieren, niemand darf sie in etwas einbauen, das Geld verdient. Klangy muss eines Tages sein Geld selbst verdienen können, also sind ihm solche Gewichte verschlossen.
+Was ein trainiertes Programm gelernt hat, steckt in einer Datei voller Zahlen, seinen Gewichten. Viele der besten Gewichte tragen eine nichtkommerzielle Lizenz: Alle dürfen sie studieren, niemand darf sie in etwas einbauen, das Geld verdient. DJoyride muss eines Tages sein Geld selbst verdienen können, also sind ihm solche Gewichte verschlossen.
 
 Das schliesst das langjährige Standardwerkzeug für Schläge aus[^12] und die grossen Modelle, die Art und Stimmung von Musik benennen.[^13] Wer das Zerlegeprogramm oben geschrieben hat, nennt die Lizenz seiner Gewichte unklar.[^10] Das Beat-Programm von 2024 ist die Ausnahme: Seine kleine Fassung, 8 Megabyte, verliert etwa einen Punkt.[^1]
 
 Für «klingt wie» fand ein kleines Modell mit freien Gewichten bei 47,5 von 100 Beschreibungen das richtige Lied unter seinen ersten zehn, gegenüber 31,7 bei einem anderen freien.[^14] Gemessen haben das nur die, die es gemacht haben.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
-Heute rechnet Klangy Schläge, Töne und Kapitel aus, ohne trainiertes Modell. Die Tests stützen drei seiner Gewohnheiten. Das Schlagzeug läuft so schnell wie das Stück, halb so schnell oder doppelt: genau der Faktor, den die Tempotests zeigen. Klangy vergleicht die zwölf Töne zweier Platten und traut keinem Tonartnamen, zu Recht, wenn das beste Programm eine von drei Tonarten falsch nennt. Sein Bass spielt bei 96 von 100 Schlägen einen Ton, der in der Musik klingt, und für kein Akkordnetz ist gezeigt, dass es das übertrifft.
+Heute rechnet DJoyride Schläge, Töne und Kapitel aus, ohne trainiertes Modell. Die Tests stützen drei seiner Gewohnheiten. Das Schlagzeug läuft so schnell wie das Stück, halb so schnell oder doppelt: genau der Faktor, den die Tempotests zeigen. DJoyride vergleicht die zwölf Töne zweier Platten und traut keinem Tonartnamen, zu Recht, wenn das beste Programm eine von drei Tonarten falsch nennt. Sein Bass spielt bei 96 von 100 Schlägen einen Ton, der in der Musik klingt, und für kein Akkordnetz ist gezeigt, dass es das übertrifft.
 
-Drei Dinge sprechen gegen uns. Für von Hand gespielte Schläge benutzt Klangy ein Verfahren von 2007. Die Tests legen nahe, dass ein trainiertes Programm klar besser ist, vor allem beim ersten Schlag des Takts. Unsere Kapitel sind feste Fenster von acht Takten, und das Verfahren, das 64,4 erreichte, lässt die Schnitte wandern. Und hinter zwei Aussagen steht kein veröffentlichter Test. «Keine Aufnahme wird um mehr als ein Fünftel ihres Tempos gebogen» beruht auf unseren eigenen Ohren. Wie oft unser Zeichen für einen Drop stimmt, hat niemand gezählt.
+Drei Dinge sprechen gegen uns. Für von Hand gespielte Schläge benutzt DJoyride ein Verfahren von 2007. Die Tests legen nahe, dass ein trainiertes Programm klar besser ist, vor allem beim ersten Schlag des Takts. Unsere Kapitel sind feste Fenster von acht Takten, und das Verfahren, das 64,4 erreichte, lässt die Schnitte wandern. Und hinter zwei Aussagen steht kein veröffentlichter Test. «Keine Aufnahme wird um mehr als ein Fünftel ihres Tempos gebogen» beruht auf unseren eigenen Ohren. Wie oft unser Zeichen für einen Drop stimmt, hat niemand gezählt.
 
 Was daraus folgt:
 
 - Als Nächstes: das kleine Beat-Programm neben unserer Rechnung laufen lassen und einem Schlag weniger trauen, wo die beiden sich widersprechen.
-- Als Nächstes: zwischen halbem und doppeltem Tempo nach dem Schlagzeugmuster wählen, das Klangy schon misst.
+- Als Nächstes: zwischen halbem und doppeltem Tempo nach dem Schlagzeugmuster wählen, das DJoyride schon misst.
 - Als Nächstes: die Schnitte zwischen Kapiteln wandern lassen, mit Vorliebe für acht Takte.
 - Als Nächstes: um zwei Tempi anzugleichen, zuerst die langsamere Platte schneller machen.
 - Noch nicht gebaut: eine Platte, zerlegt in sauberes Schlagzeug, Bass und Stimme, was auf Gewichte wartet, die eindeutig frei sind.

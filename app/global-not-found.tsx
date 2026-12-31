@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 /**
  * An address where nothing is: a piece that has gone, a typing mistake. One
  * file, made at build time, answers for all of them, so it cannot know who
- * reads it and says it in every language Klangy speaks.
+ * reads it and says it in every language DJoyride speaks.
  */
 export default async function NothingHere() {
   const words = await Promise.all(

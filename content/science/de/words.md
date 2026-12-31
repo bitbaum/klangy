@@ -9,13 +9,13 @@ Jemand sagt «eine Regennacht, ohne Gesang». Nichts in diesem Satz ist ein Genr
 
 ## Was ein Satz sagt
 
-Klangy liest ihn mit Wortlisten in fünf Sprachen, im Browser, sofort. Was es findet, sortiert es in drei Arten:
+DJoyride liest ihn mit Wortlisten in fünf Sprachen, im Browser, sofort. Was es findet, sortiert es in drei Arten:
 
 - **Was so sein muss.** «Ohne Gesang» schliesst Stücke aus, und «Klavier» oder «unter vier Minuten» auch.
 - **Wie es sich anfühlen soll.** «Eine Regennacht» heisst etwas melancholisch, etwas traumhaft und ruhig. Jeder Ort, jede Stunde und jeder Anlass, den es kennt, ist so eine Mischung.
-- **Was es verderben würde.** Niemand sagt «und bitte kein Klagelied», wenn es um Musik für eine Hochzeit geht. Klangy ergänzt das.
+- **Was es verderben würde.** Niemand sagt «und bitte kein Klagelied», wenn es um Musik für eine Hochzeit geht. DJoyride ergänzt das.
 
-Auch ein Name, von dem es keine Aufnahmen hat, ist ein Wunsch. Aus «wie Aphex Twin» wird das, was seiner Musik nahe ist, und Klangy sagt, dass es nichts von ihm hat.
+Auch ein Name, von dem es keine Aufnahmen hat, ist ein Wunsch. Aus «wie Aphex Twin» wird das, was seiner Musik nahe ist, und DJoyride sagt, dass es nichts von ihm hat.
 
 ## Zehn Gefühle
 
@@ -27,4 +27,4 @@ Kennen die Listen einen Satz nicht, liest ihn ein Sprachmodell. Es wählt die Mu
 
 ## Was man nicht weiss
 
-Ob deine Melancholie unsere ist. Gefühle in der Musik sind von Mensch zu Mensch und von Kultur zu Kultur verschieden, und zehn Wörter sind wenige. Darum kannst du sagen, was anders sein soll, und darum lernt Klangy aus dem, was du zu Ende hörst. Was es lernt, bleibt in deinem Browser.
+Ob deine Melancholie unsere ist. Gefühle in der Musik sind von Mensch zu Mensch und von Kultur zu Kultur verschieden, und zehn Wörter sind wenige. Darum kannst du sagen, was anders sein soll, und darum lernt DJoyride aus dem, was du zu Ende hörst. Was es lernt, bleibt in deinem Browser.

@@ -26,7 +26,7 @@ const OWN_PAGES = /^https?:$/.test(location.protocol) && !/^(127\.0\.0\.1|localh
 if (OWN_PAGES) document.cookie = "klangy_in=1; path=/; max-age=31536000; samesite=lax";
 if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: "/" }));
 // where a link that somebody else opens leads to: from the desktop and the phone apps too, the web
-const WEB = OWN_PAGES ? location.origin : "https://klangy.orangecat.ch";
+const WEB = OWN_PAGES ? location.origin : "https://djoyride.com";
 /** Where a playlist that is sent to somebody opens: there the link reads "A playlist for you" where it is shown (lib/player.ts, GIVEN). */
 const GIVEN = HOME + (OWN_PAGES ? "for/you" : "");
 /** Where a room of people who listen together opens (lib/player.ts, TOGETHER). Which room is after "#": no server is asked for the page of one room. */

@@ -1,4 +1,4 @@
-// Klangy without a network, and playlists kept on this device. On the web only: sw.js needs a server's address.
+// DJoyride without a network, and playlists kept on this device. On the web only: sw.js needs a server's address.
 // A recording is kept by putting it into the cache "klangy-kept"; sw.js plays it from there. What is kept is
 // this device's own: it is not sent anywhere and stays until the person takes it off or clears the browser.
 onPage((signal) => {

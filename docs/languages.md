@@ -1,9 +1,9 @@
 # Languages
 
-The languages Klangy speaks are one list: `i18n/languages.json`, English first. The pages,
+The languages DJoyride speaks are one list: `i18n/languages.json`, English first. The pages,
 the player, the checks and the live check read it. Each language's own name and its
 direction come from the fleet's `@bitbaum/langkit`, so a language is called the same
-everywhere, and without a country as long as Klangy has one form of it ("Português", not
+everywhere, and without a country as long as DJoyride has one form of it ("Português", not
 "Português (Brasil)").
 
 ## Adding a language

@@ -1,15 +1,15 @@
 {
-  "title": "Klangy junto a los demás",
-  "description": "Klangy fila por fila junto a 27 programas para escuchar, mezclar y crear música: dónde va por delante, a la par y por detrás. Leído en las páginas de sus propios fabricantes el 31 de diciembre de 2026.",
+  "title": "DJoyride junto a los demás",
+  "description": "DJoyride fila por fila junto a 27 programas para escuchar, mezclar y crear música: dónde va por delante, a la par y por detrás. Leído en las páginas de sus propios fabricantes el 31 de diciembre de 2026.",
   "first": "Tres tareas, 27 especialistas.",
   "second": "Fila por fila.",
   "lead": [
-    "Un servicio de streaming es para escuchar, un programa de DJ para mezclar, un estudio para crear. Klangy hace las tres cosas, y es joven y pequeño. Por eso aquí está junto a los mejores en cada tarea, una cosa cada vez.",
-    "Contado el 31 de diciembre de 2026: de 65 filas, Klangy va por delante en 14, a la par en 18 y por detrás o no lo tiene en 33. La meta es ir por delante en todas. Esta página lo dirá cuando sea así."
+    "Un servicio de streaming es para escuchar, un programa de DJ para mezclar, un estudio para crear. DJoyride hace las tres cosas, y es joven y pequeño. Por eso aquí está junto a los mejores en cada tarea, una cosa cada vez.",
+    "Contado el 31 de diciembre de 2026: de 65 filas, DJoyride va por delante en 14, a la par en 18 y por detrás o no lo tiene en 33. La meta es ir por delante en todas. Esta página lo dirá cuando sea así."
   ],
   "actions": [
     {
-      "label": "Abrir Klangy",
+      "label": "Abrir DJoyride",
       "href": "/#listen"
     },
     {
@@ -42,7 +42,7 @@
           "anchor": "nobody"
         },
         {
-          "label": "Dónde Klangy va por detrás, y qué hacemos al respecto",
+          "label": "Dónde DJoyride va por detrás, y qué hacemos al respecto",
           "anchor": "behind"
         },
         {
@@ -57,12 +57,12 @@
       "heading": "Escuchar",
       "paragraphs": [
         "Junto a Spotify, Apple Music, YouTube Music, SoundCloud, Tidal, Bandcamp y Qobuz.",
-        "Por delante en 9 filas, a la par en 3, por detrás o no lo tiene en 8. La mayor distancia está en la primera fila: ellos tienen casi toda la música que existe, y Klangy tiene 205 grabaciones."
+        "Por delante en 9 filas, a la par en 3, por detrás o no lo tiene en 8. La mayor distancia está en la primera fila: ellos tienen casi toda la música que existe, y DJoyride tiene 205 grabaciones."
       ]
     },
     {
       "kind": "table",
-      "columns": ["Qué", "Klangy", "Lo mejor de los demás", "Dónde está Klangy"],
+      "columns": ["Qué", "DJoyride", "Lo mejor de los demás", "Dónde está DJoyride"],
       "rows": [
         [
           "Cuánta música",
@@ -144,7 +144,7 @@
         ],
         [
           "Tus propios archivos",
-          "Se quedan en tu dispositivo. Klangy los mide ahí y los usa en los sets y en la mezcla.",
+          "Se quedan en tu dispositivo. DJoyride los mide ahí y los usa en los sets y en la mezcla.",
           "Apple Music y YouTube Music guardan hasta 100 000 canciones tuyas para todos tus dispositivos. YouTube Music lo hace sin pago.",
           "Por detrás"
         ],
@@ -232,7 +232,7 @@
     },
     {
       "kind": "table",
-      "columns": ["Qué", "Klangy", "Lo mejor de los demás", "Dónde está Klangy"],
+      "columns": ["Qué", "DJoyride", "Lo mejor de los demás", "Dónde está DJoyride"],
       "rows": [
         [
           "Dónde funciona",
@@ -401,12 +401,12 @@
       "heading": "Crear",
       "paragraphs": [
         "Junto a los estudios Ableton Live, Logic Pro, GarageBand, FL Studio, BandLab, Soundtrap y Bitwig Studio, los generadores Suno, Udio y Stable Audio, y Strudel, donde la música se escribe como código.",
-        "Por delante en 3 filas, a la par en 6, por detrás o no lo tiene en 16. Aquí es donde Klangy va más por detrás. Un estudio te da cada sonido y cada detalle, y Suno canta. Klangy empieza por el otro extremo: primero hay una pieza entera, y después la cambias."
+        "Por delante en 3 filas, a la par en 6, por detrás o no lo tiene en 16. Aquí es donde DJoyride va más por detrás. Un estudio te da cada sonido y cada detalle, y Suno canta. DJoyride empieza por el otro extremo: primero hay una pieza entera, y después la cambias."
       ]
     },
     {
       "kind": "table",
-      "columns": ["Qué", "Klangy", "Lo mejor de los demás", "Dónde está Klangy"],
+      "columns": ["Qué", "DJoyride", "Lo mejor de los demás", "Dónde está DJoyride"],
       "rows": [
         [
           "Dónde funciona",
@@ -609,57 +609,57 @@
       "items": [
         {
           "term": "Decir por qué suena una pieza, para cada pieza",
-          "detail": "Klangy lo hace. Spotify lo hace en una función de prueba, para miembros de pago, en inglés."
+          "detail": "DJoyride lo hace. Spotify lo hace en una función de prueba, para miembros de pago, en inglés."
         },
         {
           "term": "Decir por qué mezcla como mezcla",
-          "detail": "Klangy lo hace, con palabras, mientras ocurre. No se encontró ningún programa de DJ ni ningún servicio de streaming que lo haga."
+          "detail": "DJoyride lo hace, con palabras, mientras ocurre. No se encontró ningún programa de DJ ni ningún servicio de streaming que lo haga."
         },
         {
           "term": "Una playlist a partir de una frase sin pagar",
-          "detail": "Klangy lo hace, y sin cuenta."
+          "detail": "DJoyride lo hace, y sin cuenta."
         },
         {
           "term": "Dos personas escuchando juntas, sin que ninguna pague",
-          "detail": "Klangy lo hace, con un enlace."
+          "detail": "DJoyride lo hace, con un enlace."
         },
         {
           "term": "Mezclar dos discos a mano dentro de la app en la que escuchas",
-          "detail": "Klangy lo hace. En los demás sitios, mezclar ocurre en un programa de DJ aparte."
+          "detail": "DJoyride lo hace. En los demás sitios, mezclar ocurre en un programa de DJ aparte."
         },
         {
           "term": "El derecho a remezclar todo lo que contiene",
-          "detail": "Klangy lo da, porque cada grabación que contiene es libre por su licencia. Por eso también tiene tan pocas."
+          "detail": "DJoyride lo da, porque cada grabación que contiene es libre por su licencia. Por eso también tiene tan pocas."
         },
         {
           "term": "Tonalidad y tempo mostrados para cada pieza",
-          "detail": "Klangy lo hace."
+          "detail": "DJoyride lo hace."
         },
         {
           "term": "Música a partir de una descripción que es notas abiertas desde el principio",
-          "detail": "Klangy lo hace. No puede cantar, y no suena como un disco hecho en un estudio."
+          "detail": "DJoyride lo hace. No puede cantar, y no suena como un disco hecho en un estudio."
         },
         {
           "term": "Un curso dentro del programa que enseña a mezclar paso a paso",
-          "detail": "Klangy tampoco. Explica cada paso donde ocurre."
+          "detail": "DJoyride tampoco. Explica cada paso donde ocurre."
         },
         {
           "term": "Una marca en lo que una máquina ayudó a hacer, en cada archivo",
-          "detail": "Klangy tampoco, todavía. De los 27 solo Suno declara una."
+          "detail": "DJoyride tampoco, todavía. De los 27 solo Suno declara una."
         },
         {
           "term": "Una línea de tiempo y código en vivo en un mismo programa",
-          "detail": "Klangy todavía no tiene ninguna de las dos cosas."
+          "detail": "DJoyride todavía no tiene ninguna de las dos cosas."
         }
       ]
     },
     {
       "kind": "prose",
       "anchor": "behind",
-      "heading": "Dónde Klangy va por detrás, y qué hacemos al respecto",
+      "heading": "Dónde DJoyride va por detrás, y qué hacemos al respecto",
       "paragraphs": [
-        "Escuchar: la música. 205 grabaciones es muy poco. Solo añadimos grabaciones que se pueden compartir y remezclar, lo cual es lento, y es la razón de todo lo que Klangy puede hacer con ellas. Después vienen mejores archivos, tu propia colección allí donde la guardas, y apps para móviles.",
-        "Mezclar: un DJ necesita la voz y el bajo de un disco por separado, el siguiente disco en los auriculares antes de que lo oiga la sala, y un controlador que simplemente funcione. Klangy no tiene ninguna de las tres cosas. También tiene que oír dónde canta alguien, y seguir un tempo que cambia.",
+        "Escuchar: la música. 205 grabaciones es muy poco. Solo añadimos grabaciones que se pueden compartir y remezclar, lo cual es lento, y es la razón de todo lo que DJoyride puede hacer con ellas. Después vienen mejores archivos, tu propia colección allí donde la guardas, y apps para móviles.",
+        "Mezclar: un DJ necesita la voz y el bajo de un disco por separado, el siguiente disco en los auriculares antes de que lo oiga la sala, y un controlador que simplemente funcione. DJoyride no tiene ninguna de las tres cosas. También tiene que oír dónde canta alguien, y seguir un tempo que cambia.",
         "Crear: sonidos, canto, y control sobre cada parte por separado. Aquí la distancia es la mayor. Construimos sobre lo que los demás no tienen: una pieza que puedes cambiar desde el primer segundo, y un programa que dice lo que hizo.",
         "La página «Lo que viene» tiene el orden, y dice qué está construido."
       ]

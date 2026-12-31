@@ -4,7 +4,7 @@ summary: La basse, un break avant le drop, et un rythme pas trop malin. Le goût
 date: 2026-12-31
 ---
 
-Une salle danse. Le DJ retire la grosse caisse, et presque tout le monde s’arrête. Puis elle revient, et la piste bouge plus qu’avant. Des chercheurs l’ont mesuré. Voici ce qu’ils ont trouvé, et où cela contredit ce que Klangy fait aujourd’hui.
+Une salle danse. Le DJ retire la grosse caisse, et presque tout le monde s’arrête. Puis elle revient, et la piste bouge plus qu’avant. Des chercheurs l’ont mesuré. Voici ce qu’ils ont trouvé, et où cela contredit ce que DJoyride fait aujourd’hui.
 
 ## Combien de rythme
 
@@ -52,13 +52,13 @@ Des auditeurs appuyaient plus ou moins fort sur un bouton à mesure que ce qu’
 
 Des gens qui passaient de leurs chansons préférées à d’autres qu’ils aimaient moins prenaient moins de plaisir à celles-ci pendant qu’elles jouaient. Après coup, ils évaluaient la suite variée plus haut qu’une suite faite seulement de préférées.[^16]
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
-La recherche soutient une bonne part de ce que Klangy fait aujourd’hui. Un nouveau disque entre sur la première mesure d’une phrase et, quand il le peut, son drop tombe sur le temps où l’ancien a disparu : un drop là où on l’attend. Une seule basse sonne à la fois. Un set a un seul sommet, et après deux disques qui soulèvent vient un disque de repos.
+La recherche soutient une bonne part de ce que DJoyride fait aujourd’hui. Un nouveau disque entre sur la première mesure d’une phrase et, quand il le peut, son drop tombe sur le temps où l’ancien a disparu : un drop là où on l’attend. Une seule basse sonne à la fois. Un set a un seul sommet, et après deux disques qui soulèvent vient un disque de repos.
 
 Deux choses qu’elle ne soutient pas :
 
-- Klangy évitait de passer deux fois de suite de la même manière. L’étude sur les accords va dans l’autre sens : ce qui reste pareil construit la certitude qu’une surprise dépense ensuite. Depuis le jour où ceci a été écrit, la manière simple revient trois fois de suite, puis une autre.
+- DJoyride évitait de passer deux fois de suite de la même manière. L’étude sur les accords va dans l’autre sens : ce qui reste pareil construit la certitude qu’une surprise dépense ensuite. Depuis le jour où ceci a été écrit, la manière simple revient trois fois de suite, puis une autre.
 - Chaque enregistrement est ramené au même volume quand il est ajouté. Cela aplatit la courbe sur laquelle un set a été prévu.
 
 Pas encore construit :
@@ -74,7 +74,7 @@ Combien de temps doit durer une montée. Nous n’avons trouvé aucune étude qu
 
 Si la courbe de la syncope vaut pour des disques entiers. Combien de temps un set peut rester pareil avant d’avoir besoin de tourner. Si c’est le sommet ou la moyenne qui compte le plus dans le souvenir : les deux études ne sont pas d’accord.
 
-Klangy pourrait répondre à une partie de ces questions, avec votre accord. Il connaît la durée de chaque montée, et pourrait voir si les auditeurs restent ou passent au suivant dans les seize mesures après le drop.
+DJoyride pourrait répondre à une partie de ces questions, avec votre accord. Il connaît la durée de chaque montée, et pourrait voir si les auditeurs restent ou passent au suivant dans les seize mesures après le drop.
 
 [^1]: [Witek, Clarke, Wallentin, Kringelbach, Vuust](https://doi.org/10.1371/journal.pone.0094446), PLOS ONE, 2014.
 

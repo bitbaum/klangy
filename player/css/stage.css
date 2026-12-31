@@ -12,7 +12,7 @@
 .st-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.75rem 1.25rem; min-height: 3.4rem; }
 .st-coach { flex: 1; min-width: 0; margin: 0; font: 400 clamp(1.35rem, 0.7rem + 1.35vw, 2rem)/1.15 var(--font-serif); font-style: italic; text-wrap: balance; }
 .st-acts { display: flex; gap: 0.4rem; }
-/* who mixes: Klangy, both, or you. The one that is on is written out; the others are where there is room */
+/* who mixes: DJoyride, both, or you. The one that is on is written out; the others are where there is room */
 .modes { order: 1; flex: none; display: flex; gap: 0.15rem; padding: 0.2rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); }
 .st-acts { order: 2; } .guide-tab { order: 3; }
 .modes button { display: flex; align-items: center; justify-content: center; gap: 0.45rem; min-width: 2.75rem; min-height: 2.4rem; padding: 0 0.85rem; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-text-muted); font: 400 var(--step--1)/1 var(--font-sans); white-space: nowrap; cursor: pointer; }
@@ -582,14 +582,14 @@
 .nc-edit button:hover:not(:disabled) { background: rgba(var(--fg-rgb), 0.08); color: var(--color-text); }
 .nc-edit button:disabled { opacity: 0.25; cursor: default; }
 .nc-edit .ic { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-/* what Klangy is doing, will do and why: three rows that can be folded away */
+/* what DJoyride is doing, will do and why: three rows that can be folded away */
 .dj-says { grid-column: 1 / -1; border: 1px solid rgba(var(--fg-rgb), 0.12); border-radius: 14px; padding: 0 0.8rem 0.3rem; background: rgba(var(--fg-rgb), 0.03); }
 .dj-says summary { cursor: pointer; font-size: 0.8rem; line-height: 2.75rem; min-height: 2.75rem; color: var(--color-text-muted); }
 .dj-says dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 0.7rem; margin: 0 0 0.3rem; font-size: 0.88rem; line-height: 1.35; }
 .dj-says dt { color: var(--color-accent); font-weight: 600; }
 .dj-says dd { margin: 0; }
 .aps-h { grid-column: 1 / -1; margin: 0; font-size: 0.72rem; line-height: 1.25; color: var(--color-text-muted); }
-/* Klangy's own hand on the control it moves */
+/* DJoyride's own hand on the control it moves */
 .kl-hand { position: fixed; left: 0; top: 0; z-index: 40; display: flex; align-items: flex-start; gap: 0.15rem; pointer-events: none; transition: transform 0.18s linear; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55)); }
 .kl-hand[hidden] { display: none; }
 .kl-hand svg { width: 1.5rem; height: 1.5rem; margin: -0.2rem 0 0 -0.35rem; fill: var(--color-accent); stroke: var(--color-surface); stroke-width: 1.2; stroke-linejoin: round; }
@@ -602,7 +602,7 @@
 .pk-setask .btn { min-height: 2.75rem; }
 .pk-setask output { flex-basis: 100%; font-size: 0.82rem; color: var(--color-text-muted); }
 .pk-setask output:empty { display: none; }
-/* where the whole desk is one screen there is no room in it: the caption is a tooltip there, and what Klangy says floats in the corner, over the end of the list */
+/* where the whole desk is one screen there is no room in it: the caption is a tooltip there, and what DJoyride says floats in the corner, over the end of the list */
 @media (min-width: 700px) and (min-height: 600px) {
   .aps-h { display: none; }
   .dj-says { position: fixed; right: 1rem; bottom: 5.75rem; z-index: 30; width: min(23rem, 42vw); background: var(--color-surface-raised); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
@@ -611,7 +611,7 @@
 .dj-ahead { display: none; }
 .dj-steer { padding: 0.35rem 0 0.45rem; }
 .dj-steer .chip { min-height: 2.75rem; }
-/* On a phone, while Klangy mixes, Mix is a player for the set and not a desk: the records, the slider with Klangy's hand,
+/* On a phone, while DJoyride mixes, Mix is a player for the set and not a desk: the records, the slider with DJoyride's hand,
    what it is doing and why, and what is to come. The desk is one tap away: "Together" or "You mix". */
 @media (max-width: 760px) {
   .stage[data-who="auto"][data-any="1"] :is(.aps, .ways, .turns, .fitbox, .drum, .wires, .st-all-below),

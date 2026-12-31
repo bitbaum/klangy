@@ -1,6 +1,6 @@
 # Music to fall asleep to
 
-What Klangy plays when somebody says "I can't sleep", and why. The arithmetic is
+What DJoyride plays when somebody says "I can't sleep", and why. The arithmetic is
 `suddenOf` and `restOf` in [@bitbaum/soundkit](https://github.com/bitbaum/kits)
 (`packages/soundkit/src/rest.ts`); how it ends is `player/js/sleep.js`.
 
@@ -9,7 +9,7 @@ What Klangy plays when somebody says "I can't sleep", and why. The arithmetic is
 - Music helps people **feel** that they slept better, most clearly after weeks of
   nightly use. For sleep measured with instruments that has not been shown
   ([Cochrane review, 2022](https://www.cochrane.org/CD010459/SLEEP_music-for-insomnia-adults)).
-  So Klangy promises nobody a number of minutes.
+  So DJoyride promises nobody a number of minutes.
 - **Tempo says next to nothing.** Of the features that make listeners call a piece
   sleep-inducing, brightness and the number of events weigh most, a clear pulse less,
   and beats a minute not at all

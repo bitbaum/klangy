@@ -4,7 +4,7 @@ summary: Bass, ein Break vor dem Drop und ein Rhythmus, der nicht zu schlau ist.
 date: 2026-12-31
 ---
 
-Ein Raum tanzt. Der DJ nimmt die Bassdrum weg, und fast alle bleiben stehen. Dann kommt sie zurück, und die Tanzfläche bewegt sich mehr als vorher. Forschende haben das gemessen. Hier steht, was sie fanden, und wo es dem widerspricht, was Klangy heute tut.
+Ein Raum tanzt. Der DJ nimmt die Bassdrum weg, und fast alle bleiben stehen. Dann kommt sie zurück, und die Tanzfläche bewegt sich mehr als vorher. Forschende haben das gemessen. Hier steht, was sie fanden, und wo es dem widerspricht, was DJoyride heute tut.
 
 ## Wie viel Rhythmus
 
@@ -52,14 +52,14 @@ Hörende drückten einen Knopf stärker oder schwächer, je nachdem, wie sich ih
 
 Menschen, die von Lieblingsliedern zu weniger geliebten wechselten, genossen diese weniger, solange sie liefen. Danach bewerteten sie die abwechslungsreiche Folge höher als eine, die nur aus Lieblingsliedern bestand.[^16]
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
-Die Forschung stützt vieles von dem, was Klangy heute tut. Eine neue Platte kommt auf dem ersten Takt einer Phrase herein und bricht, wo es geht, auf dem Schlag los, auf dem die alte weg ist: ein Drop dort, wo er erwartet wird. Es klingt immer nur ein Bass. Ein Set hat einen Höhepunkt, und nach zwei Platten, die heben, kommt eine zum Ausruhen.
+Die Forschung stützt vieles von dem, was DJoyride heute tut. Eine neue Platte kommt auf dem ersten Takt einer Phrase herein und bricht, wo es geht, auf dem Schlag los, auf dem die alte weg ist: ein Drop dort, wo er erwartet wird. Es klingt immer nur ein Bass. Ein Set hat einen Höhepunkt, und nach zwei Platten, die heben, kommt eine zum Ausruhen.
 
 Zwei Dinge stützt sie nicht:
 
-- Klangy mied es, zweimal hintereinander auf demselben Weg hinüberzugehen. Die Akkordstudie zeigt in die andere Richtung: Das Gleiche baut die Sicherheit auf, die eine Überraschung dann verbraucht. Seit dem Tag, an dem das geschrieben wurde, wird der schlichte Weg dreimal hintereinander gegangen, und dann ein anderer.
-- Jede Aufnahme wird auf dieselbe Lautstärke gebracht, sobald sie in Klangy kommt. Das macht die Kurve flach, nach der ein Set geplant wurde.
+- DJoyride mied es, zweimal hintereinander auf demselben Weg hinüberzugehen. Die Akkordstudie zeigt in die andere Richtung: Das Gleiche baut die Sicherheit auf, die eine Überraschung dann verbraucht. Seit dem Tag, an dem das geschrieben wurde, wird der schlichte Weg dreimal hintereinander gegangen, und dann ein anderer.
+- Jede Aufnahme wird auf dieselbe Lautstärke gebracht, sobald sie in DJoyride kommt. Das macht die Kurve flach, nach der ein Set geplant wurde.
 
 Noch nicht gebaut:
 
@@ -74,7 +74,7 @@ Wie lang ein Build-up sein soll. Wir fanden keine Studie, die seine Länge verä
 
 Ob die Kurve der Synkopen für ganze Platten gilt. Wie lange ein Set gleich bleiben darf, bevor es abbiegen muss. Ob in der Erinnerung der Höhepunkt oder der Durchschnitt am meisten zählt: Die beiden Studien widersprechen sich.
 
-Einiges davon könnte Klangy beantworten, mit deinem Einverständnis. Es kennt die Länge jedes Build-ups und könnte sehen, ob Hörende in den sechzehn Takten nach dem Drop bleiben oder weiterspringen.
+Einiges davon könnte DJoyride beantworten, mit deinem Einverständnis. Es kennt die Länge jedes Build-ups und könnte sehen, ob Hörende in den sechzehn Takten nach dem Drop bleiben oder weiterspringen.
 
 [^1]: [Witek, Clarke, Wallentin, Kringelbach, Vuust](https://doi.org/10.1371/journal.pone.0094446), PLOS ONE, 2014.
 

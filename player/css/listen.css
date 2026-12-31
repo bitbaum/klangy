@@ -1,4 +1,4 @@
-/* Klangy as an app: one window, never a page that scrolls. A rail, the view, and what is playing below.
+/* DJoyride as an app: one window, never a page that scrolls. A rail, the view, and what is playing below.
    Colours, type and the parts it shares with the site come from style.css. */
 html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .ma-body::before { display: none; }
@@ -129,7 +129,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 }
 /* on a phone the rail with the name is gone: the mark stands above the first page and scrolls away with it */
 .ma-mark { display: none; }
-@media (max-width: 760px) { .ma-mark { position: absolute; z-index: 2; top: 0.4rem; inset-inline-start: 0.5rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; } .ma-mark img { width: 1.75rem; height: 1.75rem; } }
+@media (max-width: 760px) { .ma-mark { position: absolute; z-index: 2; top: 0.4rem; inset-inline-start: 0.5rem; padding-inline: 0.5rem; height: 2.75rem; display: flex; align-items: center; gap: 0.5rem; color: var(--color-text); text-decoration: none; font-size: 1.2rem; } .ma-mark img { width: 1.75rem; height: 1.75rem; } }
 @media (max-width: 760px) {
   .ma { grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: "main" "bar" "nav"; }
   .ma-nav { flex-direction: row; padding: 0 0 env(safe-area-inset-bottom); border: 0; border-top: 1px solid var(--color-line); overflow: hidden; background: var(--color-surface); }
@@ -200,7 +200,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mwith-talk > .btn { min-height: 2.75rem; }
 .together .ma-bar:not(.whole) { position: relative; } /* so that the sign sits on the player on a wide screen as on a phone */
 .mgive .mset-note:empty { display: none; }
-/* and the page that meets whoever opens the link: nothing of Klangy before the words and one button */
+/* and the page that meets whoever opens the link: nothing of DJoyride before the words and one button */
 .gift { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c1) 34%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--c2) 26%, transparent), transparent 70%), var(--color-ground); animation: gift-in 0.5s ease-out; }
 .gift[hidden] { display: none; }
 .gifted, .gifted body { overflow: hidden; }

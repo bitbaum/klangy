@@ -13,7 +13,7 @@ onPage((signal) => {
   // as one had read. A piece, a person and what is chosen in All music have theirs from js/library.js.
   const PLACES = { listen: "", all: "#all", decks: "#mix", make: "#make", you: "#you", about: "#about" };
   const root = OWN_PAGES ? HOME.replace(/(.)\/$/, "$1") : location.pathname;
-  const titled = (words) => { document.title = `${words} · Klangy`; };
+  const titled = (words) => { document.title = `${words} · DJoyride`; };
   function step(address) {
     history.replaceState({ y: main.scrollTop }, "");
     history.pushState(null, "", address);

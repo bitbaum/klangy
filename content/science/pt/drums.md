@@ -8,7 +8,7 @@ Pôr uma batida embaixo de uma música é fácil. Difícil é ela soar como se f
 
 ## Em que velocidade?
 
-Na da peça, na metade ou no dobro. No meio disso nada anda no mesmo passo. Se a peça respira, a bateria leva a execução um pouco consigo. Se ninguém consegue contar uma peça com certeza, o Klangy diz que nenhuma bateria combina bem com ela.
+Na da peça, na metade ou no dobro. No meio disso nada anda no mesmo passo. Se a peça respira, a bateria leva a execução um pouco consigo. Se ninguém consegue contar uma peça com certeza, o DJoyride diz que nenhuma bateria combina bem com ela.
 
 ## Quando?
 

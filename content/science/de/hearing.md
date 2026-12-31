@@ -4,7 +4,7 @@ summary: Schläge, Töne und Farbe, einmal für jede Aufnahme gemessen. Und waru
 date: 2026-12-28
 ---
 
-Bevor Klangy sagen kann, dass zwei Stücke zusammenpassen, muss es sie kennen. Jede Aufnahme wird einmal angehört, von einem Programm, das aufschreibt, was es gehört hat: in Zahlen.
+Bevor DJoyride sagen kann, dass zwei Stücke zusammenpassen, muss es sie kennen. Jede Aufnahme wird einmal angehört, von einem Programm, das aufschreibt, was es gehört hat: in Zahlen.
 
 ## Was es misst
 
@@ -16,13 +16,13 @@ Bevor Klangy sagen kann, dass zwei Stücke zusammenpassen, muss es sie kennen. J
 
 ## Zwei Arten von Zeit
 
-Eine Maschine hält die Zeit genau. Da beschreiben ein Tempo und ein Anfangspunkt ein ganzes Stück, und Klangy sucht diese beiden Zahlen.
+Eine Maschine hält die Zeit genau. Da beschreiben ein Tempo und ein Anfangspunkt ein ganzes Stück, und DJoyride sucht diese beiden Zahlen.
 
-Ein Mensch am Klavier tut das nicht. Der Schlag wartet vor einem hohen Ton und eilt durch einen Lauf. Klangy folgt so einem Schlag von Anschlag zu Anschlag, mit einem Verfahren, das Daniel Ellis 2007 beschrieben hat.[^1] Von allen Möglichkeiten, Schläge durch ein Stück zu legen, nimmt es die, die auf die stärksten Anschläge fällt und am gleichmässigsten bleibt.
+Ein Mensch am Klavier tut das nicht. Der Schlag wartet vor einem hohen Ton und eilt durch einen Lauf. DJoyride folgt so einem Schlag von Anschlag zu Anschlag, mit einem Verfahren, das Daniel Ellis 2007 beschrieben hat.[^1] Von allen Möglichkeiten, Schläge durch ein Stück zu legen, nimmt es die, die auf die stärksten Anschläge fällt und am gleichmässigsten bleibt.
 
 ## Wissen, dass man es nicht weiss
 
-Ein Programm findet immer einen Schlag, sogar im Rauschen des Meeres. Darum zählt noch eine Zahl: wie sicher es ist. Klangy prüft für je sechzehn Schläge, wie oft wirklich ein Anschlag dorthin fällt, wo es einen erwartet. Nur wo das oft so ist, zieht es ein Stück an einem Schlagzeug entlang. Wo nicht, sagt es das und lässt den Schlag in Ruhe.
+Ein Programm findet immer einen Schlag, sogar im Rauschen des Meeres. Darum zählt noch eine Zahl: wie sicher es ist. DJoyride prüft für je sechzehn Schläge, wie oft wirklich ein Anschlag dorthin fällt, wo es einen erwartet. Nur wo das oft so ist, zieht es ein Stück an einem Schlagzeug entlang. Wo nicht, sagt es das und lässt den Schlag in Ruhe.
 
 ```stats
 205 | Aufnahmen gemessen

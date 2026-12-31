@@ -5,7 +5,7 @@ date: 2026-12-28
 try: la Lettre à Élise en tango
 ---
 
-La plupart des programmes qui font de la musique à partir d’une phrase ont été entraînés sur un nombre énorme de chansons. Klangy prend un autre chemin. Il connaît des règles, et il écoute l’enregistrement qu’il a devant lui.
+La plupart des programmes qui font de la musique à partir d’une phrase ont été entraînés sur un nombre énorme de chansons. DJoyride prend un autre chemin. Il connaît des règles, et il écoute l’enregistrement qu’il a devant lui.
 
 ## Ce qui arrive à la Lettre à Élise
 
@@ -14,7 +14,7 @@ La plupart des programmes qui font de la musique à partir d’une phrase ont é
 3. **Il écrit le reste :** une basse, des accords et une batterie, à partir des notes qui sonnent dans le morceau, pour qu’ils s’accordent avec lui.
 4. **Il construit un ordre :** un début, une pause, un drop, une fin. Chaque style a le sien.
 
-Un style est une recette : quelle vitesse, quelle batterie, combien d’espace, combien de saleté. Klangy en a 32. « Comme Burial » veut dire night garage : lent, crépitant, avec des voix au loin. Rien de lui n’est utilisé. Une manière de faire de la musique n’appartient à personne.
+Un style est une recette : quelle vitesse, quelle batterie, combien d’espace, combien de saleté. DJoyride en a 32. « Comme Burial » veut dire night garage : lent, crépitant, avec des voix au loin. Rien de lui n’est utilisé. Une manière de faire de la musique n’appartient à personne.
 
 ## Ce qui parle pour
 

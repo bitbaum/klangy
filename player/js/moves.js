@@ -156,7 +156,7 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
       if (!under) B.drums(true);
       [0, 1].filter(plays).forEach(mute);
       lent = !under;
-      return { say: under ? "" : t("There are no drums in this recording, so these come from Klangy."), undo: whole };
+      return { say: under ? "" : t("There are no drums in this recording, so these come from DJoyride."), undo: whole };
     },
     /** Other drums, in the place of its own, and never the same twice in a row; without any, those that suit. */
     groove(i) {
@@ -172,7 +172,7 @@ window.KlangyMoves = function moves({ signal, sk, B, clock, bring }) {
       return to === null ? { say: t("That takes two records that play.") } : { say: to ? t("The drums are on the right now.") : t("The drums are on the left now."), undo };
     },
     pilot() { B.setPilot(true); return { undo: () => B.setPilot(false) }; },
-    hands() { B.dj.setMode("hand"); return { say: t("Your turn. Klangy no longer mixes by itself.") }; },
+    hands() { B.dj.setMode("hand"); return { say: t("Your turn. DJoyride no longer mixes by itself.") }; },
     record() { B.record(true); return { say: t("Recording what you hear. Say “stop recording” to keep it.") }; },
     unrecord() { const on = !!B.recording(); B.record(false); return { say: on ? "" : t("Nothing is being recorded.") }; },
     /** Whatever goes on by itself comes to its end. */

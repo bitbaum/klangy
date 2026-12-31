@@ -8,7 +8,7 @@ It is easy to put a beat under a song. It is hard to make it sound as if it belo
 
 ## How fast?
 
-As fast as the piece, or half as fast, or twice. In between nothing walks in step. If the piece breathes, its playing is drawn along with the drums a little. If nobody can count a piece surely, Klangy says that no drums fit it well.
+As fast as the piece, or half as fast, or twice. In between nothing walks in step. If the piece breathes, its playing is drawn along with the drums a little. If nobody can count a piece surely, DJoyride says that no drums fit it well.
 
 ## When?
 

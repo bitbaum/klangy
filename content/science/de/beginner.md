@@ -50,17 +50,17 @@ Ein amerikanisches Urteil zu Fair Use, der dortigen Regel, die manche Nutzung oh
 
 ## Welche Modelle eine App tragen kann
 
-Klangy muss eines Tages sein Geld selbst verdienen können, und wir wollen sagen, woraus es gelernt hat. Jeder grosse Generator scheitert an einem von beidem. Das trainierte MusicGen-Modell, bis zu 3,3 Milliarden gelernte Zahlen, darf in nichts verwendet werden, das Geld verdient.[^11] ACE-Step singt unter einer Lizenz, die jede Nutzung erlaubt, aber seine Seite sagt nicht, womit es trainiert wurde.[^12] Die kommerziellen Generatoren sind geschlossen.
+DJoyride muss eines Tages sein Geld selbst verdienen können, und wir wollen sagen, woraus es gelernt hat. Jeder grosse Generator scheitert an einem von beidem. Das trainierte MusicGen-Modell, bis zu 3,3 Milliarden gelernte Zahlen, darf in nichts verwendet werden, das Geld verdient.[^11] ACE-Step singt unter einer Lizenz, die jede Nutzung erlaubt, aber seine Seite sagt nicht, womit es trainiert wurde.[^12] Die kommerziellen Generatoren sind geschlossen.
 
 In DDSP dagegen steuert ein kleines Netz gewöhnliche Klangerzeugung, sodass aus einer gesungenen Zeile eine Geige wird, während Tonhöhe und Lautstärke unter Kontrolle bleiben. Sein Code darf für alles verwendet werden.[^13] Solche Modelle liefen 2021 in einem Browser.[^14] Die Lizenz der fertig trainierten Instrumente haben wir nicht geprüft.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
-Klangy macht seine Musik mit Regeln und enthält kein Generatormodell, wie zwei andere Artikel hier beschreiben.
+DJoyride macht seine Musik mit Regeln und enthält kein Generatormodell, wie zwei andere Artikel hier beschreiben.
 
-Die Forschung stützt drei Dinge: Jede Stimme lässt sich öffnen und ändern, es kommt ein ganzes Stück mit einem Schluss heraus, und Klangy kann sagen, woher alles kommt.
+Die Forschung stützt drei Dinge: Jede Stimme lässt sich öffnen und ändern, es kommt ein ganzes Stück mit einem Schluss heraus, und DJoyride kann sagen, woher alles kommt.
 
-Sie spricht auch gegen uns. Wir schrieben, dass Klangy selten überrascht, und in der Studie mit den acht Knöpfen wurde die Art, die nicht überraschen konnte, am kürzesten gespielt. Unser Beispiel, Für Elise als Tango, ist die Art Musik, die Hörende am stärksten abwerten, sobald sie glauben, eine Maschine habe sie gemacht. Und nichts misst, ob unsere vierzehn Beats dich bewegen.
+Sie spricht auch gegen uns. Wir schrieben, dass DJoyride selten überrascht, und in der Studie mit den acht Knöpfen wurde die Art, die nicht überraschen konnte, am kürzesten gespielt. Unser Beispiel, Für Elise als Tango, ist die Art Musik, die Hörende am stärksten abwerten, sobald sie glauben, eine Maschine habe sie gemacht. Und nichts misst, ob unsere vierzehn Beats dich bewegen.
 
 Was daraus folgt:
 
@@ -75,7 +75,7 @@ Was daraus folgt:
 
 Was in der ersten Minute eines Neulings geschieht: Dazu fanden wir keine Studie, und auch keine kontrollierte Studie zu den bekanntesten Werkzeugen für Neulinge. Wir haben nur kurz gesucht, es kann uns also etwas entgangen sein. Niemand hat gemessen, ob Menschen ein Stück aus einem Werkzeug mit Regeln ihr eigenes nennen. Die Studien zur Kennzeichnung prüften Worte wie «von einer Maschine gemacht», keine Kennzeichnung, die die Quelle und deinen eigenen Anteil nennt.
 
-Das Erste könnte Klangy selbst messen: die Zeit vom Öffnen der Seite bis zum ersten Klang und bis zum ersten Stück, das jemand behält.
+Das Erste könnte DJoyride selbst messen: die Zeit vom Öffnen der Seite bis zum ersten Klang und bis zum ersten Stück, das jemand behält.
 
 [^1]: [Donahue, Simon und Dieleman](https://arxiv.org/abs/1810.05246), ACM Intelligent User Interfaces, 2019.
 

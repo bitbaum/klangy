@@ -55,17 +55,17 @@ Algunos límites se han medido, aunque nunca con dos discos de baile a la vez.
 
 Los DJ enseñan más cosas: el doble drop, en el que dos discos estallan en el mismo momento; el adelanto, unos compases del disco siguiente que suenan antes de tiempo; un número para la energía de cada disco. Lo dicen los DJ, nadie lo ha medido, y sus manuales no se pudieron leer enteros.
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
 Primero, lo que hace hoy.
 
-Respaldado, con más firmeza que cualquier otra cosa que hace Klangy: salir al principio de una frase de ocho compases, y hacer entrar el disco siguiente en el primer compás de una de las suyas. No dejar nunca solo al disco nuevo en su break es la tercera regla de los DJ, más arriba. Dejar que los bajos cambien de manos, sin dos baterías a la vez nunca, tiene un respaldo indirecto, en los números de tiempo y de bajo de más arriba.
+Respaldado, con más firmeza que cualquier otra cosa que hace DJoyride: salir al principio de una frase de ocho compases, y hacer entrar el disco siguiente en el primer compás de una de las suyas. No dejar nunca solo al disco nuevo en su break es la tercera regla de los DJ, más arriba. Dejar que los bajos cambien de manos, sin dos baterías a la vez nunca, tiene un respaldo indirecto, en los números de tiempo y de bajo de más arriba.
 
 Sin probar: contar hacia atrás para que el disco nuevo estalle cuando el anterior ya no está. Nadie lo ha comparado con una entrada sencilla. La lista de maneras de pasar, su orden, y un set que respira son oficio, y las pruebas de escucha sugieren que el tipo de fundido es lo que menos importa.
 
-En duda: las notas que concuerdan. En la única prueba, con 34 oyentes entrenados, las mezclas afinadas para rozar lo menos posible se valoraron como más agradables que las mezclas ajustadas por tonalidad.[^10] Y «Cuándo dos piezas van juntas» deja que una grabación se doble hasta un quinto de su velocidad y que sus notas se muevan. Los DJ hacen mucho menos de las dos cosas. Contamos lo que Klangy hace de verdad. En sets que tocó por sí mismo, con 453 cambios en los que dos ritmos van al paso, 74 de cada 100 se quedaron a menos de un 5% de la velocidad propia del disco. Desde el día en que esto se escribió, doblar cuesta más, y son 86 de cada 100, como con los DJ.
+En duda: las notas que concuerdan. En la única prueba, con 34 oyentes entrenados, las mezclas afinadas para rozar lo menos posible se valoraron como más agradables que las mezclas ajustadas por tonalidad.[^10] Y «Cuándo dos piezas van juntas» deja que una grabación se doble hasta un quinto de su velocidad y que sus notas se muevan. Los DJ hacen mucho menos de las dos cosas. Contamos lo que DJoyride hace de verdad. En sets que tocó por sí mismo, con 453 cambios en los que dos ritmos van al paso, 74 de cada 100 se quedaron a menos de un 5% de la velocidad propia del disco. Desde el día en que esto se escribió, doblar cuesta más, y son 86 de cada 100, como con los DJ.
 
-Un hueco: el canto. Las reglas de mezcla de Klangy no lo mencionan. Dos programas publicados mantienen separados a dos cantantes.[^5][^11]
+Un hueco: el canto. Las reglas de mezcla de DJoyride no lo mencionan. Dos programas publicados mantienen separados a dos cantantes.[^5][^11]
 
 Segundo, lo que se sigue de esto y no está construido.
 
@@ -77,7 +77,7 @@ Segundo, lo que se sigue de esto y no está construido.
 
 Casi todo esto es house y trance, y el método no funcionó bien con el techno. Nadie ha contado cuánto suele durar un paso de un disco a otro. Nadie ha medido cómo sube y baja un set a lo largo de una hora: un repaso de 2025 no encontró ningún trabajo así.[^12] La rueda de tonalidades que aprenden los DJ no se ha probado con oyentes.
 
-Una parte la podría contar Klangy por su cuenta. ¿Cambia la manera de pasar las veces que saltas en los 30 segundos siguientes, o que pulsas «Otra transición»? Y cuando mezclas a mano, ¿cuántas veces caes en sus marcas, al lado de los 24 y 74 de cada 100 de los DJ?
+Una parte la podría contar DJoyride por su cuenta. ¿Cambia la manera de pasar las veces que saltas en los 30 segundos siguientes, o que pulsas «Otra transición»? Y cuando mezclas a mano, ¿cuántas veces caes en sus marcas, al lado de los 24 y 74 de cada 100 de los DJ?
 
 [^1]: [Kim, Choi, Sacks, Yang, Nam](https://mir-aidj.github.io/djmix-analysis/), ISMIR, 2020.
 

@@ -1,7 +1,9 @@
-# Klangy
+# DJoyride
 
 Say what you feel and hear it. A music app for the web, at
-<https://klangy.orangecat.ch>. Beta: running, not finished.
+<https://djoyride.com>. Beta: running, not finished.
+It was called Klangy until 31 December 2026: the repository, the service and the
+names in the code still are.
 
 - **Listen.** Write "something melancholic for a rainy night, no singing", or
   touch the record: every light on it is a piece, in the colour of its feeling.

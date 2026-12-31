@@ -9,7 +9,7 @@ Souvent, on sait après quelques secondes qui a écrit quelque chose. Qu’enten
 
 ## Ce que nous comptons
 
-Dans chaque enregistrement, Klangy suit les accords de mesure en mesure et la mélodie de note en note. Puis il compte : quel accord suit lequel, combien de fois il en vient un nouveau, de combien la mélodie avance, combien elle a de notes, et ce qui est hors de la tonalité.
+Dans chaque enregistrement, DJoyride suit les accords de mesure en mesure et la mélodie de note en note. Puis il compte : quel accord suit lequel, combien de fois il en vient un nouveau, de combien la mélodie avance, combien elle a de notes, et ce qui est hors de la tonalité.
 
 ## Ce qui ressort
 
@@ -27,7 +27,7 @@ series Tout le monde ici: Chopin=31, Bach=57
 - **Satie** a besoin de peu de place. Ses mélodies tiennent dans 13 touches de piano, contre 17 ou 18 d’habitude, et elles ont peu de notes.
 - **Gesualdo** erre. Il lui faut sept accords pour ce que d’autres disent avec cinq, et il reste en mineur.
 
-Vous le trouvez sur la page de chaque artiste, sous « La formule ». Avec les mêmes nombres, Klangy peut écrire quelque chose de nouveau qui bouge de la même façon.
+Vous le trouvez sur la page de chaque artiste, sous « La formule ». Avec les mêmes nombres, DJoyride peut écrire quelque chose de nouveau qui bouge de la même façon.
 
 ## Ce qu’on ne sait pas
 

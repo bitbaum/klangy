@@ -45,15 +45,15 @@ When trained listeners heard chords leave a key and return after 3 to 45 seconds
 
 Two basses share a filter unless they lie far apart. Voices clash differently: when two people talked at once, listeners understood least when the voices were alike, and making one louder did not steadily help. It was confusion, not loudness,[^10] and no tone control removes that. Both rules are inferences: nobody has played two basses or two sung voices in a DJ transition and asked listeners.
 
-## What Klangy does with it
+## What DJoyride does with it
 
-Today Klangy compares how strongly the twelve notes sound in each piece, not key names, and the findings support that. It lets one piece stand in front, with one bass and one voice at a time: hearing theory supports that, and no test does.
+Today DJoyride compares how strongly the twelve notes sound in each piece, not key names, and the findings support that. It lets one piece stand in front, with one bass and one voice at a time: hearing theory supports that, and no test does.
 
 Our article on fit says the measured roughness of 894 mixes had “almost nothing to do with how well the notes agree on paper” (a correlation of 0.04). Part of this stands: key names are a weak guide to roughness, and two full harmonies at once are rough whatever is done.
 
 Part is doubtful. A correlation near zero may say more about our roughness measure than about music. Such measures range from 0.77 to 0.19 against listeners, and the article does not say how ours was computed. If it took the whole sound of a full mix, it mostly measured how dense and bright the records are (drums, hi-hats, distortion), which has nothing to do with key. And the sentence is wrong for listeners: in the test, matching by key name beat no matching by far. Agreement of notes belongs to harmonicity and familiarity, so it can be nearly unrelated to roughness and still matter to the ear. We compared two measures with each other, not with people. So the number will be measured again.
 
-Klangy also moved a piece by up to three semitones, where DJs rarely go beyond one. Since the day this was written it is one at most, and another record before more. Its eight bars of new drums under old music are at the short end of 15 to 20 seconds.
+DJoyride also moved a piece by up to three semitones, where DJs rarely go beyond one. Since the day this was written it is one at most, and another record before more. Its eight bars of new drums under old music are at the short end of 15 to 20 seconds.
 
 - Next: measure the 894 mixes again the way that matched listeners: from the 15 to 25 strongest partials, minus each record's own roughness.
 - Next: a harmonicity measure beside roughness, each checked against listeners.
@@ -61,7 +61,7 @@ Klangy also moved a piece by up to three semitones, where DJs rarely go beyond o
 
 ## What is not known
 
-Whether records in neighbouring keys mix better than records in distant keys: no listening test on overlapped records was found. Klangy could group its 17,020 pairs by key distance. Whether 15 to 20 seconds hold for dance music. And how our measures compare with ears: even 50 of our mixes rated by a few listeners would be more than exists in print for anything but house.
+Whether records in neighbouring keys mix better than records in distant keys: no listening test on overlapped records was found. DJoyride could group its 17,020 pairs by key distance. Whether 15 to 20 seconds hold for dance music. And how our measures compare with ears: even 50 of our mixes rated by a few listeners would be more than exists in print for anything but house.
 
 [^1]: [Plomp and Levelt](https://doi.org/10.1121/1.1909741), Journal of the Acoustical Society of America, 1965.
 

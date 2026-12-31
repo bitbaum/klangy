@@ -1,5 +1,5 @@
 {
-  "title": "What is Klangy?",
+  "title": "What is DJoyride?",
   "first": "The music app",
   "second": "you can talk to.",
   "lead": [
@@ -7,7 +7,7 @@
   ],
   "actions": [
     {
-      "label": "Open Klangy",
+      "label": "Open DJoyride",
       "href": "/#listen"
     },
     {
@@ -21,7 +21,7 @@
       "anchor": "listen",
       "heading": "Listen",
       "paragraphs": [
-        "A feeling, an hour, a place, a name: one sentence is enough. Klangy plays what fits and tells you why.",
+        "A feeling, an hour, a place, a name: one sentence is enough. DJoyride plays what fits and tells you why.",
         "What you play to the end teaches it what you like. That stays in your browser."
       ],
       "cta": {
@@ -38,7 +38,7 @@
       "anchor": "mix",
       "heading": "Mix",
       "paragraphs": [
-        "Two records, and somebody who knows how. Klangy picks what comes next, makes the two fit, goes over at the right moment, and says what it does and why.",
+        "Two records, and somebody who knows how. DJoyride picks what comes next, makes the two fit, goes over at the right moment, and says what it does and why.",
         "Watch it, do it together, or take over. Every tool is there, for the mouse, the keyboard and a controller."
       ],
       "cta": {
@@ -73,7 +73,7 @@
       "heading": "Who mixes?",
       "items": [
         {
-          "term": "Klangy mixes",
+          "term": "DJoyride mixes",
           "detail": "For whoever has never done it. It does everything, and you hear and read what a DJ is thinking."
         },
         {
@@ -102,7 +102,7 @@
         },
         {
           "title": "Beside the others",
-          "body": "Spotify, djay, Ableton, Suno: what they do better, and when Klangy is the better choice.",
+          "body": "Spotify, djay, Ableton, Suno: what they do better, and when DJoyride is the better choice.",
           "action": {
             "label": "Compare",
             "href": "/compare"
@@ -110,7 +110,7 @@
         },
         {
           "title": "Where it is going",
-          "body": "Klangy is in beta and changes nearly every day. See what is new and what comes next.",
+          "body": "DJoyride is in beta and changes nearly every day. See what is new and what comes next.",
           "action": {
             "label": "What comes next",
             "href": "/roadmap"
@@ -129,7 +129,7 @@
         },
         {
           "question": "Can I send a playlist to somebody?",
-          "answer": "Yes. Every playlist has \"Send to somebody\": say for whom it is, add a few words, and send the link. Whoever opens it is met by your words and can play it at once, without an account. Your words travel in the link itself; Klangy does not keep them."
+          "answer": "Yes. Every playlist has \"Send to somebody\": say for whom it is, add a few words, and send the link. Whoever opens it is met by your words and can play it at once, without an account. Your words travel in the link itself; DJoyride does not keep them."
         },
         {
           "question": "Can I listen with somebody who is somewhere else?",
@@ -137,11 +137,11 @@
         },
         {
           "question": "Which music is in it?",
-          "answer": "205 recordings that may be shared, from Gesualdo and Chopin to techno and drum and bass. The songs from the radio are not among them. You can add files of your own: they stay on your device, and Klangy mixes them with the others."
+          "answer": "205 recordings that may be shared, from Gesualdo and Chopin to techno and drum and bass. The songs from the radio are not among them. You can add files of your own: they stay on your device, and DJoyride mixes them with the others."
         },
         {
           "question": "May I use what I make?",
-          "answer": "Yes, under the licence of the recording it is made from. It stands beside every piece, and sometimes it asks you to name the artist. What Klangy writes without any recording is yours, for anything."
+          "answer": "Yes, under the licence of the recording it is made from. It stands beside every piece, and sometimes it asks you to name the artist. What DJoyride writes without any recording is yours, for anything."
         },
         {
           "question": "Is this an AI?",

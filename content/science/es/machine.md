@@ -6,7 +6,7 @@ date: 2026-12-31
 
 Pon un disco de techno y acompáñalo con palmas. En unos segundos tienes el pulso, y un programa también. Ahora pon una pieza lenta de piano. Tú lo sigues encontrando. El mejor programa da palmas con firmeza, a menudo en el lugar equivocado.
 
-Cómo mide Klangy está en «Cómo oye un programa una grabación». Aquí se trata de lo bien que se puede medir.
+Cómo mide DJoyride está en «Cómo oye un programa una grabación». Aquí se trata de lo bien que se puede medir.
 
 ## Acompañar con palmas
 
@@ -45,22 +45,22 @@ Estirar cambia la velocidad de una grabación y mantiene su altura. En el único
 
 ## Libres para estudiar, no libres para usar
 
-Lo que un programa entrenado ha aprendido está en un archivo de números, sus pesos. Muchos de los mejores pesos llevan una licencia no comercial: cualquiera puede estudiarlos, nadie puede meterlos en algo que gane dinero. Klangy tiene que poder ganarse la vida algún día, así que esos pesos le están cerrados.
+Lo que un programa entrenado ha aprendido está en un archivo de números, sus pesos. Muchos de los mejores pesos llevan una licencia no comercial: cualquiera puede estudiarlos, nadie puede meterlos en algo que gane dinero. DJoyride tiene que poder ganarse la vida algún día, así que esos pesos le están cerrados.
 
 Eso descarta la herramienta que desde hace años es el estándar para los pulsos[^12] y los grandes modelos que nombran el tipo y el ánimo de la música.[^13] El autor del programa de separación de más arriba dice que la licencia de sus pesos no está clara.[^10] El programa de pulsos de 2024 es la excepción: su versión pequeña, de 8 megabytes, pierde más o menos un punto.[^1]
 
 Para el «suena como», un modelo pequeño con pesos libres encontró la canción correcta entre sus diez primeras en 47,5 de cada 100 descripciones, frente a 31,7 de otro modelo libre.[^14] Eso solo lo han medido quienes lo hicieron.
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
-Hoy Klangy saca los pulsos, las notas y los capítulos con cálculo, sin ningún modelo entrenado. Las pruebas respaldan tres de sus costumbres. La batería va a la velocidad de la pieza, a la mitad o al doble: justo el factor que muestran las pruebas de tempo. Klangy compara las doce notas de dos discos y no se fía de ningún nombre de tonalidad, con razón, cuando el mejor programa falla una tonalidad de cada tres. Su bajo toca una nota que suena en la música en 96 de cada 100 pulsos, y de ninguna red de acordes se ha mostrado que lo supere.
+Hoy DJoyride saca los pulsos, las notas y los capítulos con cálculo, sin ningún modelo entrenado. Las pruebas respaldan tres de sus costumbres. La batería va a la velocidad de la pieza, a la mitad o al doble: justo el factor que muestran las pruebas de tempo. DJoyride compara las doce notas de dos discos y no se fía de ningún nombre de tonalidad, con razón, cuando el mejor programa falla una tonalidad de cada tres. Su bajo toca una nota que suena en la música en 96 de cada 100 pulsos, y de ninguna red de acordes se ha mostrado que lo supere.
 
-Tres cosas van en nuestra contra. Para los pulsos tocados a mano Klangy usa un método de 2007. Las pruebas sugieren que un programa entrenado es claramente mejor, sobre todo en el primer tiempo del compás. Nuestros capítulos son ventanas fijas de ocho compases, y el método que sacó 64,4 deja que los cortes se muevan. Y dos afirmaciones no tienen detrás ninguna prueba publicada. «Ninguna grabación se dobla más de un quinto de su velocidad» se apoya en nuestros propios oídos. Cuántas veces acierta nuestra marca de un drop, nadie lo ha contado.
+Tres cosas van en nuestra contra. Para los pulsos tocados a mano DJoyride usa un método de 2007. Las pruebas sugieren que un programa entrenado es claramente mejor, sobre todo en el primer tiempo del compás. Nuestros capítulos son ventanas fijas de ocho compases, y el método que sacó 64,4 deja que los cortes se muevan. Y dos afirmaciones no tienen detrás ninguna prueba publicada. «Ninguna grabación se dobla más de un quinto de su velocidad» se apoya en nuestros propios oídos. Cuántas veces acierta nuestra marca de un drop, nadie lo ha contado.
 
 Lo que se sigue de esto:
 
 - Lo siguiente: poner el programa pequeño de pulsos al lado de nuestro cálculo, y fiarse menos de un pulso donde los dos no coinciden.
-- Lo siguiente: elegir entre la mitad y el doble del tempo a partir del patrón de batería que Klangy ya mide.
+- Lo siguiente: elegir entre la mitad y el doble del tempo a partir del patrón de batería que DJoyride ya mide.
 - Lo siguiente: dejar que los cortes entre capítulos se muevan, con preferencia por los ocho compases.
 - Lo siguiente: para igualar dos tempos, acelerar primero el disco más lento.
 - Aún sin construir: un disco separado en batería, bajo y voz limpios, que espera unos pesos claramente libres.

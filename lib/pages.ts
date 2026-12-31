@@ -9,7 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { playerHome } from "./player";
 
 /**
- * The pages that tell about Klangy, as data: content/pages/<language>/<name>.json, whose
+ * The pages that tell about DJoyride, as data: content/pages/<language>/<name>.json, whose
  * sections are @bitbaum/sitekit's. Their links are written without a language: "/science" is a
  * page beside the player, "/#mix" one of the player's, and "/#ask=…" a sentence it takes at once.
  */
@@ -66,7 +66,7 @@ export const PARTS = [
 
 export const ARTICLES: readonly string[] = PARTS.flatMap((part) => part.slugs);
 
-/** content/science/<language>/<slug>.md; `ask` is what to say to Klangy to hear it. */
+/** content/science/<language>/<slug>.md; `ask` is what to say to DJoyride to hear it. */
 export function article(slug: string, locale: Locale) {
   if (!ARTICLES.some((known) => known === slug)) return null;
   const entry = readEntry(folder("science", locale), slug);

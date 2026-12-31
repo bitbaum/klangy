@@ -55,17 +55,17 @@ Einige Grenzen sind gemessen, allerdings nie an zwei Tanzplatten zugleich.
 
 DJs lehren mehr: den Double Drop, bei dem zwei Platten im selben Moment losbrechen; den Tease, ein paar Takte der nächsten Platte, früh angespielt; eine Zahl für die Energie jeder Platte. DJs sagen das, niemand hat es gemessen, und ihre Lehrbücher liessen sich nicht ganz lesen.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
 Zuerst, was es heute tut.
 
-Gestützt, und fester als alles andere, was Klangy tut: am Anfang einer Phrase von acht Takten zu gehen und die nächste Platte auf dem ersten Takt einer ihrer eigenen hereinzubringen. Die neue Platte nie in ihrem Break allein zu lassen, ist die dritte Regel der DJs oben. Die Bässe wechseln zu lassen, mit nie zwei Schlagzeugern zugleich, ist indirekt gestützt, durch die Zahlen zu Zeit und Bass oben.
+Gestützt, und fester als alles andere, was DJoyride tut: am Anfang einer Phrase von acht Takten zu gehen und die nächste Platte auf dem ersten Takt einer ihrer eigenen hereinzubringen. Die neue Platte nie in ihrem Break allein zu lassen, ist die dritte Regel der DJs oben. Die Bässe wechseln zu lassen, mit nie zwei Schlagzeugern zugleich, ist indirekt gestützt, durch die Zahlen zu Zeit und Bass oben.
 
 Ungeprüft: rückwärts zu zählen, damit die neue Platte losbricht, wenn die alte weg ist. Niemand hat das mit einem schlichten Einstieg verglichen. Die Liste der Wege hinüber, ihre Reihenfolge, und ein Set, das atmet, sind Handwerk, und die Hörtests legen nahe, dass die Art der Überblendung am wenigsten zählt.
 
-In Frage gestellt: Töne, die übereinstimmen. Im einzigen Test, mit 34 geschulten Hörenden, wurden Mischungen, die so gestimmt waren, dass sie sich am wenigsten reiben, als angenehmer bewertet als Mischungen, die nach Tonart angepasst waren.[^10] Und «Wann zwei Stücke zusammenpassen» lässt zu, dass eine Aufnahme um bis zu ein Fünftel ihres Tempos gebogen wird und ihre Töne verschoben werden. DJs tun beides viel weniger. Wir haben gezählt, was Klangy wirklich tut. In Sets, die es von selbst spielte, mit 453 Wechseln, bei denen zwei Beats im Schritt gehen, blieben 74 von 100 höchstens 5% neben dem eigenen Tempo der Platte. Seit dem Tag, an dem das geschrieben wurde, kostet Biegen mehr, und es sind 86 von 100, wie bei den DJs.
+In Frage gestellt: Töne, die übereinstimmen. Im einzigen Test, mit 34 geschulten Hörenden, wurden Mischungen, die so gestimmt waren, dass sie sich am wenigsten reiben, als angenehmer bewertet als Mischungen, die nach Tonart angepasst waren.[^10] Und «Wann zwei Stücke zusammenpassen» lässt zu, dass eine Aufnahme um bis zu ein Fünftel ihres Tempos gebogen wird und ihre Töne verschoben werden. DJs tun beides viel weniger. Wir haben gezählt, was DJoyride wirklich tut. In Sets, die es von selbst spielte, mit 453 Wechseln, bei denen zwei Beats im Schritt gehen, blieben 74 von 100 höchstens 5% neben dem eigenen Tempo der Platte. Seit dem Tag, an dem das geschrieben wurde, kostet Biegen mehr, und es sind 86 von 100, wie bei den DJs.
 
-Eine Lücke: Gesang. Die Regeln, nach denen Klangy mischt, erwähnen ihn nicht. Zwei veröffentlichte Programme halten zwei Singende auseinander.[^5][^11]
+Eine Lücke: Gesang. Die Regeln, nach denen DJoyride mischt, erwähnen ihn nicht. Zwei veröffentlichte Programme halten zwei Singende auseinander.[^5][^11]
 
 Dann, was daraus folgt und nicht gebaut ist.
 
@@ -77,7 +77,7 @@ Dann, was daraus folgt und nicht gebaut ist.
 
 Fast alles davon ist House und Trance, und bei Techno funktionierte das Verfahren nicht gut. Niemand hat gezählt, wie lang ein Weg hinüber meistens ist. Niemand hat gemessen, wie ein Set über eine Stunde steigt und fällt: Eine Übersicht von 2025 fand keine solche Arbeit.[^12] Das Rad der Tonarten, das DJs lernen, wurde nicht an Hörenden geprüft.
 
-Einiges davon könnte Klangy selbst zählen. Ändert die Art des Wegs hinüber, wie oft du in den 30 Sekunden danach weiterspringst oder auf «Ein anderer Übergang» drückst? Und wenn du von Hand mischst, wie oft landest du auf seinen Zeichen, neben den 24 und 74 von 100 der DJs?
+Einiges davon könnte DJoyride selbst zählen. Ändert die Art des Wegs hinüber, wie oft du in den 30 Sekunden danach weiterspringst oder auf «Ein anderer Übergang» drückst? Und wenn du von Hand mischst, wie oft landest du auf seinen Zeichen, neben den 24 und 74 von 100 der DJs?
 
 [^1]: [Kim, Choi, Sacks, Yang, Nam](https://mir-aidj.github.io/djmix-analysis/), ISMIR, 2020.
 

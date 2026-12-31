@@ -4,33 +4,33 @@
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Klangy: Sag, was du fühlst, und hör es</title>
+<title>DJoyride: Sag, was du fühlst, und hör es</title>
 <meta name="description" content="Sag, was du fühlst, und hör es: freie Aufnahmen von Gesualdo bis Ambient, Sets aus deinen Worten, zwei Decks zum Mixen, ein Studio, das jedes Stück aus einem Satz remixt, und die Quelle jedes Stücks.">
 <meta name="theme-color" content="#040405">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Klangy">
+<meta name="apple-mobile-web-app-title" content="DJoyride">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Klangy">
+<meta property="og:title" content="DJoyride">
 <meta property="og:description" content="Sag, was du fühlst, und hör es: freie Aufnahmen von Gesualdo bis Ambient, Sets aus deinen Worten, zwei Decks zum Mixen, ein Studio, das jedes Stück aus einem Satz remixt, und die Quelle jedes Stücks.">
-<meta property="og:url" content="https://klangy.orangecat.ch/de">
-<link rel="canonical" href="https://klangy.orangecat.ch/de">
+<meta property="og:url" content="https://djoyride.com/de">
+<link rel="canonical" href="https://djoyride.com/de">
 <!-- i18n: the same page in each language -->
-<link rel="alternate" hreflang="en" href="https://klangy.orangecat.ch/">
-<link rel="alternate" hreflang="de" href="https://klangy.orangecat.ch/de">
-<link rel="alternate" hreflang="fr" href="https://klangy.orangecat.ch/fr">
-<link rel="alternate" hreflang="es" href="https://klangy.orangecat.ch/es">
-<link rel="alternate" hreflang="pt" href="https://klangy.orangecat.ch/pt">
-<link rel="alternate" hreflang="ru" href="https://klangy.orangecat.ch/ru">
-<link rel="alternate" hreflang="ja" href="https://klangy.orangecat.ch/ja">
-<link rel="alternate" hreflang="zh" href="https://klangy.orangecat.ch/zh">
-<link rel="alternate" hreflang="x-default" href="https://klangy.orangecat.ch/">
-<meta property="og:image" content="https://klangy.orangecat.ch/img/og.png">
+<link rel="alternate" hreflang="en" href="https://djoyride.com/">
+<link rel="alternate" hreflang="de" href="https://djoyride.com/de">
+<link rel="alternate" hreflang="fr" href="https://djoyride.com/fr">
+<link rel="alternate" hreflang="es" href="https://djoyride.com/es">
+<link rel="alternate" hreflang="pt" href="https://djoyride.com/pt">
+<link rel="alternate" hreflang="ru" href="https://djoyride.com/ru">
+<link rel="alternate" hreflang="ja" href="https://djoyride.com/ja">
+<link rel="alternate" hreflang="zh" href="https://djoyride.com/zh">
+<link rel="alternate" hreflang="x-default" href="https://djoyride.com/">
+<meta property="og:image" content="https://djoyride.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Klangy: Sag, was du fühlst, und hör es">
+<meta property="og:image:alt" content="DJoyride: Sag, was du fühlst, und hör es">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
@@ -95,8 +95,8 @@
 </head>
 <body class="ma-body">
 <div class="ma" id="ma" data-now="listen">
-<nav class="ma-nav" aria-label="Klangy">
-  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy <small>Beta</small></span></a>
+<nav class="ma-nav" aria-label="DJoyride">
+  <a class="ma-home" href="/" title="DJoyride"><img src="img/icon.svg" alt="" width="28" height="28"><span><span class="wm"><b>DJ</b>oyride</span> <small>Beta</small></span></a>
   <div class="ma-tabs">
     <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>Hören</span></button>
     <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Alle Musik</span></button>
@@ -106,11 +106,11 @@
     <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>Über</span></button>
   </div>
   <div class="mkept"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
-  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>Frag Klangy</span></button>
+  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>Frag DJoyride</span></button>
   <div class="ma-acct" id="ma-acct" hidden></div>
 </nav>
 <aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
-  <div class="chat-top"><h2 id="chat-title">Frag Klangy</h2><button type="button" class="ma-ic" id="chat-x" aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="chat-top"><h2 id="chat-title">Frag DJoyride</h2><button type="button" class="ma-ic" id="chat-x" aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
   <div class="guide-help" id="guide-help"><p class="guide-say">Zeig auf etwas oder halte einen Finger darauf, und es wird erklärt.</p>
     <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> Erklären, worauf ich zeige</label></div>
   <div class="guide-chat" id="guide-chat" hidden></div>
@@ -118,7 +118,7 @@
 
 <main id="main" class="ma-main">
 <section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
-  <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
+  <a class="ma-mark" href="/" title="DJoyride"><img src="img/icon.svg" alt="" width="28" height="28"><span class="wm"><b>DJ</b>oyride</span></a>
   <div class="sky" aria-hidden="true"></div>
   <div class="ma-in li">
     <div class="li-head">
@@ -181,7 +181,7 @@
         <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>Vergiss es</button></p>
       </section>
       <div class="mkept mkept-here"><span class="mf-label">Playlists</span><div class="mkept-list"></div></div>
-      <p class="about-links li-about"><a data-more="about" href="/en/about">Was ist Klangy?</a><a data-more="science" href="/en/science">Wie es funktioniert</a><a data-more="compare" href="/en/compare">Neben den anderen</a></p>
+      <p class="about-links li-about"><a data-more="about" href="/en/about">Was ist DJoyride?</a><a data-more="science" href="/en/science">Wie es funktioniert</a><a data-more="compare" href="/en/compare">Neben den anderen</a></p>
     </div>
   </div>
 </section>
@@ -267,13 +267,13 @@
       <h2 class="you-title" id="you-title">Du und die Musik</h2>
       <p class="you-lead" id="you-lead"></p>
       <button type="button" class="btn small" id="you-new" hidden>Spiel, was ich noch nicht gehört habe</button>
-      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Klangy auf den Startbildschirm legen</button><p>Klangy als App: Tippe in Safari auf Teilen, dann auf „Zum Home-Bildschirm“.</p></div>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">DJoyride auf den Startbildschirm legen</button><p>DJoyride als App: Tippe in Safari auf Teilen, dann auf „Zum Home-Bildschirm“.</p></div>
     </div>
     <div class="li-disc"><div id="you-atlas"></div></div>
     <div class="li-rest">
       <div id="you-body"></div>
       <p class="you-note">All das wird in diesem Browser aus dem errechnet, was du gespielt hast. Nichts davon wird gesendet.</p>
-      <p><button type="button" class="btn small quiet" data-show="about">Über Klangy</button></p>
+      <p><button type="button" class="btn small quiet" data-show="about">Über DJoyride</button></p>
     </div>
   </div>
 </section>
@@ -281,12 +281,12 @@
 <section class="ma-view" data-view="about" aria-labelledby="how-title" hidden>
   <div class="ma-in about">
     <h2 class="you-title" id="how-title">Es kennt die Musik. Was es über dich lernt, bleibt bei dir.</h2>
-    <p class="about-links about-more"><a data-more="about" href="/en/about">Was ist Klangy?</a><a data-more="science" href="/en/science">Wie es funktioniert</a><a data-more="compare" href="/en/compare">Neben den anderen</a></p>
+    <p class="about-links about-more"><a data-more="about" href="/en/about">Was ist DJoyride?</a><a data-more="science" href="/en/science">Wie es funktioniert</a><a data-more="compare" href="/en/compare">Neben den anderen</a></p>
     <div class="about-parts">
       <section><h3>Von einem Programm gehört</h3><p>Jede Aufnahme wurde einmal gemessen: wie viel darin geschieht, wie hell und wie weit sie ist, ihre Farbe, die Tonarten an Anfang und Ende, ein Takt, wenn es einen gibt. So findet er, was zusammenpasst, und sagt warum.</p></section>
-      <section><h3>Von Hand beschrieben</h3><p>Die Gefühle wurden Stück für Stück nach dem gesetzt, was über jedes Werk bekannt ist. Wenn eines falsch ist, <a href="https://github.com/bitbaum/klangy/issues">sag es uns</a>. Deine Worte liest eine einfache Wortliste auf dieser Seite; im Web geht ein Satz, den sie nicht kennt oder den du sprichst, an ein Sprachmodell, das eine andere Firma betreibt, mit den Namen der aufgelegten Platten, wenn du danach fragst; Klangy behält ihn nicht. Was du spielst, lehrt sie, was sie anbieten soll; das bleibt in diesem Browser, wird nirgendwohin gesendet, und ein Druck auf „Vergiss es“ leert es.</p></section>
+      <section><h3>Von Hand beschrieben</h3><p>Die Gefühle wurden Stück für Stück nach dem gesetzt, was über jedes Werk bekannt ist. Wenn eines falsch ist, <a href="https://github.com/bitbaum/klangy/issues">sag es uns</a>. Deine Worte liest eine einfache Wortliste auf dieser Seite; im Web geht ein Satz, den sie nicht kennt oder den du sprichst, an ein Sprachmodell, das eine andere Firma betreibt, mit den Namen der aufgelegten Platten, wenn du danach fragst; DJoyride behält ihn nicht. Was du spielst, lehrt sie, was sie anbieten soll; das bleibt in diesem Browser, wird nirgendwohin gesendet, und ein Druck auf „Vergiss es“ leert es.</p></section>
       <section><h3>Frei zum Weiterverwenden</h3><p>Alles ist gemeinfrei oder steht unter einer Lizenz, mit der du es teilen und neu mischen darfst, die Quelle steht daneben. Der Player, die Sets und die Decks sind Open Source: <a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>.</p></section>
-      <section><h3>Beta</h3><p>Klangy läuft, und es ändert sich fast jeden Tag. Als Nächstes: mehr Aufnahmen, die Stimme eines Stücks für sich, und eine App fürs Telefon.</p></section>
+      <section><h3>Beta</h3><p>DJoyride läuft, und es ändert sich fast jeden Tag. Als Nächstes: mehr Aufnahmen, die Stimme eines Stücks für sich, und eine App fürs Telefon.</p></section>
     </div>
     <p class="about-links" id="ma-langs"></p>
     <p class="about-links"><a data-more="changelog" href="/en/changelog">Was neu ist</a> · <a data-more="roadmap" href="/en/roadmap">Was als Nächstes kommt</a></p>

@@ -1,4 +1,4 @@
-// The playlists of Klangy and what it offers: made by hand or from words, put in order by dragging, kept in
+// The playlists of DJoyride and what it offers: made by hand or from words, put in order by dragging, kept in
 // this browser. js/music-page.js calls it with what it knows. What fits, what is close to what a person likes and which
 // order is best is decided in @bitbaum/soundkit (taste, match); here it only gets a face.
 window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint }) {

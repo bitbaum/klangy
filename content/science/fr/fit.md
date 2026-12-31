@@ -6,11 +6,11 @@ date: 2026-12-28
 
 Un beat techno va-t-il avec Chopin ? Beaucoup diraient non, car les deux n’ont rien en commun. Mais une batterie n’a presque pas de notes qui puissent frotter, et un nocturne n’a pas de batterie qui puisse trébucher. Ce que l’un a manque à l’autre. C’est pour cela qu’ils peuvent aller ensemble.
 
-Klangy ne demande donc pas si deux morceaux se ressemblent. Il pose trois autres questions.
+DJoyride ne demande donc pas si deux morceaux se ressemblent. Il pose trois autres questions.
 
 ## Les notes s’accordent-elles ?
 
-Deux notes voisines font un son rugueux. Pour chaque morceau, Klangy connaît la force des douze notes, et il compare. Déplacer l’un des deux de quelques notes vers le haut ou le bas aide beaucoup, sur les 17 020 paires que forment les 185 enregistrements :
+Deux notes voisines font un son rugueux. Pour chaque morceau, DJoyride connaît la force des douze notes, et il compare. Déplacer l’un des deux de quelques notes vers le haut ou le bas aide beaucoup, sur les 17 020 paires que forment les 185 enregistrements :
 
 ```chart
 kind: bar

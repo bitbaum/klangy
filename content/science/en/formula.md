@@ -9,7 +9,7 @@ You often know after a few seconds who wrote something. What is it that you hear
 
 ## What we count
 
-In every recording Klangy follows the chords from bar to bar and the tune from note to note. Then it counts: which chord follows which, how often a new one comes, how far the tune steps, how many notes it has, how much lies outside the key.
+In every recording DJoyride follows the chords from bar to bar and the tune from note to note. Then it counts: which chord follows which, how often a new one comes, how far the tune steps, how many notes it has, how much lies outside the key.
 
 ## What stands out
 
@@ -27,7 +27,7 @@ series Everybody here: Chopin=31, Bach=57
 - **Satie** needs little room. His tunes stay within 13 piano keys, where 17 or 18 are usual, and there are few notes in them.
 - **Gesualdo** wanders. He needs seven chords for what others say with five, and he stays in minor.
 
-You find this on the page of every artist, as “The formula”. From the same numbers Klangy can write something new that moves in the same way.
+You find this on the page of every artist, as “The formula”. From the same numbers DJoyride can write something new that moves in the same way.
 
 ## What is not known
 

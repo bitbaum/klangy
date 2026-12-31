@@ -10,6 +10,7 @@ import { Enter } from "@/components/Enter";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { NavLink } from "@/components/NavLink";
 import { SiteLink } from "@/components/SiteLink";
+import { Wordmark } from "@/components/Wordmark";
 import { link } from "@/components/ui";
 import { routing, toLocale } from "@/i18n/routing";
 import { getSession } from "@/lib/auth/session";
@@ -46,9 +47,9 @@ export const viewport: Viewport = { themeColor: "#040405", colorScheme: "dark" }
 const HOUR = ["/js/tz-places.js", "/js/astro.js", "/js/theme.js"];
 
 /**
- * The three things Klangy does, each a place in the player (player/js/music-page.js).
+ * The three things DJoyride does, each a place in the player (player/js/music-page.js).
  * The player has its own menu with all of its places; up here they stand beside
- * the pages that say what Klangy is.
+ * the pages that say what DJoyride is.
  */
 const PLACES = [
   ["listen", "#listen"],
@@ -113,7 +114,7 @@ export default async function LocaleLayout({
               <>
                 <Image src="/img/icon.svg" alt="" width={28} height={28} unoptimized />
                 <span>
-                  {SITE.title} <small className="beta">{nav("beta")}</small>
+                  <Wordmark /> <small className="beta">{nav("beta")}</small>
                 </span>
               </>
             }

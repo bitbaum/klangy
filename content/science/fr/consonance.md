@@ -45,15 +45,15 @@ Quand des auditeurs exercés entendaient des accords quitter une tonalité et y 
 
 Deux basses partagent un filtre, sauf si elles sont très éloignées. Les voix se heurtent autrement : quand deux personnes parlaient à la fois, les auditeurs comprenaient le moins bien quand les voix se ressemblaient, et rendre l’une plus forte n’aidait pas de façon régulière. C’était de la confusion, pas du volume,[^10] et aucun réglage des graves et des aigus ne l’enlève. Les deux règles sont des déductions : personne n’a joué deux basses ou deux voix chantées dans une transition de DJ puis interrogé des auditeurs.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
-Aujourd’hui, Klangy compare la force des douze notes dans chaque morceau, et non des noms de tonalités, et les résultats le soutiennent. Il laisse un morceau être devant, avec une seule basse et une seule voix à la fois : la théorie de l’audition le soutient, mais aucun test.
+Aujourd’hui, DJoyride compare la force des douze notes dans chaque morceau, et non des noms de tonalités, et les résultats le soutiennent. Il laisse un morceau être devant, avec une seule basse et une seule voix à la fois : la théorie de l’audition le soutient, mais aucun test.
 
 Notre article sur les morceaux qui vont ensemble dit que la rugosité mesurée de 894 mélanges n’avait « presque rien à voir avec l’accord des notes sur le papier » (corrélation de 0,04). Une partie tient : les noms de tonalités sont un guide faible pour la rugosité, et deux harmonies pleines à la fois sont rugueuses quoi qu’on fasse.
 
 Une partie est douteuse. Une corrélation proche de zéro en dit peut-être plus sur notre mesure de rugosité que sur la musique. De telles mesures vont de 0,77 à 0,19 face aux auditeurs, et l’article ne dit pas comment la nôtre a été calculée. Si elle a pris tout le son d’un mélange complet, elle a surtout mesuré à quel point les disques sont denses et brillants (batterie, charleston, distorsion), ce qui n’a rien à voir avec la tonalité. Et la phrase est fausse pour les auditeurs : dans le test, accorder par nom de tonalité l’emportait de loin sur ne rien accorder. L’accord des notes relève de l’harmonicité et de la familiarité, il peut donc n’avoir presque aucun lien avec la rugosité et compter quand même pour l’oreille. Nous avons comparé deux mesures entre elles, pas avec des gens. Le nombre sera donc mesuré de nouveau.
 
-Klangy déplaçait aussi un morceau de trois demi-tons au plus, là où les DJ dépassent rarement un seul. Depuis le jour où ceci a été écrit, c’est un seul au plus, et un autre disque plutôt que davantage. Ses huit mesures de nouvelle batterie sous l’ancienne musique sont du côté court des 15 à 20 secondes.
+DJoyride déplaçait aussi un morceau de trois demi-tons au plus, là où les DJ dépassent rarement un seul. Depuis le jour où ceci a été écrit, c’est un seul au plus, et un autre disque plutôt que davantage. Ses huit mesures de nouvelle batterie sous l’ancienne musique sont du côté court des 15 à 20 secondes.
 
 - Ensuite : mesurer de nouveau les 894 mélanges de la façon qui s’accordait avec les auditeurs : à partir des 15 à 25 partiels les plus forts, moins la rugosité propre de chaque disque.
 - Ensuite : une mesure d’harmonicité à côté de la rugosité, chacune vérifiée auprès d’auditeurs.
@@ -61,7 +61,7 @@ Klangy déplaçait aussi un morceau de trois demi-tons au plus, là où les DJ d
 
 ## Ce qu’on ne sait pas
 
-Si des disques aux tonalités voisines se mixent mieux que des disques aux tonalités éloignées : aucun test d’écoute sur des disques superposés n’a été trouvé. Klangy pourrait regrouper ses 17 020 paires selon la distance entre tonalités. Si les 15 à 20 secondes valent pour la musique de danse. Et ce que valent nos mesures face aux oreilles : même 50 de nos mélanges évalués par quelques auditeurs, ce serait plus que ce qui existe d’imprimé pour autre chose que la house.
+Si des disques aux tonalités voisines se mixent mieux que des disques aux tonalités éloignées : aucun test d’écoute sur des disques superposés n’a été trouvé. DJoyride pourrait regrouper ses 17 020 paires selon la distance entre tonalités. Si les 15 à 20 secondes valent pour la musique de danse. Et ce que valent nos mesures face aux oreilles : même 50 de nos mélanges évalués par quelques auditeurs, ce serait plus que ce qui existe d’imprimé pour autre chose que la house.
 
 [^1]: [Plomp et Levelt](https://doi.org/10.1121/1.1909741), Journal of the Acoustical Society of America, 1965.
 

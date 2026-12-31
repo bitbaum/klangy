@@ -25,7 +25,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
   /** What was said here and what came of it, the oldest first: { who: "you" | "klangy", words }. It stays for as long as the page does. */
   const talk = [];
   const keepSaid = (who, words) => { const last = talk[talk.length - 1]; if (!words || (last?.who === who && last.words === words)) return; talk.push({ who, words }); if (talk.length > 40) talk.shift(); };
-  /** What Klangy says. `passes`: only that it is working ("One moment…"), which is not worth keeping. */
+  /** What DJoyride says. `passes`: only that it is working ("One moment…"), which is not worth keeping. */
   const say = (words = "", passes = false) => { said = words; if (!passes) keepSaid("klangy", words); tell("say"); };
   const working = (v) => { work = v; tell("work"); };
   function fail(e) {
@@ -431,7 +431,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
       const all = hearing.plainly(words, { studio: true });
       if (all.some((x) => x.means)) { const r = await sentence(all.map((x) => x.words).join(", "), { ...o, heard: true, said: o.of ?? { words, lang: LANG } }); if (!r.missed) return r; }
     }
-    const nearest = b.absent ? t("Klangy cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
+    const nearest = b.absent ? t("DJoyride cannot play {what} yet. This is the nearest it can do.", { what: notHere(b.absent) }) : "", style = b.style || p?.style || o.style || "faded tape";
     /** "Moonlight as a tango, slower", "something dark, no drums": what was said beside it is about the new one. */
     const beside = async () => {
       const c = b.also && now() ? sk.changeByWords(now(), b.also, LANG, cat.tracks) : null, also = c?.did.filter((d) => !["style", "other", "else", "all", "only"].includes(d.what)) || [];

@@ -274,11 +274,11 @@ window.KlangyOwn = function own({ sk, cat, scale }) {
     if (words && performance.now() - wordsAt < 9000) return words;
     if (reading > 0) return t("Reading {n, plural, one {# file} other {# files}}…", { n: reading });
     const left = list.filter((x) => needs(rows.get(x.id))).length;
-    if (left) return t("Klangy is listening to them: {n} of {all}.", { n: done + 1, all: done + left });
+    if (left) return t("DJoyride is listening to them: {n} of {all}.", { n: done + 1, all: done + left });
     return list.length ? t("{n, plural, one {# piece} other {# pieces}}, {size} on this device.", { n: list.length, size: inBytes([...rows.values()].reduce((n, r) => n + (r.gone ? 0 : r.size), 0)) }) : "";
   }
   /** Why one of them cannot be offered: nobody has listened to it yet, or it cannot be put on. Empty where nothing is in the way. */
-  const why = (x) => (!x.own || x.sound ? "" : x.state === "long" ? t("too long for a record, it plays on Listen") : x.state === "unreadable" ? t("this browser cannot read it") : hearing.has(x.id) ? t("Klangy is listening to it") : t("Klangy listens to it in a moment"));
+  const why = (x) => (!x.own || x.sound ? "" : x.state === "long" ? t("too long for a record, it plays on Listen") : x.state === "unreadable" ? t("this browser cannot read it") : hearing.has(x.id) ? t("DJoyride is listening to it") : t("DJoyride listens to it in a moment"));
   // a phone has no folders to choose from
   const folders = "webkitdirectory" in HTMLInputElement.prototype && matchMedia("(hover: hover)").matches;
   /** What adds music. `more`: other kinds of files that place takes. */

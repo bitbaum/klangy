@@ -45,15 +45,15 @@ Als geschulte Hörende hörten, wie Akkorde eine Tonart verliessen und nach 3 bi
 
 Zwei Bässe teilen sich einen Filter, wenn sie nicht weit auseinander liegen. Stimmen stossen anders zusammen: Wenn zwei Menschen zugleich sprachen, verstanden Hörende am wenigsten, wenn die Stimmen sich glichen, und eine lauter zu machen, half nicht verlässlich. Es war Verwechslung, nicht Lautstärke,[^10] und kein Klangregler nimmt das weg. Beide Regeln sind Schlüsse: Niemand hat in einem DJ-Übergang zwei Bässe oder zwei Gesangsstimmen gespielt und Hörende gefragt.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
-Heute vergleicht Klangy, wie stark die zwölf Töne in jedem Stück klingen, nicht die Namen von Tonarten, und die Befunde stützen das. Es lässt ein Stück vorne stehen, mit immer nur einem Bass und einer Stimme: Die Theorie des Hörens stützt das, ein Test nicht.
+Heute vergleicht DJoyride, wie stark die zwölf Töne in jedem Stück klingen, nicht die Namen von Tonarten, und die Befunde stützen das. Es lässt ein Stück vorne stehen, mit immer nur einem Bass und einer Stimme: Die Theorie des Hörens stützt das, ein Test nicht.
 
 Unser Artikel über das Zusammenpassen sagt, die gemessene Rauheit von 894 Mischungen habe «fast nichts damit zu tun, wie gut die Töne auf dem Papier übereinstimmen» (Korrelation 0,04). Ein Teil davon bleibt stehen: Die Namen von Tonarten sagen wenig über Rauheit, und zwei volle Harmonien zugleich sind rau, was man auch tut.
 
 Ein Teil ist zweifelhaft. Eine Korrelation nahe null sagt vielleicht mehr über unser Mass für Rauheit als über Musik. Solche Masse reichen gegenüber Hörenden von 0,77 bis 0,19, und der Artikel sagt nicht, wie unseres berechnet wurde. Wenn es den ganzen Klang einer vollen Mischung nahm, mass es vor allem, wie dicht und hell die Platten sind (Schlagzeug, Hi-Hats, Verzerrung), und das hat nichts mit der Tonart zu tun. Und für Hörende ist der Satz falsch: Im Test schlug das Anpassen nach Tonartnamen das Nichtanpassen bei weitem. Die Übereinstimmung der Töne gehört zu Harmonizität und Vertrautheit, sie kann also fast nichts mit Rauheit zu tun haben und für das Ohr trotzdem zählen. Wir haben zwei Masse miteinander verglichen, nicht mit Menschen. Darum wird die Zahl neu gemessen.
 
-Klangy verschob ein Stück ausserdem um bis zu drei Halbtöne, wo DJs selten über einen hinausgehen. Seit dem Tag, an dem das geschrieben wurde, ist es höchstens einer, und eine andere Platte, bevor es mehr wird. Seine acht Takte mit neuem Schlagzeug unter alter Musik liegen am kurzen Ende von 15 bis 20 Sekunden.
+DJoyride verschob ein Stück ausserdem um bis zu drei Halbtöne, wo DJs selten über einen hinausgehen. Seit dem Tag, an dem das geschrieben wurde, ist es höchstens einer, und eine andere Platte, bevor es mehr wird. Seine acht Takte mit neuem Schlagzeug unter alter Musik liegen am kurzen Ende von 15 bis 20 Sekunden.
 
 - Als Nächstes: die 894 Mischungen neu messen, so, wie es zu den Hörenden passte: aus den 15 bis 25 stärksten Teiltönen, abzüglich der eigenen Rauheit jeder Platte.
 - Als Nächstes: ein Mass für Harmonizität neben der Rauheit, beide an Hörenden geprüft.
@@ -61,7 +61,7 @@ Klangy verschob ein Stück ausserdem um bis zu drei Halbtöne, wo DJs selten üb
 
 ## Was man nicht weiss
 
-Ob sich Platten in benachbarten Tonarten besser mischen lassen als Platten in entfernten: Ein Hörtest mit übereinandergelegten Platten war nicht zu finden. Klangy könnte seine 17 020 Paare nach dem Abstand der Tonarten ordnen. Ob 15 bis 20 Sekunden für Tanzmusik gelten. Und wie unsere Masse neben Ohren dastehen: Schon 50 unserer Mischungen, von ein paar Hörenden bewertet, wären mehr, als es für alles ausser House gedruckt gibt.
+Ob sich Platten in benachbarten Tonarten besser mischen lassen als Platten in entfernten: Ein Hörtest mit übereinandergelegten Platten war nicht zu finden. DJoyride könnte seine 17 020 Paare nach dem Abstand der Tonarten ordnen. Ob 15 bis 20 Sekunden für Tanzmusik gelten. Und wie unsere Masse neben Ohren dastehen: Schon 50 unserer Mischungen, von ein paar Hörenden bewertet, wären mehr, als es für alles ausser House gedruckt gibt.
 
 [^1]: [Plomp und Levelt](https://doi.org/10.1121/1.1909741), Journal of the Acoustical Society of America, 1965.
 

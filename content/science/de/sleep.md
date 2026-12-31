@@ -9,7 +9,7 @@ Wenn jemand nicht schlafen kann, darf die Musik nichts falsch machen. Darum habe
 
 ## Was man weiss
 
-Musik hilft Menschen, das Gefühl zu haben, besser geschlafen zu haben, am deutlichsten, wenn sie sie wochenlang jede Nacht hören. Für Schlaf, der mit Geräten gemessen wird, ist das nicht gezeigt.[^1] Darum verspricht dir Klangy keine Minuten.
+Musik hilft Menschen, das Gefühl zu haben, besser geschlafen zu haben, am deutlichsten, wenn sie sie wochenlang jede Nacht hören. Für Schlaf, der mit Geräten gemessen wird, ist das nicht gezeigt.[^1] Darum verspricht dir DJoyride keine Minuten.
 
 Wie langsam ein Stück ist, sagt fast nichts. Gut zum Schlafen nennen Hörende Musik, die nicht hell ist, in der wenig geschieht und die keinen klaren Puls hat.[^2]
 
@@ -29,7 +29,7 @@ Langsames Klavier gehört zum Plötzlichsten, was wir haben. Seine Töne verklin
 
 Alles zusammengenommen sind 24 von 205 Aufnahmen erholsam, und 17 davon sind Ambient. Kein Klavierstück ist darunter.
 
-## Was Klangy daraus macht
+## Was DJoyride daraus macht
 
 Ein Set zum Einschlafen beginnt mit dem lebhaftesten dieser Stücke und endet mit dem stillsten. Es wird langsam leiser und hört nach 45 Minuten auf. Lieber ist es kurz, als dass es mit etwas gefüllt wird, das dich weckt.
 

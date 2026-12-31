@@ -45,15 +45,15 @@ Cuando unos oyentes entrenados oyeron acordes que dejaban una tonalidad y volví
 
 Dos bajos comparten un filtro a menos que estén muy separados. Las voces chocan de otra manera: cuando dos personas hablaban a la vez, los oyentes entendían menos cuando las voces se parecían, y subir una no ayudaba de forma constante. Era confusión, no volumen,[^10] y ningún control de tono quita eso. Las dos reglas son deducciones: nadie ha puesto dos bajos o dos voces cantadas en una transición de DJ y ha preguntado a los oyentes.
 
-## Lo que Klangy hace con ello
+## Lo que DJoyride hace con ello
 
-Hoy Klangy compara cuánto suena cada una de las doce notas en cada pieza, no los nombres de las tonalidades, y los hallazgos lo respaldan. Deja que una pieza esté delante, con un bajo y una voz a la vez: eso lo respalda la teoría de la audición, y ninguna prueba.
+Hoy DJoyride compara cuánto suena cada una de las doce notas en cada pieza, no los nombres de las tonalidades, y los hallazgos lo respaldan. Deja que una pieza esté delante, con un bajo y una voz a la vez: eso lo respalda la teoría de la audición, y ninguna prueba.
 
 Nuestro artículo sobre cuándo dos piezas van juntas dice que la aspereza medida en 894 mezclas «casi no tenía nada que ver con lo bien que concuerdan las notas sobre el papel» (una correlación de 0,04). Una parte se sostiene: los nombres de las tonalidades son una guía débil para la aspereza, y dos armonías llenas a la vez son ásperas, se haga lo que se haga.
 
 Otra parte es dudosa. Una correlación cercana a cero puede decir más de nuestra medida de aspereza que de la música. Esas medidas van de 0,77 a 0,19 frente a los oyentes, y el artículo no dice cómo se calculó la nuestra. Si tomó el sonido entero de una mezcla completa, midió sobre todo lo densos y brillantes que son los discos (batería, platillos, distorsión), y eso no tiene nada que ver con la tonalidad. Y la frase es falsa para los oyentes: en la prueba, ajustar por el nombre de la tonalidad ganó con mucho a no ajustar. Que las notas concuerden pertenece a la armonicidad y a la familiaridad, así que puede no tener casi relación con la aspereza y aun así importarle al oído. Comparamos dos medidas entre sí, no con personas. Por eso el número se volverá a medir.
 
-Klangy además movía una pieza hasta tres semitonos, donde los DJ rara vez pasan de uno. Desde el día en que esto se escribió es uno como mucho, y otro disco antes que más. Sus ocho compases de batería nueva bajo música vieja están en el extremo corto de los 15 a 20 segundos.
+DJoyride además movía una pieza hasta tres semitonos, donde los DJ rara vez pasan de uno. Desde el día en que esto se escribió es uno como mucho, y otro disco antes que más. Sus ocho compases de batería nueva bajo música vieja están en el extremo corto de los 15 a 20 segundos.
 
 - Lo siguiente: volver a medir las 894 mezclas de la manera que coincidió con los oyentes: a partir de los 15 a 25 parciales más fuertes, menos la aspereza propia de cada disco.
 - Lo siguiente: una medida de armonicidad al lado de la aspereza, cada una comprobada con oyentes.
@@ -61,7 +61,7 @@ Klangy además movía una pieza hasta tres semitonos, donde los DJ rara vez pasa
 
 ## Lo que no se sabe
 
-Si los discos en tonalidades vecinas se mezclan mejor que los discos en tonalidades lejanas: no se encontró ninguna prueba de escucha con discos superpuestos. Klangy podría agrupar sus 17 020 parejas según la distancia entre tonalidades. Si los 15 a 20 segundos valen para la música de baile. Y cómo quedan nuestras medidas frente a los oídos: incluso 50 de nuestras mezclas valoradas por unos pocos oyentes serían más de lo que hay publicado para cualquier cosa que no sea house.
+Si los discos en tonalidades vecinas se mezclan mejor que los discos en tonalidades lejanas: no se encontró ninguna prueba de escucha con discos superpuestos. DJoyride podría agrupar sus 17 020 parejas según la distancia entre tonalidades. Si los 15 a 20 segundos valen para la música de baile. Y cómo quedan nuestras medidas frente a los oídos: incluso 50 de nuestras mezclas valoradas por unos pocos oyentes serían más de lo que hay publicado para cualquier cosa que no sea house.
 
 [^1]: [Plomp y Levelt](https://doi.org/10.1121/1.1909741), Journal of the Acoustical Society of America, 1965.
 

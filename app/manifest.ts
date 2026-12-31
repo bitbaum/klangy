@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
-/** What a phone or computer shows when somebody installs Klangy. */
+/** What a phone or computer shows when somebody installs DJoyride. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.title,

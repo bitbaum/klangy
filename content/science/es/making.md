@@ -5,7 +5,7 @@ date: 2026-12-28
 try: Para Elisa como un tango
 ---
 
-La mayoría de los programas que hacen música a partir de una frase se entrenaron con una cantidad enorme de canciones. Klangy va por otro camino. Conoce reglas, y escucha la grabación que tiene delante.
+La mayoría de los programas que hacen música a partir de una frase se entrenaron con una cantidad enorme de canciones. DJoyride va por otro camino. Conoce reglas, y escucha la grabación que tiene delante.
 
 ## Lo que le pasa a Para Elisa
 
@@ -14,7 +14,7 @@ La mayoría de los programas que hacen música a partir de una frase se entrenar
 3. **Escribe el resto:** un bajo, acordes y batería, a partir de las notas que suenan en la pieza, para que concuerden con ella.
 4. **Construye un orden:** un comienzo, una pausa, un drop, un final. Cada estilo tiene el suyo.
 
-Un estilo es una receta: a qué velocidad, qué batería, cuánto espacio, cuánta suciedad. Klangy tiene 32. «Como Burial» quiere decir night garage: lento, crepitante, con voces a lo lejos. No se usa nada suyo. Una manera de hacer música no es de nadie.
+Un estilo es una receta: a qué velocidad, qué batería, cuánto espacio, cuánta suciedad. DJoyride tiene 32. «Como Burial» quiere decir night garage: lento, crepitante, con voces a lo lejos. No se usa nada suyo. Una manera de hacer música no es de nadie.
 
 ## Lo que habla a favor
 

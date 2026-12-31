@@ -50,17 +50,17 @@ Nous n’avons trouvé aucune décision américaine sur le fair use, la règle q
 
 ## Quels modèles une application peut porter
 
-Klangy doit pouvoir gagner sa vie un jour, et nous voulons dire à partir de quoi il a appris. Chaque grand générateur échoue sur l’un des deux points. Le modèle entraîné MusicGen, jusqu’à 3,3 milliards de nombres appris, ne peut être utilisé dans rien qui rapporte de l’argent.[^11] ACE-Step chante sous une licence qui permet tout usage, mais sa page ne dit pas sur quoi il a été entraîné.[^12] Les générateurs commerciaux sont fermés.
+DJoyride doit pouvoir gagner sa vie un jour, et nous voulons dire à partir de quoi il a appris. Chaque grand générateur échoue sur l’un des deux points. Le modèle entraîné MusicGen, jusqu’à 3,3 milliards de nombres appris, ne peut être utilisé dans rien qui rapporte de l’argent.[^11] ACE-Step chante sous une licence qui permet tout usage, mais sa page ne dit pas sur quoi il a été entraîné.[^12] Les générateurs commerciaux sont fermés.
 
 Dans DDSP, au contraire, un petit réseau guide une fabrication de son ordinaire, si bien qu’une ligne chantée devient un violon tandis que la hauteur et le volume restent sous contrôle. Son code peut servir à tout.[^13] De tels modèles tournaient dans un navigateur en 2021.[^14] Nous n’avons pas vérifié la licence des instruments déjà entraînés.
 
-## Ce que Klangy en fait
+## Ce que DJoyride en fait
 
-Klangy fait sa musique par des règles et ne contient aucun modèle générateur, comme le décrivent deux autres articles ici.
+DJoyride fait sa musique par des règles et ne contient aucun modèle générateur, comme le décrivent deux autres articles ici.
 
-La recherche soutient trois choses : chaque partie peut être ouverte et changée, il en sort un morceau entier avec une fin, et Klangy peut dire d’où tout vient.
+La recherche soutient trois choses : chaque partie peut être ouverte et changée, il en sort un morceau entier avec une fin, et DJoyride peut dire d’où tout vient.
 
-Elle parle aussi contre nous. Nous avons écrit que Klangy surprend rarement, et dans l’étude aux huit boutons, la manière qui ne pouvait pas surprendre est celle qu’on a jouée le moins longtemps. Notre exemple, la Lettre à Élise en tango, est le genre de musique que les auditeurs rabaissent le plus dès qu’ils croient qu’une machine l’a faite. Et rien ne mesure si nos quatorze beats vous font bouger.
+Elle parle aussi contre nous. Nous avons écrit que DJoyride surprend rarement, et dans l’étude aux huit boutons, la manière qui ne pouvait pas surprendre est celle qu’on a jouée le moins longtemps. Notre exemple, la Lettre à Élise en tango, est le genre de musique que les auditeurs rabaissent le plus dès qu’ils croient qu’une machine l’a faite. Et rien ne mesure si nos quatorze beats vous font bouger.
 
 Ce qui en découle :
 
@@ -75,7 +75,7 @@ Ce qui en découle :
 
 Ce qui se passe dans la première minute d’un débutant : nous n’avons trouvé aucune étude là-dessus, ni aucune étude contrôlée des outils pour débutants les plus connus. Nous n’avons cherché que brièvement, il se peut donc que nous en ayons manqué. Personne n’a mesuré si les gens disent d’un morceau venu d’un outil à règles qu’il est le leur. Les études sur les étiquettes ont testé des mots comme « fait par une machine », pas une étiquette qui nomme la source et votre propre part.
 
-Klangy pourrait mesurer le premier point lui-même : le temps entre l’ouverture de la page et le premier son, puis le premier morceau gardé.
+DJoyride pourrait mesurer le premier point lui-même : le temps entre l’ouverture de la page et le premier son, puis le premier morceau gardé.
 
 [^1]: [Donahue, Simon et Dieleman](https://arxiv.org/abs/1810.05246), ACM Intelligent User Interfaces, 2019.
 

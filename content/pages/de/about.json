@@ -1,5 +1,5 @@
 {
-  "title": "Was ist Klangy?",
+  "title": "Was ist DJoyride?",
   "first": "Die Musik-App,",
   "second": "mit der man reden kann.",
   "lead": [
@@ -7,7 +7,7 @@
   ],
   "actions": [
     {
-      "label": "Klangy öffnen",
+      "label": "DJoyride öffnen",
       "href": "/#listen"
     },
     {
@@ -21,7 +21,7 @@
       "anchor": "listen",
       "heading": "Hören",
       "paragraphs": [
-        "Ein Gefühl, eine Stunde, ein Ort, ein Name: Ein Satz genügt. Klangy spielt, was passt, und sagt dir, warum.",
+        "Ein Gefühl, eine Stunde, ein Ort, ein Name: Ein Satz genügt. DJoyride spielt, was passt, und sagt dir, warum.",
         "Was du zu Ende hörst, lehrt es, was du magst. Das bleibt in deinem Browser."
       ],
       "cta": {
@@ -38,7 +38,7 @@
       "anchor": "mix",
       "heading": "Mixen",
       "paragraphs": [
-        "Zwei Platten, und jemand, der weiss, wie es geht. Klangy wählt, was als Nächstes kommt, macht die beiden passend, geht im richtigen Moment hinüber und sagt, was es tut und warum.",
+        "Zwei Platten, und jemand, der weiss, wie es geht. DJoyride wählt, was als Nächstes kommt, macht die beiden passend, geht im richtigen Moment hinüber und sagt, was es tut und warum.",
         "Schau zu, macht es zusammen, oder übernimm. Alle Werkzeuge sind da, für Maus, Tastatur und Controller."
       ],
       "cta": {
@@ -73,7 +73,7 @@
       "heading": "Wer mischt?",
       "items": [
         {
-          "term": "Klangy mischt",
+          "term": "DJoyride mischt",
           "detail": "Für alle, die es noch nie getan haben. Es tut alles, und du hörst und liest, was ein DJ denkt."
         },
         {
@@ -102,7 +102,7 @@
         },
         {
           "title": "Neben den anderen",
-          "body": "Spotify, djay, Ableton, Suno: was sie besser können, und wann Klangy die bessere Wahl ist.",
+          "body": "Spotify, djay, Ableton, Suno: was sie besser können, und wann DJoyride die bessere Wahl ist.",
           "action": {
             "label": "Vergleichen",
             "href": "/compare"
@@ -110,7 +110,7 @@
         },
         {
           "title": "Wohin es geht",
-          "body": "Klangy ist in der Beta und ändert sich fast jeden Tag. Sieh, was neu ist und was kommt.",
+          "body": "DJoyride ist in der Beta und ändert sich fast jeden Tag. Sieh, was neu ist und was kommt.",
           "action": {
             "label": "Was als Nächstes kommt",
             "href": "/roadmap"
@@ -129,7 +129,7 @@
         },
         {
           "question": "Kann ich jemandem eine Playlist schicken?",
-          "answer": "Ja. Jede Playlist hat «Jemandem schicken»: Sag, für wen sie ist, schreib ein paar Worte dazu und schick den Link. Wer ihn öffnet, liest zuerst deine Worte und kann sofort abspielen, ohne Konto. Deine Worte reisen im Link selbst; Klangy bewahrt sie nicht auf."
+          "answer": "Ja. Jede Playlist hat «Jemandem schicken»: Sag, für wen sie ist, schreib ein paar Worte dazu und schick den Link. Wer ihn öffnet, liest zuerst deine Worte und kann sofort abspielen, ohne Konto. Deine Worte reisen im Link selbst; DJoyride bewahrt sie nicht auf."
         },
         {
           "question": "Kann ich mit jemandem hören, der woanders ist?",
@@ -137,11 +137,11 @@
         },
         {
           "question": "Welche Musik ist drin?",
-          "answer": "205 Aufnahmen, die geteilt werden dürfen, von Gesualdo und Chopin bis Techno und Drum and Bass. Die Lieder aus dem Radio sind nicht dabei. Eigene Dateien kannst du hinzufügen: Sie bleiben auf deinem Gerät, und Klangy mischt sie mit den anderen."
+          "answer": "205 Aufnahmen, die geteilt werden dürfen, von Gesualdo und Chopin bis Techno und Drum and Bass. Die Lieder aus dem Radio sind nicht dabei. Eigene Dateien kannst du hinzufügen: Sie bleiben auf deinem Gerät, und DJoyride mischt sie mit den anderen."
         },
         {
           "question": "Darf ich benutzen, was ich mache?",
-          "answer": "Ja, unter der Lizenz der Aufnahme, aus der es gemacht ist. Sie steht bei jedem Stück, und oft musst du den Namen nennen. Was Klangy ganz ohne Aufnahme schreibt, gehört dir, für alles."
+          "answer": "Ja, unter der Lizenz der Aufnahme, aus der es gemacht ist. Sie steht bei jedem Stück, und oft musst du den Namen nennen. Was DJoyride ganz ohne Aufnahme schreibt, gehört dir, für alles."
         },
         {
           "question": "Ist das eine KI?",

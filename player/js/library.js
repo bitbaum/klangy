@@ -118,7 +118,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
   }
   function ownSays() {
     if (!ours || !ownEl.firstChild) return;
-    $("[data-own-says]", ownEl).textContent = own.says() || t("It stays on this device and is sent nowhere. Klangy listens to it here, so it can say what fits.");
+    $("[data-own-says]", ownEl).textContent = own.says() || t("It stays on this device and is sent nowhere. DJoyride listens to it here, so it can say what fits.");
     $("[data-own-undo]", ownEl).hidden = !own.undoable();
   }
   /** Shows only what is somebody's own. */

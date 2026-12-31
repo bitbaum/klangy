@@ -55,17 +55,17 @@ Alguns limites foram medidos, mas nunca em dois discos de dança ao mesmo tempo.
 
 Os DJs ensinam mais: o double drop, em que os drops de dois discos caem no mesmo momento; o tease, alguns compassos do próximo disco tocados antes da hora; um número para a energia de cada disco. Os DJs dizem isso, ninguém mediu, e os manuais deles não puderam ser lidos por inteiro.
 
-## O que o Klangy faz com isso
+## O que o DJoyride faz com isso
 
 Primeiro, o que ele faz hoje.
 
-Apoiado, com mais firmeza do que qualquer outra coisa que o Klangy faz: sair no começo de uma frase de oito compassos, e fazer o próximo disco entrar no primeiro compasso de uma de suas próprias frases. Nunca deixar o disco novo sozinho no seu break é a terceira regra dos DJs, acima. Deixar os baixos trocarem de mãos, nunca com dois bateristas ao mesmo tempo, é apoiado indiretamente, pelos números de sincronia e de grave acima.
+Apoiado, com mais firmeza do que qualquer outra coisa que o DJoyride faz: sair no começo de uma frase de oito compassos, e fazer o próximo disco entrar no primeiro compasso de uma de suas próprias frases. Nunca deixar o disco novo sozinho no seu break é a terceira regra dos DJs, acima. Deixar os baixos trocarem de mãos, nunca com dois bateristas ao mesmo tempo, é apoiado indiretamente, pelos números de sincronia e de grave acima.
 
 Não testado: contar para trás para que o drop do disco novo caia quando o anterior já saiu. Ninguém comparou isso com uma entrada simples. A lista de passagens, a ordem delas, e um set que respira são ofício, e os testes de escuta sugerem que o tipo de fade é o que menos importa.
 
-Posto em dúvida: notas que concordam. No único teste, com 34 ouvintes treinados, misturas afinadas para raspar o mínimo foram avaliadas como mais agradáveis do que misturas ajustadas pelo tom.[^10] E “Quando duas peças combinam” deixa que uma gravação seja dobrada em até um quinto da sua velocidade e que suas notas sejam movidas. Os DJs fazem muito menos das duas coisas. Contamos o que o Klangy faz de verdade. Em sets que ele tocou sozinho, com 453 trocas em que duas batidas andam no mesmo passo, 74 de cada 100 ficaram a até 5% da velocidade própria do disco. Desde o dia em que isto foi escrito, dobrar custa mais, e são 86 de cada 100, como com os DJs.
+Posto em dúvida: notas que concordam. No único teste, com 34 ouvintes treinados, misturas afinadas para raspar o mínimo foram avaliadas como mais agradáveis do que misturas ajustadas pelo tom.[^10] E “Quando duas peças combinam” deixa que uma gravação seja dobrada em até um quinto da sua velocidade e que suas notas sejam movidas. Os DJs fazem muito menos das duas coisas. Contamos o que o DJoyride faz de verdade. Em sets que ele tocou sozinho, com 453 trocas em que duas batidas andam no mesmo passo, 74 de cada 100 ficaram a até 5% da velocidade própria do disco. Desde o dia em que isto foi escrito, dobrar custa mais, e são 86 de cada 100, como com os DJs.
 
-Uma lacuna: o canto. As regras de mixagem do Klangy não falam dele. Dois programas publicados mantêm dois cantores separados.[^5][^11]
+Uma lacuna: o canto. As regras de mixagem do DJoyride não falam dele. Dois programas publicados mantêm dois cantores separados.[^5][^11]
 
 Segundo, o que decorre disso e não está construído.
 
@@ -77,7 +77,7 @@ Segundo, o que decorre disso e não está construído.
 
 Quase tudo isso é house e trance, e o método não funcionou bem com techno. Ninguém contou quanto uma passagem costuma durar. Ninguém mediu como um set sobe e desce ao longo de uma hora: um panorama de 2025 não encontrou nenhum trabalho assim.[^12] A roda dos tons que os DJs aprendem não foi testada com ouvintes.
 
-Parte disso o Klangy poderia contar sozinho. O tipo de passagem muda quantas vezes você pula nos 30 segundos seguintes, ou toca em “Outra transição”? E quando você mixa à mão, quantas vezes cai nas marcas dele, ao lado dos 24 e 74 em cada 100 dos DJs?
+Parte disso o DJoyride poderia contar sozinho. O tipo de passagem muda quantas vezes você pula nos 30 segundos seguintes, ou toca em “Outra transição”? E quando você mixa à mão, quantas vezes cai nas marcas dele, ao lado dos 24 e 74 em cada 100 dos DJs?
 
 [^1]: [Kim, Choi, Sacks, Yang, Nam](https://mir-aidj.github.io/djmix-analysis/), ISMIR, 2020.
 

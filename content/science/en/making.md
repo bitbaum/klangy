@@ -5,7 +5,7 @@ date: 2026-12-28
 try: Für Elise as a tango
 ---
 
-Most programs that make music from a sentence were trained on a huge number of songs. Klangy goes another way. It knows rules, and it listens to the recording in front of it.
+Most programs that make music from a sentence were trained on a huge number of songs. DJoyride goes another way. It knows rules, and it listens to the recording in front of it.
 
 ## What happens to Für Elise
 
@@ -14,7 +14,7 @@ Most programs that make music from a sentence were trained on a huge number of s
 3. **It writes the rest:** a bass, chords and drums, from the notes that sound in the piece, so they agree with it.
 4. **It builds an order:** a beginning, a break, a drop, an end. Every style has its own.
 
-A style is a recipe: how fast, which drums, how much room, how dirty. Klangy has 32 of them. “Like Burial” means night garage: slow, crackling, with voices far away. Nothing of his is used. A way of making music belongs to nobody.
+A style is a recipe: how fast, which drums, how much room, how dirty. DJoyride has 32 of them. “Like Burial” means night garage: slow, crackling, with voices far away. Nothing of his is used. A way of making music belongs to nobody.
 
 ## What speaks for it
 

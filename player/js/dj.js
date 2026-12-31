@@ -1,5 +1,5 @@
-// Who mixes: Klangy ("auto"), both ("together") or whoever listens ("hand"). For the record that plays there is always a
-// plan: what comes next, where this one is left, how to go over, and why (djPlan in @bitbaum/soundkit). By itself Klangy
+// Who mixes: DJoyride ("auto"), both ("together") or whoever listens ("hand"). For the record that plays there is always a
+// plan: what comes next, where this one is left, how to go over, and why (djPlan in @bitbaum/soundkit). By itself DJoyride
 // carries it out. Together it proposes, and one press does it; where nobody answers, the next one comes at the end, so that it
 // is never silent. By hand it says nothing. js/dj-card.js puts the plan into words.
 // `pool` gives all pieces it may choose from. `sound` gives the booth's engine, null until something was pressed; the rest are the booth's own questions and hands.
@@ -9,7 +9,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   const other = (i) => (i ? 0 : 1);
   let mode = "together";
   try { if (localStorage.getItem(KEPT) === "hand") mode = "hand"; } catch { /* then as it is for everybody */ }
-  /** A set that is played from front to back, and at which of its stops it is; without one Klangy chooses. A stop is
+  /** A set that is played from front to back, and at which of its stops it is; without one DJoyride chooses. A stop is
       { track }, and where it was planned (planNight) also how long it stays, what it does and why it follows. */
   let set = null, stop = -1;
   const ahead = () => set?.stops[stop + 1] ?? null;
@@ -20,7 +20,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
   const PLAYS = "klangy:dj-play-2"; // -2: by the book became the rule, and what was kept before was never chosen
   let play = 0, level = null, keep = false, refused = [];
   try { const p = localStorage.getItem(PLAYS); if (p !== null && Number(p) >= 0 && Number(p) <= 1) play = Number(p); } catch { /* then as it is for everybody */ }
-  /** What Klangy did by itself, the last first, so that it can say so. */
+  /** What DJoyride did by itself, the last first, so that it can say so. */
   const did = [];
   /** The way over that is being gone right now: { why, title, to }. */
   let doing = null;
@@ -82,7 +82,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     return (at - s.position) / (s.rate || 1);
   }
   /**
-   * An effect that Klangy turns on is turned off by Klangy, whatever happens in between: at the latest after `most`
+   * An effect that DJoyride turns on is turned off by DJoyride, whatever happens in between: at the latest after `most`
    * seconds, also where nothing asks any more (a way over began, the plan changed, the page was in the background).
    */
   function touch(i, p, most) {
@@ -91,7 +91,7 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     setTimeout(() => { if (touched === mine) untouch(); }, 1000 * most);
   }
   function untouch() { if (touched) sound().desk.pads.set(touched.i, touched.pad, 0); touched = null; }
-  /** Something for the fun of it, at a place the record gives: only where Klangy mixes by itself and nobody has a hand on it. */
+  /** Something for the fun of it, at a place the record gives: only where DJoyride mixes by itself and nobody has a hand on it. */
   function playWith(a) {
     const s = st(a), h = side[a].heard, id = side[a].track.id;
     if (touched?.until && (s.position >= touched.until || s.position < touched.from)) untouch();
@@ -110,8 +110,8 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
     if (going || building) return;
     if (touched && air() !== touched.i) untouch();
     follow();
-    // its last record is on: Klangy no longer goes on by itself, it proposes
-    // but a set that was only a beginning (`open`) goes on by itself: Klangy chooses what follows
+    // its last record is on: DJoyride no longer goes on by itself, it proposes
+    // but a set that was only a beginning (`open`) goes on by itself: DJoyride chooses what follows
     if (set && !ahead()) { const { open } = set; set = null; stop = -1; if (mode === "auto" && !open) setMode("together"); else tell(); }
     if (mode === "hand") { plan = null; key = ""; return; }
     think();
@@ -215,11 +215,11 @@ window.KlangyDj = function dj({ sk, pool, sound, side, st, air, held, over, matc
 
   return {
     steer, setMode, play: playSet, take, instead, another, move, drop, setPlay, hold, keep: keepTo, mode: () => mode, modes: MODES,
-    /** What Klangy did by itself, the last first: { what: "over" | "trick", why, title?, at }. */
+    /** What DJoyride did by itself, the last first: { what: "over" | "trick", why, title?, at }. */
     did: () => did.slice(),
     /** The set that is played: its stops, what it is called, and at which stop it is. */
     set: () => (set ? { ...set, stop } : null),
-    /** What Klangy's hand is on right now: a way over that is being gone, or an effect it holds; else null. */
+    /** What DJoyride's hand is on right now: a way over that is being gone, or an effect it holds; else null. */
     doing: () => (sound()?.desk.state().going ? doing && { ...doing, what: "over" } : did[0]?.what === "trick" && did[0].until > Date.now() && mode === "auto" ? did[0] : null),
     /** The plan as it stands, in how many seconds it is carried out, and whether it will be without another word. */
     plan: () => (plan && mode !== "hand" && !sound()?.desk.state().going ? { ...plan, left: left(plan.leave.at), sure: willing(), aim, play, held: level !== null, keep, did: did.slice() } : null),

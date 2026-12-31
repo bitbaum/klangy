@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        // whoever comes for the first time sees what Klangy is (proxy.ts says who that is)
+        // whoever comes for the first time sees what DJoyride is (proxy.ts says who that is)
         ...["en", ...PLAYER_LANGUAGES].map((code) => ({
           source: code === "en" ? "/" : `/${code}`,
           has: [{ type: "header" as const, key: FRONT_DOOR }],

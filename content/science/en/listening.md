@@ -52,24 +52,24 @@ Reasons are less clear. With 71 people, showing reasons changed how they judged 
 
 More than a hundred students each chose a song for a friend, relative or partner. The receivers felt closer to the giver when the song showed what the giver loved than when it was picked to suit them.[^16] We know this from a research digest; closeness was measured at once. For us, giving music is a deliberate act for one person, not a feed of what you play.
 
-## What Klangy does with it
+## What DJoyride does with it
 
-Today Klangy sets ten feelings by hand and measures the rest. The research supports that split. But a hand-set feeling says what a piece expresses, not what you will feel, and Klangy must not promise that.
+Today DJoyride sets ten feelings by hand and measures the rest. The research supports that split. But a hand-set feeling says what a piece expresses, not what you will feel, and DJoyride must not promise that.
 
-Klangy uses nobody else's listening. So no loop makes the played more played, and the contest shows the crowd adds little to reading a sentence. The price: less accurate offers, in a catalogue mostly new to you.
+DJoyride uses nobody else's listening. So no loop makes the played more played, and the contest shows the crowd adds little to reading a sentence. The price: less accurate offers, in a catalogue mostly new to you.
 
 You can say what should be different, and the next offer changes. That is the kind of control that did best.
 
 A playlist can be given to one person by a link. Whoever opens it is met by the giver's words before anything plays. The song study speaks for that: what counts is that the gift shows something of the giver.
 
-Two things go against Klangy. It learns taste only from what you play to the end. That cannot tell a piece you loved from one that ran while you slept, and such a rule narrows. And the playlists contradict one “restful” set for everybody: real night music is far more varied.
+Two things go against DJoyride. It learns taste only from what you play to the end. That cannot tell a piece you loved from one that ran while you slept, and such a rule narrows. And the playlists contradict one “restful” set for everybody: real night music is far more varied.
 
 Part of that is changed since the day this was written. A piece left in the first half minute counts for little, and one left after a real listen for more. What plays in a set to fall asleep to is not counted as taste. And a piece heard about a dozen times rests for three weeks before it is offered again.
 
 Not built yet:
 
 - Next: every offer holds one piece from a feeling you have not played lately, marked as such.
-- Next: you can answer a reason with “not that”, and what Klangy learned changes.
+- Next: you can answer a reason with “not that”, and what DJoyride learned changes.
 
 ## What is not known
 
@@ -77,7 +77,7 @@ Whether a playlist given as a gift brings two people closer over time. We found 
 
 When a reason helps. Each result is one study, none on an app like this.
 
-The numbers above come from very large services. Two questions Klangy could answer itself, inside one browser: after how many hearings is a piece no longer played to the end, and when in a recording do skips happen?
+The numbers above come from very large services. Two questions DJoyride could answer itself, inside one browser: after how many hearings is a piece no longer played to the end, and when in a recording do skips happen?
 
 [^1]: [Taruffi & Koelsch](https://doi.org/10.1371/journal.pone.0110490), PLOS ONE, 2014.
 
