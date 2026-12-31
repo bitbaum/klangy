@@ -118,6 +118,20 @@
     "next": "Next",
     "paper": "The white paper",
     "paperSecond": "Everything on one page, to read or to print.",
-    "paperLead": "{site} finds, mixes and makes music, and gives a reason for each step. This paper describes how: what is measured in a recording, how a sentence becomes a wish, when two pieces fit, how a set is planned, how a new version is written, and what of all this is still a guess."
+    "paperLead": "{site} finds, mixes and makes music, and gives a reason for each step. This paper has three parts. First what is known: what others have measured about dancing, mixing, hearing and listening, and how sure it is. Then what {site} does with it today. Then what follows: where the research goes against what is built, and what comes next.",
+    "parts": {
+      "known": {
+        "title": "What is known",
+        "lead": "What others have measured: on dance floors, in real DJ mixes, in the ear, in programs that listen, in people who listen and in people who make music for the first time. With how sure each thing is."
+      },
+      "does": {
+        "title": "What {site} does",
+        "lead": "How it finds, mixes and makes music today, each step with its reason."
+      },
+      "next": {
+        "title": "What follows",
+        "lead": "Where the research goes against what is built, what comes next, and the questions nobody has answered yet."
+      }
+    }
   }
 }

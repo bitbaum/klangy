@@ -118,6 +118,20 @@
     "next": "Próximo",
     "paper": "O white paper",
     "paperSecond": "Tudo numa página, para ler ou imprimir.",
-    "paperLead": "O {site} encontra, mixa e cria música, e dá um motivo para cada passo. Este documento descreve como: o que se mede numa gravação, como uma frase vira um desejo, quando duas peças combinam, como um set é planejado, como uma versão nova é escrita, e o que de tudo isso ainda é uma suposição."
+    "paperLead": "O {site} encontra, mixa e cria música, e dá um motivo para cada passo. Este documento tem três partes. Primeiro o que se sabe: o que outros mediram sobre dançar, mixar, ouvir e escutar, e o quanto isso é certo. Depois o que o {site} faz com isso hoje. Depois o que vem disso: onde a pesquisa contraria o que está construído, e o que vem a seguir.",
+    "parts": {
+      "known": {
+        "title": "O que se sabe",
+        "lead": "O que outros mediram: em pistas de dança, em mixes reais de DJ, no ouvido, em programas que escutam, em quem ouve e em quem faz música pela primeira vez. Com o quanto cada coisa é certa."
+      },
+      "does": {
+        "title": "O que o {site} faz",
+        "lead": "Como ele encontra, mixa e cria música hoje, cada passo com seu motivo."
+      },
+      "next": {
+        "title": "O que vem disso",
+        "lead": "Onde a pesquisa contraria o que está construído, o que vem a seguir, e as perguntas que ninguém respondeu ainda."
+      }
+    }
   }
 }

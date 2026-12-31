@@ -34,7 +34,7 @@ Onde um disco permite, o Klangy também conta para trás. Ele sabe quantos compa
 - **Tempo a tempo.** Por dois compassos é um tempo de um e um tempo do outro, até ficar só o novo. Só se você pediu brincalhão.
 - **Ele vai parando.** Quando duas batidas não conseguem andar no mesmo passo, o disco antigo desacelera como um de que cortaram a energia, e o novo começa no silêncio.
 
-O mesmo jeito duas vezes seguidas é um hábito e não uma ideia, então o Klangy evita.
+Pelo manual, o Klangy repete o jeito simples de novo e de novo, e depois de três vezes usa outro. É o igual que faz dessa troca um acontecimento.
 
 ## Qual caminho é escolhido
 

@@ -118,6 +118,20 @@
     "next": "Weiter",
     "paper": "Das Whitepaper",
     "paperSecond": "Alles auf einer Seite, zum Lesen oder Drucken.",
-    "paperLead": "{site} findet, mischt und macht Musik und nennt für jeden Schritt einen Grund. Dieses Dokument beschreibt, wie: was an einer Aufnahme gemessen wird, wie aus einem Satz ein Wunsch wird, wann zwei Stücke zusammenpassen, wie ein Set geplant und eine neue Version geschrieben wird, und was davon noch eine Vermutung ist."
+    "paperLead": "{site} findet, mischt und macht Musik und nennt für jeden Schritt einen Grund. Dieses Dokument hat drei Teile. Zuerst, was man weiss: was andere über Tanzen, Mischen, Hören und Zuhören gemessen haben, und wie sicher es ist. Dann, was {site} heute damit tut. Dann, was daraus folgt: wo die Forschung gegen das Gebaute spricht, und was als Nächstes kommt.",
+    "parts": {
+      "known": {
+        "title": "Was man weiss",
+        "lead": "Was andere gemessen haben: auf Tanzflächen, in echten DJ-Mixen, im Ohr, in Programmen, die zuhören, bei Menschen, die Musik hören, und bei Menschen, die zum ersten Mal welche machen. Und wie sicher jedes davon ist."
+      },
+      "does": {
+        "title": "Was {site} tut",
+        "lead": "Wie es heute Musik findet, mischt und macht, jeder Schritt mit seinem Grund."
+      },
+      "next": {
+        "title": "Was daraus folgt",
+        "lead": "Wo die Forschung gegen das Gebaute spricht, was als Nächstes kommt, und die Fragen, die noch niemand beantwortet hat."
+      }
+    }
   }
 }

@@ -6,6 +6,14 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **What is known, before what is built.** The science section has a first part now: six
+  articles on what others have measured. What moves a dance floor, what 1,557 real DJ
+  mixes show, why two pieces sound rough together, what a program can and cannot hear,
+  why people listen, and making music without having learned it. Each number comes with
+  who measured it and on how many, each article says how sure it is, and 82 sources are
+  named. A last article, "What follows from all this", lists where the research goes
+  against what Klangy does today (our own 0.04 among them) and what is built next, in
+  order. The white paper is these three parts on one page. In five languages. {#what-is-known}
 - **Twenty pieces by Nihilore.** Drum and bass, dubstep, glitch, techno and ambient from
   one artist who gives all of their music under CC BY 4.0: 205 recordings now, 74 of
   them with a steady beat, which is what Mix needs most. Their feelings were not guessed
@@ -53,6 +61,18 @@ What changed for the people who use Klangy, newest first.
   says so: "both have the bass drum on every beat". {#bar-beat}
 - **The drums of its bar, on each record's page.** Three rows of sixteen steps, as they were
   measured in the recording, and one sentence that says what kind of bar it is. {#bar-on-page}
+
+### Changed
+
+- **Records are bent less.** We read that in 1,557 recorded DJ mixes 86 plays in 100 were
+  within 5% of the record's own speed, and counted what Klangy does: in sets it played
+  by itself, 74 changes in 100. Making a record faster or slower now costs more when
+  the next one is chosen, and it is 86 in 100 here too. A few more changes come one
+  after the other instead of in step. {#bend-less}
+- **The plain way over comes again.** By the book Klangy changed its way over every time:
+  basses change hands, then a filter, then the basses again. A surprise pleases where
+  you felt sure of what was coming, so sameness is what sets it up. Now the plain way is
+  gone three times, and then another one. "Playful" and "wild" still go no way twice. {#plain-then-other}
 
 ### Fixed
 

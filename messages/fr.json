@@ -118,6 +118,20 @@
     "next": "Suivant",
     "paper": "Le livre blanc",
     "paperSecond": "Tout sur une page, à lire ou à imprimer.",
-    "paperLead": "{site} trouve, mixe et crée de la musique, et donne une raison à chaque étape. Ce document décrit comment : ce qui est mesuré dans un enregistrement, comment une phrase devient un souhait, quand deux morceaux vont ensemble, comment un set est prévu, comment une nouvelle version est écrite, et ce qui, dans tout cela, reste une supposition."
+    "paperLead": "{site} trouve, mixe et crée de la musique, et donne une raison à chaque étape. Ce document a trois parties. D’abord ce que l’on sait : ce que d’autres ont mesuré sur la danse, le mix, l’ouïe et l’écoute, et à quel point c’est sûr. Puis ce que {site} en fait aujourd’hui. Puis ce qui en découle : là où la recherche contredit ce qui est construit, et ce qui vient ensuite.",
+    "parts": {
+      "known": {
+        "title": "Ce que l’on sait",
+        "lead": "Ce que d’autres ont mesuré : sur les pistes de danse, dans de vrais mix de DJ, dans l’oreille, dans les programmes qui écoutent, chez les gens qui écoutent et chez ceux qui font de la musique pour la première fois. Avec le degré de certitude de chaque chose."
+      },
+      "does": {
+        "title": "Ce que fait {site}",
+        "lead": "Comment il trouve, mixe et crée de la musique aujourd’hui, chaque étape avec sa raison."
+      },
+      "next": {
+        "title": "Ce qui en découle",
+        "lead": "Là où la recherche contredit ce qui est construit, ce qui vient ensuite, et les questions auxquelles personne n’a encore répondu."
+      }
+    }
   }
 }

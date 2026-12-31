@@ -21,6 +21,8 @@ series Leurs notes frottent: Tels quels=69, Déplacé=7
 
 La surprise est venue en mesurant le son lui-même. Nous avons mélangé 894 paires et mesuré la rugosité de chaque mélange. Elle n’avait presque rien à voir avec l’accord des notes sur le papier (corrélation de 0,04). Deux harmonies pleines à la fois sont rugueuses, quel que soit le nom de leurs tonalités.
 
+Depuis, nous avons lu ce que d’autres ont mesuré, et ce nombre demande de la prudence. Une mesure de rugosité peut être dominée par la batterie et les sons brillants, qui n’ont rien à voir avec les tonalités. Et dans le seul test d’écoute qui existe, 34 auditeurs exercés ont évalué les paires aux tonalités accordées bien au-dessus des paires laissées telles quelles.[^1] Des notes qui s’accordent et des notes qui frottent sont deux choses différentes, et les deux comptent. Nous mesurerons de nouveau les 894 mélanges, de la façon qui s’accordait avec ces auditeurs.
+
 Déplacer les notes ne suffit donc pas. L’un des deux doit être devant. De l’autre, on entend la batterie, ou il reste doucement dessous.
 
 ## Les beats marchent-ils au pas ?
@@ -36,3 +38,5 @@ Deux basses deviennent de la boue. Deux voix sont du bruit. Une seule basse sonn
 ## Ce qu’on ne sait pas
 
 Ce que la mesure appelle lisse n’est pas toujours ce que quelqu’un trouve beau. Certains des meilleurs moments de la musique sont rugueux exprès. C’est pourquoi il y a un interrupteur : « Les ajuster » peut être éteint.
+
+[^1]: [Gebhardt, Davies et Seeber](https://doi.org/10.3390/app6050123), Applied Sciences, 2016.

@@ -118,6 +118,20 @@
     "next": "Siguiente",
     "paper": "El libro blanco",
     "paperSecond": "Todo en una página, para leer o imprimir.",
-    "paperLead": "{site} encuentra, mezcla y crea música, y da una razón para cada paso. Este documento describe cómo: qué se mide en una grabación, cómo una frase se vuelve un deseo, cuándo dos piezas van juntas, cómo se planea un set, cómo se escribe una versión nueva, y qué de todo esto es todavía una suposición."
+    "paperLead": "{site} encuentra, mezcla y crea música, y da una razón para cada paso. Este documento tiene tres partes. Primero lo que se sabe: lo que otros han medido sobre bailar, mezclar, oír y escuchar, y lo seguro que es. Después lo que {site} hace hoy con ello. Después lo que se sigue: dónde la investigación contradice lo construido, y qué viene después.",
+    "parts": {
+      "known": {
+        "title": "Lo que se sabe",
+        "lead": "Lo que otros han medido: en pistas de baile, en mezclas reales de DJ, en el oído, en programas que escuchan, en la gente que escucha y en la que hace música por primera vez. Con lo seguro que es cada cosa."
+      },
+      "does": {
+        "title": "Lo que hace {site}",
+        "lead": "Cómo encuentra, mezcla y crea música hoy, cada paso con su razón."
+      },
+      "next": {
+        "title": "Lo que se sigue",
+        "lead": "Dónde la investigación contradice lo construido, qué viene después, y las preguntas que nadie ha respondido todavía."
+      }
+    }
   }
 }

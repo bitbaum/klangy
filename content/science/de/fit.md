@@ -21,6 +21,8 @@ series Ihre Töne reiben sich: Wie aufgenommen=69, Verschoben=7
 
 Die Überraschung kam, als wir den Klang selbst massen. Wir mischten 894 Paare und massen, wie rau jede Mischung war. Das hatte fast nichts damit zu tun, wie gut die Töne auf dem Papier übereinstimmen (Korrelation 0,04). Zwei volle Harmonien zugleich sind rau, wie auch immer ihre Tonarten heissen.
 
+Seither haben wir gelesen, was andere gemessen haben, und diese Zahl ist mit Vorsicht zu lesen. Ein Mass für Rauheit kann von Schlagzeug und hellen Klängen beherrscht sein, die nichts mit Tonarten zu tun haben. Und im einzigen Hörtest, den es gibt, bewerteten 34 geschulte Hörende Paare, deren Tonarten angepasst waren, weit über Paaren, die blieben, wie sie waren.[^1] Töne, die übereinstimmen, und Töne, die sich reiben, sind zwei verschiedene Dinge, und beide zählen. Wir werden die 894 Mischungen neu messen, so, wie es zu diesen Hörenden passte.
+
 Die Töne zu verschieben, genügt also nicht. Eines der beiden muss vorne stehen. Vom anderen hört man das Schlagzeug, oder es liegt leise darunter.
 
 ## Gehen die Beats im Schritt?
@@ -36,3 +38,5 @@ Zwei Bässe werden zu Matsch. Zwei Stimmen sind Lärm. Darum klingt immer nur ei
 ## Was man nicht weiss
 
 Was die Messung glatt nennt, ist nicht immer das, was jemand schön findet. Einige der besten Momente der Musik sind mit Absicht rau. Darum gibt es einen Schalter: «Anpassen» lässt sich ausschalten.
+
+[^1]: [Gebhardt, Davies und Seeber](https://doi.org/10.3390/app6050123), Applied Sciences, 2016.

@@ -21,6 +21,8 @@ series Their notes rub: As recorded=69, Moved=7
 
 The surprise came when we measured the sound itself. We mixed 894 pairs and measured how rough each mix was. That had almost nothing to do with how well the notes agree on paper (a correlation of 0.04). Two full harmonies at once are rough, whatever their keys are called.
 
+Since then we have read what others measured, and this number needs care. A measure of roughness can be ruled by drums and bright sounds, which have nothing to do with keys. And in the one listening test there is, 34 trained listeners rated pairs whose keys were matched far above pairs left as they were.[^1] Notes that agree and notes that rub are two different things, and both count. We will measure the 894 mixes again, in the way that matched those listeners.
+
 So moving the notes is not enough. One of the two has to stand in front. Of the other one you hear the drums, or it lies quietly below.
 
 ## Do the beats walk in step?
@@ -36,3 +38,5 @@ Two basses turn to mud. Two voices are noise. So only one bass sounds at a time,
 ## What is not known
 
 What the measurement calls smooth is not always what somebody finds beautiful. Some of the best moments in music are rough on purpose. That is why there is a switch: “Make them fit” can be turned off.
+
+[^1]: [Gebhardt, Davies and Seeber](https://doi.org/10.3390/app6050123), Applied Sciences, 2016.

@@ -61,6 +61,9 @@ describe("the articles", () => {
   it("make one paper, whose sources are numbered throughout", () => {
     const { parts, notes } = paper("en");
     expect(parts.length).toBe(articles("en").length);
-    expect(notes.map((note) => note.type === "footnote" && note.id)).toEqual(["1", "2", "3", "4"]);
+    expect(notes.map((note) => note.type === "footnote" && note.id)).toEqual(
+      notes.map((_, i) => String(i + 1)),
+    );
+    expect(notes.length).toBeGreaterThan(60);
   });
 });

@@ -21,6 +21,8 @@ series As notas raspam: Como gravadas=69, Movida=7
 
 A surpresa veio quando medimos o próprio som. Misturamos 894 pares e medimos o quanto cada mistura era áspera. Isso quase não tinha a ver com o quanto as notas concordam no papel (uma correlação de 0,04). Duas harmonias cheias ao mesmo tempo são ásperas, seja qual for o nome dos tons.
 
+Desde então lemos o que outros mediram, e esse número pede cuidado. Uma medida de aspereza pode ser dominada pela bateria e por sons brilhantes, que não têm nada a ver com tons. E no único teste de escuta que existe, 34 ouvintes treinados avaliaram pares com os tons ajustados muito acima de pares deixados como estavam.[^1] Notas que concordam e notas que raspam são duas coisas diferentes, e as duas contam. Vamos medir de novo as 894 misturas, do jeito que concordou com esses ouvintes.
+
 Então não basta mover as notas. Uma das duas tem de ficar na frente. Da outra se ouve a bateria, ou ela fica baixinha por baixo.
 
 ## As batidas andam no mesmo passo?
@@ -36,3 +38,5 @@ Dois baixos viram lama. Duas vozes são barulho. Por isso só um baixo soa de ca
 ## O que não se sabe
 
 O que a medição chama de liso nem sempre é o que alguém acha bonito. Alguns dos melhores momentos da música são ásperos de propósito. Por isso existe uma chave: “Ajustar” pode ser desligado.
+
+[^1]: [Gebhardt, Davies e Seeber](https://doi.org/10.3390/app6050123), Applied Sciences, 2016.

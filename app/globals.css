@@ -396,10 +396,36 @@ body::before {
   gap: 0.35rem 2rem;
   padding-block: 1.5rem;
 }
-.words-list h2 {
+.words-list h3 {
   font: 400 clamp(1.5rem, 1.2rem + 0.9vw, 2rem) / 1.2 var(--font-serif);
 }
-.words-list a:hover h2 {
+.words-group {
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+.words-group > h2,
+.words-contents h2 {
+  font: 600 1rem / 1.3 var(--font-sans);
+  letter-spacing: -0.01em;
+}
+.words-group > p {
+  max-width: 42rem;
+  margin-block: 0.35rem 1.25rem;
+  color: hsl(var(--text-secondary));
+}
+.words-contents section {
+  margin-top: 1.5rem;
+}
+.words-of {
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid hsl(var(--border-strong));
+  color: hsl(var(--text-secondary));
+}
+.words-of b {
+  color: hsl(var(--text-primary));
+  font-weight: 600;
+}
+.words-list a:hover h3 {
   color: var(--accent-ink);
 }
 .words-list p {
