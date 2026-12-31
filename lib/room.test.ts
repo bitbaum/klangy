@@ -9,6 +9,7 @@ describe("rooms", () => {
 
   it("have names too long to guess, and nothing else is a name", () => {
     expect(ROOM_NAME.test("k3j9x0qzt7m2p5c8w1ab")).toBe(true);
+    expect(ROOM_NAME.test("0f3a9c5e7b1d2468ace013579bdf2460")).toBe(true); // as the player makes them
     for (const no of ["short", "has-a-dash-0123456789", "UPPER0123456789abcd", "a".repeat(33), ""])
       expect(ROOM_NAME.test(no)).toBe(false);
   });

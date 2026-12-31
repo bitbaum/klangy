@@ -9,7 +9,10 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   let local = null; try { local = window.localStorage; } catch {}
   const ME = "klangy:gift-from"; // the name somebody signs with: the same as under a playlist they send
   const ROOM = /^[a-z0-9]{16,32}$/, WITHIN = 0.6, LOOK = 4000, CLOCK = 5 * 60_000;
-  const at = (name) => `/api/room/${name}`;
+  // A name comes out of a link, so it is looked at where the address is made: nothing but a room's name ever gets into one.
+  const at = (name) => (ROOM.test(name) ? `/api/room/${encodeURIComponent(name)}` : "/api/room/none");
+  /** A new room's name: 16 bytes by chance, written as 32 letters and digits. Nobody can guess it. */
+  const newName = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
   const mineOnly = (id) => id.startsWith("own:"); // somebody's own files: nobody else has them
   const lengthOf = (id) => byId.get(id)?.seconds ?? 0;
 
@@ -118,7 +121,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     const ids = (lists.now()?.ids ?? []).filter((id) => !mineOnly(id));
     if (!ids.length) return false;
     if (!ids.includes(P.track()?.id) || !P.playing()) P.setList(ids); // the room begins with its music playing
-    enter([...crypto.getRandomValues(new Uint8Array(20))].map((b) => (b % 36).toString(36)).join(""));
+    enter(newName());
     await clock();
     await send();
     listen();
