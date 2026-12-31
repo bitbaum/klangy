@@ -12,7 +12,10 @@ describe("the player's addresses", () => {
   it("are the root and one for each language, and nothing else", () => {
     for (const path of ["/", "/de", "/de/", "/pt-BR", "/piece/x-1", "/es/by/satie"])
       expect(isPlayer(path)).toBe(true);
-    for (const path of ["/en", "/de/account", "/sign-in", "/index.html", "/piece", "/en/piece/x"])
+    for (const path of ["/for/you", "/de/for/you", "/for/you/"]) expect(isPlayer(path)).toBe(true);
+    for (const path of ["/en/piece/x", "/for", "/for/anna", "/en/for/you"])
+      expect(isPlayer(path)).toBe(false);
+    for (const path of ["/en", "/de/account", "/sign-in", "/index.html", "/piece"])
       expect(isPlayer(path)).toBe(false);
   });
 
@@ -142,5 +145,6 @@ describe("the front door", () => {
     expect(door("/de", "?set=abc")).toBeNull();
     expect(door("/piece/satie-gymnopedie-1")).toBeNull();
     expect(door("/de/by/erik-satie")).toBeNull();
+    expect(door("/for/you", "?set=abc")).toBeNull();
   });
 });

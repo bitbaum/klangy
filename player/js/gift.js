@@ -27,7 +27,7 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   function link() {
     const set = lists.now(), ids = set ? set.ids.filter((id) => !mine(id)) : [];
     if (!ids.length) return null;
-    const u = new URL(HOME, WEB);
+    const u = new URL(GIVEN, WEB);
     u.search = sk.setToParams({ name: "", ids });
     u.hash = sk.dedicationToHash({ to: f.to.value, note: f.note.value, from: f.from.value });
     return { href: u.href, left: set.ids.length - ids.length };

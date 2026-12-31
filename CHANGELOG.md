@@ -15,7 +15,8 @@ What changed for the people who use Klangy, newest first.
   is, add a few words and your name, and send the link with whatever you write to people
   with. Whoever opens it is met by your words and one button, "Play it", before anything
   else. No account, nothing to install. Your words travel in the link itself, in the part
-  no server is sent: Klangy does not keep them. {#give-a-playlist}
+  no server is sent: Klangy does not keep them. Where the link is shown, in a messenger
+  or a mail, it reads "A playlist for you". {#give-a-playlist}
 - **Say whom it is for, and Klangy makes it.** "A playlist for my friend Anna, she wrote me
   a heartfelt New Year message" is now read as a present: warm music, called "For Anna",
   with "Send to Anna" beside it. Before, it looked for a performer called Anna and played

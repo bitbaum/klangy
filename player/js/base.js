@@ -25,6 +25,8 @@ if (OWN_PAGES) document.cookie = "klangy_in=1; path=/; max-age=31536000; samesit
 if (OWN_PAGES && !document.querySelector("base")) document.head.prepend(Object.assign(document.createElement("base"), { href: "/" }));
 // where a link that somebody else opens leads to: from the desktop and the phone apps too, the web
 const WEB = OWN_PAGES ? location.origin : "https://klangy.orangecat.ch";
+/** Where a playlist that is sent to somebody opens: there the link reads "A playlist for you" where it is shown (lib/player.ts, GIVEN). */
+const GIVEN = HOME + (OWN_PAGES ? "for/you" : "");
 const pageOf = (kind, id) => HOME + (OWN_PAGES ? `${kind}/${id}` : `?${kind === "by" ? "artist" : kind}=${id}`);
 /** The title of a piece, leading to its page. Somebody's own file has none: a page is for everybody. */
 const pieceLink = (x, words = x.title) => (x.mine ? esc(words) : `<a href="${pageOf("piece", esc(x.id))}" data-go>${esc(words)}</a>`);

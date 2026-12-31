@@ -28,3 +28,22 @@ it("every piece and every person can be reached, by a name an address can carry"
   for (const id of names.piece) expect(playerPage("piece", id, "en"), id).toContain("<title>");
   for (const id of names.by) expect(playerPage("by", id, "en"), id).toContain("<title>");
 });
+
+describe("the page a playlist is sent to somebody at", () => {
+  it("says what it is where the link is shown, in the language it was sent in", () => {
+    const page = playerPage("for", "you", "de") ?? "";
+    expect(page).toContain("<title>Eine Playlist für dich");
+    expect(page).toMatch(/property="og:title" content="Eine Playlist für dich/);
+    expect(page).toMatch(/rel="canonical" href="https:\/\/[^/"]+\/de\/for\/you"/);
+    expect(playerPage("for", "you", "en")).toContain("<title>A playlist for you");
+  });
+  it("is the player itself, and is not offered to search engines", () => {
+    const page = playerPage("for", "you", "en") ?? "";
+    expect(page).toContain('<meta name="robots" content="noindex">');
+    expect(page).toContain("js/gift.js");
+    expect(page.match(/<base href="\/">/g)).toHaveLength(1);
+  });
+  it("is one address, not one for each name", () => {
+    expect(playerPage("for", "anna", "en")).toBeNull();
+  });
+});

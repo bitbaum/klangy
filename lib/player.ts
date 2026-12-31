@@ -8,7 +8,16 @@ export const PLAYER_LANGUAGES = ["de", "fr", "es", "pt-BR"] as const;
 const ADDRESSES = new Set<string>(["/", ...PLAYER_LANGUAGES.map((code) => `/${code}`)]);
 
 /** /piece/<id> and /by/<name>, and the same under a language (lib/player-page.ts). */
-const OWN_PAGE = new RegExp(`^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:piece|by)/[a-z0-9-]+/?$`);
+/**
+ * Where a playlist that was sent to somebody opens: the player, under a title
+ * that says what it is, so the link reads "A playlist for you" where it is sent.
+ * Which pieces, and the sender's words, come after "?" and "#" (player/js/gift.js).
+ */
+export const GIVEN = "for/you";
+
+const OWN_PAGE = new RegExp(
+  `^/(?:(?:${PLAYER_LANGUAGES.join("|")})/)?(?:(?:piece|by)/[a-z0-9-]+|${GIVEN})/?$`,
+);
 
 /** Its first page in a language. */
 export const playerHome = (language: string) => (language === "en" ? "/" : `/${language}`);
