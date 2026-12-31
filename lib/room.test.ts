@@ -5,6 +5,7 @@ import {
   kept,
   listen,
   LISTENERS,
+  ON_ITS_WAY,
   oneLine,
   put,
   ROOM_NAME,
@@ -38,7 +39,7 @@ describe("rooms", () => {
   });
 
   it("are what the last listener did, by the keeper's clock, and each change has its number", () => {
-    expect(put("r1", { ...room, since: 1 }, 1000)).toMatchObject({
+    expect(put("r1", room, 1000)).toMatchObject({
       rev: 1,
       now: 1000,
       room: { ...room, since: 1000 },
@@ -47,6 +48,20 @@ describe("rooms", () => {
     expect(tell("r1", 3000)).toMatchObject({ rev: 2, here: 0, now: 3000, room: { since: 2000 } });
     expect(put("r1", { ...room, at: 5 }, 4000)).toBe("bad");
     expect(tell("r1").rev).toBe(2);
+  });
+
+  it("believe a listener about when they did it, as long as a press can be on its way", () => {
+    const now = 5_000_000;
+    const since = (named: unknown) => {
+      const told = put("r1", { ...room, since: named }, now);
+      return typeof told === "string" ? told : told.room?.since;
+    };
+    expect(since(now - 400)).toBe(now - 400); // an ordinary press: where the music was then is where it is counted from
+    expect(since(now - 4000)).toBe(now - 4000); // one that was held up
+    expect(since(now - 60_000)).toBe(now - ON_ITS_WAY); // nothing is a minute on its way
+    expect(since(now + 5000)).toBe(now); // a clock that runs ahead moves nobody ahead
+    for (const none of [undefined, null, "5", Number.NaN, Number.POSITIVE_INFINITY])
+      expect(since(none)).toBe(now);
   });
 
   it("tell everybody who listens: who came, what changed, who went", () => {

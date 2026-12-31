@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { forgetAll } from "@/lib/room";
+import { forgetAll, ON_ITS_WAY } from "@/lib/room";
 import { GET, POST, PUT } from "./route";
 
 const NAME = "abcdefghij0123456789";
@@ -59,13 +59,17 @@ describe("/api/room/<name>", () => {
 
   it("keeps what one listener did as the room, stamped with its own clock", async () => {
     const before = Date.now();
-    const told = await (await say(NAME, { ...room, since: 5 }, "203.0.113.21")).json();
+    const told = await (await say(NAME, room, "203.0.113.21")).json();
     expect(told.room).toMatchObject(room);
     expect(told.room.since).toBeGreaterThanOrEqual(before);
     expect(told.rev).toBe(1);
+    // a moment a listener names is believed only as far back as a press can be on its way
+    const old = await (await say(NAME, { ...room, since: 5 }, "203.0.113.21")).json();
+    expect(old.room.since).toBeGreaterThanOrEqual(before - ON_ITS_WAY);
+    expect(old.room.since).toBeLessThan(before);
     const again = await (await ask(NAME, "203.0.113.21")).json();
-    expect(again.room).toEqual(told.room);
-    expect(again.now).toBeGreaterThanOrEqual(told.room.since);
+    expect(again.room).toEqual(old.room);
+    expect(again.now).toBeGreaterThanOrEqual(old.room.since);
   });
 
   it("refuses what is not a room, and what is far too long to be one", async () => {

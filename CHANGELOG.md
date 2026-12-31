@@ -42,6 +42,14 @@ What changed for the people who use Klangy, newest first.
 - **The drums of its bar, on each record's page.** Three rows of sixteen steps, as they were
   measured in the recording, and one sentence that says what kind of bar it is. {#bar-on-page}
 
+### Fixed
+
+- **Listening together: quick presses arrive in the order you made them.** When the
+  server was slow for a moment, a pause could arrive after the play that followed it,
+  and the room stood still though you had pressed play. Now what you do goes out one
+  at a time, and it carries the moment you did it, so a press that takes seconds on
+  its way no longer leaves the others seconds behind. {#room-in-order}
+
 ## 2026-12-28
 
 ### Added
