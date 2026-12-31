@@ -6,6 +6,7 @@ import {
   compose,
   defineCatalogue,
   endingIn,
+  hasWords,
   isEmptyWish,
   langOf,
   lexiconFor,
@@ -20,6 +21,7 @@ import {
   saidIn,
   stepsIn,
   withSound,
+  writtenBy,
 } from "@bitbaum/soundkit";
 import { describe, expect, it } from "vitest";
 import { PLAYER_LANGUAGES } from "./player";
@@ -72,12 +74,20 @@ const cat = withSound(
 );
 const english = json<Record<string, string>>("i18n/en.json");
 
-/** What the page says for an English text, in one of its languages. */
+/**
+ * What the page says for an English text, in one of its languages, as the box hears it. In a
+ * language the engine has no word lists for, the page's own sentences are read as the English
+ * they were written in (js/music.js, heardHere): two of them that became the same words must
+ * still mean something that is understood.
+ */
 function translator(code: string): (text: string) => string {
   if (code === "en") return (text) => text;
   const theirs = json<Record<string, string>>(`i18n/${code}.json`);
   const says = new Map(Object.entries(english).map(([key, text]) => [text, theirs[key]]));
-  return (text) => says.get(text) ?? text;
+  const said = (text: string) => says.get(text) ?? text;
+  if (hasWords(code)) return said;
+  const source = writtenBy(Object.fromEntries(says) as Record<string, string>);
+  return (text) => source(said(text));
 }
 
 it("the page has words to press and examples", () => {

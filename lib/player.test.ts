@@ -21,7 +21,7 @@ describe("the player's addresses", () => {
   });
 
   it("are the languages the player is written in", () => {
-    const listed = JSON.parse(read("i18n/locales.json")) as { code: string; name: string }[];
+    const listed = JSON.parse(read("tools/i18n/locales.json")) as { code: string; name: string }[];
     expect(listed.map((l) => l.code)).toEqual(["en", ...PLAYER_LANGUAGES]);
     // and the pages beside it speak the same ones, under the same names
     expect([...locales]).toEqual(["en", ...PLAYER_LANGUAGES]);

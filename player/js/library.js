@@ -92,7 +92,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
     });
     // a filter that is on says what it lets through, in place of its name; one with nothing to choose is not there
     lib.classList.toggle("empty", !here.tracks.length);
-    groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); d.hidden = !$("[data-mf]:not([hidden])", d); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(", ") : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
+    groups.forEach((d) => { const mine = sel[d.dataset.field] || []; d.classList.toggle("has", !!mine.length); d.hidden = !$("[data-mf]:not([hidden])", d); $(".lib-f-is", d).textContent = mine.length ? mine.map((v) => say(d.dataset.field, v)).join(COMMA) : FIELDS.find((f) => f[0] === d.dataset.field)[1]; });
     const now = new Set(visible.map((x) => x.id)), order = visible.map((x) => x.id).join();
     rows.forEach((li, id) => { li.hidden = !now.has(id); });
     if (order !== standing) { standing = order; listEl.append(...visible.map((x) => rows.get(x.id))); }
@@ -157,7 +157,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
   }
   function inWords(m) {
     const said = [m.motion < 0.25 ? t("still") : m.motion > 0.54 ? t("full of movement") : "", m.bright < 0.4 ? t("dark") : m.bright > 0.83 ? t("bright") : "", m.range < 0.22 ? t("even in loudness") : m.range > 0.56 ? t("from very quiet to very loud") : ""].filter(Boolean);
-    return said.length ? said.join(", ") : t("in the middle of everything here");
+    return said.length ? said.join(COMMA) : t("in the middle of everything here");
   }
   /** How the studio would play like somebody: "like Satie" as anybody could say it; null where it cannot. */
   const mannerOf = (name) => sk.readIdea(`like ${name}`, cat.tracks).style;
@@ -171,7 +171,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
     const [low, high] = [Math.min(...m.beats), Math.max(...m.beats)];
     const tempo = m.beats.length && !one ? (low === high ? t("{n} beats a minute", { n: low }) : t("{low} to {high} beats a minute", { low, high })) : "";
     return part(t("In numbers"), `<div class="mnums">${meter(t("Movement"), t("still"), t("always moving"), m.motion)}${meter(t("Colour"), t("dark"), t("bright"), m.bright)}${meter(t("Loudness"), t("even"), t("quiet to loud"), m.range)}</div>
-      <p>${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(", ") }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`);
+      <p>${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(COMMA) }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`);
   }
   // The drums of its bar, where they were measured (soundkit's barBeatOf): three rows of sixteen steps, the stronger the stroke
   // the fuller. Each row on its own scale, so a quiet hi-hat is as readable as a loud bass drum; a row with no drum stays empty.

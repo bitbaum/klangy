@@ -1,5 +1,7 @@
 // Written by tools/i18n/build.py from i18n/fr.json: the words scripts write, English -> this language.
 self.MSG = {
+", ": ", ",
+".": ".",
 "3 to 6 minutes": "3 à 6 minutes",
 "A controller": "Un contrôleur",
 "A copy. The first one stays as it was.": "Une copie. La première reste telle quelle.",

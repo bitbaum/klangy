@@ -82,7 +82,7 @@ jobs:
   # page as it was seen hang on the run.
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

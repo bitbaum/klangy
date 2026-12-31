@@ -209,7 +209,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     if (me >= 0) others.splice(me, 1);
     const shown = others.slice(0, NAMED), rest = here - 1 - shown.length;
     if (!shown.length) return here === 2 ? t("One other is listening.") : t("{n} others are listening.", { n: here - 1 });
-    return rest > 0 ? t("Here with you: {names} and {n} more.", { names: shown.join(", "), n: rest }) : t("Here with you: {names}.", { names: shown.join(", ") });
+    return rest > 0 ? t("Here with you: {names} and {n} more.", { names: shown.join(COMMA), n: rest }) : t("Here with you: {names}.", { names: shown.join(COMMA) });
   }
   /** One more line of what was said or done: in the panel, and for a moment on the sign over the player. */
   function note(line) {

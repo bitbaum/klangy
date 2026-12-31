@@ -4,7 +4,7 @@
 //   pnpm run stage && pnpm run look             public/, as it is on this computer
 //   pnpm run look --pictures DIR                and keeps a picture of everything it saw
 //   pnpm run look --only mix --sizes 390x844    one part of it: listen, day, mix, make
-//   pnpm run look --languages de,fr             two of the five languages
+//   pnpm run look --languages de,fr             two of the languages
 //   pnpm run look --site https://klangy.orangecat.ch
 //
 // CHROME names the browser (google-chrome if it does not). The recordings are not in this
@@ -724,10 +724,12 @@ async function visit(language, part, sizes) {
 }
 
 const started = performance.now();
+// two minutes for every language on the list: five took six of them on 2026-12-31
+const minutes = Math.max(10, 2 * languages.length);
 const limit = setTimeout(() => {
-  say("look: gave up after ten minutes");
+  say(`look: gave up after ${minutes} minutes`);
   process.exit(1);
-}, 600_000);
+}, minutes * 60_000);
 if (pictures) mkdirSync(pictures, { recursive: true });
 const broken = [];
 const visits = [];

@@ -327,13 +327,13 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
       case "picture": {
         // in the person's own words, and what it is made of: so one learns what the words do
         const flat = (x) => ` ${wordsOf(x).join(" ")} `, made = [...new Set(by.map((x) => DID[x] || x))], same = made.length === 1 && (flat(made[0]).includes(flat(words)) || flat(words).includes(flat(made[0])));
-        const said = same || !words ? made.join(", ") : `${words} (${made.slice(0, 3).join(", ")})`;
+        const said = same || !words ? made.join(COMMA) : `${words} (${made.slice(0, 3).join(COMMA)})`;
         return part ? `${part}: ${said}` : said;
       }
       default: return part ? `${DID[what] || what} (${part})` : DID[what] || what;
     }
   }
-  const doneSay = (did, missed = []) => [did.length ? t("Done: {what}.", { what: [...new Set(did.map(told))].join(", ") }) : "", missed.length ? t("Not understood: {what}.", { what: missed.join(", ") }) : ""].filter(Boolean).join(" ");
+  const doneSay = (did, missed = []) => [did.length ? t("Done: {what}.", { what: [...new Set(did.map(told))].join(COMMA) }) : "", missed.length ? t("Not understood: {what}.", { what: missed.join(COMMA) }) : ""].filter(Boolean).join(" ");
 
   /**
    * What was understood is done, one step to take back; a part that is to be played differently is made again for it.
@@ -368,7 +368,7 @@ window.KlangyStudio = function studio({ signal, sk, cat, own, flow, word, lexico
     else if (which === "undo") say(undo() ? t("Taken back.") : t("There is nothing to take back."));
     else if (which === "redo") { redo(); say(); }
     else if (which === "save") void save();
-    else if (which === "facts") say([t("{n} beats a minute", { n: Math.round(now().bpm) }), keyName(now().key)].filter(Boolean).join(", "));
+    else if (which === "facts") say([t("{n} beats a minute", { n: Math.round(now().bpm) }), keyName(now().key)].filter(Boolean).join(COMMA));
     else if (which === "help") say(HINT);
     else return false;
     return true;

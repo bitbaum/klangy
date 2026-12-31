@@ -3,6 +3,13 @@
 @font-face { font-family: "Site Sans"; src: url("../fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Site Mono"; src: url("../fonts/plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Site Serif"; src: url("../fonts/cormorant-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+/* Cyrillic letters of the same two typefaces: fetched only by a page that has some. */
+@font-face { font-family: "Site Sans"; src: url("../fonts/inter-var-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Site Serif"; src: url("../fonts/cormorant-italic-cyrillic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* Japanese and Chinese are set in the device's own typefaces. They have no slanted form: a browser must not fake one,
+   and a line breaks where the language allows it. */
+:lang(ja), :lang(zh) { font-synthesis-style: none; line-break: strict; }
+:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 /* Over the records the lights are down, whatever the hour: the colours of the music are the light there. */
 .ma:is([data-now="decks"], [data-now="make"]), .ma-bar.whole {
   --ground: #050507; --ground-2: #08080b; --surface-1: #0d0d12; --surface-2: #13131a; --surface-3: #1a1a22; --ground-rgb: 5, 5, 7; --fg-rgb: 255, 255, 255;

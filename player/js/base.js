@@ -9,10 +9,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&
 // {name}, plurals, select and numbers, e.g. t("{n, plural, one {# try} other {# tries}}", { n }).
 const LANG = document.documentElement.lang || "en";
 const t = langkit.createFormatter({ locale: LANG, messages: self.MSG });
+// Words in a row, and the end of a sentence, as the language writes them: ", " and "." here, "、" and "。" in Japanese.
+const COMMA = t(", "), STOP = t(".");
 
-// The languages (i18n/locales.json; tools/i18n/build.py --check keeps the two equal). English is the root; every other
+// The languages (tools/i18n/locales.json, written from the one list by scripts/languages.mjs; tools/i18n/build.py --check keeps the two equal). English is the root; every other
 // language is a folder one level down whose page carries <base href="/">, so shared files are found from either.
-const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt","Português"]];
+const LOCALES = [["en","English"],["de","Deutsch"],["fr","Français"],["es","Español"],["pt","Português"],["ru","Русский"],["ja","日本語"],["zh","中文"]];
 
 // A piece and a person have an address of their own: /piece/<id>, /by/<name>, in another language /de/piece/<id>. The desktop
 // serves these files from the computer itself, and so will the phone apps: where only files have addresses it is ?piece=<id>.

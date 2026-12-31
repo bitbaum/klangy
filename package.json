@@ -25,7 +25,7 @@
     "check:languages": "node scripts/languages.mjs --check",
     "stage": "node scripts/stage.mjs",
     "look": "node scripts/look.mjs",
-    "check:player": "python3 -I player/tools/i18n/build.py --check"
+    "check:player": "python3 -I player/tools/i18n/build.py --check && langkit check player/i18n --source en --swiss de"
   },
   "dependencies": {
     "@better-auth/passkey": "^1.7.31",
@@ -36,8 +36,8 @@
     "@bitbaum/design-tokens": "^1.9.2",
     "@bitbaum/langkit": "^0.4.0",
     "@bitbaum/mail-kit": "^0.4.1",
-    "@bitbaum/sitekit": "^0.20.4",
-    "@bitbaum/soundkit": "^0.44.0",
+    "@bitbaum/sitekit": "^0.20.5",
+    "@bitbaum/soundkit": "^0.45.0",
     "better-auth": "^1.7.31",
     "drizzle-orm": "^0.45.4",
     "limitkit": "^0.2.1",

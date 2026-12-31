@@ -165,7 +165,7 @@ onPage((signal) => {
     /** What the sentence was taken for, as short as it can be said: whoever reads it sees at once whether it was meant so. */
     function understood(s) {
       if (!s.wish) return "";
-      if (s.steer) return [t("Heard: {what}.", { what: [...new Set(towards(s.steer))].join(", ") }), t("Compared with {title}.", byId.get(s.than))].join(" ");
+      if (s.steer) return [t("Heard: {what}.", { what: [...new Set(towards(s.steer))].join(COMMA) }), t("Compared with {title}.", byId.get(s.than))].join(" ");
       const w = s.wish, out = [], feels = strongest(w.feel), who = named(w.like), aName = (w.titles || []).length || w.like.length || w.absent?.length;
       const heard = [...who, ...feels, ...Object.entries(w.must).flatMap(([f, vs]) => (f === "length" ? how(vs, s.relaxed) : vs.map((v) => (f === "region" ? word(v) : f === "instrumental" ? low(say(f, v)) : inside(v)))))];
       if (!heard.length && !aName) heard.push(...strongest(w.kinds, 0.9));
@@ -176,14 +176,14 @@ onPage((signal) => {
       const felt = (v) => (cat.vibes || []).includes(v) || cat.moods.includes(v);
       heard.push(...w.not.map((v) => (felt(v) ? t("not {what}", { what: inside(v) }) : t("without {what}", { what: inside(v) }))));
       if (w.absent) out.push(t("There is no {what} here yet. This comes nearest.", { what: notHere(w.absent) }));
-      else if (heard.length) out.push(t("Heard: {what}.", { what: [...new Set(heard)].join(", ") }));
+      else if (heard.length) out.push(t("Heard: {what}.", { what: [...new Set(heard)].join(COMMA) }));
       if (w.titles?.includes(s.ids[0]) && !w.titles.includes(s.ids.at(-1))) out.push(t("First {title}, then what sounds like it.", byId.get(s.ids[0])));
       const lost = s.relaxed.filter((v) => v !== "beat" && !sk.LENGTHS.includes(v));
-      if (lost.length) out.push(t("There is no {what} here that fits, so that was left out.", { what: lost.map((v) => word(v)).join(", ") }));
+      if (lost.length) out.push(t("There is no {what} here that fits, so that was left out.", { what: lost.map((v) => word(v)).join(COMMA) }));
       if (s.relaxed.includes("short")) out.push(t("Nothing like that here is so short.")); else if (s.relaxed.includes("long")) out.push(t("Nothing like that here is so long."));
       if (s.relaxed.includes("beat")) out.push(w.beat ? t("Nothing like that here has a beat.") : t("Everything like that here has a beat."));
       // a word it did not know matters only where it did not know most of them
-      if (w.unknown.length > heard.length && !aName) out.push(t("Not understood: {what}.", { what: w.unknown.join(", ") }));
+      if (w.unknown.length > heard.length && !aName) out.push(t("Not understood: {what}.", { what: w.unknown.join(COMMA) }));
       if (!heard.length && !aName) out.push(t("So it chose for the hour."));
       return out.join(" ");
     }

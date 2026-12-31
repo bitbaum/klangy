@@ -69,7 +69,7 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mfor-head .mset-title, .mfor-head .mf-label { margin-inline-end: auto; }
 .mfor-adv { display: flex; align-items: center; gap: 0.75rem; max-width: 30rem; margin: 0.25rem 0 0.5rem; font-size: var(--step--2); color: var(--color-text-muted); }
 .mfor-adv input { flex: 1; min-width: 5rem; min-height: 2.75rem; accent-color: var(--color-accent); }
-.mfor-forget { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.mfor-forget { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .moffers { list-style: none; margin: 0.35rem 0 0.75rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 0 1.5rem; }
 .moffer { display: flex; align-items: center; gap: 0.5rem; min-width: 0; min-height: 3.5rem; padding: 0.4rem 0; border-top: 1px solid var(--color-line); }
 .moffer .mtrack-body { flex: 1; }

@@ -6,6 +6,12 @@ What changed for the people who use Klangy, newest first.
 
 ### Added
 
+- **Klangy in Russian, Japanese and Chinese.** The app, the pages beside it and all
+  sixteen articles of the white paper. What the page offers to press is understood as
+  in every other language, a key is called by its own name ("ля минор", "イ短調",
+  "A小调"), and Russian is set in the same typefaces as the rest. What you type freely
+  in these three is read by a model for now: the word lists in the browser know
+  English, German, French, Spanish and Portuguese. {#ru-ja-zh}
 - **What is known, before what is built.** The science section has a first part now: six
   articles on what others have measured. What moves a dance floor, what 1,557 real DJ
   mixes show, why two pieces sound rough together, what a program can and cannot hear,
@@ -64,6 +70,15 @@ What changed for the people who use Klangy, newest first.
 
 ### Changed
 
+- **Beside the others, row by row.** The comparison was one table that put a streaming
+  service, a DJ program, a studio and a generator side by side. Now it has three, one
+  for each job, against 27 programs: for every row what Klangy does, who is best at it,
+  and whether Klangy is ahead, level, behind or does not have it. Counted today: ahead
+  in 14 of 65 rows, level in 18, behind or not there in 33. Everything was read on the
+  makers' own pages on 31 December 2026, and where we found nothing the page says
+  "none was found". On a phone each row is a card. {#row-by-row}
+- **Lists and full stops as each language writes them.** Words in a row were joined
+  with a comma and closed with a full stop, in Japanese and Chinese too. {#own-marks}
 - **Portuguese is called Português, everywhere.** The pages called it "Português (Brasil)"
   and the player "Português": two lists, kept by hand. Now there is one list of
   languages, and the pages, the player and the checks read it. Its address is `/pt`

@@ -37,7 +37,7 @@ function derived() {
   const out = [];
   // the player's own list, with each language's name in itself
   out.push([
-    "player/i18n/locales.json",
+    "player/tools/i18n/locales.json",
     "[\n" +
       codes
         .map((c) =>
@@ -113,7 +113,8 @@ if (order === "add") {
   known(code);
   if (codes.includes(code)) throw new Error(`${code} is on the list already`);
   codes = [...codes, code];
-  writeFileSync(at(LIST), JSON.stringify(codes) + "\n");
+  // spaced as the formatter writes it, so that adding a language leaves nothing for it to complain about
+  writeFileSync(at(LIST), `[${codes.map((c) => JSON.stringify(c)).join(", ")}]\n`);
   for (const file of [`messages/${code}.json`, `player/i18n/${code}.json`])
     if (!existsSync(at(file))) writeFileSync(at(file), "{}\n");
   for (const dir of [`content/pages/${code}`, `content/science/${code}`])

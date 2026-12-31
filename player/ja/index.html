@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr" data-locale="ja" data-app="music">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klangy：気分を言葉に、それを聴く</title>
+<meta name="description" content="気分を言葉にすれば、それが聴けます。Gesualdoからアンビエントまでの自由に使える録音、あなたの言葉からつくるセット、ミックスのための2つのデッキ、ひとことでどんな曲もリミックスするスタジオ、そしてすべての曲の出典。">
+<meta name="theme-color" content="#040405">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Klangy">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klangy">
+<meta property="og:description" content="気分を言葉にすれば、それが聴けます。Gesualdoからアンビエントまでの自由に使える録音、あなたの言葉からつくるセット、ミックスのための2つのデッキ、ひとことでどんな曲もリミックスするスタジオ、そしてすべての曲の出典。">
+<meta property="og:url" content="https://klangy.orangecat.ch/ja">
+<link rel="canonical" href="https://klangy.orangecat.ch/ja">
+<!-- i18n: the same page in each language -->
+<link rel="alternate" hreflang="en" href="https://klangy.orangecat.ch/">
+<link rel="alternate" hreflang="de" href="https://klangy.orangecat.ch/de">
+<link rel="alternate" hreflang="fr" href="https://klangy.orangecat.ch/fr">
+<link rel="alternate" hreflang="es" href="https://klangy.orangecat.ch/es">
+<link rel="alternate" hreflang="pt" href="https://klangy.orangecat.ch/pt">
+<link rel="alternate" hreflang="ru" href="https://klangy.orangecat.ch/ru">
+<link rel="alternate" hreflang="ja" href="https://klangy.orangecat.ch/ja">
+<link rel="alternate" hreflang="zh" href="https://klangy.orangecat.ch/zh">
+<link rel="alternate" hreflang="x-default" href="https://klangy.orangecat.ch/">
+<meta property="og:image" content="https://klangy.orangecat.ch/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klangy：気分を言葉に、それを聴く">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/sky.css">
+<link rel="stylesheet" href="css/vendor/account.css">
+<link rel="stylesheet" href="css/vendor/chat.css">
+<link rel="stylesheet" href="css/listen.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/chat.css">
+<link rel="stylesheet" href="css/make.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/formula.css">
+<link rel="stylesheet" href="css/pocket.css">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="js/tz-places.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/vendor/langkit-format.js" defer></script>
+<script src="js/arrive.js" defer></script>
+<script src="ja/messages.js" defer></script>
+<script src="js/base.js" defer></script>
+<script src="js/odds.js" defer></script>
+<script src="js/own.js" defer></script>
+<script src="js/music.js" defer></script>
+<script src="js/cover.js" defer></script>
+<script src="js/sky-data.js" defer></script>
+<script src="js/sky.js" defer></script>
+<script src="js/atlas.js" defer></script>
+<script src="js/playlists.js" defer></script>
+<script src="js/gift.js" defer></script>
+<script src="js/together.js" defer></script>
+<script src="js/offline.js" defer></script>
+<script src="js/sync.js" defer></script>
+<script src="js/say.js" defer></script>
+<script src="js/guide.js" defer></script>
+<script src="js/account.js" defer></script>
+<script src="js/flow.js" defer></script>
+<script src="js/drums.js" defer></script>
+<script src="js/dj.js" defer></script>
+<script src="js/dj-card.js" defer></script>
+<script src="js/hand.js" defer></script>
+<script src="js/night-card.js" defer></script>
+<script src="js/chat.js" defer></script>
+<script src="js/booth.js" defer></script>
+<script src="js/picker.js" defer></script>
+<script src="js/moves.js" defer></script>
+<script src="js/sleep.js" defer></script>
+<script src="js/ear.js" defer></script>
+<script src="js/dial.js" defer></script>
+<script src="js/stage.js" defer></script>
+<script src="js/studio.js" defer></script>
+<script src="js/wheel.js" defer></script>
+<script src="js/timeline.js" defer></script>
+<script src="js/make.js" defer></script>
+<script src="js/formula.js" defer></script>
+<script src="js/library.js" defer></script>
+<script src="js/pocket.js" defer></script>
+<script src="js/music-page.js" defer></script>
+<script src="js/you.js" defer></script>
+</head>
+<body class="ma-body">
+<div class="ma" id="ma" data-now="listen">
+<nav class="ma-nav" aria-label="Klangy">
+  <a class="ma-home" href="/" title="Klangy"><img src="img/icon.svg" alt="" width="28" height="28"><span>Klangy <small>ベータ</small></span></a>
+  <div class="ma-tabs">
+    <button type="button" data-show="listen" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5v3M8 9.5v9M12 5.5v13M16 9.5v9M20 13.5v3"/></svg><span>聴く</span></button>
+    <button type="button" data-show="all"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>すべての音楽</span></button>
+    <button type="button" data-show="decks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4.5"/><circle cx="16.5" cy="12" r="4.5"/></svg><span>ミックス</span></button>
+    <button type="button" data-show="make"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.7 5.8 5.8 1.7-5.8 1.7L12 19.5l-1.7-5.8L4.5 12l5.8-1.7z"/></svg><span>つくる</span></button>
+    <button type="button" data-show="you"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.2-3.2 3.8-5 7-5s5.8 1.8 7 5"/></svg><span>あなた</span></button>
+    <button type="button" data-show="about"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8v.2"/></svg><span>概要</span></button>
+  </div>
+  <div class="mkept"><span class="mf-label">プレイリスト</span><div class="mkept-list"></div></div>
+  <button type="button" class="ma-chat" id="ma-chat" aria-expanded="false" aria-controls="chat" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9.5h-7.5L7.5 19.5V16H5z"/></svg><span>Klangyに聞く</span></button>
+  <div class="ma-acct" id="ma-acct" hidden></div>
+</nav>
+<aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
+  <div class="chat-top"><h2 id="chat-title">Klangyに聞く</h2><button type="button" class="ma-ic" id="chat-x" aria-label="閉じる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="guide-help" id="guide-help"><p class="guide-say">何かを指すか、指で長押しすると、説明が出ます。</p>
+    <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> 指したものを説明</label></div>
+  <div class="guide-chat" id="guide-chat" hidden></div>
+</aside>
+
+<main id="main" class="ma-main">
+<section class="ma-view ma-listen" data-view="listen" aria-labelledby="page-title">
+  <a class="ma-mark" href="/" title="Klangy"><img src="img/icon.svg" alt="Klangy" width="28" height="28"></a>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="ma-in li">
+    <div class="li-head">
+      <h1 id="page-title">気分を言葉に。<em>それを聴く。</em></h1>
+      <form class="ask" id="ask" hidden>
+        <label class="sr" for="ask-q">どんな気分の音楽にしますか？</label>
+        <input id="ask-q" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="雨の夜、歌なしで">
+        <button type="submit" class="sd-go" aria-label="かける"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></button>
+        <ul class="finds" id="ask-finds" hidden></ul>
+        <p class="sr" id="ask-wait" aria-live="polite"></p>
+      </form>
+      <div class="ask-now" id="ask-now" role="group" aria-label="この時間に" hidden></div>
+      <button type="button" class="ends" data-offer="1" hidden></button>
+    </div>
+    <div class="li-disc">
+      <div id="atlas"></div>
+      <div class="li-now"><button type="button" class="btn small" data-now="mix">ミックス</button><button type="button" class="btn small" data-now="remix">リミックス</button><button type="button" class="btn small quiet" data-now="hide">ちがう</button></div>
+      <button type="button" class="li-set" id="li-set" hidden></button>
+      <p class="li-how"><span>または、レコードのしっくりくる場所に触れてください。</span><span class="li-how-more">光の1つ1つが曲です。穏やかな曲は真ん中に、にぎやかな曲はふちにあります。</span><span>光を長押ししたまま、ほかの光へ指をすべらせると試し聴きできます。</span></p>
+    </div>
+    <div class="li-rest">
+      <section class="mset" id="mset" aria-label="プレイリスト" hidden>
+        <div class="mset-head">
+          <label class="sr" for="mset-name">プレイリストの名前</label>
+          <input class="mset-title" id="mset-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+          <details class="mset-more" id="mset-more"><summary class="ma-ic" aria-label="もっと見る"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01"/></svg></summary><div class="mmenu">
+            <label><span>長さ</span> <select id="ask-min"><option value="20">20 minutes</option><option value="45" selected>45 minutes</option><option value="90">90 minutes</option><option value="180">3 hours</option></select></label>
+            <button type="button" id="mset-order">いちばん合う順</button>
+            <button type="button" id="mset-copy">コピーをつくる</button>
+            <button type="button" id="mset-link">リンクをコピー</button>
+            <button type="button" id="mset-keep" hidden>この端末に残す</button>
+            <button type="button" id="mset-delete">削除</button>
+          </div></details>
+          <button type="button" id="mset-close" aria-label="閉じる">×</button>
+          <p class="mset-note" id="mset-note" aria-live="polite"></p>
+          <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
+          <div class="mstage-actions">
+            <button type="button" class="btn small primary" id="mset-play">再生</button>
+            <button type="button" class="btn small" id="mset-again">別のもの</button>
+            <button type="button" class="btn small" id="mset-save">保存</button>
+            <button type="button" class="btn small" id="mset-mix">ミックス</button>
+            <button type="button" class="btn small" id="mset-send" aria-expanded="false" aria-controls="mgive">だれかに送る</button>
+            <button type="button" class="btn small" id="mset-with" aria-expanded="false" aria-controls="mwith">いっしょに聴く</button>
+          </div>
+          <form class="mgive" id="mgive" hidden></form>
+          <div class="mgive mwith" id="mwith" hidden></div>
+        </div>
+        <p class="mset-empty" id="mset-empty" hidden>まだ空です。曲の横の+を押すか、曲をプレイリストの名前までドラッグしてください。</p>
+        <ol class="mset-list" id="mset-list"></ol>
+        <div class="mset-fit" id="mset-fit" hidden>
+          <div class="mfor-head"><span class="mf-label">ここに合いそう</span><button type="button" class="btn small quiet" id="mset-fit-more">ほかの曲</button></div>
+          <ul class="moffers" id="mset-fit-list"></ul>
+        </div>
+      </section>
+      <ul class="moffers li-row" id="today"></ul>
+      <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>
+        <div class="mfor-head"><h2 class="mset-title" id="mfor-title">あなたへ</h2><button type="button" class="btn small" id="mfor-play">これを再生</button><button type="button" class="btn small quiet" id="mfor-more">ほかの曲</button></div>
+        <div class="mfor-adv" id="mfor-dare"><label for="mfor-adv">好きだとわかっているもの</label><input type="range" id="mfor-adv" min="0" max="1" step="0.05" value="0.35" aria-label="「好きだとわかっているもの」から「驚かせて」まで"><label for="mfor-adv">驚かせて</label></div>
+        <ul class="moffers" id="mfor-list"></ul>
+        <p class="mset-note"><span id="mfor-note"></span> <button type="button" class="mfor-forget" id="mfor-forget" hidden>忘れて</button></p>
+      </section>
+      <div class="mkept mkept-here"><span class="mf-label">プレイリスト</span><div class="mkept-list"></div></div>
+      <p class="about-links li-about"><a data-more="about" href="/en/about">Klangyとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ma-view" data-view="all" aria-labelledby="all-title" hidden>
+  <div class="ma-in li prof" id="mprofile" hidden>
+    <div class="li-head" id="prof-head"></div>
+    <div class="li-disc"><div id="prof-atlas"></div></div>
+    <div class="li-rest" id="prof-rest"></div>
+  </div>
+  <div class="ma-in lib" id="lib">
+    <div class="lib-head">
+      <h2 class="you-title" id="all-title">すべての音楽</h2>
+      <button type="button" class="btn small" id="ms-playall">これを再生</button>
+      <label class="lib-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.2 15.2 4 4"/></svg><input id="ms-q" type="search" autocomplete="off" spellcheck="false" aria-label="検索" placeholder="Chopin、ハープ、雨の夜"></label>
+    </div>
+    <div class="lib-filters" id="ms-filters" role="group" aria-label="音楽を絞り込む"></div>
+    <div class="lib-own" id="ms-own" hidden></div>
+    <div class="lib-line">
+      <p class="lib-count" id="ms-count" aria-live="polite"></p>
+      <button type="button" class="btn small quiet" id="ms-clear" hidden>すべて解除</button>
+      <a id="ms-read" href="https://tlonix.com/library.html" hidden>これに似た気分の本と映画</a>
+      <label class="lib-sort"><span>並べ替え</span> <select id="ms-sort"></select></label>
+    </div>
+    <div class="lib-cols" id="ms-head" role="group" aria-label="並べ替え"></div>
+    <ol class="lib-list" id="ms-list"></ol>
+    <p class="mtrack-empty" id="ms-none" hidden>合うものがありません。フィルターを外すか、別の言葉で試してください。</p>
+    <p class="lib-end"><a href="audio/CREDITS.txt">すべてのクレジット</a></p>
+  </div>
+</section>
+
+<section class="ma-view stage-view" data-view="decks" aria-labelledby="decks-title" hidden>
+  <h2 class="sr" id="decks-title">ミックス</h2>
+  <div class="stage" id="stage"></div>
+  <aside class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide-card">
+      <button type="button" class="guide-tab" id="guide-tab" aria-expanded="false" aria-controls="chat"><span id="guide-title">ヘルプ</span></button>
+    </div>
+  </aside>
+</section>
+
+<section class="ma-view stage-view" data-view="make" aria-labelledby="make-title" hidden>
+  <h2 class="sr" id="make-title">つくる</h2>
+  <div class="stage making" id="make"></div>
+  <section class="st-pro" id="st-pro" aria-label="すべてのパート" hidden>
+    <div class="beats-row pr-bar">
+      <button type="button" class="btn small primary" id="pr-play" aria-pressed="false">再生</button>
+      <button type="button" class="btn small pr-rec" id="pr-rec" aria-pressed="false">録音</button>
+      <output class="pr-pos" id="pr-pos">1.1</output>
+      <button type="button" class="chip" id="pr-loop" aria-pressed="false">この部分をループ</button>
+      <button type="button" class="chip" id="pr-click" aria-pressed="false">クリック</button>
+      <label class="beats-level"><span>グリッド</span> <select id="pr-snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0">Off</option></select></label>
+      <label class="beats-level"><span>弾いた音を整える</span> <select id="pr-grid-q"><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.3333333">1/12</option><option value="0">Off</option></select></label>
+      <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="縮小">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="拡大">+</button></span>
+    </div>
+    <div class="pr-scroll" id="pr-scroll" tabindex="0" role="region" aria-label="タイムライン"><div class="pr-lanes" id="pr-lanes"></div></div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-cut">2つに切る</button>
+      <button type="button" class="btn small quiet" id="pr-double">2倍にする</button>
+      <button type="button" class="btn small quiet" id="pr-del">削除</button>
+      <button type="button" class="btn small quiet" id="pr-twice">この部分を2回再生</button>
+      <button type="button" class="btn small quiet" id="pr-less">この部分を外す</button>
+    </div>
+    <div class="pr-edit" id="pr-edit" hidden></div>
+    <div class="deck pr-strip" id="pr-strip" hidden></div>
+    <div class="pr-hands" id="pr-hands"></div>
+    <div class="beats-row">
+      <label class="beats-level"><span>追加</span> <select id="pr-add"><option value="">a part…</option><option value="drums">Drums</option><option value="bass">Bass</option><option value="chords">Chords</option><option value="lead">Tune</option></select></label>
+      <div class="beats-level"><label for="pr-piece">または録音</label> <input type="text" id="pr-piece" list="pr-pieces" autocomplete="off" placeholder="曲名、作曲者"></div><datalist id="pr-pieces"></datalist>
+      <button type="button" class="btn small" id="pr-mic">マイクを録音</button>
+    </div>
+    <div class="beats-row">
+      <button type="button" class="btn small quiet" id="pr-stems">パートごとにファイルで保存</button>
+      <button type="button" class="btn small quiet" id="pr-out">プロジェクトを保存</button>
+      <label class="btn small quiet">プロジェクトを開く<input type="file" id="pr-in" accept="application/json,.json" class="sr"></label>
+    </div>
+  </section>
+</section>
+
+<section class="ma-view" data-view="you" aria-labelledby="you-title" hidden>
+  <div class="ma-in li you">
+    <div class="li-head">
+      <h2 class="you-title" id="you-title">あなたと音楽</h2>
+      <p class="you-lead" id="you-lead"></p>
+      <button type="button" class="btn small" id="you-new" hidden>まだ聴いていないものをかけて</button>
+      <div class="you-app" id="you-app" hidden><button type="button" class="btn small primary">Klangyをホーム画面に追加</button><p>Klangyをアプリとして使うには：Safariで「共有」を押し、「ホーム画面に追加」を選んでください。</p></div>
+    </div>
+    <div class="li-disc"><div id="you-atlas"></div></div>
+    <div class="li-rest">
+      <div id="you-body"></div>
+      <p class="you-note">これはすべて、あなたが再生したものをもとに、このブラウザの中で計算しています。どこにも送られません。</p>
+      <p><button type="button" class="btn small quiet" data-show="about">Klangyについて</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="ma-view" data-view="about" aria-labelledby="how-title" hidden>
+  <div class="ma-in about">
+    <h2 class="you-title" id="how-title">Klangyは音楽を知っています。あなたについて学んだことは、あなたの手元に残ります。</h2>
+    <p class="about-links about-more"><a data-more="about" href="/en/about">Klangyとは</a><a data-more="science" href="/en/science">しくみ</a><a data-more="compare" href="/en/compare">ほかとの比較</a></p>
+    <div class="about-parts">
+      <section><h3>聴くのはプログラム</h3><p>どの録音も一度測ってあります。どれくらい動きがあるか、どれくらい明るく、どれくらい広がりがあるか、音色、始まりと終わりのキー、ビートがあればそのビート。こうして合うものを見つけ、その理由を伝えます。</p></section>
+      <section><h3>説明は人の手で</h3><p>気分は、それぞれの作品について知られていることをもとに、1曲ずつ付けました。間違いがあれば、<a href="https://github.com/bitbaum/klangy/issues">教えてください</a>。あなたの言葉は、このページにある単純な単語リストで読み取ります。ウェブ版では、リストにない文や声で話した文は、別の会社が運営する言語モデルに送られます。かけているレコードについてたずねたときは、その曲名もいっしょに送られます。Klangyはそれを保存しません。あなたが再生するものから、何をすすめるかを学びます。その内容はこのブラウザに保存され、どこにも送られず、「忘れて」を1回押せば空になります。</p></section>
+      <section><h3>自由に再利用できます</h3><p>すべてパブリックドメインか、共有とリミックスを認めるライセンスのもとにあり、出典がそばに書いてあります。プレーヤー、セット、デッキはオープンソースです：<a href="https://github.com/bitbaum/kits/tree/main/packages/soundkit">soundkit</a>。</p></section>
+      <section><h3>ベータ</h3><p>Klangyは動いていて、ほぼ毎日変わっています。次の予定：録音を増やすこと、曲の声だけを取り出すこと、スマホ用のアプリ。</p></section>
+    </div>
+    <p class="about-links" id="ma-langs"></p>
+    <p class="about-links"><a data-more="changelog" href="/en/changelog">新しくなったこと</a> · <a data-more="roadmap" href="/en/roadmap">これからの予定</a></p>
+    <p class="about-links"><a href="https://github.com/bitbaum/klangy">ソースコード</a> · <a href="audio/CREDITS.txt">すべてのクレジット</a> · キー操作：<kbd>M</kbd> 再生／一時停止、<kbd>N</kbd> 次へ、<kbd>←</kbd> <kbd>→</kbd> 10秒。</p>
+  </div>
+</section>
+<p class="tip" id="tip" role="tooltip" hidden></p>
+</main>
+
+<section class="ma-bar mstage" id="music-stage" aria-label="再生中" tabindex="-1">
+  <button type="button" class="with-tab" id="with-tab" hidden></button>
+  <button type="button" class="nw-open" id="nw-open" aria-label="プレーヤーを開く"></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="プレーヤーをしまう"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
+  <div class="ma-keys">
+    <button type="button" class="ma-ic" id="ms-prev" aria-label="戻る"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>
+    <button type="button" class="mstage-play" id="ms-play" aria-pressed="false" aria-label="再生または一時停止"><svg class="ic i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.5 12z"/></svg><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-next" aria-label="次の曲"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 14 12l-7.5 5.5zM17.5 6.5v11"/></svg></button>
+    <button type="button" class="ma-ic ms-love" id="ms-love" aria-pressed="false" aria-label="この曲が大好き" title="この曲が大好き"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2C7.6 15.9 4.8 13.2 4.8 9.9A3.9 3.9 0 0 1 12 7.8a3.9 3.9 0 0 1 7.2 2.1c0 3.3-2.8 6-7.2 9.3z"/></svg></button>
+    <button type="button" class="ma-ic" id="ms-add" aria-label="プレイリストに入れる"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+  </div>
+  <span class="cover" id="ms-face" aria-hidden="true"></span>
+  <div class="mstage-info">
+    <p class="mstage-title" id="ms-title">音楽を読み込んでいます…</p>
+    <p class="mstage-sub" id="ms-sub"></p>
+  </div>
+  <div class="mstage-scrub">
+    <p class="mstage-lost" id="ms-status" role="status"></p>
+    <span class="mstage-time" id="ms-pos">0:00</span>
+    <div class="wave" id="ms-bar" role="slider" tabindex="0" aria-label="曲の中の位置" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
+    <span class="mstage-time" id="ms-dur">0:00</span>
+  </div>
+  <div class="ma-more">
+    <p class="mstage-eyebrow" id="ms-why"></p>
+    <button type="button" class="btn small" id="ms-mix">ミックス</button>
+    <button type="button" class="btn small quiet" id="ms-remix">リミックス</button>
+    <button type="button" class="btn small quiet" id="ms-surprise">驚かせて</button>
+    <button type="button" class="btn small quiet" id="ms-hide">ちがう</button>
+  </div>
+</section>
+</div>
+<div class="mmenu madd" id="madd" role="group" aria-label="プレイリストに入れる" hidden></div>
+<section class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title" hidden></section>
+<div class="msay" id="mset-say" role="status" hidden><span id="mset-said"></span><button type="button" class="btn small quiet" id="mset-open" hidden>見る</button><button type="button" class="btn small quiet" id="mset-undo">元に戻す</button></div>
+</body>
+</html>

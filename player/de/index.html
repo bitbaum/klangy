@@ -23,6 +23,9 @@
 <link rel="alternate" hreflang="fr" href="https://klangy.orangecat.ch/fr">
 <link rel="alternate" hreflang="es" href="https://klangy.orangecat.ch/es">
 <link rel="alternate" hreflang="pt" href="https://klangy.orangecat.ch/pt">
+<link rel="alternate" hreflang="ru" href="https://klangy.orangecat.ch/ru">
+<link rel="alternate" hreflang="ja" href="https://klangy.orangecat.ch/ja">
+<link rel="alternate" hreflang="zh" href="https://klangy.orangecat.ch/zh">
 <link rel="alternate" hreflang="x-default" href="https://klangy.orangecat.ch/">
 <meta property="og:image" content="https://klangy.orangecat.ch/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -107,7 +110,7 @@
   <div class="ma-acct" id="ma-acct" hidden></div>
 </nav>
 <aside class="chat" id="chat" aria-labelledby="chat-title" hidden>
-  <div class="chat-top"><h2 id="chat-title">Frag Klangy</h2><button type="button" class="ma-ic" id="chat-x" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
+  <div class="chat-top"><h2 id="chat-title">Frag Klangy</h2><button type="button" class="ma-ic" id="chat-x" aria-label="Schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
   <div class="guide-help" id="guide-help"><p class="guide-say">Zeig auf etwas oder halte einen Finger darauf, und es wird erklärt.</p>
     <label class="guide-tips"><input type="checkbox" id="guide-tips" checked> Erklären, worauf ich zeige</label></div>
   <div class="guide-chat" id="guide-chat" hidden></div>
@@ -149,7 +152,7 @@
             <button type="button" id="mset-keep" hidden>Auf diesem Gerät behalten</button>
             <button type="button" id="mset-delete">Löschen</button>
           </div></details>
-          <button type="button" id="mset-close" aria-label="Schließen">×</button>
+          <button type="button" id="mset-close" aria-label="Schliessen">×</button>
           <p class="mset-note" id="mset-note" aria-live="polite"></p>
           <p class="mset-note" id="mset-kept-say" aria-live="polite"></p>
           <div class="mstage-actions">
@@ -232,7 +235,7 @@
       <button type="button" class="chip" id="pr-click" aria-pressed="false">Klick</button>
       <label class="beats-level"><span>Raster</span> <select id="pr-snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value="0.5">1/8</option><option value="0.25">1/16</option><option value="0">Off</option></select></label>
       <label class="beats-level"><span>Ordnen, was ich spiele</span> <select id="pr-grid-q"><option value="0.25" selected>1/16</option><option value="0.5">1/8</option><option value="0.3333333">1/12</option><option value="0">Off</option></select></label>
-      <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="Kleiner">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="Größer">+</button></span>
+      <span class="pr-zoom"><button type="button" class="ma-ic" id="pr-out-z" aria-label="Kleiner">−</button><button type="button" class="ma-ic" id="pr-in-z" aria-label="Grösser">+</button></span>
     </div>
     <div class="pr-scroll" id="pr-scroll" tabindex="0" role="region" aria-label="Zeitleiste"><div class="pr-lanes" id="pr-lanes"></div></div>
     <div class="beats-row">
@@ -296,7 +299,7 @@
 <section class="ma-bar mstage" id="music-stage" aria-label="Es läuft" tabindex="-1">
   <button type="button" class="with-tab" id="with-tab" hidden></button>
   <button type="button" class="nw-open" id="nw-open" aria-label="Player öffnen"></button>
-  <button type="button" class="ma-ic" id="nw-shut" aria-label="Player schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+  <button type="button" class="ma-ic" id="nw-shut" aria-label="Player schliessen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
   <button type="button" class="ma-ic ends" id="nw-ends" data-always="1" hidden></button>
   <div class="ma-keys">
     <button type="button" class="ma-ic" id="ms-prev" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 6.5 10 12l7.5 5.5zM6.5 6.5v11"/></svg></button>

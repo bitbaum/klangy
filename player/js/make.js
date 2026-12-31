@@ -124,7 +124,7 @@ window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word,
     more: { tabs: (i) => (i ? [] : [["new", t("Invent"), newHtml]]), mine: (i) => (i ? "" : beforeHtml()), files: ",.json", file: (f) => { if (f && /\.json$/i.test(f.name)) { choosing = -1; touched = true; paintLeft(); void S.openFile(f); } } } });
   const pieceRow = (x, slot, more = "") => `<div class="mu">${C.html(x)}<p class="mu-what">${byId.has(x.id) && !x.mine ? pieceLink(x, cut(x.title, 60)) : `<b>${esc(x.title)}</b>`}<span>${esc(x.composer)}</span></p>${more}</div>`;
   /** What a new piece was written after: the recordings whose habits it has. */
-  const learned = (p) => { const l = (p.after || []).map((id) => byId.get(id)).filter(Boolean); return l.length ? `<p>${esc(t("It learned from these which chord follows which and how far a tune steps. No note of theirs is in it:"))}</p><p class="mk-after">${l.map((x) => pieceLink(x, cut(x.title, 40))).join(", ")}</p>` : ""; };
+  const learned = (p) => { const l = (p.after || []).map((id) => byId.get(id)).filter(Boolean); return l.length ? `<p>${esc(t("It learned from these which chord follows which and how far a tune steps. No note of theirs is in it:"))}</p><p class="mk-after">${l.map((x) => pieceLink(x, cut(x.title, 40))).join(COMMA)}</p>` : ""; };
   let shownLeft = "";
   function paintLeft() {
     const p = S.now(), a = first(), b = second(), key = `${a?.id}/${b?.id}/${p?.name}/${choosing}/${!!p}`;
@@ -134,7 +134,7 @@ window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word,
       const from = p ? S.allIn(p) : plan.ids, can = !p || p.from;
       el("music").innerHTML = pieceRow(a, 0, `<button type="button" class="btn small" data-choose="0" aria-expanded="${choosing === 0}">${esc(t("Change"))}</button>`)
         + (b ? pieceRow(b, 1, `<button type="button" class="ma-ic" data-off aria-label="${esc(t("Take it off again"))}">${icon("M6 6l12 12M18 6 6 18")}</button>`) : can ? `<button type="button" class="mu mu-add" data-choose="1" aria-expanded="${choosing === 1}"><i aria-hidden="true">+</i><span>${esc(t("Put a second piece on top"))}</span></button>` : "")
-        + (p ? `<details class="mk-from-where"><summary>${esc(p.credits.length ? t("Source and licence") : t("It is yours, for anything"))}</summary><p>${from.length ? t("Made from {pieces}.", { pieces: from.map((x) => esc(S.titleOf(x))).join(", ") }) + (p.credits.length ? ` ${esc(p.credits.join(" "))}` : "") : esc(t("Written here: no recording in it. It is yours, for anything."))}</p>${learned(p)}</details>` : "");
+        + (p ? `<details class="mk-from-where"><summary>${esc(p.credits.length ? t("Source and licence") : t("It is yours, for anything"))}</summary><p>${from.length ? t("Made from {pieces}.", { pieces: from.map((x) => esc(S.titleOf(x))).join(COMMA) }) + (p.credits.length ? ` ${esc(p.credits.join(" "))}` : "") : esc(t("Written here: no recording in it. It is yours, for anything."))}</p>${learned(p)}</details>` : "");
     }
     for (const i of [0, 1]) { const at = $(`.pick[data-slot="${i}"]`, host), was = at.hidden; at.hidden = choosing !== i; if (was && !at.hidden) pick.paint(i); }
     view.style.cssText = C.vars(a);
@@ -337,7 +337,7 @@ window.KlangyMake = function make({ signal, sk, cat, own, rec, P, S, ends, word,
       const access = await midiAccess(), hear = (port) => { port.onmidimessage = (ev) => fromCable(sk.readMidi(ev.data)); };
       const tell = () => {
         const names = [...access.inputs.values()].map((p) => p.name).filter(Boolean);
-        S.say(names.length ? t("Connected: {names}. Play: every key lands on a note that fits.", { names: names.join(", ") }) : t("Nothing is plugged in yet. Plug it in: it is heard at once."));
+        S.say(names.length ? t("Connected: {names}. Play: every key lands on a note that fits.", { names: names.join(COMMA) }) : t("Nothing is plugged in yet. Plug it in: it is heard at once."));
       };
       access.inputs.forEach(hear);
       access.onstatechange = (ev) => { if (ev.port.type === "input" && ev.port.state === "connected") { hear(ev.port); tell(); } };

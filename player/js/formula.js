@@ -33,7 +33,7 @@ window.KlangyFormula = function formula({ signal, sk, P, heardOf }) {
       const [x, y] = place.get(c.chord), name = named(c.chord), r = size(c.share), big = r > 7.5 + 3.3 * name.length, home = c.chord === (w.minor < 0.5 ? "0" : "9m"), out = (c.ring ? -1 : 1) / (Math.hypot(x, y) || 1);
       return `<g class="fx-light r${c.ring}" data-chord="${c.chord}" transform="translate(${at([x, y])})"><circle class="fx-glow" r="${(r * 2.1 + 6).toFixed(1)}" fill="url(#fx-${n}-${c.ring})"/><circle class="fx-core" r="${r.toFixed(1)}"/><text${big ? ` class="in"` : ` x="${(x * out * (r + 5 + 3.6 * name.length)).toFixed(1)}" y="${(y * out * (r + 10)).toFixed(1)}"`}>${esc(name)}</text>${home ? `<text class="fx-home" y="${(c.ring ? r + 11 : -r - 9).toFixed(1)}">${esc(t("home"))}</text>` : ""}</g>`;
     }).join("");
-    const [first] = w.ways, said = [t("The chords: {list}.", { list: w.chords.slice(0, 5).map((c) => named(c.chord)).join(", ") }), first ? t("Most often it goes from {a} to {b}.", { a: named(first.from), b: named(first.to) }) : ""].join(" ");
+    const [first] = w.ways, said = [t("The chords: {list}.", { list: w.chords.slice(0, 5).map((c) => named(c.chord)).join(COMMA) }), first ? t("Most often it goes from {a} to {b}.", { a: named(first.from), b: named(first.to) }) : ""].join(" ");
     return `<svg viewBox="-200 -200 400 400" role="img" aria-label="${esc(said)}"><defs>${glow(0, "--c1")}${glow(1, "--c2")}${glow(2, "--color-text-faint")}</defs><g>${sky}</g><g>${ways}</g><g>${lights}</g></svg>`;
   }
 

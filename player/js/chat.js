@@ -45,7 +45,7 @@ window.KlangyChat = function chat({ signal, sk, cat, own, rec, lexicon, hearing,
   async function onPage(words) {
     const { heard, page, mixing, making } = now();
     if (page === "make" && making) { asks.change({ words }); return t("Done."); }
-    const { absent, minutes } = sk.readWish(words, cat, lexicon(words)), none = absent?.length ? t("There is no {what} here yet. This comes nearest.", { what: absent.join(", ") }) : "";
+    const { absent, minutes } = sk.readWish(words, cat, lexicon(words)), none = absent?.length ? t("There is no {what} here yet. This comes nearest.", { what: absent.join(COMMA) }) : "";
     if (page === "decks" || (mixing && !minutes)) return heardAfter(heard, await stage.say(words));
     asks.play({ words });
     return heardAfter(heard, none);
