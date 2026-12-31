@@ -11,7 +11,7 @@ Cuando alguien no puede dormir, la música no debe hacer nada mal. Por eso prime
 
 La música ayuda a sentir que se ha dormido mejor, sobre todo cuando se usa cada noche durante semanas. Para el sueño medido con aparatos, eso no se ha demostrado.[^1] Por eso Klangy no te promete ningún minuto.
 
-Lo lenta que es una pieza no dice casi nada. Lo que la gente llama bueno para dormir es una música que no brilla y en la que pasa poco.[^2]
+Lo lenta que es una pieza no dice casi nada. Lo que la gente llama bueno para dormir es una música que no brilla, en la que pasa poco y que no tiene un pulso claro.[^2]
 
 Y lo que despierta es el salto y no la altura. La gente se despertaba con sonidos que estaban unos 17 decibelios por encima de lo que había antes, fuera cual fuera su volumen.[^3]
 
@@ -25,9 +25,9 @@ title: Cuánto sobresalen los sonidos, más o menos una vez por minuto, en decib
 series Decibelios: Dubstep=15, Techno=15, Ambient=17, Clásica=20, Piano=23, Mundo=25
 ```
 
-El piano lento está entre lo más repentino que tenemos. Sus notas se apagan, y cada nota nueva sale del silencio. El dubstep sobresale menos porque nunca calla. Te mantiene despierto por otra razón: su ritmo.
+El piano lento está entre lo más repentino que tenemos. Sus notas se apagan, y cada nota nueva sale del silencio. El dubstep sobresale menos porque nunca calla. Te mantiene despierto por otra razón: su ritmo. Eso vale también para una batería suave. Un ritmo que se puede contar y en el que suena una batería no se llama aquí reparador, por muy suave que se toque; hasta finales de 2026, un disco de drum and bass pasaba por reparador.
 
-Con todo junto, 24 de 185 grabaciones son reparadoras, y 16 de ellas son ambient. Ninguna pieza de piano está entre ellas.
+Con todo junto, 24 de 205 grabaciones son reparadoras, y 17 de ellas son ambient. Ninguna pieza de piano está entre ellas.
 
 ## Lo que Klangy hace con ello
 

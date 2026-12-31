@@ -25,9 +25,9 @@ Quelqu’un au piano, non. Le temps attend avant une note haute et se presse dan
 Un programme trouve toujours un temps, même dans le bruit de la mer. Un autre nombre compte donc : à quel point il est sûr. Klangy vérifie, par groupes de seize temps, combien de fois une frappe tombe vraiment là où il l’attend. C’est seulement quand c’est souvent le cas qu’il entraîne un morceau avec une batterie. Sinon, il le dit et laisse le temps tranquille.
 
 ```stats
-185 | enregistrements mesurés
-46 | avec un beat régulier
-14,7 | heures de musique
+205 | enregistrements mesurés
+74 | avec un beat régulier
+16,5 | heures de musique
 ```
 
 ## Ce qu’on ne sait pas

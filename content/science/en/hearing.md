@@ -25,9 +25,9 @@ Somebody at a piano does not. The beat waits before a high note and hurries thro
 A program always finds a beat, even in the sound of the sea. So one more number matters: how sure it is. Klangy checks how often a stroke really falls where it expects one, for every stretch of sixteen beats. Only where that is high does it draw a piece along with drums. Where it is not, it says so and leaves the beat alone.
 
 ```stats
-185 | recordings measured
-46 | with a steady beat
-14.7 | hours of music
+205 | recordings measured
+74 | with a steady beat
+16.5 | hours of music
 ```
 
 ## What is not known

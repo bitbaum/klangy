@@ -19,7 +19,7 @@ También un nombre del que no tiene grabaciones es un deseo. «Como Aphex Twin»
 
 ## Diez sentimientos
 
-Cada una de las 185 grabaciones lleva uno o varios de diez sentimientos: oscura, onírica, melancólica, apasionada, juguetona, psicodélica, sagrada, serena, tierna, vasta. Se pusieron a mano, según lo que se sabe de cada obra. Al lado está lo que se midió en el sonido: cuánto pasa, si es claro, si hay un ritmo marcado. Un deseo se compara con las dos cosas.
+Cada una de las 205 grabaciones lleva uno o varios de diez sentimientos: oscura, onírica, melancólica, apasionada, juguetona, psicodélica, sagrada, serena, tierna, vasta. Se pusieron a mano, según lo que se sabe de cada obra. Al lado está lo que se midió en el sonido: cuánto pasa, si es claro, si hay un ritmo marcado. Un deseo se compara con las dos cosas.
 
 ## Cuando las palabras son nuevas
 

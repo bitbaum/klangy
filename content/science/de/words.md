@@ -19,7 +19,7 @@ Auch ein Name, von dem es keine Aufnahmen hat, ist ein Wunsch. Aus «wie Aphex T
 
 ## Zehn Gefühle
 
-Jede der 185 Aufnahmen trägt eines oder mehrere von zehn Gefühlen: dunkel, traumhaft, melancholisch, leidenschaftlich, verspielt, psychedelisch, sakral, ruhig, zart, weit. Sie wurden von Hand gesetzt, nach dem, was über jedes Werk bekannt ist. Daneben steht, was am Klang gemessen wurde: wie viel geschieht, wie hell er ist, ob es einen Beat gibt. Ein Wunsch wird mit beidem verglichen.
+Jede der 205 Aufnahmen trägt eines oder mehrere von zehn Gefühlen: dunkel, traumhaft, melancholisch, leidenschaftlich, verspielt, psychedelisch, sakral, ruhig, zart, weit. Sie wurden von Hand gesetzt, nach dem, was über jedes Werk bekannt ist. Daneben steht, was am Klang gemessen wurde: wie viel geschieht, wie hell er ist, ob es einen Beat gibt. Ein Wunsch wird mit beidem verglichen.
 
 ## Wenn die Worte neu sind
 

@@ -25,9 +25,9 @@ Ein Mensch am Klavier tut das nicht. Der Schlag wartet vor einem hohen Ton und e
 Ein Programm findet immer einen Schlag, sogar im Rauschen des Meeres. Darum zählt noch eine Zahl: wie sicher es ist. Klangy prüft für je sechzehn Schläge, wie oft wirklich ein Anschlag dorthin fällt, wo es einen erwartet. Nur wo das oft so ist, zieht es ein Stück an einem Schlagzeug entlang. Wo nicht, sagt es das und lässt den Schlag in Ruhe.
 
 ```stats
-185 | Aufnahmen gemessen
-46 | mit gleichmässigem Beat
-14,7 | Stunden Musik
+205 | Aufnahmen gemessen
+74 | mit gleichmässigem Beat
+16,5 | Stunden Musik
 ```
 
 ## Was man nicht weiss
