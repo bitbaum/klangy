@@ -44,6 +44,10 @@ Pelo manual, que é como o Klangy mixa enquanto não se pede outra coisa, um dis
 
 Deixado por conta própria, um set respira, em passos pequenos, e fica no tipo de música que está tocando enquanto houver algo dele. “Manter este nível” mantém a sala tão acordada quanto está agora. E quando o próximo disco deixa um tipo de música por outro, techno por dubstep, o Klangy diz antes de acontecer, e você pode pedir que ele fique.
 
+## Como um disco se move, medido
+
+Dois discos podem andar na mesma velocidade e mesmo assim não se seguir sem que a pista perceba. Um disco de techno tem o bumbo em cada tempo; um de dubstep tem uma vez por compasso, com uma caixa meio compasso depois, então anda na metade da velocidade; o drum and bass põe a caixa em dois tempos e o bumbo entre eles. O Klangy mede isso em cada disco que anda numa grade: três faixas do som (o tambor grave, a caixa, os agudos), quanto cada uma sobe em cada um dos dezesseis passos de um compasso, na média do disco inteiro. Daí ele lê um número, quanto o bumbo se apoia nos quatro tempos, e um tipo de compasso. Dos 52 discos assim que há aqui, os dois de house e seis dos oito de techno têm o bumbo em cada tempo; nove dos dez de drum and bass e sete dos nove de dubstep não têm. O Klangy agora prefere um próximo disco cujo compasso se move como o que está tocando, e diz quando é assim. O que tentamos primeiro e jogamos fora: comparar dois padrões passo a passo. Assim, dois discos de techno não eram mais parecidos que um de techno e um de dubstep. O compasso de cada disco aparece na página dele.
+
 ## Três jeitos de dividir o trabalho
 
 - **O Klangy mixa:** ele decide e faz tudo, e diz por quê.

@@ -173,6 +173,23 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
     return part(t("In numbers"), `<div class="mnums">${meter(t("Movement"), t("still"), t("always moving"), m.motion)}${meter(t("Colour"), t("dark"), t("bright"), m.bright)}${meter(t("Loudness"), t("even"), t("quiet to loud"), m.range)}</div>
       <p>${esc(one ? t("Measured in this recording: {words}.", { words: inWords(m) }) : t("Across {n} recordings: {words}.", { n: m.n, words: inWords(m) }))}${m.keys.length && !one ? ` ${esc(t("Most often in {keys}.", { keys: m.keys.join(", ") }))}` : ""}${tempo ? ` ${esc(tempo)}.` : ""}</p>`);
   }
+  // The drums of its bar, where they were measured (soundkit's barBeatOf): three rows of sixteen steps, the stronger the stroke
+  // the fuller. Each row on its own scale, so a quiet hi-hat is as readable as a loud bass drum; a row with no drum stays empty.
+  const BARS = {
+    four: t("The bass drum is on every beat, as in house and techno."), back: t("The snare is on two beats of the bar and the bass drum moves around it: a breakbeat."),
+    half: t("One snare to a bar: it moves at half its speed, as dubstep does."), free: t("Its drums keep to no usual pattern."),
+  };
+  function barPart(x) {
+    const b = sk.unpackBarBeat(x.sound?.bar);
+    if (!b) return "";
+    const row = (name, l) => {
+      const most = Math.max(...l), step = (v) => `<i style="--v:${most < 0.1 ? 0 : (v / most).toFixed(2)}"></i>`;
+      return `<div class="mbar-row"><span>${esc(name)}</span>${[0, 4, 8, 12].map((s) => `<b>${l.slice(s, s + 4).map(step).join("")}</b>`).join("")}</div>`; // a beat is four steps
+    };
+    const says = BARS[sk.barKind(b)];
+    return part(t("The drums of its bar"), `<div class="mbar" role="img" aria-label="${esc(says)}">${row(t("Bass drum"), b.low)}${row(t("Snare"), b.snare)}${row(t("Hi-hat"), b.high)}</div>
+      <p>${esc(says)}</p><p class="fx-note">${esc(t("Measured in this recording, as the average of all its bars."))}</p>`);
+  }
   // what goes on top of a piece, or under it, by what each would bring: the same offers as on the empty side in Mix
   const BRINGS = { beat: t("gives it a beat"), ground: t("lies quietly under it"), tune: t("puts a tune on top"), step: t("stays in step"), next: t("comes well after it"), turn: t("nobody would expect it") };
   const besideRow = (x, y, why) => `<li data-piece="${esc(y.id)}"><button type="button" class="moffer-play" data-mpick="${esc(y.id)}" aria-label="${esc(t("Play {title}", y))}">${C.html(y)}${C.icon}</button><span class="mtrack-body"><a class="mtrack-title" href="${pageOf("piece", esc(y.id))}" data-go>${esc(y.title)}</a><span class="mtrack-meta">${esc(why)} · ${esc(y.composer)}</span></span><button type="button" class="btn small" data-hear="${esc(x.id)} ${esc(y.id)}">${esc(t("Hear both"))}</button><button type="button" class="mset-x" data-both="${esc(x.id)} ${esc(y.id)}" aria-label="${esc(t("Make one track of them"))}" title="${esc(t("Make one track of them"))}">${ICON.remix}</button></li>`;
@@ -200,7 +217,7 @@ window.KlangyLibrary = function library({ signal, sk, cat, own, P, rec, taste, w
         <div class="mstage-actions"><button type="button" class="btn small primary" data-mpick="${esc(x.id)}">${esc(t("Play"))}</button><button type="button" class="btn small" data-mixit="${esc(x.id)}">${esc(t("Mix it"))}</button><button type="button" class="btn small" data-remix="${esc(x.id)}">${esc(t("Remix it"))}</button><button type="button" class="mset-x" data-add="${esc(x.id)}" aria-label="${esc(t("Add {title} to a playlist", x))}" title="${esc(t("Put into"))}">${ICON.add}</button><button type="button" class="btn small" data-from="${esc(x.id)}">${esc(t("Play a set like this"))}</button></div>`;
       rest.innerHTML = part(t("Goes with it"), partners.length ? `<ul class="mgoes">${partners.map((p) => besideRow(x, p.track, BRINGS[p.kind])).join("")}</ul>` : "")
         + part(t("Hear it as"), inManners(x)) + FORMULA
-        + numbers(measured([x]), true) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
+        + numbers(measured([x]), true) + barPart(x) + part(t("This recording"), `<dl class="mfacts">${more.filter((m) => m[1]).map(([, v, k]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`);
       map.only([x.id, ...partners.map((p) => p.track.id)]); map.star(x.id, partners.map((p) => p.track.id));
       void formula.show($(".fx", rest), { ids: [x.id], title: t("The formula"), face: x, play: () => (P.track()?.id === x.id ? P.toggle() : P.pick(x.id)) });
     } else {

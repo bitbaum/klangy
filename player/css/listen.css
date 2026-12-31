@@ -178,6 +178,12 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mnum-k { font-size: var(--step--2); color: var(--color-text-faint, var(--color-text-muted)); }
 .mnum-bar { position: relative; height: 0.3rem; border-radius: 999px; background: var(--color-line-strong); }
 .mnum-bar i { position: absolute; top: 50%; width: 0.8rem; height: 0.8rem; margin: -0.4rem 0 0 -0.4rem; border-radius: 50%; background: var(--color-accent); }
+/* the drums of its bar: three rows of sixteen steps, the stronger the stroke the fuller; a little air before each beat */
+.mbar { display: grid; gap: 0.35rem; max-width: 30rem; }
+.mbar-row { display: grid; grid-template-columns: 5.5rem repeat(4, minmax(0, 1fr)); gap: 8px; align-items: center; font-size: var(--step--2); color: var(--color-text-muted); }
+.mbar-row b { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.mbar-row i { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 3px; background: var(--color-line-strong); }
+.mbar-row i::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); opacity: var(--v, 0); }
 .mnum-ends { display: flex; justify-content: space-between; font-size: var(--step--2); color: var(--color-text-muted); }
 /* ---- You */
 .you-note { margin: 0; color: var(--color-text-muted); font-size: var(--step--1); }

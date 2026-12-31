@@ -4,6 +4,7 @@ window.KlangyDjCard = function djCard({ C, clock, cut }) {
   const BECAUSE = {
     together: t("both run in one step"), notes: t("their notes agree"), step: t("they have the same colour of sound"),
     tags: t("the mood is the same"), pace: t("it moves as fast"), enters: t("it begins where this one ends"),
+    bar: t("both have the bass drum on every beat"),
   };
   const FEEL = {
     lifts: t("It lifts the room: more happens in it than in this one."), rests: t("It lets everybody breathe, so that the next one can lift again."),

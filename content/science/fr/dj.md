@@ -44,6 +44,10 @@ Dans les règles, et c’est ainsi que Klangy mixe tant qu’on ne lui demande r
 
 Laissé à lui-même, un set respire, à petits pas, et il reste sur le genre de musique qui joue tant qu’il en reste. « Garder ce niveau » garde la salle aussi éveillée qu’elle l’est maintenant. Et quand le disque suivant quitte un genre pour un autre, la techno pour le dubstep, Klangy le dit avant que cela arrive, et vous pouvez lui dire de rester.
 
+## Comment un disque bouge, mesuré
+
+Deux disques peuvent tourner à la même vitesse et pourtant ne pas se suivre sans que la piste le remarque. Un disque de techno a la grosse caisse sur chaque temps ; un disque de dubstep l’a une fois par mesure, avec une caisse claire une demi-mesure plus tard, il avance donc deux fois moins vite ; la drum and bass met la caisse claire sur deux temps et la grosse caisse entre eux. Klangy le mesure dans chaque disque qui suit une grille : trois bandes du son (le tambour grave, la caisse claire, les aigus), de combien chacune monte à chacun des seize pas d’une mesure, en moyenne sur tout le disque. Il en tire un nombre, à quel point la grosse caisse tient sur les quatre temps, et un genre de mesure. Sur les 52 disques de ce type ici, les deux disques de house et six des huit disques de techno ont la grosse caisse sur chaque temps ; neuf des dix disques de drum and bass et sept des neuf disques de dubstep ne l’ont pas. Klangy préfère maintenant un disque suivant dont la mesure bouge comme celle qui joue, et le dit quand c’est le cas. Ce que nous avons essayé d’abord et jeté : comparer deux motifs pas à pas. Ainsi, deux disques de techno ne se ressemblaient pas plus qu’un disque de techno et un disque de dubstep. La mesure de chaque disque se voit sur sa page.
+
 ## Trois façons de partager le travail
 
 - **Klangy mixe :** il décide et fait tout, et dit pourquoi.
