@@ -44,6 +44,10 @@ Nach Lehrbuch, und so mischt Klangy, solange nichts anderes verlangt wird, läuf
 
 Sich selbst überlassen, atmet ein Set, in kleinen Schritten, und es bleibt bei der Art Musik, die läuft, solange es davon noch etwas gibt. «Diese Stärke halten» hält den Raum so wach, wie er jetzt ist. Und wenn die nächste Platte eine Art Musik für eine andere verlässt, Techno für Dubstep, sagt Klangy es, bevor es geschieht, und du kannst ihm sagen, dass es bleiben soll.
 
+## Wie sich eine Platte bewegt, gemessen
+
+Zwei Platten können gleich schnell laufen und trotzdem nicht aufeinander folgen, ohne dass die Tanzfläche es merkt. Eine Techno-Platte hat die Bassdrum auf jedem Schlag; eine Dubstep-Platte hat sie einmal im Takt, mit einer Snare einen halben Takt später, sie bewegt sich also halb so schnell; Drum and Bass setzt die Snare auf zwei Schläge und die Bassdrum dazwischen. Klangy misst das in jeder Platte, die auf einem Raster läuft: drei Bänder des Klangs (die tiefe Trommel, die Snare, die hohen), wie stark jedes an jedem der sechzehn Schritte eines Takts ansteigt, als Durchschnitt der ganzen Platte. Daraus liest es eine Zahl, wie sehr die Bassdrum auf allen vier Schlägen steht, und eine Art von Takt. Von den 52 solchen Platten hier haben beide House-Platten und sechs von acht Techno-Platten die Bassdrum auf jedem Schlag; neun von zehn Drum-and-Bass-Platten und sieben von neun Dubstep-Platten haben sie nicht. Klangy zieht jetzt eine nächste Platte vor, deren Takt sich bewegt wie der, der gerade läuft, und sagt es, wenn es so ist. Was wir zuerst versucht und verworfen haben: zwei Muster Schritt für Schritt zu vergleichen. Danach waren sich zwei Techno-Platten nicht ähnlicher als eine Techno- und eine Dubstep-Platte. Den Takt jeder Platte siehst du auf ihrer Seite.
+
 ## Drei Arten, sich die Arbeit zu teilen
 
 - **Klangy mischt:** Es entscheidet und tut alles, und sagt, warum.

@@ -5,6 +5,7 @@
 //   AUDIO=<folder> … analyse.mjs --tunes [ids]           reads only the tunes again, all or some
 //   AUDIO=<folder> … analyse.mjs --drums [ids]           measures only again how much of them is drums, all or some
 //   AUDIO=<folder> … analyse.mjs --files [ids]           reads only the files again: where in them which second is
+//   AUDIO=<folder> … analyse.mjs --bar [ids]             measures only again the drums of its bar: where in sixteen steps the low drum, the snare and the high ones strike
 //   AUDIO=<folder> … analyse.mjs --sudden [ids]         measures only again how far its sounds stand out, which is what wakes
 //   AUDIO=<folder> … analyse.mjs --trust [ids]          measures only again where along it its beats are sure, and whether they are counted in threes
 //   AUDIO=<folder> … analyse.mjs --beats [ids]           hears only the beats and the harmony again, all or some
@@ -19,7 +20,8 @@
 // 0.6 on it runs on a machine's grid), bpm (only then, and exact), tempo (as somebody plays it, only where every beat is
 // surely known, so that it can be drawn along another one), metre (3, only where a bar has three beats), hard (dB, how far its strokes rise: under 7 nothing in it can fall out of time), notes (all of it as twelve notes), tonal (0-1, how much
 // of it is notes and not drums), punch (0-1, how hard it strikes), low (0-1, how much bass). drums (0-1) is how much of it
-// drums are, which hasDrums() reads: whether they can be taken out of it.
+// drums are, which hasDrums() reads: whether they can be taken out of it. bar (48 digits, only where it runs on a grid and is
+// counted in four) is the drums of its bar: sixteen steps of the low drum, of the snare, of the high ones (@bitbaum/soundkit, barbeat.ts).
 // "ear" is what a music model heard (tools/ear); it is kept from the file that is there.
 // It also writes data/heard/<id>.json: every beat with its harmony and its bass, the bars, the key and the phrases worth
 // taking, and the tune, note by note, which is what "as if Satie had written it" is made from. The decks and the studio work
@@ -32,7 +34,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, unlin
 import { availableParallelism } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-const { clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, suddenOf, trustOf, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
+const { barBeatOf, packBarBeat, clearKey, drumShare, hear, keysOf, mapMp3, notesOf, packHeard, packMp3, suddenOf, trustOf, tuneOf, unpackHeard, writtenKey, KNOWN, LOCKS } = await import(process.env.SOUNDKIT || "@bitbaum/soundkit");
 
 const SELF = fileURLToPath(import.meta.url), ROOT = join(dirname(SELF), "../.."), OUT = join(ROOT, "data/music-sound.json"), AUDIO = process.env.AUDIO || join(ROOT, "audio");
 const TRACKS = JSON.parse(readFileSync(join(ROOT, "data/music.json"), "utf8")).tracks, ids = TRACKS.map((x) => x.id).sort();
@@ -171,6 +173,18 @@ if (process.argv.includes("--worker")) {
   for (const id of some.length ? some : ids) { const { from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, drums: drumsIn(id), from, to, wave, ...(ear && { ear }) }; }
   write(tracks);
   console.log(`data/music-sound.json: the drums of ${some.length || ids.length} recordings`);
+} else if (process.argv.includes("--bar")) {
+  // the drums of its bar, where it runs on a grid and is counted in four: from the beats that are kept, so no beat is heard anew
+  const some = process.argv.slice(process.argv.indexOf("--bar") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
+  let n = 0;
+  for (const id of some.length ? some : ids) {
+    const { bar: _, drums, from, to, wave, ear, ...rest } = tracks[id];
+    const b = (rest.steady ?? 0) >= 0.6 ? barBeatOf(decode(join(AUDIO, `${id}.mp3`), 22050), 22050, unpackHeard(JSON.parse(readFileSync(HEARD(id), "utf8")))) : null;
+    tracks[id] = { ...rest, ...(b && { bar: packBarBeat(b) }), drums, from, to, wave, ...(ear && { ear }) };
+    n += b ? 1 : 0;
+  }
+  write(tracks);
+  console.log(`data/music-sound.json: the drums of a bar of ${n} recordings`);
 } else if (process.argv.includes("--sudden")) {
   const some = process.argv.slice(process.argv.indexOf("--sudden") + 1), { tracks } = JSON.parse(readFileSync(OUT, "utf8"));
   for (const id of some.length ? some : ids) { const { drums, from, to, wave, ear, ...rest } = tracks[id]; tracks[id] = { ...rest, sudden: suddenOf(decode(join(AUDIO, `${id}.mp3`), 22050), 22050), drums, from, to, wave, ...(ear && { ear }) }; }

@@ -44,6 +44,10 @@ By the book, which is how Klangy mixes unless it is asked otherwise, a record is
 
 Left alone, a set breathes, in small steps, and it stays with the kind of music that plays for as long as there is any of it. "Hold this level" keeps the room as awake as it is now. And when the next record leaves one kind of music for another, techno for dubstep, Klangy says so before it happens, and you can tell it to stay.
 
+## How a record moves, measured
+
+Two records can run at the same speed and still not follow each other without the floor noticing. A techno record has its bass drum on every beat; a dubstep record has it once in a bar, with one snare half a bar later, so it moves half as fast; drum and bass puts the snare on two beats and the bass drum between them. Klangy measures this in every record that runs on a grid: three bands of the sound (the low drum, the snare, the high ones), how far each rises at each of the sixteen steps of a bar, as the average of the whole record. From that it reads one number, how much the bass drum stands on all four beats, and a kind of bar. Of the 52 such records here, both house records and six of eight techno records have the bass drum on every beat; nine of ten drum and bass records and seven of nine dubstep records do not. Klangy now prefers a next record whose bar moves like the one that plays, and says so when it does. What we tried first and threw away: comparing two patterns step by step. By that, two techno records were no more alike than a techno and a dubstep record. You can see each record's bar on its page.
+
 ## Three ways to share the work
 
 - **Klangy mixes:** it decides and does everything, and says why.

@@ -2,6 +2,19 @@
 
 What changed for the people who use Klangy, newest first.
 
+## 2026-12-31
+
+### Added
+
+- **Klangy hears how a record moves.** For every record that runs on a grid it now measures
+  the drums of its bar: where in sixteen steps the bass drum strikes, where the snare, where
+  the hi-hat. A techno record has the bass drum on every beat, a dubstep record once a bar,
+  and that is why the one does not simply follow the other, even at the same speed. When
+  Klangy picks the next record it prefers one whose bar moves like the one that plays, and
+  says so: "both have the bass drum on every beat". {#bar-beat}
+- **The drums of its bar, on each record's page.** Three rows of sixteen steps, as they were
+  measured in the recording, and one sentence that says what kind of bar it is. {#bar-on-page}
+
 ## 2026-12-28
 
 ### Added
