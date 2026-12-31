@@ -145,7 +145,7 @@ window.KlangyLists = function playlistsPage({ signal, sk, cat, P, taste, rec, da
   on($("#mset-delete"), "click", () => { shut(); const id = set.kept, name = set.name; change(null, t("“{name}” is deleted.", { name }), () => kept.remove(id)); });
   on($("#mset-link"), "click", async (e) => {
     // the name of a set made from words may be private, so a link carries only the pieces
-    const u = new URL(HOME, WEB);
+    const u = new URL(GIVEN, WEB);
     u.search = sk.setToParams({ name: "", ids: set.ids.filter((id) => !id.startsWith("own:")) }); // nobody else has somebody's own files
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(u.href); b.textContent = t("Copied"); } catch { b.textContent = t("Could not copy"); }
