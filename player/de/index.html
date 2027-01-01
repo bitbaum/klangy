@@ -63,6 +63,7 @@
 <script src="js/atlas.js" defer></script>
 <script src="js/playlists.js" defer></script>
 <script src="js/gift.js" defer></script>
+<script src="js/vendor/qrcode.js" defer></script>
 <script src="js/together.js" defer></script>
 <script src="js/offline.js" defer></script>
 <script src="js/sync.js" defer></script>
@@ -172,6 +173,11 @@
           <div class="mfor-head"><span class="mf-label">Würde hierher passen</span><button type="button" class="btn small quiet" id="mset-fit-more">Andere</button></div>
           <ul class="moffers" id="mset-fit-list"></ul>
         </div>
+      </section>
+      <section class="mlive" id="mlive" aria-labelledby="mlive-title" hidden>
+        <div class="mfor-head"><h2 class="mset-title" id="mlive-title">Gerade laut zu hören</h2><button type="button" class="btn small" id="mlive-start">Starte eins, wo du bist</button></div>
+        <p class="mset-note" id="mlive-note"></p>
+        <ul class="mlive-list" id="mlive-list"></ul>
       </section>
       <ul class="moffers li-row" id="today"></ul>
       <section class="mfor" id="mfor" aria-labelledby="mfor-title" hidden>

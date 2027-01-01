@@ -15,6 +15,12 @@
  * Who listens may give a name and say a few words to the others. A name lasts
  * as long as its listener is here; words are passed on to who is here at that
  * moment and are kept nowhere. Nothing of it is logged, and no address.
+ *
+ * A room may be opened to everyone (a street session): whoever made it names the
+ * place in their own words, and from then on the room is listed for anybody
+ * (/api/rooms) for as long as they are in it. Whoever listens may wish for a
+ * piece and back another's wish; the host may keep the changing of the music to
+ * themselves. No position is ever asked of a device.
  */
 import { cleanRoom, type Room } from "@bitbaum/soundkit";
 
@@ -36,6 +42,16 @@ export const ON_ITS_WAY = 10_000;
 /** The most a name, and what somebody says, may be: in characters. */
 export const NAME_LONG = 40;
 export const WORDS_LONG = 200;
+/** The most a place's name may be. */
+export const PLACE_LONG = 60;
+/** So many pieces may be wished for at once, and so many by one listener. */
+export const WISHES = 20;
+export const WISHES_EACH = 5;
+/** So many open rooms are listed. */
+export const LISTED = 12;
+/** The secret by which a host is known again: made in their browser. */
+const HOST_KEY = /^[a-z0-9]{32}$/;
+const PIECE = /^[a-z0-9][a-z0-9-]{0,79}$/;
 /** So many names are told; the number says how many are here beyond them. */
 const NAMES = 12;
 
@@ -63,8 +79,16 @@ export type Told = {
   by: string;
   here: number;
   names: string[];
+  /** Where it is, if it is open to everyone; `ask`: only the host changes the music. */
+  open: Open | null;
+  /** What is wished for, the most wanted first. */
+  wishes: Wish[];
   now: number;
 };
+export type Open = { place: string; ask: boolean };
+export type Wish = { id: string; votes: number };
+/** An open room, as it is listed for anybody. */
+export type Listed = { name: string; place: string; here: number; room: Room };
 /** What somebody said to the room: passed on, never kept. */
 export type Said = { said: { from: string; words: string }; now: number };
 
@@ -77,6 +101,10 @@ type Kept = {
   by: string;
   touched: number;
   seats: Map<string, Seat>;
+  open: Open | null;
+  host: { key: string; seat: string } | null;
+  /** Each wished piece and the seats that want it, in the order first wished. */
+  wishes: Map<string, Set<string>>;
 };
 
 // One process serves every route, but a bundler may give each route its own copy of this file.
@@ -94,8 +122,19 @@ const told = (kept: Kept | undefined, now: number): Told => ({
         .filter(Boolean)
         .slice(0, NAMES)
     : [],
+  // a host who is gone holds the music back from nobody
+  open: kept?.open ? { place: kept.open.place, ask: hostOnly(kept) } : null,
+  // sorting is stable: of two wanted as much, the one wished first stays first
+  wishes: kept
+    ? [...kept.wishes]
+        .map(([id, who]) => ({ id, votes: who.size }))
+        .sort((a, b) => b.votes - a.votes)
+    : [],
   now,
 });
+
+/** Only the host changes the music: where they asked for that, and while they are here. */
+const hostOnly = (kept: Kept) => !!(kept.open?.ask && kept.host && kept.seats.has(kept.host.seat));
 
 function forget(now: number) {
   for (const [name, kept] of rooms)
@@ -108,7 +147,16 @@ function keep(name: string, now: number): Kept | null {
   if (kept) return kept;
   if (rooms.size >= ROOMS) forget(now);
   if (rooms.size >= ROOMS) return null;
-  kept = { room: null, rev: 0, by: "", touched: now, seats: new Map() };
+  kept = {
+    room: null,
+    rev: 0,
+    by: "",
+    touched: now,
+    seats: new Map(),
+    open: null,
+    host: null,
+    wishes: new Map(),
+  };
   rooms.set(name, kept);
   return kept;
 }
@@ -132,18 +180,20 @@ export const tell = (name: string, now = Date.now()): Told => told(rooms.get(nam
  * One listener did something: what they sent is the room from the moment they
  * did it (`since`, where it can be believed: see ON_ITS_WAY), else from now, by
  * the server's clock. `seat` says which of them, where they listen. "bad": it is
- * not a room. "full": there are too many rooms.
+ * not a room. "full": there are too many rooms. "hosted": only the host changes
+ * the music here.
  */
 export function put(
   name: string,
   value: unknown,
   now = Date.now(),
   seat = "",
-): Told | "bad" | "full" {
+): Told | "bad" | "full" | "hosted" {
   const clean = cleanRoom(value);
   if (!clean) return "bad";
   const kept = keep(name, now);
   if (!kept) return "full";
+  if (hostOnly(kept) && kept.host?.seat !== seat) return "hosted";
   kept.room = { ...clean, since: sinceOf(value, now) };
   kept.rev++;
   kept.by = kept.seats.get(seat)?.name ?? "";
@@ -216,6 +266,84 @@ export function speak(
   const line: Said = { said: { from: place.name, words }, now };
   for (const [other, { hears }] of kept.seats) if (other !== seat) hears(line);
   return "ok";
+}
+
+/**
+ * The listener on `seat` opens the room to everyone, or closes it (`value`
+ * null). Whoever does so first is its host, and is known again by `key`.
+ */
+export function open(
+  name: string,
+  seat: string,
+  key: string,
+  value: unknown,
+  now = Date.now(),
+): "ok" | "bad" | "none" | "hosted" {
+  const kept = rooms.get(name);
+  if (!kept || !kept.seats.has(seat)) return "none";
+  if (!HOST_KEY.test(key)) return "bad";
+  if (kept.host && kept.host.key !== key) return "hosted";
+  let next: Open | null = null;
+  if (value !== null) {
+    const sent = value as { place?: unknown; ask?: unknown } | undefined;
+    const place = oneLine(sent?.place, PLACE_LONG);
+    if (!place) return "bad";
+    next = { place, ask: sent?.ask === true };
+  }
+  kept.host = { key, seat };
+  kept.open = next;
+  kept.touched = now;
+  say(kept, now);
+  return "ok";
+}
+
+/** The listener on `seat` wishes for a piece, or, having wished for it, takes that back. */
+export function wish(
+  name: string,
+  seat: string,
+  id: unknown,
+  now = Date.now(),
+): "ok" | "bad" | "none" | "full" {
+  const kept = rooms.get(name);
+  if (!kept || !kept.seats.has(seat)) return "none";
+  if (typeof id !== "string" || !PIECE.test(id)) return "bad";
+  const who = kept.wishes.get(id);
+  if (who?.has(seat)) {
+    who.delete(seat);
+    if (!who.size) kept.wishes.delete(id);
+  } else {
+    let mine = 0;
+    for (const others of kept.wishes.values()) if (others.has(seat)) mine++;
+    if (mine >= WISHES_EACH || (!who && kept.wishes.size >= WISHES)) return "full";
+    if (who) who.add(seat);
+    else kept.wishes.set(id, new Set([seat]));
+  }
+  kept.touched = now;
+  say(kept, now);
+  return "ok";
+}
+
+/** A wish has been put on, so it is a wish no more. Where only the host changes the music, only they say so. */
+export function granted(
+  name: string,
+  seat: string,
+  id: unknown,
+  now = Date.now(),
+): "ok" | "none" | "hosted" {
+  const kept = rooms.get(name);
+  if (!kept || !kept.seats.has(seat)) return "none";
+  if (hostOnly(kept) && kept.host?.seat !== seat) return "hosted";
+  if (typeof id === "string" && kept.wishes.delete(id)) say(kept, now);
+  return "ok";
+}
+
+/** The open rooms whose host is in them, the fullest first. */
+export function listed(): Listed[] {
+  const out: Listed[] = [];
+  for (const [name, kept] of rooms)
+    if (kept.open && kept.room && kept.host && kept.seats.has(kept.host.seat))
+      out.push({ name, place: kept.open.place, here: kept.seats.size, room: kept.room });
+  return out.sort((a, b) => b.here - a.here).slice(0, LISTED);
 }
 
 /** The same as a stream of server-sent events: one line of JSON for each thing told. */

@@ -203,6 +203,23 @@ html[data-app="music"], .ma-body { height: 100%; overflow: hidden; }
 .mwith-talk > .btn { min-height: 2.75rem; }
 .together .ma-bar:not(.whole) { position: relative; } /* so that the sign sits on the player on a wide screen as on a phone */
 .mgive .mset-note:empty { display: none; }
+/* a room open to everyone: wishes, the code beside the speaker, and the list of who plays out loud */
+.mwith-check { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.mgive .mwith-check input { width: 1.15rem; min-height: 1.15rem; flex: none; accent-color: var(--color-accent); }
+.mwith-check[hidden], .mwith-open form[hidden], .mwith-code[hidden], .mwith-where[hidden], .mlive[hidden] { display: none; }
+.mwith-wish, .mwith-open, .mwith-open form { display: grid; gap: 0.35rem; min-width: 0; }
+.mwith-open { margin-block: 0.5rem; padding-block: 0.6rem; border-block: 1px solid var(--color-line); }
+.mwith-open form > .btn { justify-self: start; min-height: 2.75rem; }
+.mwith-where { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+.mwith-code { display: grid; justify-items: center; gap: 0.3rem; }
+.mwith-code svg { width: min(100%, 14rem); height: auto; border-radius: 0.6rem; }
+.mwith-list, .mlive-list { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.mwith-list:empty, .mlive-list:empty { display: none; }
+.mwith-list li, .mlive-list li { display: flex; align-items: center; gap: 0.5rem; }
+.mwith-list .mtrack-body, .mlive-list .mtrack-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.mwith-list .btn, .mlive-list .btn { flex: none; min-height: 2.75rem; }
+.mlive { display: grid; gap: 0.5rem; margin-block: 1rem 1.25rem; }
+.mlive .mset-note:empty { display: none; }
 /* and the page that meets whoever opens the link: nothing of DJoyride before the words and one button */
 .gift { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow-y: auto; padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(1.5rem, env(safe-area-inset-bottom)); background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c1) 34%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 100%, color-mix(in srgb, var(--c2) 26%, transparent), transparent 70%), var(--color-ground); animation: gift-in 0.5s ease-out; }
 .gift[hidden] { display: none; }

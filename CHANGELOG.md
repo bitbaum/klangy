@@ -2,6 +2,18 @@
 
 What changed for the people who use DJoyride, newest first.
 
+## 2027-01-01
+
+### Added
+
+- **Play out loud, and let whoever is there join in.** Open a room to everyone and say
+  where you are ("By the stairs at the old laundry"). It is listed under "Playing out
+  loud" on the Listen page, and your screen shows a code that a phone's camera reads.
+  Whoever joins can wish for a piece and back what others wish for; the most wanted
+  comes on next. A phone beside your speaker takes part without making a sound. You
+  decide whether everybody changes the music or only you. The room closes when you
+  leave. No account, and your phone is never asked where it is. {#street-rooms}
+
 ## 2026-12-31
 
 ### Added

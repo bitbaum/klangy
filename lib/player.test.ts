@@ -48,6 +48,7 @@ describe.each(pages)("%s", (page) => {
   it("names only files that are there", () => {
     const built = [
       "js/vendor/langkit-format.js",
+      "js/vendor/qrcode.js",
       "css/vendor/account.css",
       "css/vendor/chat.css",
       "manifest.webmanifest",
