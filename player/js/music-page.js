@@ -190,7 +190,7 @@ onPage((signal) => {
     const lists = window.KlangyLists({ signal, sk, cat, P, taste, rec, day, moment, byId, clock, open, minutes, understood, repaint: () => { paintStage(); paintNow(); } });
     const { show } = lists;
     const gift = window.KlangyGift({ signal, sk, P, byId, minutes, lists });
-    const together = window.KlangyTogether({ signal, sk, P, byId, lists, open, gift }); // people in different places, the same piece at the same moment
+    const together = window.KlangyTogether({ signal, sk, P, byId, lists, open, gift, audio, app }); // people in different places, the same piece at the same moment
     // ---- all the music on one record (js/atlas.js)
     const records = [];
     /** `stay`: what is touched is played, and the page stays as it is. `face`: the piece it is about, where that is not what

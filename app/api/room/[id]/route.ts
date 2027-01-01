@@ -1,6 +1,6 @@
 import { clientIp } from "limitkit";
 import { limits, tooMany } from "@/lib/limits";
-import { called, put, ROOM_NAME, speak, stream, tell } from "@/lib/room";
+import { called, granted, open, put, ROOM_NAME, speak, stream, tell, wish } from "@/lib/room";
 
 /**
  * /api/room/<name> — people who listen to the same music at the same moment
@@ -10,7 +10,9 @@ import { called, put, ROOM_NAME, speak, stream, tell } from "@/lib/room";
  * GET ?live=1    the same, and every change after it, as server-sent events
  * PUT            one listener did something: { ids, at, from, playing, seat? }
  * POST           one listener gives a name, { seat, name }, or says something
- *                to the others, { seat, words }
+ *                to the others, { seat, words }; opens the room to everyone or
+ *                closes it, { seat, key, open }; wishes for a piece,
+ *                { seat, wish }; or says a wish was put on, { seat, granted }
  *
  * Open to anybody who has the name, which is in the link they were sent and
  * cannot be guessed: listening together comes before an account. Rationed by
@@ -58,6 +60,7 @@ export async function PUT(request: Request, { params }: Params) {
   const told = put(id, value, Date.now(), textOf(value, "seat"));
   if (told === "bad") return answer("bad_request", 400);
   if (told === "full") return answer("full", 503);
+  if (told === "hosted") return answer("hosted", 403);
   return Response.json(told, { headers: quiet });
 }
 
@@ -70,12 +73,24 @@ export async function POST(request: Request, { params }: Params) {
   const value = await sentTo(request);
   const seat = textOf(value, "seat");
   if (!seat) return answer("bad_request", 400);
-  // only who listens in the room may be named in it or speak in it
-  if (value && typeof value === "object" && "words" in value) {
-    const said = speak(id, seat, (value as { words: unknown }).words);
-    if (said === "none") return answer("not_here", 409);
-    if (said === "bad") return answer("bad_request", 400);
-  } else if (!called(id, seat, textOf(value, "name"))) return answer("not_here", 409);
+  // only who listens in the room may do any of this
+  const sent = (value ?? {}) as Record<string, unknown>;
+  const done =
+    "words" in sent
+      ? speak(id, seat, sent.words)
+      : "open" in sent
+        ? open(id, seat, textOf(value, "key"), sent.open)
+        : "wish" in sent
+          ? wish(id, seat, sent.wish)
+          : "granted" in sent
+            ? granted(id, seat, sent.granted)
+            : called(id, seat, textOf(value, "name"))
+              ? "ok"
+              : "none";
+  if (done === "none") return answer("not_here", 409);
+  if (done === "bad") return answer("bad_request", 400);
+  if (done === "hosted") return answer("hosted", 403);
+  if (done === "full") return answer("full", 429);
   return Response.json({ ok: true }, { headers: quiet });
 }
 

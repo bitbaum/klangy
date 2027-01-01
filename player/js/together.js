@@ -3,7 +3,10 @@
 // everybody who listens (lib/room.ts). Here: starting a room, joining one, and keeping this player where the room is.
 // Anybody in a room may pause, skip or put something else on, as in a room with one record player.
 // Who is in it may give a name and say a few words to the others: the server passes them on and keeps none of them.
-window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gift }) {
+// A room may be opened to everyone, for playing out loud somewhere: its host names the place, it is listed on the
+// listening page, and a code on the host's screen brings in whoever stands there. Everybody may wish for a piece;
+// a phone beside the speaker takes part without sounding.
+window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gift, audio, app }) {
   const on = (el, ev, fn) => el.addEventListener(ev, fn, { signal });
   const opener = $("#mset-with"), panel = $("#mwith"), tab = $("#with-tab");
   if (!opener || !panel || !tab) return { arrive: async () => false, name: () => "" };
@@ -24,6 +27,10 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   // ---- the people in it: this listener's seat (known to the server and here only), the name the server has for it,
   // the names of all who gave one, the last few things said or done, and whether something this listener did is on its way
   let seat = "", named = "", names = [], lines = [], busy = false, unsent = false, held = null, showing = 0;
+  // ---- a room open to everyone: where it is, what is wished for, and the key by which its host is known (empty: not the host)
+  let opened = null, wishes = [], key = "", silent = false, grantedAt = "";
+  const hosts = () => !!key;
+  const mayChange = () => !opened?.ask || hosts();
   const shared = () => Date.now() + apart;
   const mine = () => ({ id: P.track()?.id ?? "", position: P.position(), playing: P.playing() });
   /** Does to this player what the room asks, without that counting as something this listener did. */
@@ -39,6 +46,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     if (!name || !room || !set) return;
     const where = sk.whereabouts(room, lengthOf, shared());
     if (!where) return;
+    if (due(where)) { grant(wishes[0].id); return; }
     if (where.over) { if (P.playing()) quietly(() => raw.pause()); return; }
     if (P.waiting() && !sure) return; // nothing to measure yet
     const todo = sk.catchUp(where, mine(), WITHIN);
@@ -50,6 +58,8 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
       raw.stopAfter(where.next === null); // after the room's last piece it is quiet here as well, not something by chance
     });
   }
+  /** The host's player puts the most wanted wish on after the piece that is ending: one for each piece. */
+  const due = (where) => hosts() && !!opened && wishes.length > 0 && !busy && !unsent && (where.over || (where.playing && where.left < 20)) && grantedAt !== where.id;
   /** What somebody else did to the music, in a sentence: "Anna put on Candlepower." Nothing where nothing was done that is heard. */
   function did(was, next, by, at) {
     const a = sk.whereabouts(was, lengthOf, at), b = sk.whereabouts(next, lengthOf, at);
@@ -62,6 +72,9 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   /** What the server tells: the room as it is now, who made it so, and who listens. */
   function hear(told) {
     here = Math.max(1, told.here); names = Array.isArray(told.names) ? told.names.filter((n) => typeof n === "string") : [];
+    const before = JSON.stringify([opened, wishes]);
+    opened = told.open ?? null; wishes = Array.isArray(told.wishes) ? told.wishes.filter((w) => byId.has(w.id)) : [];
+    if (before !== JSON.stringify([opened, wishes])) paintWishes();
     // while something this listener did is on its way, what the room says waits: it may be older than that, and must not undo it
     if ((busy || unsent) && told.room) { held = told; paint(); return; }
     if (told.room && (fresh || told.rev > rev)) {
@@ -78,6 +91,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
    */
   function settle() {
     if (!name) return false;
+    if (room && !mayChange()) { say(t("The host chooses the music here. Wish for a piece, and back what others wish for.")); setTimeout(follow, 300); return false; }
     const m = mine();
     if (!m.id) return false;
     if (mineOnly(m.id)) { say(t("Your own files stay with you: the others do not hear this one.")); return false; }
@@ -121,6 +135,38 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     try { if (who) local?.setItem(ME, who); } catch {}
     try { if ((await sent({ name: who }, "POST")).ok) { named = who; paint(); } } catch {}
   }
+  /** A wished piece is put on: next, or at once where the room's music has ended. */
+  function grant(id) {
+    const where = room && sk.whereabouts(room, lengthOf, shared());
+    if (!where || !byId.has(id)) return;
+    const ids = room.ids.filter((x, i) => i === where.at || x !== id);
+    const at = ids.indexOf(where.id);
+    if (id !== where.id) ids.splice(at + 1, 0, id);
+    room = where.over
+      ? { ids, at: ids.indexOf(id), from: 0, since: shared(), playing: true }
+      : { ids, at, from: where.position, since: shared(), playing: where.playing };
+    grantedAt = where.id;
+    wishes = wishes.filter((w) => w.id !== id);
+    unsent = true;
+    void send().then(() => follow(true));
+    void sent({ granted: id }, "POST").catch(() => {});
+    paintWishes();
+  }
+  /** Opens the room to everyone, or closes it. Said again by the host whenever a new seat is theirs. */
+  async function publish(value) {
+    if (!name || !seat) return false;
+    try {
+      const r = await sent({ key, open: value }, "POST");
+      if (r.ok) { opened = value; paint(); paintWishes(); return true; }
+    } catch {}
+    return false;
+  }
+  /** This device takes part without sounding: for whoever stands beside the speaker. */
+  function silence(yes) {
+    silent = yes;
+    if (audio) audio.muted = yes;
+    if (f.sound) f.sound.checked = !yes;
+  }
   /** Says a few words to the others. */
   async function speak(words) {
     if (!name || !seat || !words) return;
@@ -156,7 +202,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     stream.onopen = () => { fresh = true; };
     stream.onmessage = (e) => { try { hear(JSON.parse(e.data)); } catch {} };
     // each connection has a seat of its own: with it this listener is named, and speaks
-    stream.addEventListener("seat", (e) => { try { seat = String(JSON.parse(e.data)); named = ""; void hello(); } catch {} });
+    stream.addEventListener("seat", (e) => { try { seat = String(JSON.parse(e.data)); named = ""; void hello(); if (hosts() && opened) void publish(opened); } catch {} });
     stream.addEventListener("said", (e) => { try { const { from, words } = JSON.parse(e.data).said; if (typeof words === "string" && words) note({ from: (typeof from === "string" && from) || t("Somebody"), words }); } catch {} });
     // a connection that broke comes back by itself; one that was refused does not, so it is asked for again later
     stream.onerror = () => { if (stream?.readyState === 2 && name) { clearTimeout(again); again = setTimeout(listen, 15_000); } };
@@ -169,7 +215,13 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     document.documentElement.classList.add("together");
   }
   function leave() {
-    stream?.close(); stream = null;
+    // an open room closes with its host, before their place in it is given up
+    const old = stream;
+    if (old) { old.onmessage = old.onerror = null; }
+    if (hosts() && opened && seat) void fetch(at(name), { method: "POST", keepalive: true, headers: { "content-type": "application/json" }, body: JSON.stringify({ seat, key, open: null }) }).catch(() => {}).finally(() => old?.close());
+    else old?.close();
+    stream = null;
+    opened = null; wishes = []; key = ""; grantedAt = ""; silence(false);
     for (const id of [soon, again, showing]) clearTimeout(id);
     for (const id of [looking, clocking]) clearInterval(id);
     seat = ""; named = ""; names = []; lines = []; unsent = false; held = null; tab.classList.remove("word");
@@ -179,6 +231,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     document.documentElement.classList.remove("together");
     if (/^#with\b/.test(location.hash)) history.replaceState(history.state, "", location.pathname + location.search);
     panel.hidden = true; opener.setAttribute("aria-expanded", "false");
+    paintWishes();
     paint();
   }
   /** A room of what is in the list that is shown, from where this player is. */
@@ -235,11 +288,21 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
       <p class="mset-note" id="mwith-how">${esc(t("Whoever opens the link hears what you hear, at the same moment. Anyone in the room can pause, skip or put something else on."))}</p>
       <ul class="mwith-words" id="mwith-words" role="log" aria-live="polite" hidden></ul>
       <form class="mwith-talk" id="mwith-talk" hidden><input type="text" id="mwith-word" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="${esc(t("Say something to the room"))}" placeholder="${esc(t("Say something to the room"))}"><button type="submit" class="btn small">${esc(t("Say"))}</button></form>
+      <label class="mwith-check" id="mwith-sound-row"><input type="checkbox" id="mwith-sound" checked> <span>${esc(t("Sound on this device"))}</span></label>
+      <div class="mwith-wish"><label for="mwith-find">${esc(t("Wish for a piece"))}</label><input type="search" id="mwith-find" autocomplete="off" placeholder="${esc(t("Title or composer"))}"><ul class="mwith-list" id="mwith-found"></ul><ul class="mwith-list" id="mwith-wishes"></ul></div>
+      <div class="mwith-open" id="mwith-open"><p class="mwith-where" id="mwith-where" hidden></p>
+        <form id="mwith-publish"><label for="mwith-place">${esc(t("Playing out loud somewhere? Say where, and anyone can join."))}</label><input type="text" id="mwith-place" maxlength="60" autocomplete="off" placeholder="${esc(t("By the stairs at the old laundry"))}">
+          <label class="mwith-check"><input type="checkbox" id="mwith-ask"> <span>${esc(t("Only I change the music; others wish"))}</span></label>
+          <button type="submit" class="btn small">${esc(t("Open to everyone"))}</button></form>
+        <div class="mwith-code" id="mwith-code" hidden></div>
+        <button type="button" class="btn small quiet" id="mwith-close" hidden>${esc(t("Close it to others"))}</button></div>
       <label for="mwith-from">${esc(t("Your name, if you like"))}</label><input id="mwith-from" type="text" maxlength="40" autocomplete="off">
       <div class="mstage-actions"><button type="button" class="btn small primary" id="mwith-send">${esc(sheet ? t("Send the link") : t("Copy the link"))}</button>${copyToo}<button type="button" class="btn small quiet" id="mwith-leave">${esc(t("Leave the room"))}</button></div>
       <input type="text" id="mwith-link" readonly hidden aria-label="${esc(t("The link"))}">
       <p class="mset-note" id="mwith-say" role="status"></p>`;
-    Object.assign(f, { here: $("#mwith-here"), from: $("#mwith-from"), link: $("#mwith-link"), say: $("#mwith-say"), how: $("#mwith-how"), words: $("#mwith-words"), talk: $("#mwith-talk"), word: $("#mwith-word") });
+    Object.assign(f, { here: $("#mwith-here"), from: $("#mwith-from"), link: $("#mwith-link"), say: $("#mwith-say"), how: $("#mwith-how"), words: $("#mwith-words"), talk: $("#mwith-talk"), word: $("#mwith-word"),
+      sound: $("#mwith-sound"), soundRow: $("#mwith-sound-row"), find: $("#mwith-find"), found: $("#mwith-found"), wishes: $("#mwith-wishes"),
+      where: $("#mwith-where"), publish: $("#mwith-publish"), place: $("#mwith-place"), ask: $("#mwith-ask"), code: $("#mwith-code"), close: $("#mwith-close") });
     f.from.value = local?.getItem(ME) ?? "";
     window.KlangySay?.add(f.word); // on the web it can be spoken
   }
@@ -255,6 +318,51 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     f.here.textContent = HERE();
     // alone, what matters is how others come in; with others here, what is said
     f.how.hidden = here > 1; f.talk.hidden = here <= 1;
+    // the host's own device is the speaker: it has no switch for its sound
+    f.soundRow.hidden = hosts();
+    // somebody else's open room is theirs to close; a room not yet open can be opened by whoever is in it
+    f.where.hidden = !opened;
+    f.where.textContent = opened ? t("Open to everyone: {place}", { place: opened.place }) : "";
+    f.publish.hidden = !!opened;
+    f.close.hidden = !(opened && hosts());
+    code();
+  }
+  /** The link as a code that a phone's camera reads, on the screen of an open room. */
+  let coded = "";
+  function code() {
+    const href = opened && window.qrcode ? link() : "";
+    f.code.hidden = !href;
+    if (href === coded) return;
+    coded = href;
+    if (!href) { f.code.textContent = ""; return; }
+    const q = window.qrcode(0, "M"); q.addData(href); q.make();
+    f.code.innerHTML = `${q.createSvgTag({ cellSize: 4, margin: 16, scalable: true, alt: t("A code that opens this room") })}<p class="mset-note">${esc(t("Whoever is near can point a camera at this."))}</p>`;
+  }
+  const press = (kind, id, words, aria) => `<button type="button" class="btn small quiet" data-${kind}="${esc(id)}" aria-label="${esc(aria)}">${esc(words)}</button>`;
+  const row = (x, presses) => `<li><span class="mtrack-body"><strong class="mtrack-title">${esc(x.title)}</strong><span class="mtrack-meta">${esc(x.composer)}</span></span>${presses}</li>`;
+  function paintWishes() {
+    if (!f.wishes) return;
+    f.wishes.innerHTML = wishes.map((w) => {
+      const x = byId.get(w.id);
+      return row(x, press("wish", x.id, `♥ ${w.votes}`, t("Back the wish for {title}", x)) + (mayChange() ? press("grant", x.id, t("Next"), t("Play {title} next", x)) : ""));
+    }).join("");
+  }
+  const plain = (s) => String(s).normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  function find() {
+    const words = plain(f.find.value).split(/\s+/).filter(Boolean), out = [];
+    if (words.length) for (const x of byId.values()) {
+      if (mineOnly(x.id)) continue;
+      const all = plain(`${x.title} ${x.composer}`);
+      if (words.every((w) => all.includes(w))) out.push(x);
+      if (out.length === 5) break;
+    }
+    f.found.innerHTML = out.map((x) => row(x, press("wish", x.id, t("Wish"), t("Wish for {title}", x)))).join("");
+  }
+  async function wishFor(id) {
+    if (!name || !seat) return;
+    let status = 0;
+    try { status = (await sent({ wish: id }, "POST")).status; } catch {}
+    say(status === 200 ? "" : status === 429 ? t("That is enough wishes for now.") : t("That did not reach the others. Try again in a moment."));
   }
   function link() {
     const u = new URL(TOGETHER, WEB), from = f.from.value.trim().slice(0, 40), p = new URLSearchParams({ room: name });
@@ -286,6 +394,19 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     if (e.target.closest("#mwith-send")) void hand(false);
     else if (e.target.closest("#mwith-copy")) void hand(true);
     else if (e.target.closest("#mwith-leave")) { leave(); opener.focus(); }
+    else if (e.target.closest("#mwith-close")) void publish(null);
+    else if (e.target.closest("[data-grant]")) grant(e.target.closest("[data-grant]").dataset.grant);
+    else if (e.target.closest("[data-wish]")) { const b = e.target.closest("[data-wish]"); if (f.found.contains(b)) { f.find.value = ""; f.found.textContent = ""; } void wishFor(b.dataset.wish); }
+  });
+  on(f.find, "input", find);
+  on(f.sound, "change", () => { silence(!f.sound.checked); if (!silent) follow(true); });
+  on(f.publish, "submit", async (e) => {
+    e.preventDefault();
+    const place = f.place.value.replace(/\s+/g, " ").trim().slice(0, 60);
+    if (!place) { f.place.focus(); return; }
+    key ||= newName();
+    silence(false); // the one who opens it is the one who is heard
+    if (!(await publish({ place, ask: f.ask.checked }))) { key = ""; say(t("It could not be opened. Somebody else may be its host.")); paint(); }
   });
   on(tab, "click", () => { open("listen"); unfold(); panel.scrollIntoView({ block: "center" }); });
   on(f.from, "change", () => void hello());
@@ -297,6 +418,8 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
   });
   P.subscribe((e) => {
     if (!name) { if (e === "change") paint(); return; }
+    // also while the page is behind others, where timers crawl; only a wish that is due is looked at, since moving the player says "time" itself
+    if (e === "time" && !quiet && hosts() && wishes.length) { const where = room && sk.whereabouts(room, lengthOf, shared()); if (where && due(where)) grant(wishes[0].id); }
     if (e === "ready") setTimeout(follow, 250); // it has what it fetched: now it can be put exactly
   });
   signal.addEventListener("abort", () => { if (name) leave(); });
@@ -316,6 +439,7 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
     }
     const where = sk.whereabouts(told.room, lengthOf, told.now), now = byId.get(where?.id) ?? list[0];
     const who = from || (Array.isArray(told.names) && typeof told.names[0] === "string" ? told.names[0] : "");
+    if (told.open) { meet(as, told); return true; }
     const line = where?.over ? t("The music in this room has ended. You can start it again.")
       : who ? t("{from} is listening to {title} right now.", { from: who, title: now.title }) : t("Somebody is listening to {title} right now.", { title: now.title });
     gift.greet({
@@ -323,6 +447,65 @@ window.KlangyTogether = function together({ signal, sk, P, byId, lists, open, gi
       then: () => { join(as, told); unfold(); paint(); },
     });
     return true;
+  }
+  /** Before an open room: take part beside its speaker, or listen along from somewhere else. */
+  function meet(as, told) {
+    const list = told.room.ids.map((id) => byId.get(id)).filter(Boolean);
+    const where = sk.whereabouts(told.room, lengthOf, told.now), now = byId.get(where?.id) ?? list[0];
+    if (!now) return;
+    const go = (quietHere) => { if (name) leave(); join(as, told); silence(quietHere); unfold(); paint(); panel.scrollIntoView({ block: "center" }); };
+    gift.greet({
+      list: [now, ...list.filter((x) => x !== now)], title: told.open.place, see: "",
+      line: where?.over ? t("The music in this room has ended. You can start it again.") : t("Out loud right now: {title}.", { title: now.title }),
+      go: t("I am there: only take part"), then: () => go(true), other: t("Listen along from here"), or: () => go(false),
+    });
+  }
+
+  // ---- the open rooms, on the listening page: who is playing out loud right now, and a way to begin
+  const live = $("#mlive"), liveList = $("#mlive-list"), liveNote = $("#mlive-note");
+  let rooms = [];
+  const joinButton = (as) => (as === name ? "" : `<button type="button" class="btn small" data-join="${esc(as)}">${esc(t("Join"))}</button>`);
+  const liveRow = (x, now) => `<li><span class="mtrack-body"><strong class="mtrack-title">${esc(x.place)}</strong><span class="mtrack-meta">${esc([now?.title, t("{n} here", { n: x.here })].filter(Boolean).join(" · "))}</span></span>${joinButton(x.name)}</li>`;
+  async function look() {
+    if (!live || !OWN_PAGES || document.hidden || app.dataset.now !== "listen") return;
+    try {
+      const r = await fetch("/api/rooms", { cache: "no-store" });
+      if (!r.ok) return;
+      const told = await r.json();
+      rooms = told.rooms.filter((x) => ROOM.test(x.name) && x.room.ids.some((id) => byId.has(id)));
+      live.hidden = false;
+      liveNote.textContent = rooms.length ? "" : t("Nobody is playing out loud right now. Put something on where you are, and others can join in.");
+      liveList.innerHTML = rooms.map((x) => liveRow(x, byId.get(sk.whereabouts(x.room, lengthOf, told.now)?.id))).join("");
+    } catch {}
+  }
+  if (live) {
+    on(liveList, "click", async (e) => {
+      const as = e.target.closest("[data-join]")?.dataset.join;
+      if (!as || !ROOM.test(as)) return;
+      try {
+        const asked = Date.now(), r = await fetch(at(as), { cache: "no-store" }), told = await r.json();
+        if (!r.ok || !told.room || !told.open) return void look();
+        apart = sk.clockApart(asked, told.now, Date.now()); set = true;
+        meet(as, told);
+      } catch {}
+    });
+    on($("#mlive-start"), "click", async () => {
+      if (!name) {
+        // what is listed or queued; where there is nothing yet, what is here
+        if (!lists.now()?.ids.some((id) => !mineOnly(id))) {
+          const ids = P.list().filter((id) => !mineOnly(id));
+          lists.show({ name: t("Your set"), ids: ids.length ? ids : [...byId.keys()].filter((id) => !mineOnly(id)).slice(0, 20) }, false, true);
+        }
+        if (!(await start())) return;
+      }
+      unfold(); paint(); f.place.focus(); f.publish.scrollIntoView({ block: "center" });
+    });
+    const often = setInterval(look, 20_000);
+    on(document, "visibilitychange", look);
+    on(window, "popstate", look);
+    $$('[data-show="listen"]').forEach((b) => on(b, "click", () => setTimeout(look, 0)));
+    signal.addEventListener("abort", () => clearInterval(often));
+    setTimeout(look, 0);
   }
   return { arrive, leave, name: () => name };
 };

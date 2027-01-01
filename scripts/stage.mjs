@@ -3,6 +3,7 @@
 //   public/js/vendor/soundkit.js       @bitbaum/soundkit, one ES module
 //   public/js/vendor/ear.js            what its ear has learned, fetched when somebody begins to write (player/js/ear.js)
 //   public/js/vendor/langkit-format.js @bitbaum/langkit's formatter, as published
+//   public/js/vendor/qrcode.js         qrcode-generator, as published: the code a street session is joined by
 //   public/js/vendor/islands.js        the fleet's React pieces for the player (web/islands.tsx):
 //                                      accountkit's account corner, chatkit's box with a microphone
 //   public/css/vendor/chat.css         chatkit's look, as published
@@ -76,6 +77,7 @@ cpSync(join(root, "node_modules/@bitbaum/chatkit/styles.css"), join(to, "css/ven
 const formatter = join(root, "node_modules/@bitbaum/langkit/dist/format.global.js");
 if (!existsSync(formatter)) throw new Error("langkit no longer ships dist/format.global.js");
 cpSync(formatter, join(to, "js/vendor/langkit-format.js"));
+cpSync(join(root, "node_modules/qrcode-generator/dist/qrcode.js"), join(to, "js/vendor/qrcode.js"));
 writeFileSync(
   join(to, "img/record.svg"),
   drawRecord(

@@ -68,15 +68,15 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   const words = () => sk.dedicationFromHash(location.hash) ?? { to: "", from: "", note: "" };
   /** What a set that came by a link is called here. */
   const nameOf = () => { const { from } = words(); return from ? t("From {from}", { from }) : t("A set for you"); };
-  let then = null;
+  let then = null, else_ = null;
   /**
    * A page over everything that meets whoever opened a link: the covers of `list`, a title, words, and one button `go`
    * that does `then`. Also for js/together.js, where the link leads into a room. `see`: a second, quiet way in; none where empty.
    */
-  function greet({ list, title, note = "", from = "", line = "", go, see = t("See the pieces"), then: does = null }) {
-    before = document.activeElement; then = does;
+  function greet({ list, title, note = "", from = "", line = "", go, see = t("See the pieces"), then: does = null, other = "", or = null }) {
+    before = document.activeElement; then = does; else_ = or;
     page.style.cssText = list[0] ? C.vars(list[0]) : "";
-    const second = see ? `<button type="button" class="btn quiet" id="gift-see">${esc(see)}</button>` : "";
+    const second = (other ? `<button type="button" class="btn" id="gift-other">${esc(other)}</button>` : "") + (see ? `<button type="button" class="btn quiet" id="gift-see">${esc(see)}</button>` : "");
     page.innerHTML = `<div class="gift-in">
       <div class="gift-covers" aria-hidden="true">${list.slice(0, 4).map((x) => C.html(x)).join("")}</div>
       <h2 class="gift-title" id="gift-title">${esc(title)}</h2>
@@ -103,6 +103,7 @@ window.KlangyGift = function gift({ signal, sk, P, byId, minutes, lists }) {
   }
   on(page, "click", (e) => {
     if (e.target.closest("#gift-play")) { const does = then; close(); does?.(); } // inside the press: a phone starts sound only there
+    else if (e.target.closest("#gift-other")) { const does = else_; close(); does?.(); }
     else if (e.target.closest("#gift-see")) close();
   });
   on(document, "keydown", (e) => { if (e.key === "Escape" && !page.hidden) close(); });

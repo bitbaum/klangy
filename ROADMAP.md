@@ -109,6 +109,8 @@ listed again further down, where it belongs):
 - [ ] Android and iOS, in their shops
 - [x] Listening together: the same music at the same moment, as in one room {#listen-together}
 - [x] In a room: who is there by name, what somebody did, and a few words to each other {#room-words}
+- [x] Playing out loud: a room anyone can find by its place or join by a code, wishes that others back, and phones that take part without sounding {#street-rooms}
+- [ ] Out loud, together: what somebody plays on an instrument or sings joins what is playing {#play-along}
 - [ ] In a room: asking for the next piece in the same field as the words, and a room that several boxes can keep
 - [x] The Tlonix desktop takes its music app from here {#tlonix-window}
 - [x] Opens without a network, and a playlist can be kept on the device {#offline}
